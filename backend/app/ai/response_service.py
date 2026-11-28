@@ -9,28 +9,60 @@ from typing import Any
 
 from app.ai.validators import parse_ai_response
 
-# Chỉ cho phép duy nhất 3 URL chuẩn này xuất hiện trong câu trả lời
+# Chỉ cho phép duy nhất các URL chuẩn này xuất hiện trong câu trả lời đối với link nội bộ
 ALLOWED_URLS = {
     "http://localhost:5173/login",
     "http://localhost:5173/register",
     "http://localhost:5173/ai-learning-path",
+    "http://localhost:5173/me/my-learning-path",
     "https://localhost:5173/login",
     "https://localhost:5173/register",
     "https://localhost:5173/ai-learning-path",
+    "https://localhost:5173/me/my-learning-path",
+    "http://localhost:8088/login",
+    "http://localhost:8088/register",
+    "http://localhost:8088/ai-learning-path",
+    "http://localhost:8088/me/my-learning-path",
 }
 
 
 def sanitize_links(text: str) -> str:
     """
     Quét và loại bỏ tất cả các link URL nội bộ tự chế / sai lệch (như /assessment/..., /courses/...).
-    Nếu là link ngoài 3 link cho phép, thay thế bằng lời xin lỗi và hướng dẫn bấm Navbar.
+    Nếu là link ngoài các link nội bộ cho phép, thay thế bằng lời hướng dẫn bấm Navbar.
+    Đồng thời bảo vệ cú pháp markdown [label](url) không bị biến dạng.
     """
-    def _replace_url(match: re.Match) -> str:
-        url = match.group(0).rstrip(".,;:!?)`\"'")
-        # Cho phép các link bên ngoài hợp lệ (ví dụ link tài liệu python.org, coursera... nếu có)
-        # Nhưng cấm tuyệt đối mọi link localhost hoặc link giả mạo hệ thống EduMentor ngoài 3 link chuẩn
-        if "localhost" in url or "127.0.0.1" in url or "edumentor" in url:
-            if url in ALLOWED_URLS:
+    def _is_allowed_internal(url: str) -> bool:
+        clean = url.rstrip("/")
+        for allowed in ALLOWED_URLS:
+            if clean == allowed.rstrip("/"):
+                return True
+        return False
+
+    def _replace_markdown_link(match: re.Match) -> str:
+        label = match.group(1)
+        url = match.group(2).strip()
+        url_core = url.rstrip(".,;:!?)`\"'")
+        if "localhost" in url_core or "127.0.0.1" in url_core or "edumentor" in url_core:
+            if _is_allowed_internal(url_core):
+                return f"[{label}]({url})"
+            return (
+                "*(Đường dẫn trực tiếp hiện chưa khả dụng. "
+                "Bạn vui lòng truy cập tính năng này qua thanh điều hướng Navbar phía trên màn hình nhé)*"
+            )
+        # Giữ nguyên các link hợp lệ (như Coursera, docs bên ngoài...)
+        return f"[{label}]({url})"
+
+    # 1. Xử lý các link dạng Markdown [Label](URL) trước
+    markdown_link_pattern = re.compile(r"\[([^\]]+)\]\((https?://[^\s\)]+)\)")
+    text = markdown_link_pattern.sub(_replace_markdown_link, text)
+
+    # 2. Xử lý các URL trần (bare URLs) còn lại
+    def _replace_bare_url(match: re.Match) -> str:
+        url = match.group(0)
+        url_core = url.rstrip(".,;:!?)`\"'")
+        if "localhost" in url_core or "127.0.0.1" in url_core or "edumentor" in url_core:
+            if _is_allowed_internal(url_core):
                 return url
             return (
                 "*(Đường dẫn trực tiếp hiện chưa khả dụng. "
@@ -38,9 +70,8 @@ def sanitize_links(text: str) -> str:
             )
         return url
 
-    # Regex nhận diện URL bắt đầu bằng http:// hoặc https://
-    url_pattern = re.compile(r"https?://[^\s<>`\"'()\]]+")
-    cleaned_text = url_pattern.sub(_replace_url, text)
+    bare_url_pattern = re.compile(r"https?://[^\s<>`\"'()\]]+")
+    cleaned_text = bare_url_pattern.sub(_replace_bare_url, text)
     return cleaned_text
 
 
@@ -92,10 +123,37 @@ class ResponseService:
                 if "answer" in result and isinstance(result["answer"], str):
                     result["answer"] = sanitize_links(result["answer"])
             except Exception:  # noqa: BLE001
-                result = {
-                    "answer": sanitize_links(raw_output.strip() or "Đã tạo phản hồi thành công."),
-                    "suggestions": [],
-                }
+                # Cố gắng bóc tách nếu Gemini trả về chuỗi JSON bị lỗi hoặc bọc text
+                cleaned_fallback = raw_output.strip()
+                extracted_obj = None
+                json_match = re.search(r"(\{[\s\S]*\})", cleaned_fallback)
+                if json_match:
+                    try:
+                        import json
+                        extracted_obj = json.loads(json_match.group(1).strip())
+                    except Exception:
+                        pass
+
+                if isinstance(extracted_obj, dict) and "answer" in extracted_obj:
+                    ans = str(extracted_obj.get("answer", "")).strip()
+                    sugs = extracted_obj.get("suggestions", [])
+                    cleaned_sugs = []
+                    if isinstance(sugs, list):
+                        for s in sugs[:3]:
+                            if isinstance(s, dict) and s.get("label") and s.get("prompt"):
+                                cleaned_sugs.append({
+                                    "label": str(s["label"]).strip()[:40],
+                                    "prompt": str(s["prompt"]).strip(),
+                                })
+                    result = {
+                        "answer": sanitize_links(ans or cleaned_fallback),
+                        "suggestions": cleaned_sugs,
+                    }
+                else:
+                    result = {
+                        "answer": sanitize_links(cleaned_fallback or "Đã tạo phản hồi thành công."),
+                        "suggestions": [],
+                    }
         else:
             result = {
                 "answer": "Đã xảy ra lỗi khi tạo phản hồi.",

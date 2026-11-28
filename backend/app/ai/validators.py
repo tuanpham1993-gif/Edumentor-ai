@@ -1,5 +1,6 @@
 
 import json
+import re
 
 
 MAX_SUGGESTIONS = 3
@@ -27,17 +28,23 @@ def parse_ai_response(ai_text: str) -> dict:
 
     text = ai_text.strip()
 
-    # Loại bỏ Markdown code fence nếu Gemini trả về
-    if text.startswith("```"):
+    # 1. Tìm kiếm khối ```json ... ``` hoặc ``` ... ``` nếu Gemini bọc phản hồi
+    code_fence_match = re.search(r"```(?:json)?\s*(\{[\s\S]*?\})\s*```", text, re.DOTALL)
+    if code_fence_match:
+        text = code_fence_match.group(1).strip()
+    elif text.startswith("```"):
         lines = text.splitlines()
-
         if lines and lines[0].strip().startswith("```"):
             lines = lines[1:]
-
         if lines and lines[-1].strip() == "```":
             lines = lines[:-1]
-
         text = "\n".join(lines).strip()
+
+    # 2. Nếu vẫn còn tiền tố/hậu tố văn bản tự do ngoài JSON object, trích xuất object { ... }
+    if not (text.startswith("{") and text.endswith("}")):
+        obj_match = re.search(r"(\{[\s\S]*\})", text)
+        if obj_match:
+            text = obj_match.group(1).strip()
 
     # Chuyển JSON string thành Python dictionary
     try:

@@ -158,14 +158,28 @@ export default function TutorMessageItem({
   let suggestions = [];
 
   if (!isUser && typeof message.content === 'string') {
+    const raw = message.content.trim();
     try {
-      const parsed = JSON.parse(message.content);
+      const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object') {
         if (parsed.answer) displayContent = parsed.answer;
         if (Array.isArray(parsed.suggestions)) suggestions = parsed.suggestions;
       }
     } catch {
-      // Giữ nguyên text thuần nếu không phải JSON
+      // Trường hợp chuỗi có bọc markdown code fence ```json ... ``` hoặc có text thừa
+      const fenceMatch = raw.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/);
+      const jsonCandidate = fenceMatch ? fenceMatch[1] : (raw.match(/(\{[\s\S]*\})/) ? raw.match(/(\{[\s\S]*\})/) [1] : null);
+      if (jsonCandidate) {
+        try {
+          const parsed = JSON.parse(jsonCandidate.trim());
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.answer) displayContent = parsed.answer;
+            if (Array.isArray(parsed.suggestions)) suggestions = parsed.suggestions;
+          }
+        } catch {
+          // Giữ nguyên text thuần nếu không thể bóc tách JSON
+        }
+      }
     }
   }
 

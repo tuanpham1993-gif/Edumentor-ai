@@ -368,7 +368,7 @@ class ChatOrchestrator:
                     sub_context = sub_search_res["retrieval_context"]
 
                     # Dispatch to appropriate handler
-                    if sub_intent == "course_recommendation" or sub_task_type == "course_recommendation":
+                    if sub_intent in ("course_recommendation", "course_search") or sub_task_type in ("course_recommendation", "course_name_search", "course_semantic_search"):
                         raw_sub = self.recommendation_handler.handle(
                             db=db,
                             user_query=sub_query_text,
@@ -460,7 +460,7 @@ class ChatOrchestrator:
             intent = route_result.get("intent", "general_question")
 
             try:
-                if intent == "course_recommendation" or task_type == "course_recommendation":
+                if intent in ("course_recommendation", "course_search") or task_type in ("course_recommendation", "course_name_search", "course_semantic_search"):
                     print("\n========== ROUTED TO RECOMMENDATION HANDLER ==========")
                     raw_response = self.recommendation_handler.handle(
                         db=db,
