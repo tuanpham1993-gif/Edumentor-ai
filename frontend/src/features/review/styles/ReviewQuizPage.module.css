@@ -7,6 +7,7 @@
   gap: 10px 16px;
   margin-bottom: 18px;
 }
+.brandRow { display: flex; align-items: center; gap: 10px; }
 .course { margin: 0; color: var(--text-muted); font-size: 14px; }
 .course b { color: var(--text); }
 .topActions { display: flex; align-items: center; gap: 12px; }

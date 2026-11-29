@@ -2,22 +2,24 @@
 // (FĐ2; FĐ7 08/11: thêm Footer + nền chuyển động PageBackdrop; đổi trang → nội dung trượt lên lại)
 import { Outlet, useLocation } from 'react-router-dom';
 
+import { isExamPath } from '../../../utils/examRoute.js';
 import Footer from './Footer.jsx';
 import Header from './Header.jsx';
 import PageBackdrop from './PageBackdrop.jsx';
 
 export default function PageLayout() {
   const { pathname } = useLocation();
+  const exam = isExamPath(pathname); // 29/11: trang làm bài ôn tập → chế độ tập trung, không menu / chân trang
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>
       <PageBackdrop />
-      <Header />
+      {!exam && <Header />}
       {/* key = đường dẫn → mỗi lần đổi trang React vẽ lại main → chạy lại hiệu ứng vào trang */}
       <main key={pathname} className="container page-in" style={{ width: '100%' }}>
         <Outlet />
       </main>
-      <Footer />
+      {!exam && <Footer />}
     </div>
   );
 }

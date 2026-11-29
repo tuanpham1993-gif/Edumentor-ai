@@ -9,6 +9,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import * as reviewApi from '../../../api/review.api.js';
 import StatusPanel from '../../common/components/StatusPanel.jsx';
+import { BrandLogo } from '../../common/components/icons.jsx';
 import { parseApiError } from '../../../utils/errors.js';
 import { LEVEL_TEXT, OPTION_LETTERS, formatScore, isAnswered, startUrl, targetTitle } from '../reviewFormat.js';
 import styles from '../styles/ReviewQuizPage.module.css';
@@ -243,9 +244,13 @@ export default function ReviewQuizPage() {
   return (
     <>
       <div className={styles.topbar}>
-        <p className={styles.course}>
-          Ôn tập · <b>{targetTitle(attempt)}</b>
-        </p>
+        {/* 29/11: chế độ tập trung ẩn menu → logo (không phải link, để không rời bài khi chưa lưu) */}
+        <div className={styles.brandRow}>
+          <BrandLogo />
+          <p className={styles.course}>
+            Ôn tập · <b>{targetTitle(attempt)}</b>
+          </p>
+        </div>
         <div className={styles.topActions}>
           <span className={`small ${styles.save} ${styles[saveState] ?? ''}`} role="status" aria-live="polite">
             {SAVE_TEXT[saveState]}
