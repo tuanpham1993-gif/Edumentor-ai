@@ -3,6 +3,8 @@
 import { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 
+import { useAuth } from './hooks/useAuth.js';
+import { isAdmin } from './routes/homePath.js';
 import AppRoutes from './routes/index.jsx';
 import { AuthProvider } from './store/authStore.js';
 import TutorFloatingWidget from './features/tutor/components/TutorFloatingWidget.jsx';
@@ -22,6 +24,8 @@ function LeaveExamFullscreen() {
 // 29/11: đang làm bài ôn tập → ẨN chatbox (không bỏ vẽ, để đoạn chat đang mở không mất).
 function FloatingTutor() {
   const { pathname } = useLocation();
+  const { user } = useAuth();
+  if (isAdmin(user)) return null; // 29/11: admin không dùng phần học
   return (
     <div hidden={isExamPath(pathname)}>
       <TutorFloatingWidget />

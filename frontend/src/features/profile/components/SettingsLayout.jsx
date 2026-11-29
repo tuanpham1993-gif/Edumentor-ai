@@ -5,6 +5,8 @@
 import { useCallback, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
+import { useAuth } from '../../../hooks/useAuth.js';
+import { isAdmin } from '../../../routes/homePath.js';
 import BackButton from '../../common/components/BackButton.jsx';
 import LogoutDialog from './LogoutDialog.jsx';
 import styles from '../styles/SettingsLayout.module.css';
@@ -22,18 +24,22 @@ const MENU = [
 const DEFAULT_BACK = { to: '/me', label: 'Hồ sơ' };
 
 export default function SettingsLayout({ children, back = DEFAULT_BACK }) {
+  // 29/11: admin không vào trang học viên → không có "Kỹ năng của tôi", nút Back về trang quản trị
+  const admin = isAdmin(useAuth().user);
+  const menu = admin ? MENU.filter((item) => item.to !== '/me/skills') : MENU;
+  const target = admin ? { to: '/admin', label: 'Quản trị' } : back;
   const [logoutOpen, setLogoutOpen] = useState(false);
   // useCallback: giữ nguyên hàm giữa các lần vẽ → hộp thoại không đặt lại con trỏ mỗi lần
   const closeLogout = useCallback(() => setLogoutOpen(false), []);
 
   return (
     <>
-      <BackButton to={back.to} label={back.label} />
+      <BackButton to={target.to} label={target.label} />
       <h1 className={styles.title}>Cài đặt tài khoản</h1>
 
       <div className={styles.layout}>
         <nav className={`card ${styles.menu}`} aria-label="Cài đặt tài khoản">
-          {MENU.map((item) => (
+          {menu.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

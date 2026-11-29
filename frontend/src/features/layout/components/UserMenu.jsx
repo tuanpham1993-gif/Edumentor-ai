@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../../../hooks/useAuth.js';
+import { isAdmin } from '../../../routes/homePath.js';
 import { initials, roleLabel } from '../../../utils/formatters.js';
 import LogoutDialog from '../../profile/components/LogoutDialog.jsx';
 import styles from '../styles/UserMenu.module.css';
@@ -55,7 +56,7 @@ export default function UserMenu() {
 
   const onProfile = PROFILE_PATHS.includes(pathname);
   const items = [
-    { to: '/me', text: 'Hồ sơ của tôi', icon: 'profile' },
+    ...(isAdmin(user) ? [] : [{ to: '/me', text: 'Hồ sơ của tôi', icon: 'profile' }]), // 29/11
     { to: '/me/password', text: 'Cài đặt tài khoản', icon: 'settings' }, // 12/11: mở thẳng trang Đổi mật khẩu
     { to: '/me/appearance', text: 'Giao diện', icon: 'appearance' },
     { to: '/me/email-notifications', text: 'Thông báo qua email', icon: 'mail' },
