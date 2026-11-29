@@ -8,6 +8,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../../../hooks/useAuth.js';
+import { isAdmin } from '../../../routes/homePath.js';
 import { BrandLogo } from '../../common/components/icons.jsx';
 import styles from '../styles/Header.module.css';
 import { ADMIN_NAV, MAIN_NAV, activeNavItem } from '../nav.js';
@@ -22,7 +23,8 @@ import UserMenu from './UserMenu.jsx';
 export default function Header() {
   const { user } = useAuth();
   const { pathname } = useLocation();
-  const items = user?.role === 'admin' ? [...MAIN_NAV, ADMIN_NAV] : MAIN_NAV;
+  const admin = isAdmin(user);
+  const items = admin ? [ADMIN_NAV] : MAIN_NAV; // 29/11: admin không vào trang học viên
   const active = activeNavItem(items, pathname); // mục đang mở (xét cả `match` trong nav.js)
   const [isLearningPathModalOpen, setLearningPathModal] = useState(false)
   return (
@@ -30,7 +32,7 @@ export default function Header() {
     <header className={styles.header}>
       {/* inner: khung 1200px giữa màn → thẳng hàng nội dung trang & header khách */}
       <div className={styles.inner}>
-      <NavLink to="/courses" className={styles.brand} aria-label="EduMentor AI — về trang chính">
+      <NavLink to={admin ? '/admin' : '/courses'} className={styles.brand} aria-label="EduMentor AI — về trang chính">
         <BrandLogo />
         <span>
           EduMentor <b>AI</b>

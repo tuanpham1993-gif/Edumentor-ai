@@ -1,13 +1,12 @@
 // Sidebar điều hướng dành riêng cho phân hệ Quản trị (Admin)
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import styles from '../styles/AdminLayout.module.css';
 
 const ADMIN_NAV_LINKS = [
   { to: '/admin/courses', label: 'Khóa học' },
   { to: '/admin/skills', label: 'Kỹ năng và quan hệ' },
   { to: '/admin/base-paths', label: 'Job roles & skill candidates' },
-  { to: '/admin/historical', label: 'Dữ liệu lịch sử' },
   { to: '/admin/feedback', label: 'Phản hồi' },
   { to: '/admin/user-paths', label: 'Lộ trình người dùng' },
   { to: '/admin/questions', label: 'Câu hỏi ôn tập' }, // Tuấn · module 09 (16/11, Tuấn duyệt thêm)
@@ -31,10 +30,6 @@ export default function AdminSidebar() {
           {item.label}
         </NavLink>
       ))}
-
-      <Link to="/courses" className={`${styles.navItem} ${styles.backItem}`}>
-        ← Về trang học viên
-      </Link>
 
       {/* Đèn vàng treo đặc trưng EduMentor */}
       <div className={styles.lampContainer} aria-hidden="true">

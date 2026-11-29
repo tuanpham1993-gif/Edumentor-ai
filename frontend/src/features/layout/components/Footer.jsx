@@ -5,6 +5,8 @@
 // loading="lazy" → chỉ tải khi cuộn tới footer).
 import { Link } from 'react-router-dom';
 
+import { useAuth } from '../../../hooks/useAuth.js';
+import { isAdmin } from '../../../routes/homePath.js';
 import { BrandLogo } from '../../common/components/icons.jsx';
 import styles from '../styles/Footer.module.css';
 import { MAIN_NAV } from '../nav.js';
@@ -43,12 +45,14 @@ function scrollToTop() {
 
 /** guest: dùng ở trang chủ cho khách → logo dẫn về '/' thay vì /me */
 export default function Footer({ guest = false }) {
+  const { user } = useAuth();
+  const admin = isAdmin(user); // 29/11: admin không vào trang học viên → bỏ link phần học
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
         {/* Giới thiệu */}
         <section className={styles.about} aria-labelledby="ft-about">
-          <Link to={guest ? '/' : '/me'} className={styles.brand}>
+          <Link to={guest ? '/' : admin ? '/admin' : '/me'} className={styles.brand}>
             <BrandLogo />
             <span>
               EduMentor <b>AI</b>
@@ -65,8 +69,8 @@ export default function Footer({ guest = false }) {
 
         {/* Học tập */}
         <nav className={styles.column} aria-labelledby="ft-study">
-          <h3 id="ft-study">Học tập</h3>
-          {STUDY_LINKS.map((link) => (
+          <h3 id="ft-study">{admin ? 'Quản trị' : 'Học tập'}</h3>
+          {(admin ? [{ to: '/admin', text: 'Trang quản trị' }] : STUDY_LINKS).map((link) => (
             <Link key={link.to} to={link.to}>
               {link.text}
             </Link>
@@ -90,9 +94,11 @@ export default function Footer({ guest = false }) {
             {CONTACT.phone}
           </a>
           <span className={styles.note}>{CONTACT.hours}</span>
-          <Link to="/contact" className={styles.cta}>
-            Gửi yêu cầu hỗ trợ →
-          </Link>
+          {!admin && (
+            <Link to="/contact" className={styles.cta}>
+              Gửi yêu cầu hỗ trợ →
+            </Link>
+          )}
         </section>
 
         {/* Địa chỉ */}

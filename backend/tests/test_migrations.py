@@ -51,6 +51,39 @@ def test_running_again_is_safe(engine):
     assert migrations.current_revision(engine) == head()
 
 
+def test_0010_adds_time_columns_to_existing_path_graphs(engine):
+    """Database có sẵn ở 0009 (đã có đồ thị lộ trình) → thêm 2 cột, dòng cũ nhận {}; nâng cấp / hạ cấp chạy được."""
+    with engine.begin() as conn:
+        command.upgrade(migrations._config(conn), "0009_learning_path_v2")
+        conn.execute(
+            text(
+                "INSERT INTO learning_path_graphs (path_id, profile_id, targets, node_states, layer,"
+                " retrieval_status, warnings, generator_version)"
+                " VALUES (1, 1, '[]', '{}', '{}', 'complete', '[]', 'v2')"
+            )
+        )
+    assert migrations.run_migrations(engine) == "upgrade"
+    with engine.connect() as conn:
+        row = conn.execute(
+            text("SELECT total_hours_requirement, node_time_requirements FROM learning_path_graphs")
+        ).one()
+    assert row == (None, "{}")
+
+    with engine.begin() as conn:
+        command.downgrade(migrations._config(conn), "0009_learning_path_v2")
+    names = {c["name"] for c in inspect(engine).get_columns("learning_path_graphs")}
+    assert not {"total_hours_requirement", "node_time_requirements"} & names
+
+
+def test_0010_skips_columns_that_already_exist(engine):
+    """Database mới (create_all đã có cột) mà bị đóng dấu 0009 → chạy 0010 không lỗi "trùng cột"."""
+    migrations.run_migrations(engine)
+    with engine.begin() as conn:
+        command.stamp(migrations._config(conn), "0009_learning_path_v2")
+    assert migrations.run_migrations(engine) == "upgrade"
+    assert migrations.current_revision(engine) == head()
+
+
 def test_migrations_from_empty_match_models(engine):
     """Chặn quên migration: chạy toàn bộ migration trên DB trống phải ra đúng bảng / cột / index / khóa của model.
     Không so KIỂU cột: SQLite không có UUID (đọc ra NUMERIC) → nhiễu; kiểu đã kiểm trên PostgreSQL (0 khác biệt)."""

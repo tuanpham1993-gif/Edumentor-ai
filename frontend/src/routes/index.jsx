@@ -40,7 +40,6 @@ import AdminLayout from '../features/admin/components/AdminLayout.jsx';
 import AdminCoursesPage from '../features/admin/pages/AdminCoursesPage.jsx';
 import AdminSkillsPage from '../features/admin/pages/AdminSkillsPage.jsx';
 import AdminJobRoleCandidate from '../features/admin/pages/AdminJobRoleCandidate.jsx';
-import AdminHistoricalPage from '../features/admin/pages/AdminHistoricalPage.jsx';
 import AdminFeedbackPage from '../features/admin/pages/AdminFeedbackPage.jsx';
 import AdminUserPathsPage from '../features/admin/pages/AdminUserPathsPage.jsx';
 import AdminReviewQuestionsPage from '../features/review-admin/pages/AdminReviewQuestionsPage.jsx'; // Tuấn · duyệt câu AI
@@ -54,6 +53,7 @@ import AdminRoute from './AdminRoute.jsx';
 import MentorRoute from './MentorRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import PublicRoute from './PublicRoute.jsx';
+import StudentRoute from './StudentRoute.jsx';
 import { EXAM_ROUTE } from '../utils/examRoute.js';
 import MyLearningPathsPage from '../features/learning_path/pages/MyLearningPathPage.jsx';
 import LearningPathPreviewPage from '../features/learning_path/pages/LearningPathPreviewPage.jsx';
@@ -99,12 +99,14 @@ export default function AppRoutes() {
       {/* Học viên (đã đăng nhập) */}
       <Route element={<ProtectedRoute />}>
         <Route element={<PageLayout />}>
-          <Route path="/me" element={<ProfilePage />} />
           <Route path="/me/edit" element={<EditProfilePage />} />
           <Route path="/me/password" element={<ChangePasswordPage />} />
           {/* Cài đặt: Giao diện + Thông báo qua email (11/11) */}
           <Route path="/me/appearance" element={<AppearancePage />} />
           <Route path="/me/email-notifications" element={<EmailNotificationsPage />} />
+          {/* 29/11: từ đây là phần học — admin vào thì về /admin. 4 trang tài khoản ở trên admin vẫn dùng. */}
+          <Route element={<StudentRoute />}>
+          <Route path="/me" element={<ProfilePage />} />
           {/* Ôn tập — module 09 (Tuấn, GĐ4 09/11) */}
           <Route path="/me/review-history" element={<ReviewHistoryPage />} />
           <Route path="/courses/:courseId/review" element={<ReviewStartPage />} />
@@ -137,6 +139,7 @@ export default function AppRoutes() {
             ))}
           <Route path="/me/skills" element={<SkillsPage />} />
           <Route path="/me/skills/browse" element={<SkillBrowsePage />} />
+          </Route>
         </Route>
       </Route>
 
@@ -154,7 +157,6 @@ export default function AppRoutes() {
           <Route path="/admin/courses" element={<AdminCoursesPage />} />
           <Route path="/admin/skills" element={<AdminSkillsPage />} />
           <Route path="/admin/base-paths" element={<AdminJobRoleCandidate />} />
-          <Route path="/admin/historical" element={<AdminHistoricalPage />} />
           <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
           <Route path="/admin/user-paths" element={<AdminUserPathsPage />} />
           <Route path="/admin/questions" element={<AdminReviewQuestionsPage />} />{/* Tuấn: duyệt câu AI (7.5c) */}
