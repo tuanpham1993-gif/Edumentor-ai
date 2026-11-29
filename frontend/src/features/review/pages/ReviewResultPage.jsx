@@ -14,6 +14,7 @@ import StatusPanel from '../../common/components/StatusPanel.jsx';
 import Tabs from '../../common/components/Tabs.jsx';
 import { parseApiError } from '../../../utils/errors.js';
 import { formatDateTime } from '../../../utils/formatters.js';
+import { enterFullscreen } from '../../../utils/fullscreen.js';
 import ResultQuestion from '../components/ResultQuestion.jsx';
 import { formatScore, startUrl, targetTitle } from '../reviewFormat.js';
 import { attemptKey, readReturn } from '../reviewReturn.js';
@@ -130,7 +131,7 @@ export default function ReviewResultPage() {
         actions={
           <>
             {loadError.status === 404 ? (
-              <Link to={`/review/${attemptId}`} className="btn btn-primary">
+              <Link to={`/review/${attemptId}`} className="btn btn-primary" onClick={enterFullscreen}>
                 Mở bài đang làm
               </Link>
             ) : (

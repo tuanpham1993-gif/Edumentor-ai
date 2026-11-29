@@ -6,6 +6,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
+import { isFullscreenSupported } from '../../../utils/fullscreen.js';
 import { formatScore } from '../reviewFormat.js';
 import styles from '../styles/ReviewStartPage.module.css';
 
@@ -30,7 +31,11 @@ export default function ReviewStartDialog({ title, total, passScore, onLater, on
         <p>
           <b>{title}</b> · {total} câu
         </p>
-        <p className="muted">Bài làm mở ở chế độ tập trung.</p>
+        <p className="muted">
+          {isFullscreenSupported()
+            ? 'Bài làm mở toàn màn hình để bạn tập trung. Nhấn Esc nếu muốn thoát toàn màn hình.'
+            : 'Bài làm mở ở chế độ tập trung.'}
+        </p>
         <p className="muted">Câu trả lời được lưu tự động, bạn có thể tạm rời và làm tiếp sau.</p>
         {passScore !== null && passScore !== undefined && (
           <p className="muted">Đạt từ {formatScore(passScore)}/10 điểm sẽ được công nhận kỹ năng.</p>

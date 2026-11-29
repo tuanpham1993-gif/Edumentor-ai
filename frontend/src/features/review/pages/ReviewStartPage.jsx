@@ -16,6 +16,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import * as reviewApi from '../../../api/review.api.js';
 import StatusPanel from '../../common/components/StatusPanel.jsx';
 import { parseApiError } from '../../../utils/errors.js';
+import { enterFullscreen, exitFullscreen } from '../../../utils/fullscreen.js';
 import { formatDateTime } from '../../../utils/formatters.js';
 import AbandonAttemptButton from '../components/AbandonAttemptButton.jsx';
 import GenerationProgress from '../components/GenerationProgress.jsx';
@@ -88,6 +89,7 @@ export default function ReviewStartPage() {
         setGeneration(result.generation);
         setOpening(false);
         setStarting(false);
+        exitFullscreen();
         return;
       }
       // 20/11: đến từ đồ thị lộ trình → chép địa chỉ lộ trình sang bài làm (màn Kết quả có nút quay lại)
@@ -99,6 +101,7 @@ export default function ReviewStartPage() {
       setGeneration(null);
       setOpening(false);
       setStarting(false);
+      exitFullscreen();
       // Bị từ chối (vd đã đủ 5 bài làm dở) → tải lại để hiện danh sách Tiếp tục / Bỏ bớt. Mất mạng / lỗi máy chủ
       // thì giữ nguyên trang, chỉ hiện câu lỗi.
       if (status >= 400 && status < 500) load();
@@ -128,6 +131,12 @@ export default function ReviewStartPage() {
   }, [isSkill, skillId, courseId, createAttempt]);
 
   const closeDialog = useCallback(() => setConfirming(false), []);
+
+  // Bấm "Bắt đầu làm bài" / "Tiếp tục làm bài": bật toàn màn hình NGAY trong sự kiện bấm rồi mới gọi server.
+  function openFromClick() {
+    enterFullscreen();
+    createAttempt();
+  }
 
   // G3d: đang soạn → hỏi tiến độ; xong → hỏi người học (không tự mở đề)
   useEffect(() => {
@@ -201,7 +210,7 @@ export default function ReviewStartPage() {
           total={structure.total_questions}
           passScore={info.pass_score}
           onLater={closeDialog}
-          onStart={createAttempt}
+          onStart={openFromClick}
         />
       )}
       {opening && <OpeningScreen />}
@@ -299,7 +308,7 @@ export default function ReviewStartPage() {
               <button
                 type="button"
                 className="btn btn-primary btn-lg"
-                onClick={resumable ? createAttempt : prepare}
+                onClick={resumable ? openFromClick : prepare}
                 disabled={starting}
               >
                 {starting ? 'Đang tạo đề…' : resumable ? 'Tiếp tục làm bài →' : 'Bắt đầu ôn tập →'}
@@ -363,7 +372,7 @@ export default function ReviewStartPage() {
                           Đã làm {a.answered}/{a.total} câu · bắt đầu {formatDateTime(a.started_at)}
                         </span>
                         <span className={styles.unfinishedActions}>
-                          <Link to={`/review/${a.attempt_id}`} className="btn btn-sm btn-primary">
+                          <Link to={`/review/${a.attempt_id}`} className="btn btn-sm btn-primary" onClick={enterFullscreen}>
                             Tiếp tục
                           </Link>
                           <AbandonAttemptButton attemptId={a.attempt_id} onDone={load} />

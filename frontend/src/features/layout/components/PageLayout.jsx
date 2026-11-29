@@ -16,7 +16,12 @@ export default function PageLayout() {
       <PageBackdrop />
       {!exam && <Header />}
       {/* key = đường dẫn → mỗi lần đổi trang React vẽ lại main → chạy lại hiệu ứng vào trang */}
-      <main key={pathname} className="container page-in" style={{ width: '100%' }}>
+      {/* Trang làm bài: rộng hơn và chiếm hết chiều cao để căn giữa (ReviewQuizPage .screen) */}
+      <main
+        key={pathname}
+        className="container page-in"
+        style={{ width: '100%', ...(exam && { flex: 1, maxWidth: 1360, paddingTop: 24, paddingBottom: 24 }) }}
+      >
         <Outlet />
       </main>
       {!exam && <Footer />}
