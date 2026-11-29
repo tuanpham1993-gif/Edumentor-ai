@@ -18,7 +18,7 @@ from app.utils.skill_graph.learning_graph import break_cycles, build_personalize
 from app.utils.skill_graph.role_matcher import RoleMatch
 from tests.test_seed_ai_data import _qdrant, fake_embed
 
-TABLES = ["skills", "courses", "course_skill", "skill_relation", "learning_paths", "learning_path_nodes",
+TABLES = ["users", "skills", "courses", "course_skill", "skill_relation", "learning_paths", "learning_path_nodes",
           "learning_path_edges", "learner_profiles", "learning_path_graphs", "user_skills",
           "certifications", "technical_domains"]
 

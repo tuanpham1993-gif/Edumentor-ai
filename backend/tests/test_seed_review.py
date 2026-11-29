@@ -10,9 +10,9 @@ from collections import Counter
 import pytest
 
 from app.models import Courses, CourseSkill, KnowledgeChunk, ReviewQuestion, Skills
-from scripts import seed_review as script
+from app.core.seed_data import seed_review as script
 
-BANK = script.load_bank(script.DEFAULT_FILE)
+BANK = script.load_bank(script.VI_ARCHIVE_FILE)  # dữ liệu mẫu: bản tiếng Việt (mã 312-...) — đã lưu trữ 21/11
 
 
 @pytest.fixture()
@@ -124,6 +124,7 @@ def test_seed_inserts_everything(db_session, course_312, bank):
     assert counts == {
         "chunks_added": 15, "chunks_updated": 0, "questions_added": len(bank["questions"]),
         "questions_unchanged": 0, "questions_differ": [], "questions_updated": 0, "questions_versioned": 0,
+        "groups_updated": 0,
     }
     q = db_session.query(ReviewQuestion).filter_by(code="312-PY-TL-02").one()
     assert q.skill_id == 167 and q.source == "bank" and len(q.rubric) == 5  # 12/11: ý cú pháp tách 3a / 3b
@@ -182,7 +183,7 @@ def test_skill_not_in_course_is_rejected(db_session, course_312, bank):
 # ─────────────── Lệnh main() ───────────────
 
 
-def run_main(monkeypatch, db_session, path=script.DEFAULT_FILE):
+def run_main(monkeypatch, db_session, path=script.VI_ARCHIVE_FILE):
     monkeypatch.setattr(sys, "argv", ["seed_review", "--file", str(path)])
     monkeypatch.setattr(script, "SessionLocal", lambda: db_session)
     monkeypatch.setattr(script, "create_tables", lambda: None)

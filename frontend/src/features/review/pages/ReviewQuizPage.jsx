@@ -9,8 +9,15 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import * as reviewApi from '../../../api/review.api.js';
 import StatusPanel from '../../common/components/StatusPanel.jsx';
+import { BrandLogo } from '../../common/components/icons.jsx';
 import { parseApiError } from '../../../utils/errors.js';
-import { LEVEL_TEXT, OPTION_LETTERS, formatScore, isAnswered } from '../reviewFormat.js';
+import {
+  enterFullscreen,
+  isFullscreenSupported,
+  needsFullscreenLock,
+  useFullscreenState,
+} from '../../../utils/fullscreen.js';
+import { LEVEL_TEXT, OPTION_LETTERS, formatScore, isAnswered, startUrl, targetTitle } from '../reviewFormat.js';
 import styles from '../styles/ReviewQuizPage.module.css';
 
 /** 83 → "1:23" (đồng hồ chờ nộp lại). */
@@ -32,6 +39,8 @@ export default function ReviewQuizPage() {
   const { attemptId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const fsState = useFullscreenState();
+  const [fsRefused, setFsRefused] = useState(false); // trình duyệt không cho bật → mở khóa
   const [attempt, setAttempt] = useState(() => {
     const fromStart = location.state?.attempt;
     return fromStart && String(fromStart.attempt_id) === attemptId ? fromStart : null;
@@ -119,6 +128,21 @@ export default function ReviewQuizPage() {
     return request;
   }, [attemptId, navigate]);
 
+  // 29/11: ngoài toàn màn hình (Esc, F5, gõ địa chỉ…) → khóa bài cho tới khi vào lại; khóa thì lưu ngay.
+  const locked = needsFullscreenLock({
+    supported: isFullscreenSupported(),
+    state: fsState,
+    refused: fsRefused,
+    submitting,
+  });
+  useEffect(() => {
+    if (locked) flush();
+  }, [locked, flush]);
+
+  async function unlock() {
+    if (!(await enterFullscreen())) setFsRefused(true);
+  }
+
   // Đóng tab / tải lại khi còn câu chưa lưu → trình duyệt hỏi lại
   useEffect(() => {
     function warn(event) {
@@ -171,7 +195,7 @@ export default function ReviewQuizPage() {
 
   async function leave() {
     await flush();
-    navigate(`/courses/${attempt.course_id}/review`);
+    navigate(startUrl(attempt));
   }
 
   async function submit() {
@@ -240,12 +264,51 @@ export default function ReviewQuizPage() {
   const blank = questions.length - answered;
   const progress = Math.round(((index + 1) / questions.length) * 100);
 
+  // Khóa: KHÔNG vẽ câu hỏi (câu trả lời, câu đang xem vẫn giữ trong state).
+  if (locked) {
+    return (
+      <div className={styles.screen}>
+        <div className={`card ${styles.lock}`} role="alertdialog" aria-labelledby="lock-title">
+          <h1 id="lock-title">Cần toàn màn hình để làm bài</h1>
+          <p className="muted" role="status">
+            {saveState === 'error'
+              ? 'Chưa lưu được câu trả lời mới nhất.'
+              : saveState === 'saving'
+                ? 'Đang lưu câu trả lời…'
+                : 'Câu trả lời đã được lưu.'}
+            {saveState === 'error' && (
+              <button type="button" className={styles.retry} onClick={flush}>
+                Lưu lại
+              </button>
+            )}
+          </p>
+          <button type="button" className="btn btn-primary btn-lg" onClick={unlock} autoFocus>
+            Vào toàn màn hình để làm tiếp
+          </button>
+          <button type="button" className="btn" onClick={leave}>
+            Tạm rời bài
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <>
-      <div className={styles.topbar}>
-        <p className={styles.course}>
-          Ôn tập · <b>{attempt.course_title}</b>
+    <div className={styles.screen}>
+      {fsRefused && fsState !== 'active' && (
+        <p className={styles.fsNote} role="status">
+          Trình duyệt không cho bật toàn màn hình, bạn đang làm bài ở chế độ tập trung.
         </p>
+      )}
+
+      <div className={styles.topbar}>
+        {/* 29/11: chế độ tập trung ẩn menu → logo (không phải link, để không rời bài khi chưa lưu) */}
+        <div className={styles.brandRow}>
+          <BrandLogo />
+          <p className={styles.course}>
+            Ôn tập · <b>{targetTitle(attempt)}</b>
+          </p>
+        </div>
         <div className={styles.topActions}>
           <span className={`small ${styles.save} ${styles[saveState] ?? ''}`} role="status" aria-live="polite">
             {SAVE_TEXT[saveState]}
@@ -448,6 +511,6 @@ export default function ReviewQuizPage() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -333,7 +333,7 @@ EduMentor AI có ba tác nhân: **Guest** (Khách), **User** (Học viên) và *
 - Câu tự luận bị gắn cờ cần xem lại: điểm tạm tính; Admin chấm lại trên trang Kết Quả - AI Chấm (UC-22), nếu điểm đổi thì người dùng nhận lại thông báo kết quả.
 - Mỗi khóa học chỉ có tối đa một bài đang làm dở cho mỗi người dùng; tổng cộng tối đa 5 bài làm dở. Đủ 5 bài mà bắt đầu bài ở khóa khác: hệ thống báo "Bạn đang có 5 bài ôn tập làm dở. Hãy hoàn thành hoặc bỏ bớt một bài để bắt đầu bài mới." và liệt kê các bài dở với nút Tiếp tục / Bỏ bài (BR-35).
 - Người dùng chọn Bỏ bài: bài làm dở bị xóa, không có điểm, không vào lịch sử.
-- Nộp bài khi chưa đủ 2 phút kể từ lần nộp trước: hệ thống báo "Bạn vừa nộp bài, vui lòng chờ. Còn … để nộp lần sau."; bài vẫn giữ nguyên để nộp lại (BR-35).
+- Nộp bài khi chưa đủ 2 phút kể từ lần nộp trước: hệ thống báo "Bạn vừa nộp bài, vui lòng chờ." kèm đồng hồ đếm ngược thời gian còn lại (phút:giây) và khóa nút Nộp bài tới khi hết giờ rồi tự mở lại; bài vẫn giữ nguyên để nộp lại (BR-35).
 
 **Postconditions:**
 - Kết quả được lưu vào Lịch sử ôn tập; người dùng xem lại chi tiết từng câu, lọc câu sai và mở giải thích (ẩn mặc định). Câu tự luận hiển thị kết quả từng ý của barem, lý do, câu trích làm căn cứ (tô sáng trong bài làm), nhận xét chung và đáp án mẫu.
@@ -417,7 +417,7 @@ Hệ thống phải cho phép lưu lộ trình được tạo thành công và l
 
 **FR-10 — Xem và quản lý lộ trình đã lưu**
 
-Hệ thống phải cho phép người dùng xem danh sách lộ trình của mình, lựa chọn một lộ trình và xem thông tin chi tiết của lộ trình đó.
+Hệ thống phải cho phép người dùng xem danh sách lộ trình của mình, lựa chọn một lộ trình và xem thông tin chi tiết của lộ trình đó. Trong chi tiết lộ trình, mỗi kỹ năng trên đồ thị thể hiện trạng thái của người dùng bằng màu nền (Đã biết / Đang học / Chưa học, theo hồ sơ kỹ năng) và vai trò bằng viền (Mục tiêu / Mở rộng), kèm chú thích màu. Kỹ năng Đã biết / Đang học có huy hiệu Ôn tập: bấm vào thấy các khóa đã tham gia có thể ôn tập cho kỹ năng đó, điểm lần trước và nút Ôn tập; vào ôn tập từ huy hiệu thì màn ôn tập có nút quay lại lộ trình.
 
 **FR-11 — Hỗ trợ khám phá lộ trình linh hoạt**
 
@@ -1279,6 +1279,10 @@ Lịch sử ôn tập chỉ gồm các bài đã nộp. Bài đang làm dở kh�
 **BR-35 — Ôn tập không giới hạn số lần, nhưng giới hạn bài làm dở và nộp dồn dập**
 
 Người dùng được ôn tập không giới hạn số lần. Để bảo vệ lượt AI chấm dùng chung: (1) hai lần nộp bài của một người phải cách nhau ít nhất 2 phút — chặn công cụ nộp tự động, người học thật làm 15 câu mất vài phút nên không bị ảnh hưởng; lần nộp lỗi không tính; (2) mỗi người có tối đa 5 bài làm dở cùng lúc (tính theo khóa học; khi ôn tập theo kỹ năng trên đồ thị thì tính theo kỹ năng). Hai ngưỡng là cấu hình hệ thống (`REVIEW_SUBMIT_COOLDOWN`, `REVIEW_MAX_UNFINISHED`).
+
+**BR-36 — Đến hạn ôn (nhắc ôn lại kỹ năng)**
+
+Kỹ năng Đã biết của người dùng mà đã từng ôn tập đạt ít nhất một lần được nhắc ôn lại theo khoảng giãn dần: đạt lần 1 → sau 7 ngày, đạt liên tiếp lần 2 → 30 ngày, từ lần 3 → 90 ngày; lần ôn gần nhất chưa đạt → 7 ngày tính từ lần đó. Đạt bài ôn tập của một khóa được tính là đã ôn mọi kỹ năng của khóa. Kỹ năng Đang học hoặc Đã biết do người dùng tự khai mà chưa ôn lần nào không được nhắc. Quá hạn chỉ nhắc, không đổi trạng thái Đã biết. Hệ thống nhắc bằng chấm cam trên huy hiệu Ôn tập ở đồ thị lộ trình, thông báo trên chuông (gom các kỹ năng đến hạn, tối đa một lần mỗi 24 giờ) và email (tối đa một lần mỗi tuần, chỉ khi người dùng bật "Nhắc ôn tập"); mỗi lần đến hạn của một kỹ năng chỉ nhắc một lần. Các khoảng nhắc là cấu hình hệ thống (`REVIEW_DUE_INTERVALS`).
 
 ## 9.7. Quy tắc quản trị và kiểm soát dữ liệu (Administration and Data Governance Rules)
 

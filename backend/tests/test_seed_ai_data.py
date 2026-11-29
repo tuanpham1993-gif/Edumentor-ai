@@ -23,7 +23,7 @@ from app.services.qdrant_service import QdrantJobRoleService, QdrantSkillService
 from app.utils.learner_analyzer.schemas import NormalizedG1Output
 from app.utils.skill_graph.role_matcher import RoleMatcher, load_roles_from_qdrant
 
-TABLES = ["skills", "courses", "course_skill", "skill_relation", "learning_paths", "learner_profiles"]
+TABLES = ["users", "skills", "courses", "course_skill", "skill_relation", "learning_paths", "learner_profiles"]
 
 
 def fake_embed(texts):

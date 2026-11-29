@@ -387,6 +387,50 @@ export default function AdminUserPathsPage() {
     setPathPage(1);
   }
 
+  function handleTogglePopularGoal(goalTitle) {
+    setSelectedPopularGoal((prev) => (prev === goalTitle ? '' : goalTitle));
+    setPage(1);
+  }
+
+  function handleChangeViewMode(mode) {
+    setViewMode(mode);
+    setPage(1);
+  }
+
+  function handleSelectPath(pathId) {
+    setSelectedPathId(pathId);
+    setSelectedSkillNode(null);
+  }
+
+  function handleResetFilters() {
+    setSearchInput('');
+    setDebouncedSearch('');
+    setSelectedPopularGoal('');
+    setViewMode('user');
+    setPage(1);
+  }
+
+  function handleTabKeyDown(e, index) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = (index + 1) % STATUS_TABS.length;
+      setStatusFilter(STATUS_TABS[next].key);
+      tabRefs.current[next]?.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = (index - 1 + STATUS_TABS.length) % STATUS_TABS.length;
+      setStatusFilter(STATUS_TABS[prev].key);
+      tabRefs.current[prev]?.focus();
+    }
+  }
+
+  const stats = overview?.stats;
+  const popularGoals = overview?.popular_goals || [];
+  const visibleGoals = showAllGoals ? popularGoals : popularGoals.slice(0, 4);
+  const totalPages = Math.max(1, Math.ceil(totalUsers / pageSize));
+  const activeUserSummary = users.find((u) => u.user_id === selectedUserId) || null;
+  const activeUserInfo = userDetail?.user || activeUserSummary;
+
   return (
     <>
       <div className={styles.pageHead}>
@@ -408,8 +452,8 @@ export default function AdminUserPathsPage() {
           <div className={styles.searchBox}>
             <svg
               aria-hidden="true"
-              width="18"
-              height="18"
+              width="17"
+              height="17"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -426,6 +470,16 @@ export default function AdminUserPathsPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Tìm tên hoặc email người dùng"
             />
+            {searchInput && (
+              <button
+                type="button"
+                className={styles.clearSearchBtn}
+                onClick={() => setSearchInput('')}
+                aria-label="Xóa từ khóa tìm kiếm"
+              >
+                ×
+              </button>
+            )}
           </div>
 
           <div className={styles.userList}>
@@ -616,10 +670,362 @@ export default function AdminUserPathsPage() {
                 </>
               )}
             </>
-          ) : (
-            <div style={{ padding: '32px', color: 'var(--text-muted)', background: 'var(--card)', borderRadius: '12px' }}>
-              Chọn một người dùng ở danh sách bên trái để xem lộ trình.
+          ) : loadingDetail ? (
+            <div className={styles.detailSkeleton} aria-busy="true">
+              <div className={styles.skeletonHeader} />
+              <div className={styles.skeletonGrid} />
+              <div className={styles.skeletonCanvas} />
             </div>
+          ) : !activeUserInfo ? (
+            <div className={styles.emptyPanel}>
+              Chọn một người dùng ở cột bên trái để xem chi tiết lộ trình học tập.
+            </div>
+          ) : (
+            <>
+              {/* Gộp User Header + Tab trạng thái thành 1 khối thống nhất */}
+              <div className={styles.inspectorHeaderCard}>
+                <div className={styles.userHeaderRow}>
+                  <div className={styles.userHeaderLeft}>
+                    <span className={styles.userHeaderAvatar}>
+                      {activeUserInfo.avatar_url ? (
+                        <img
+                          src={activeUserInfo.avatar_url}
+                          alt=""
+                          className={styles.userAvatarImg}
+                        />
+                      ) : (
+                        initials(activeUserInfo.full_name)
+                      )}
+                    </span>
+                    <div className={styles.userHeaderInfo}>
+                      <div className={styles.userNameRow}>
+                        <h2>{activeUserInfo.full_name}</h2>
+                        <span className={styles.roleBadge}>
+                          {roleLabel(activeUserInfo.role)}
+                        </span>
+                      </div>
+                      <div className={styles.userHeaderMeta}>
+                        {activeUserInfo.email} · tham gia {formatDate(activeUserInfo.created_at)}
+                        {activeUserSummary && (
+                          <>
+                            {' '}
+                            · {activeUserSummary.known_skills_count} kỹ năng đã biết ·{' '}
+                            {activeUserSummary.learning_skills_count} đang học
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className={styles.readonlyBadge}>Chỉ xem</span>
+                </div>
+
+                {/* Tab trạng thái lộ trình */}
+                <div
+                  className={styles.pathStatusTabs}
+                  role="tablist"
+                  aria-label="Trạng thái lộ trình"
+                >
+                  {STATUS_TABS.map((tab, idx) => {
+                    const count = userDetail?.status_counts?.[tab.key] ?? 0;
+                    const isActive = statusFilter === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        ref={(el) => {
+                          tabRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        tabIndex={isActive ? 0 : -1}
+                        className={`${styles.statusTabBtn} ${
+                          isActive ? styles.statusTabBtnActive : ''
+                        }`}
+                        onClick={() => {
+                          setStatusFilter(tab.key);
+                          setSelectedSkillNode(null);
+                        }}
+                        onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      >
+                        {tab.label} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Lưới 2 cột thẻ lộ trình gọn gàng để giữ đồ thị trong vùng nhìn đầu tiên */}
+              {filteredUserPaths.length === 0 ? (
+                <div className={styles.emptyPanel}>
+                  Người dùng này chưa có lộ trình nào ở trạng thái đã chọn.
+                </div>
+              ) : (
+                <div className={styles.pathCardsGrid}>
+                  {filteredUserPaths.map((p) => {
+                    const isSelected = activePath && activePath.record_id === p.record_id;
+                    let badgeClass = styles.badgeOngoing;
+                    if (p.status === 'completed') badgeClass = styles.badgeCompleted;
+                    if (p.status === 'abandoned') badgeClass = styles.badgeAbandoned;
+
+                    const percent =
+                      p.progress_total > 0
+                        ? Math.round((p.progress_known / p.progress_total) * 100)
+                        : 0;
+
+                    return (
+                      <button
+                        key={p.record_id}
+                        type="button"
+                        title={p.original_query}
+                        aria-pressed={Boolean(isSelected)}
+                        className={`${styles.pathCard} ${isSelected ? styles.pathCardActive : ''}`}
+                        onClick={() => handleSelectPath(p.record_id)}
+                      >
+                        <div className={styles.pathCardTop}>
+                          <span className={styles.pathGoalLabel}>
+                            {GOAL_TYPE_LABELS[p.goal_type] || 'Mục tiêu'} · #{p.record_id}
+                          </span>
+                          <span className={`${styles.pathStatusBadge} ${badgeClass}`}>
+                            {STATUS_LABELS[p.status] || p.status}
+                          </span>
+                        </div>
+
+                        <div className={styles.pathCardTitle}>“{p.original_query}”</div>
+
+                        <div className={styles.pathCardFooter}>
+                          <div className={styles.pathProgressRow}>
+                            <div
+                              className={styles.progressTrack}
+                              role="progressbar"
+                              aria-valuemin={0}
+                              aria-valuemax={p.progress_total}
+                              aria-valuenow={p.progress_known}
+                              aria-label={`Tiến độ ${p.original_query}`}
+                            >
+                              <div
+                                className={styles.progressFill}
+                                style={{ width: `${percent}%` }}
+                              />
+                            </div>
+                            <span className={styles.pathCardProgress}>
+                              {p.progress_known}/{p.progress_total} đã biết
+                            </span>
+                          </div>
+
+                          {(p.is_shared || p.cloned_from_id) && (
+                            <div className={styles.pathMetaChips}>
+                              {p.is_shared && (
+                                <span className={styles.shareChip}>
+                                  Chia sẻ · {p.clone_count} lượt
+                                </span>
+                              )}
+                              {p.cloned_from_id && (
+                                <span className={styles.cloneChip}>
+                                  Từ #{p.cloned_from_id}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Chi tiết lộ trình & Đồ thị / Danh sách tiên quyết */}
+              {activePath && (
+                <div className={styles.pathDetailCard}>
+                  <div className={styles.pathDetailHead}>
+                    <div className={styles.pathDetailMain}>
+                      <div className={styles.pathDetailEyebrowRow}>
+                        <h3>Mục đích của lộ trình</h3>
+                        <div
+                          className={styles.viewModeSwitch}
+                          role="radiogroup"
+                          aria-label="Chế độ xem chi tiết lộ trình"
+                        >
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={inspectorMode === 'graph'}
+                            className={`${styles.viewModeBtn} ${
+                              inspectorMode === 'graph' ? styles.viewModeBtnActive : ''
+                            }`}
+                            onClick={() => setInspectorMode('graph')}
+                          >
+                            Đồ thị
+                          </button>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={inspectorMode === 'list'}
+                            className={`${styles.viewModeBtn} ${
+                              inspectorMode === 'list' ? styles.viewModeBtnActive : ''
+                            }`}
+                            onClick={() => setInspectorMode('list')}
+                          >
+                            Danh sách ({activePath.nodes.length})
+                          </button>
+                        </div>
+                      </div>
+                      <div className={styles.pathDetailTitle}>“{activePath.original_query}”</div>
+                      <div className={styles.pathDetailSubtitle}>
+                        {GOAL_TYPE_LABELS[activePath.goal_type] || 'Lộ trình'} ·{' '}
+                        {activePath.nodes.length} kỹ năng · {activePath.edges.length} kết nối
+                        {activePath.is_shared && activePath.shared_at && (
+                          <> · chia sẻ ngày {formatDate(activePath.shared_at)}</>
+                        )}
+                      </div>
+                    </div>
+
+                    <dl className={styles.pathMetaKv}>
+                      <dt>Mã lộ trình</dt>
+                      <dd>#{activePath.record_id}</dd>
+                      <dt>Mục tiêu</dt>
+                      <dd className={styles.highlightTarget}>
+                        {activePath.target_skills && activePath.target_skills.length > 0
+                          ? activePath.target_skills.join(', ')
+                          : 'Theo toàn bộ lộ trình'}
+                      </dd>
+                      <dt>Tiến độ</dt>
+                      <dd>
+                        {activePath.progress_known}/{activePath.progress_total} đã biết
+                        {activePath.progress_learning > 0 &&
+                          ` · ${activePath.progress_learning} đang học`}
+                      </dd>
+                    </dl>
+                  </div>
+
+                  {activePath.nodes.length === 0 ? (
+                    <div className={styles.emptyPanel}>
+                      Lộ trình này hiện chưa có kỹ năng nào.
+                    </div>
+                  ) : inspectorMode === 'graph' ? (
+                    <>
+                      <AdminRoadmapCanvas
+                        nodes={activePath.nodes}
+                        connections={activePath.edges}
+                        mode="user"
+                        selectedNodeId={selectedSkillNode?.id ?? null}
+                        onNodeClick={(node) => setSelectedSkillNode(node)}
+                      />
+
+                      {selectedSkillNode && (
+                        <div className={styles.skillInspectBar} role="status">
+                          <div className={styles.skillInspectTop}>
+                            <div className={styles.skillInspectMain}>
+                              <span className={styles.skillInspectLabel}>Kỹ năng đang chọn:</span>
+                              <strong className={styles.skillInspectName}>
+                                {selectedSkillNode.name}
+                              </strong>
+                            </div>
+                            <div className={styles.skillInspectMeta}>
+                              <span className={styles.skillInspectChip}>
+                                Vai trò:{' '}
+                                {selectedSkillNode.isTarget
+                                  ? 'Mục tiêu'
+                                  : NODE_ROLE_LABELS[selectedSkillNode.role] ||
+                                    'Kỹ năng trong lộ trình'}
+                              </span>
+                              <span
+                                className={`${styles.skillInspectStatus} ${
+                                  selectedSkillNode.rawStatus === 'known'
+                                    ? styles.inspectKnown
+                                    : selectedSkillNode.rawStatus === 'learning'
+                                    ? styles.inspectLearning
+                                    : styles.inspectUnlearned
+                                }`}
+                              >
+                                {SKILL_STATUS_LABELS[selectedSkillNode.rawStatus] || 'Chưa học'}
+                              </span>
+                            </div>
+                          </div>
+
+                          {(selectedSkillNode.prerequisites?.length > 0 ||
+                            selectedSkillNode.unlocks?.length > 0) && (
+                            <div className={styles.skillRelationsRow}>
+                              {selectedSkillNode.prerequisites?.length > 0 && (
+                                <span className={styles.skillRelationText}>
+                                  <strong>Học sau:</strong>{' '}
+                                  {selectedSkillNode.prerequisites.join(', ')}
+                                </span>
+                              )}
+                              {selectedSkillNode.unlocks?.length > 0 && (
+                                <span className={styles.skillRelationText}>
+                                  <strong>Mở khóa cho:</strong>{' '}
+                                  {selectedSkillNode.unlocks.join(', ')}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <ol className={styles.topoSkillList}>
+                      {sortedNodesForList.map((node, idx) => {
+                        const meta = layoutMetaById.get(String(node.skill_id));
+                        const isSelected =
+                          selectedSkillNode &&
+                          String(selectedSkillNode.id) === String(node.skill_id);
+                        const statusKey = node.user_skill_status || 'unlearned';
+                        const statusClass =
+                          statusKey === 'known'
+                            ? styles.inspectKnown
+                            : statusKey === 'learning'
+                            ? styles.inspectLearning
+                            : styles.inspectUnlearned;
+
+                        return (
+                          <li key={node.skill_id}>
+                            <button
+                              type="button"
+                              aria-pressed={Boolean(isSelected)}
+                              className={`${styles.topoSkillItem} ${
+                                isSelected ? styles.topoSkillItemActive : ''
+                              }`}
+                              onClick={() =>
+                                setSelectedSkillNode(
+                                  meta || {
+                                    id: String(node.skill_id),
+                                    name: node.skill_name,
+                                    role: node.node_role,
+                                    isTarget: node.is_target,
+                                    rawStatus: statusKey,
+                                    prerequisites: node._topology?.prerequisiteNames || [],
+                                    unlocks: [],
+                                  }
+                                )
+                              }
+                            >
+                              <span className={styles.topoSkillIndex}>{idx + 1}</span>
+                              <div className={styles.topoSkillBody}>
+                                <span className={styles.topoSkillName}>{node.skill_name}</span>
+                                <span className={styles.topoSkillHint}>
+                                  {node._topology?.prerequisiteNames?.length > 0
+                                    ? `↳ Cần: ${node._topology.prerequisiteNames.join(', ')}`
+                                    : 'Nền tảng khởi đầu'}
+                                </span>
+                              </div>
+                              <div className={styles.topoSkillBadges}>
+                                {node.is_target && (
+                                  <span className={styles.skillInspectChip}>Mục tiêu</span>
+                                )}
+                                <span className={`${styles.skillInspectStatus} ${statusClass}`}>
+                                  {SKILL_STATUS_LABELS[statusKey] || 'Chưa học'}
+                                </span>
+                              </div>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

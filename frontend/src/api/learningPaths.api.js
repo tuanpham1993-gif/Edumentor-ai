@@ -119,6 +119,26 @@ export async function deleteLearningPathEdge(recordId, payload) {
   );
 }
 
+export async function enableLearningPathShare(recordId) {
+  const response = await client.post(`/learning-paths/${recordId}/share`);
+  return response.data;
+}
+
+export async function disableLearningPathShare(recordId) {
+  const response = await client.delete(`/learning-paths/${recordId}/share`);
+  return response.data;
+}
+
+export async function getSharedLearningPath(shareCode) {
+  const response = await client.get(`/learning-paths/shared/${shareCode}`);
+  return response.data;
+}
+
+export async function cloneSharedLearningPath(shareCode) {
+  const response = await client.post(`/learning-paths/shared/${shareCode}/clone`);
+  return response.data;
+}
+
 // ---------------- AI learning path v2 (learning_path2) ----------------
 // POST /learning-paths-generation/generate_ai_2  body = G1 input
 //   { original_query, learner_input: { current_job_title, career_level, relevant_it_work_experience,
