@@ -54,7 +54,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--surface-sunk); /* 29/11: màu theo giao diện (đen mờ ghi cứng → xám đậm ở giao diện Sáng) */
   border: 1px solid var(--line, rgba(255, 255, 255, 0.06));
   border-radius: 12px;
   overflow-x: auto;
@@ -82,12 +82,12 @@
 
 .tabBtn:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--row-hover);
 }
 
 .activeTab {
   background: var(--accent) !important;
-  color: #12100e !important;
+  color: var(--on-accent, #12100e) !important;
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
 }
@@ -233,7 +233,7 @@
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 700;
-  color: #12100e;
+  color: var(--on-accent, #12100e);
   background: var(--accent);
   border: none;
   text-decoration: none;
@@ -244,6 +244,7 @@
 }
 
 .reviewBtn:hover {
+  color: var(--on-accent, #12100e); /* thẻ link: chặn a:hover chung làm chữ chìm vào nền (29/11) */
   background: var(--accent-hover, #fbbf24);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
