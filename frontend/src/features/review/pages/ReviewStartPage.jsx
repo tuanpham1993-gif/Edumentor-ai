@@ -329,7 +329,10 @@ export default function ReviewStartPage() {
           <section className={`card ${styles.panel}`}>
             <div className={styles.panelHead}>
               <h2>Các lần trước</h2>
-              <Link to={isSkill ? '/me/review-history' : `/me/review-history?course=${info.course_id}`} className="small">
+              <Link
+                to={isSkill ? `/me/review-history?skill=${skillId}` : `/me/review-history?course=${info.course_id}`}
+                className="small"
+              >
                 Lịch sử
               </Link>
             </div>

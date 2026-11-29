@@ -213,6 +213,26 @@ def test_api_info_start_submit_result_history(client, api_world, student_headers
     assert item["due"] is not None and item["due"]["last_passed"] is True
 
 
+def test_history_filters_by_skill_and_lists_the_options(client, api_world, student_headers):
+    def history(**params):
+        response = client.get("/api/me/review-history", params=params, headers=student_headers)
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    started = client.post(f"/api/skills/{NODE_SKILL}/review-attempts", headers=student_headers).json()
+    # bài đang làm dở: chưa vào lịch sử, chưa có trong ô lọc
+    assert history()["skills"] == [] and history()["courses"] == []
+
+    client.post(f"/api/review-attempts/{started['attempt_id']}/submit", headers=student_headers)
+    everything = history()
+    assert everything["skills"] == [{"id": NODE_SKILL, "name": "Python Programming"}] and everything["courses"] == []
+    assert history(skill_id=NODE_SKILL)["total"] == 1
+    other = history(skill_id=EMPTY_SKILL)
+    assert other["total"] == 0 and other["skills"] == everything["skills"]  # ô lọc không đổi theo bộ lọc
+    assert history(course_id=999)["total"] == 0
+    assert history(skill_id=NODE_SKILL, passed=True)["total"] == 0  # bỏ trống cả bài → chưa đạt
+
+
 def test_api_errors(client, api_world, student_headers):
     url = "/api/skills/{}/review-attempts"
     assert client.post(url.format(NODE_SKILL)).status_code == 401
