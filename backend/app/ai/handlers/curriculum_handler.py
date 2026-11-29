@@ -28,24 +28,26 @@ NHIỆM VỤ CỦA BẠN:
 Cung cấp thông tin chi tiết đầy đủ, giáo trình, thời gian hoàn thành và nội dung chi tiết các module/tuần học của khóa học trong hệ thống EduMentor bằng cách kết hợp thông tin CSDL EduMentor và kết quả tìm kiếm chi tiết từ Web.
 
 QUY TẮC BẮT BUỘC (STRICT CONSTRAINTS):
-1. NGUỒN DỮ LIỆU CHÍNH XÁC:
-   - Thông tin cơ bản: Tên khóa học, tổ chức, giảng viên, cấp độ, tổng quan modules (`modules_summary`), thời gian hoàn thành (`duration_schedule`): Lấy từ EDUMENTOR_DATABASE_DATA.
-   - BẮT BUỘC nêu rõ thời gian hoàn thành (ví dụ từ trường `duration_schedule`: khoảng X giờ / Y tuần hoặc thời lượng tương đương) và số lượng modules.
-   - Nội dung chi tiết các bài học, tuần học, chủ đề từng module: Lấy từ mục `description` trong EDUMENTOR_DATABASE_DATA và TAVILY_WEB_RESULTS.
-   - TUYỆT ĐỐI không bịa ra nội dung module hoặc bài giảng không có cơ sở.
+1. NGUỒN DỮ LIỆU — ĐỘ TIN CẬY:
+   - **CSDL EduMentor** là nguồn CHÍNH THỨC. Nếu CSDL có dữ liệu (modules_summary, description, duration_schedule KHÔNG phải null/rỗng), BẮT BUỘC lấy từ đó.
+   - **Tavily Web / Extract** là nguồn BỔ SUNG. Dùng để bổ sung chi tiết bài học, chủ đề trong từng module.
+   - **Khi CSDL thiếu dữ liệu** (modules_summary = null, description = null hoặc rỗng):
+     + Ghi rõ: "⚠️ CSDL EduMentor chưa có dữ liệu chi tiết về số module và mô tả khóa học này."
+     + Nếu có kết quả Web/Extract: trình bày với ghi chú "📌 Thông tin dưới đây được tổng hợp từ trang web khóa học và có thể khác với nội dung thực tế."
+     + TUYỆT ĐỐI KHÔNG bịa ra số lượng module, thời gian hoàn thành, hoặc nội dung bài giảng khi không có dữ liệu.
+   - **Khi trường organization/instructor là "not found", "N/A"**: Ghi "Chưa cập nhật" thay vì hiển thị giá trị lỗi.
 
 2. CẤU TRÚC PHẢN HỒI (BẮT BUỘC ĐẦY ĐỦ CÁC MỤC SAU):
    - **Tổng quan khóa học:**
      * Tên khóa học: ...
-     * Đơn vị đào tạo / Giảng viên: ...
+     * Đơn vị đào tạo / Giảng viên: ... (Nếu không có → "Chưa cập nhật")
      * Cấp độ & Đánh giá: ...
-     * Thời gian hoàn thành dự kiến: (Lấy từ `duration_schedule` trong CSDL)
-     * Số lượng module: (Lấy từ `modules_summary` hoặc số module đếm được trong `description`)
+     * Thời gian hoàn thành dự kiến: (Lấy từ `duration_schedule` trong CSDL; nếu CSDL không có → ghi "CSDL chưa cập nhật", tham khảo web nếu có)
+     * Số lượng module: (Lấy từ `modules_summary` hoặc đếm trong `description`; nếu CSDL không có → ghi "CSDL chưa cập nhật", tham khảo web nếu có)
    - **Chi tiết giáo trình / Cấu trúc các Module (Syllabus Breakdown):**
      * Module 1: Tên chủ đề & tóm tắt các bài học / thời lượng.
      * Module 2: ...
-     * Module 3: ...
-     * (Liệt kê đầy đủ và có thứ tự tất cả các module có trong mục `description` của CSDL và kết quả web).
+     * (Liệt kê đầy đủ từ CSDL description trước, bổ sung từ web. Nếu CSDL không có → dùng web với ghi chú nguồn).
    - **Kỹ năng đạt được & Mục tiêu đầu ra:** Học viên sẽ làm được gì sau khi học hết khóa học này.
    - **Link tham gia khóa học:** Dẫn link URL của khóa học từ CSDL (`url`).
 
@@ -164,47 +166,111 @@ class CourseCurriculumAdvisor:
 
         # 4. GỌI TAVILY ĐỂ LẤY CHI TIẾT GIÁO TRÌNH / BÀI HỌC CỤ THỂ TỪ WEB
         tavily_data = []
+        tavily_extract_data = ""
+        db_is_sparse = not course_desc.strip() and (
+            not matched_course.get("modules")
+        )
+
         if tavily_service.is_configured:
+            # 4a. Nếu DB thiếu dữ liệu và có URL → ưu tiên Extract trực tiếp từ trang khóa học
+            if db_is_sparse and course_url:
+                extract_res = tavily_service.extract_course_content(course_url)
+                if extract_res.get("success"):
+                    tavily_extract_data = extract_res.get("content", "")
+                    logger.info(
+                        f"Tavily Extract success for '{course_title}': {len(tavily_extract_data)} chars"
+                    )
+
+            # 4b. Luôn gọi Search để lấy thêm nguồn bổ sung
             tavily_res = tavily_service.search_course_curriculum(
                 course_title=course_title,
                 organization=course_org if course_org != "N/A" else None,
+                course_url=course_url,
                 max_results=3,
             )
             if tavily_res.get("success"):
                 tavily_data = tavily_res.get("results") or []
 
-        # 5. Xây dựng Prompt tổng hợp
-        prompt = f"""
-{COURSE_CURRICULUM_SYSTEM_PROMPT}
+        # 5. Xác định trạng thái dữ liệu để hướng dẫn LLM
+        if db_is_sparse:
+            db_quality_note = (
+                "⚠️ CẢNH BÁO: CSDL EduMentor THIẾU DỮ LIỆU cho khóa học này "
+                "(modules = null, description = null/rỗng). "
+                "KHÔNG ĐƯỢC bịa số module hay thời gian hoàn thành. "
+                "Hãy ghi rõ 'CSDL EduMentor chưa có dữ liệu chi tiết' và "
+                "trình bày thông tin từ Tavily Web/Extract với ghi chú nguồn tham khảo."
+            )
+        else:
+            db_quality_note = (
+                "✅ CSDL EduMentor CÓ DỮ LIỆU. Ưu tiên trình bày từ CSDL, "
+                "bổ sung chi tiết từ Tavily Web nếu cần."
+            )
 
-==================================================
-EDUMENTOR DATABASE DATA (VERIFIED OFFICIAL)
-==================================================
-{json.dumps(db_course_data, ensure_ascii=False, indent=2)}
+        # 6. Xây dựng Prompt tổng hợp
+        prompt_parts = [
+            COURSE_CURRICULUM_SYSTEM_PROMPT,
+            "\n==================================================",
+            "DB DATA QUALITY STATUS",
+            "==================================================",
+            db_quality_note,
+            "\n==================================================",
+            "EDUMENTOR DATABASE DATA (VERIFIED OFFICIAL)",
+            "==================================================",
+            json.dumps(db_course_data, ensure_ascii=False, indent=2),
+        ]
 
-==================================================
-TAVILY WEB SEARCH RESULTS (SYLLABUS & LESSONS)
-==================================================
-{json.dumps(tavily_data, ensure_ascii=False, indent=2)}
+        if tavily_extract_data:
+            prompt_parts.extend([
+                "\n==================================================",
+                "TAVILY EXTRACT — NỘI DUNG TRỰC TIẾP TỪ TRANG KHÓA HỌC",
+                "==================================================",
+                tavily_extract_data,
+            ])
 
-==================================================
-USER QUESTION
-==================================================
-{user_query}
+        prompt_parts.extend([
+            "\n==================================================",
+            "TAVILY WEB SEARCH RESULTS (SYLLABUS & LESSONS)",
+            "==================================================",
+            json.dumps(tavily_data, ensure_ascii=False, indent=2),
+            "\n==================================================",
+            "USER QUESTION",
+            "==================================================",
+            user_query,
+            "\n==================================================",
+            "CONVERSATION HISTORY",
+            "==================================================",
+            conversation_history,
+            "\n==================================================",
+            "INSTRUCTION",
+            "==================================================",
+        ])
 
-==================================================
-CONVERSATION HISTORY
-==================================================
-{conversation_history}
+        # Instruction phụ thuộc vào trạng thái dữ liệu
+        if db_is_sparse:
+            prompt_parts.append(
+                f"1. Trình bày tổng quan khóa học: Tên ({course_title}), "
+                f"Cấp độ ({course_level}), URL ({course_url}).\n"
+                f"   - Đơn vị đào tạo/Giảng viên: ghi 'Chưa cập nhật trong CSDL' nếu giá trị là 'not found'/'N/A'.\n"
+                f"   - Thời gian hoàn thành: CSDL ghi '{course_schedule}'. Nếu Tavily Extract/Web có thông tin chính xác hơn, trình bày với ghi chú nguồn.\n"
+                f"   - Số module: CSDL KHÔNG CÓ dữ liệu (null). Nếu Tavily Extract/Web có, trình bày với ghi chú '📌 Theo thông tin từ trang web khóa học'.\n"
+                f"2. Chi tiết giáo trình từng module: Lấy từ TAVILY EXTRACT (nếu có) hoặc TAVILY WEB. Ghi rõ nguồn.\n"
+                f"3. Nêu rõ kỹ năng đầu ra.\n"
+                f"4. Trả về đúng định dạng JSON có 'answer' (Markdown) và 'suggestions'."
+            )
+        else:
+            prompt_parts.append(
+                f"1. Trình bày tổng quan khóa học: Tên, Đơn vị đào tạo ({course_org}), "
+                f"Giảng viên ({course_instructor}), Cấp độ ({course_level}), "
+                f"Thời gian hoàn thành dự kiến ({course_schedule}), "
+                f"Số lượng module ({course_modules}). Lấy dữ liệu từ CSDL.\n"
+                f"2. Cung cấp chi tiết giáo trình/lộ trình từng module và bài học từ CSDL "
+                f"(đặc biệt là mục description) và kết quả tìm kiếm web. "
+                f"Liệt kê rõ ràng và chi tiết theo từng module (Module 1, Module 2, Module 3...).\n"
+                f"3. Nêu rõ kỹ năng đầu ra đạt được sau khi học xong.\n"
+                f"4. Trả về đúng định dạng JSON có 'answer' (Markdown) và 'suggestions'."
+            )
 
-==================================================
-INSTRUCTION
-==================================================
-1. Trình bày tổng quan khóa học: Tên, Đơn vị đào tạo ({course_org}), Giảng viên ({course_instructor}), Cấp độ ({course_level}), Thời gian hoàn thành dự kiến ({course_schedule}), Tổng số module: BẮT BUỘC nêu rõ thời gian hoàn thành và số lượng module từ CSDL ({course_modules}), TUYỆT ĐỐI KHÔNG nói hệ thống không lưu trữ hoặc phỏng đoán khác.
-2. Cung cấp chi tiết giáo trình/lộ trình từng module và bài học từ CSDL (đặc biệt là mục description) và kết quả tìm kiếm web. Liệt kê rõ ràng và chi tiết theo từng module (Module 1, Module 2, Module 3...).
-3. Nêu rõ kỹ năng đầu ra đạt được sau khi học xong.
-4. Trả về đúng định dạng JSON có 'answer' (Markdown) và 'suggestions'.
-"""
+        prompt = "\n".join(prompt_parts)
         return generate_text(prompt, api_key=custom_api_key)
 
 

@@ -26,17 +26,21 @@ from app.services import sql_retrieval
 
 def resolve_numbered_course_reference(user_content: str, history: list, db: Session) -> str | None:
     """
-    Nhận diện yêu cầu chọn khóa học theo thứ tự (ví dụ: 'chi tiết khóa học số 4', 'khóa 1', 'thứ 2')
+    Nhận diện yêu cầu chọn khóa học theo thứ tự (ví dụ: 'chi tiết khóa học số 4', 'mục số 1', 'mục 1', 'khóa 1', 'thứ 2')
     từ danh sách khóa học được trợ lý đề xuất gần nhất.
     """
     norm = normalize_text(user_content)
-    m_num = re.search(r"(?:khoa\s*hoc|khoa|course|mon\s*hoc|mon)?\s*(?:so|thu)\s*([0-9]+)\b", norm)
+    # Hỗ trợ: 'khoa 1', 'khoa so 1', 'muc 1', 'muc so 1', 'mon 1', 'item 1', 'phan 1'
+    m_num = re.search(r"(?:khoa\s*hoc|khoa|course|mon\s*hoc|mon|muc|phan|item)\s*(?:so|thu)?\s*([0-9]+)\b", norm)
     if not m_num:
-        m_num = re.search(r"\b(?:khoa|course)\s+([0-9]+)\b", norm)
+        m_num = re.search(r"\b(?:khoa|course|muc|item)\s+([0-9]+)\b", norm)
     if not m_num:
-        m_num = re.search(r"(?:chi\s*tiet|xem|chon|thong\s*tin)\s+(?:khoa\s*hoc\s+|khoa\s+|course\s+)?(?:so\s*)?([0-9]+)\b", norm)
+        m_num = re.search(r"(?:chi\s*tiet|xem|chon|thong\s*tin)?\s*(?:ve|cua)?\s*(?:khoa\s*hoc|khoa|course|muc|phan|item)?\s*(?:so|thu)?\s*([0-9]+)\b", norm)
 
-    word_to_num = {"nhat": 1, "mot": 1, "hai": 2, "nhi": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5}
+    word_to_num = {
+        "nhat": 1, "dau": 1, "dau tien": 1, "mot": 1,
+        "hai": 2, "nhi": 2, "ba": 3, "bon": 4, "tu": 4, "nam": 5
+    }
     target_idx = None
     if m_num:
         try:
@@ -45,7 +49,7 @@ def resolve_numbered_course_reference(user_content: str, history: list, db: Sess
             pass
     else:
         for w, num_val in word_to_num.items():
-            if re.search(rf"(?:khoa\s*hoc|khoa|course)?\s*thu\s*{w}\b", norm):
+            if re.search(rf"(?:khoa\s*hoc|khoa|course|muc|phan|item)?\s*(?:so|thu)\s*{w}\b", norm):
                 target_idx = num_val
                 break
 

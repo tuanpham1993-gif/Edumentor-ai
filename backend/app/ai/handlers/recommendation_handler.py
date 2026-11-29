@@ -114,20 +114,30 @@ class RecommendationHandler:
         # 1.2 Tìm kiếm mở rộng qua Qdrant Vector Search nếu số lượng ứng viên < 5
         if len(candidate_courses_map) < 5:
             try:
-                vector_results = qdrant_course_service.search_courses(user_query, limit=5)
+                # Ưu tiên ngữ cảnh thực thể (entity_name/target_role/known_skill) nếu có, tránh tìm chuỗi chung chung như "có khóa học nào không"
+                semantic_query = entity_name or target_role or known_skill or user_query
+                from app.services.embedding_service import embedding_service
+                emb = embedding_service.encode_text(semantic_query)
+                vector_results = qdrant_course_service.search_courses(emb, limit=5)
                 for hit in vector_results:
-                    cid = hit.get("course_id")
+                    payload = getattr(hit, "payload", {}) or {}
+                    cid = payload.get("course_id")
                     if cid and cid not in candidate_courses_map:
-                        candidate_courses_map[cid] = {
-                            "course_id": cid,
-                            "title": hit.get("title", ""),
-                            "level": hit.get("level", "N/A"),
-                            "organization": hit.get("organization", "N/A"),
-                            "rating": hit.get("rating"),
-                            "instructor": hit.get("instructor", "N/A"),
-                            "url": hit.get("url", ""),
-                            "description": hit.get("description", ""),
-                        }
+                        # Ưu tiên lấy đầy đủ thông tin chuẩn từ PostgreSQL
+                        c_record = sql_retrieval.get_course_by_id(db, int(cid))
+                        if c_record:
+                            candidate_courses_map[cid] = sql_retrieval.course_to_dict(c_record)
+                        else:
+                            candidate_courses_map[cid] = {
+                                "course_id": cid,
+                                "title": payload.get("title", ""),
+                                "level": payload.get("level", "N/A"),
+                                "organization": payload.get("organization", "N/A"),
+                                "rating": payload.get("rating"),
+                                "instructor": payload.get("instructor", "N/A"),
+                                "url": payload.get("url", ""),
+                                "description": payload.get("description", ""),
+                            }
             except Exception as q_err:
                 logger.warning(f"Qdrant vector search during recommendation failed: {q_err}")
 

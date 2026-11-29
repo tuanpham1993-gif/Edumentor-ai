@@ -38,6 +38,7 @@ class TavilyService:
         self,
         course_title: str,
         organization: str | None = None,
+        course_url: str | None = None,
         max_results: int = 3,
     ) -> dict[str, Any]:
         """
@@ -55,8 +56,13 @@ class TavilyService:
         title_clean = course_title.strip()
         org_clean = (organization or "").strip()
 
-        if org_clean and org_clean.lower() != "n/a":
+        invalid_org_keywords = ("not found", "n/a", "none", "unknown", "organization not found")
+        is_valid_org = org_clean and not any(k in org_clean.lower() for k in invalid_org_keywords)
+
+        if is_valid_org:
             query = f'"{title_clean}" "{org_clean}" syllabus curriculum modules lessons'
+        elif course_url and "coursera.org" in course_url:
+            query = f'"{title_clean}" site:coursera.org syllabus curriculum modules'
         else:
             query = f'"{title_clean}" syllabus curriculum modules lessons'
 
