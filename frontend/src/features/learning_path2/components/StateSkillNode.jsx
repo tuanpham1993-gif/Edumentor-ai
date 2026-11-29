@@ -1,5 +1,5 @@
 import { Handle, Position } from '@xyflow/react';
-import { PROGRESS_STATES, STATE_META, formatHours } from '../labels.js';
+import { PROGRESS_STATES, REVIEWABLE_STATES, STATE_META, formatHours } from '../labels.js';
 import SkillReviewBadge from '../../review/components/SkillReviewBadge.jsx';
 import styles from '../styles/PathGraph2.module.css';
 
@@ -21,10 +21,10 @@ export default function StateSkillNode({ data }) {
     <div className={className} title={meta.hint}>
       <Handle type="target" position={Position.Left} isConnectable={false} className={styles.handle} />
       {data.isTarget && <span className={styles.targetFlag} aria-label="Mục tiêu">★ Mục tiêu</span>}
-      {/* Review badge (module 09, Tuấn): only for known / learning skills; hides itself outside
-          <SkillReviewProvider> (e.g. on the preview page) or when no course can be reviewed. */}
+      {/* Review badge (module 09, Tuấn): every skill that is not locked (REVIEWABLE_STATES); hides itself outside
+          <SkillReviewProvider> (e.g. on the preview page) or when there is nothing to review. */}
       {data.state === 'completed' && <span className={styles.doneTick} aria-label="Đã hoàn thành">✓</span>}
-      {progress && (
+      {REVIEWABLE_STATES.has(data.state) && (
         <span className={styles.reviewSlot}>
           <SkillReviewBadge skillId={data.skillId} skillName={data.skillName} />
         </span>
