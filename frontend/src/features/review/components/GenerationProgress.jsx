@@ -1,6 +1,6 @@
 // Màn "Đang soạn đề…" khi kỹ năng chưa đủ câu và AI soạn đề ở nền (module 09 · Tuấn · G3d-2, 25/11/2026).
-// Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.5. Không có chuông báo khi xong (D28): ở lại trang thì đề tự mở,
-// rời trang thì quay lại bấm ôn là có đề.
+// Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.5. Không có chuông báo khi xong (D28): ở lại trang thì hiện hộp
+// xác nhận (29/11, trước đó đề tự mở), rời trang thì quay lại bấm ôn là có đề.
 import styles from '../styles/ReviewStartPage.module.css';
 
 const STEPS = ['Chuẩn bị tài liệu', 'Soạn câu trắc nghiệm', 'Soạn câu tự luận', 'Kiểm tra đủ đề'];
@@ -28,7 +28,7 @@ export default function GenerationProgress({ generation, onRetry, retrying }) {
   return (
     <div className={styles.generation} role="status" aria-live="polite">
       <strong>
-        {generation.status === 'done' ? 'Đã soạn xong — đang mở đề…' : `AI đang soạn đề mới… (bước ${current}/${generation.steps})`}
+        {generation.status === 'done' ? 'Đã soạn xong đề' : `AI đang soạn đề mới… (bước ${current}/${generation.steps})`}
       </strong>
       <div className={styles.progress} aria-hidden="true">
         <span style={{ width: `${percent}%` }} />

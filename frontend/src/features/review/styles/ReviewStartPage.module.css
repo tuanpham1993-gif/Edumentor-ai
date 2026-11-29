@@ -127,6 +127,31 @@
   .stats { grid-template-columns: 1fr; }
 }
 
+/* 29/11: hộp xác nhận trước khi vào bài + màn phủ "Đang mở bài..." (trên chatbox: z-index 9999) */
+.scrim,
+.openingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.scrim { background: var(--scrim); }
+.openingScreen { background: var(--bg); font-size: 18px; }
+.dialog {
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dialog h2 { margin: 0; font-size: 20px; }
+.dialog p { margin: 0; }
+.dialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
 /* G3d-2 (25/11): màn "AI đang soạn đề…" */
 .generation {
   display: flex;

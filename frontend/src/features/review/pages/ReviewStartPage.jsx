@@ -7,7 +7,9 @@
 //   - G2 (22/11): route /skills/:skillId/review?path= — ôn theo KỸ NĂNG (mở từ huy hiệu node lộ trình): 15 câu của
 //     cùng kỹ năng, không cần tham gia khóa; đạt → chỉ kỹ năng này "Đã biết".
 //   - G3d-2 (25/11): kỹ năng thiếu câu → bấm Bắt đầu, backend trả 202 → màn "AI đang soạn đề… bước x/4", hỏi tiến độ
-//     3 giây / lần; xong → tự bắt đầu lại và mở đề; lỗi → nút Thử lại (chỉ soạn phần còn thiếu). Không chuông (D28).
+//     3 giây / lần; xong → hiện hộp xác nhận (29/11); lỗi → nút Thử lại (chỉ soạn phần còn thiếu). Không chuông (D28).
+//   - 29/11: bài MỚI luôn qua hộp "Đề ôn tập đã sẵn sàng"; lượt làm chỉ tạo khi bấm "Bắt đầu làm bài".
+//     Bài đang dở → "Tiếp tục làm bài" vào luôn. Docs: docs/Review-Che-Do-Tap-Trung.md.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
@@ -17,6 +19,7 @@ import { parseApiError } from '../../../utils/errors.js';
 import { formatDateTime } from '../../../utils/formatters.js';
 import AbandonAttemptButton from '../components/AbandonAttemptButton.jsx';
 import GenerationProgress from '../components/GenerationProgress.jsx';
+import ReviewStartDialog, { OpeningScreen } from '../components/ReviewStartDialog.jsx';
 import TempJoinCourseButton from '../components/TempJoinCourseButton.jsx'; // TẠM — xóa khi Khôi có trang khóa học
 import { formatScore, targetTitle } from '../reviewFormat.js';
 import { attemptKey, courseKey, readReturn, saveReturn, skillKey } from '../reviewReturn.js';
@@ -49,7 +52,9 @@ export default function ReviewStartPage() {
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
   const [generation, setGeneration] = useState(null); // G3d: việc AI soạn đề đang theo dõi
-  const opening = useRef(false); // đã tự mở đề khi soạn xong (tránh mở 2 lần)
+  const finished = useRef(false); // đã xử lý việc soạn xong (tránh hỏi 2 lần)
+  const [confirming, setConfirming] = useState(false); // hộp "Đề ôn tập đã sẵn sàng"
+  const [opening, setOpening] = useState(false); // màn phủ "Đang mở bài..."
   const returnTo = readReturn(isSkill ? skillKey(skillId) : courseKey(courseId)); // bấm từ huy hiệu trên đồ thị
 
   const load = useCallback(async () => {
@@ -68,35 +73,69 @@ export default function ReviewStartPage() {
     load();
   }, [load]);
 
-  const handleStart = useCallback(async () => {
+  // Gọi API bắt đầu: tạo lượt (hoặc trả lượt đang dở) rồi mở bài; thiếu câu → backend cho AI soạn ở nền.
+  // overlay = false: gọi chỉ để AI bắt đầu soạn → không phủ màn "Đang mở bài...".
+  const createAttempt = useCallback(async ({ overlay = true } = {}) => {
+    setConfirming(false);
+    setOpening(overlay);
     setStarting(true);
     setStartError('');
     try {
       const result = await (isSkill ? reviewApi.startSkillReview(skillId, pathId) : reviewApi.startReview(courseId));
       if (result.generation) {
         // G3d: thiếu câu → AI đang soạn ở nền
-        opening.current = false;
+        finished.current = false;
         setGeneration(result.generation);
+        setOpening(false);
         setStarting(false);
         return;
       }
       // 20/11: đến từ đồ thị lộ trình → chép địa chỉ lộ trình sang bài làm (màn Kết quả có nút quay lại)
       if (returnTo) saveReturn(attemptKey(result.attempt_id), returnTo);
-      navigate(`/review/${result.attempt_id}`, { state: { attempt: result } });
+      navigate(`/review/${result.attempt_id}`, { state: { attempt: result } }); // màn phủ giữ tới khi đổi trang
+    } catch (error) {
+      const { status, message } = parseApiError(error);
+      setStartError(message);
+      setGeneration(null);
+      setOpening(false);
+      setStarting(false);
+      // Bị từ chối (vd đã đủ 5 bài làm dở) → tải lại để hiện danh sách Tiếp tục / Bỏ bớt. Mất mạng / lỗi máy chủ
+      // thì giữ nguyên trang, chỉ hiện câu lỗi.
+      if (status >= 400 && status < 500) load();
+    }
+  }, [isSkill, skillId, pathId, courseId, returnTo, navigate, load]);
+
+  // 29/11: bấm Bắt đầu / Thử lại / soạn xong → hỏi lại thông tin MỚI rồi mới quyết định:
+  //   có bài dở → vào luôn · bị chặn → hiện lý do · còn thiếu câu → gọi API để AI soạn · đủ câu → hộp xác nhận.
+  const prepare = useCallback(async () => {
+    setStarting(true);
+    setStartError('');
+    try {
+      const data = await (isSkill ? reviewApi.getSkillReviewInfo(skillId) : reviewApi.getReviewInfo(courseId));
+      setInfo(data);
+      if (data.in_progress_attempt_id || (data.can_start && data.will_generate)) {
+        await createAttempt({ overlay: Boolean(data.in_progress_attempt_id) });
+        return;
+      }
+      setGeneration(null);
+      setStarting(false);
+      if (data.can_start) setConfirming(true);
     } catch (error) {
       setStartError(parseApiError(error).message);
       setGeneration(null);
       setStarting(false);
     }
-  }, [isSkill, skillId, pathId, courseId, returnTo, navigate]);
+  }, [isSkill, skillId, courseId, createAttempt]);
 
-  // G3d: đang soạn → hỏi tiến độ; xong → tự bắt đầu (mở đề) một lần
+  const closeDialog = useCallback(() => setConfirming(false), []);
+
+  // G3d: đang soạn → hỏi tiến độ; xong → hỏi người học (không tự mở đề)
   useEffect(() => {
     if (!generation) return undefined;
     if (generation.status === 'done') {
-      if (!opening.current) {
-        opening.current = true;
-        handleStart();
+      if (!finished.current) {
+        finished.current = true;
+        prepare();
       }
       return undefined;
     }
@@ -109,7 +148,7 @@ export default function ReviewStartPage() {
       }
     }, POLL_MS);
     return () => clearTimeout(timer);
-  }, [generation, skillId, handleStart]);
+  }, [generation, skillId, prepare]);
 
   if (loadError) {
     return (
@@ -156,6 +195,17 @@ export default function ReviewStartPage() {
 
   return (
     <>
+      {confirming && (
+        <ReviewStartDialog
+          title={title}
+          total={structure.total_questions}
+          passScore={info.pass_score}
+          onLater={closeDialog}
+          onStart={createAttempt}
+        />
+      )}
+      {opening && <OpeningScreen />}
+
       <nav className="crumb" aria-label="Đường dẫn">
         <Link to="/me/review-history">Ôn tập</Link> / <span>{title}</span>
       </nav>
@@ -237,7 +287,7 @@ export default function ReviewStartPage() {
             </p>
           )}
 
-          {generation && <GenerationProgress generation={generation} onRetry={handleStart} retrying={starting} />}
+          {generation && <GenerationProgress generation={generation} onRetry={prepare} retrying={starting} />}
           {!generation && info.will_generate && (
             <p className="muted small" style={{ margin: 0 }}>
               Kỹ năng này chưa có sẵn đề — bấm Bắt đầu, AI sẽ soạn đề mới cho bạn (khoảng 1 phút).
@@ -246,8 +296,13 @@ export default function ReviewStartPage() {
 
           <div className={styles.actions}>
             {info.can_start && !generation && (
-              <button type="button" className="btn btn-primary btn-lg" onClick={handleStart} disabled={starting}>
-                {starting ? 'Đang tạo đề…' : resumable ? 'Tiếp tục bài đang làm →' : 'Bắt đầu ôn tập →'}
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                onClick={resumable ? createAttempt : prepare}
+                disabled={starting}
+              >
+                {starting ? 'Đang tạo đề…' : resumable ? 'Tiếp tục làm bài →' : 'Bắt đầu ôn tập →'}
               </button>
             )}
             <Link to="/me/review-history" className="btn btn-lg">
