@@ -9,8 +9,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import * as reviewApi from '../../../api/review.api.js';
+import { hasGrading } from '../../../utils/reviewStatus.js';
 
 const SkillReviewContext = createContext(null);
+const GRADING_POLL_MS = 5000; // 29/11: còn bài đang chấm → hỏi lại cho tới khi có điểm
 
 export function SkillReviewProvider({ skillIds, children }) {
   const key = useMemo(() => [...new Set((skillIds ?? []).map(Number))].sort((a, b) => a - b).join(','), [skillIds]);
@@ -26,7 +28,9 @@ export function SkillReviewProvider({ skillIds, children }) {
         if (active) setBySkill(Object.fromEntries(data.items.map((item) => [item.skill_id, item])));
       })
       .catch(() => {
-        if (active) setBySkill({});
+        // Giữ dữ liệu đã có (lỗi mạng tạm thời lúc hỏi lại không làm mất huy hiệu); lần đầu lỗi thì vẫn trống.
+        // Tạo object mới → còn bài đang chấm thì hẹn hỏi lại tiếp.
+        if (active) setBySkill((current) => ({ ...current }));
       });
     return () => {
       active = false;
@@ -34,6 +38,12 @@ export function SkillReviewProvider({ skillIds, children }) {
   }, [key, version]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
+
+  useEffect(() => {
+    if (!hasGrading(bySkill)) return undefined;
+    const timer = setTimeout(reload, GRADING_POLL_MS);
+    return () => clearTimeout(timer);
+  }, [bySkill, reload]);
   const value = useMemo(() => ({ bySkill, reload }), [bySkill, reload]);
   return <SkillReviewContext.Provider value={value}>{children}</SkillReviewContext.Provider>;
 }
