@@ -22,14 +22,20 @@ export const PROFICIENCY_LABELS = {
   expert: 'Chuyên gia',
 };
 
-// Node state from the backend graph (learning_graph.py)
+// Node state from the backend graph (learning_graph.py). Order = legend order.
 export const STATE_META = {
-  known: { label: 'Đã biết', hint: 'Bạn đã có kỹ năng này' },
-  satisfied: { label: 'Đã đủ nền', hint: 'Suy ra từ kỹ năng bạn đã biết' },
+  completed: { label: 'Hoàn thành', hint: 'Bạn đã đạt bài ôn tập của kỹ năng này' },
+  known: { label: 'Đã biết', hint: 'Bạn đã có kỹ năng này (theo mô tả hoặc hồ sơ)' },
   learning: { label: 'Đang học', hint: 'Đang học trong hồ sơ của bạn' },
+  satisfied: { label: 'Đã đủ nền', hint: 'Suy ra từ kỹ năng bạn đã biết' },
   eligible: { label: 'Học ngay', hint: 'Đã đủ kỹ năng tiên quyết, có thể học ngay' },
   locked: { label: 'Chưa mở', hint: 'Cần học kỹ năng tiên quyết trước' },
 };
+
+// States the learner already has progress on: green border + status text on the node.
+export const PROGRESS_STATES = new Set(['known', 'learning', 'completed']);
+// States that count as "done" for prerequisites (edge style, eligibility on the detail page).
+export const DONE_STATES = new Set(['known', 'satisfied', 'completed']);
 
 export const EVIDENCE_LABELS = {
   explicitly_reported: 'Bạn nêu trong mô tả',
@@ -42,3 +48,10 @@ export const UNIT_LABELS = { hours: 'giờ', minutes: 'phút' };
 export const DURATION_UNIT_LABELS = { days: 'ngày', weeks: 'tuần', months: 'tháng', years: 'năm' };
 
 export const label = (map, value, fallback = '—') => (value == null ? fallback : map[value] ?? value);
+
+export function formatHours(value) {
+  if (value == null) return null;
+  const num = Number(value);
+  if (!Number.isFinite(num)) return null;
+  return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(1)));
+}

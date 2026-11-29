@@ -62,7 +62,11 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: list[str]
     LLM_URL_ADAPTER: str  # Hòa: llama.cpp + LoRA (llama-adapter)
     LLM_MODEL_NAME: str = "edumentor-qwen3"
-    LLM_MAX_TOKENS: int = 4096
+    # G1 output grows with the query: the model copies original_query into its answer.
+    # Measured: dataset answers ~450 tokens; a realistic 1,922-char query + full form -> 1,294.
+    # Must fit with the prompt (worst case 4,144, prompt G1-v4) inside llama-adapter
+    # --ctx-size 6144 (docker-compose.yaml): 4,144 + 1,536 = 5,680.
+    LLM_MAX_TOKENS: int = 1536
     SYSTEM_PROMPT: str = """
     You are EduMentor AI, an intelligent learning-path skill
     extraction assistant.

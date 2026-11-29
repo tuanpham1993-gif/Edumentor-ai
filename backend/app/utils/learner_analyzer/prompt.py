@@ -7,8 +7,11 @@ except ModuleNotFoundError:  # run from inside learner_analyzer/
 
 # Bump whenever SYSTEM_PROMPT or build_user_prompt changes. Recorded in the
 # dataset manifest and in ProcessingMetadata.prompt_version.
-PROMPT_VERSION = "G1-v3"
+PROMPT_VERSION = "G1-v4"   # v4: system prompt = training text; user message = input JSON only
 
+# Copied byte for byte from TrainingNotebook.ipynb (cell 0) — the LoRA adapter was trained on
+# exactly this text. Do not edit it here without retraining; it is also the cached prefix of
+# every request (llama.cpp prompt cache), so any change invalidates the cache.
 SYSTEM_PROMPT = """
 You are G1, the Learner Understanding component of EduMentor AI.
 
@@ -22,9 +25,7 @@ information.
 
 The JSON schema supplied in the user message is authoritative.
 Follow its field names, types, required fields, and allowed values.
-
 A. INPUT SOURCES
-
 You receive:
 - original_query: the learner's natural-language goal and background.
 - learner_input: optional structured questionnaire data.
@@ -41,7 +42,6 @@ Missing structured values do not contradict information in
 original_query.
 
 B. LEARNING GOAL
-
 Extract:
 - original_query
 - target_role
@@ -463,40 +463,32 @@ EXTRACTION PRINCIPLES:
 
 The final output must merge all three skills without duplicates
 and preserve the structured learning constraints.
-"""
+""".strip()
+
+
+def _whole_numbers_as_int(value):
+    """8.0 -> 8, as in the training JSON (Pydantic stores the study-time value as a float).
+    Real fractions such as 1.5 are kept."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, dict):
+        return {k: _whole_numbers_as_int(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_whole_numbers_as_int(v) for v in value]
+    return value
 
 
 def build_user_prompt(input_data: G1Input) -> str:
-    learner_data = input_data.model_dump(
-        mode="json",
-        exclude_none=False
-    )
-    output_schema = G1Output.model_json_schema()
-    learner_json = json.dumps(
-        learner_data,
-        indent=2,
-        ensure_ascii=False
-    )
+    """User message = the learner input JSON only, exactly as in training
+    (TrainingNotebook.ipynb, convert_to_sft_record): {"original_query", "learner_input"}, indent=2.
 
-    schema_json = json.dumps(
-        output_schema,
-        indent=2,
-        ensure_ascii=False
-    )
-    return f"""
-    Extract the learner profile from the following input.
-    LEARNER INPUT:
-    {learner_json}
-    REQUIRED OUTPUT JSON SCHEMA:
-    {schema_json}
-    INSTRUCTIONS:
-    Analyze the learner input carefully.
-    Extract all supported information according to
-    the system instructions.
-    Return exactly one JSON object matching the
-    required output schema.
-    Do not include any additional text.
+    No wrapper text and no output schema: the adapter never saw them in training, and the schema
+    alone was ~2.4k tokens per request. The output is still forced to JSON by
+    response_format=json_object and validated against G1Output afterwards.
     """
+    data = _whole_numbers_as_int(input_data.model_dump(mode="json", exclude_none=False))
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
 
 def build_messages(input_data: G1Input) -> list[dict[str, str]]:
     return [

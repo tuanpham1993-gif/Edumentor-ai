@@ -1,24 +1,42 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import CreatePathModal from '../components/CreatePathModal.jsx';
 import PathGraph2 from '../components/PathGraph2.jsx';
 import ProfileView, { fromNormalized } from '../components/ProfileView.jsx';
 import LearningPathFeedbackModal from '../../learning_path/components/LearningPathDisagreeFeedback';
 import { confirmLearningPath2, generateLearningPath2 } from '../../../api/learningPaths.api.js';
+import { buildClarifiedRequest, isChoiceQuestion, mergeAnswers } from '../clarification.js';
 import { STATE_META } from '../labels.js';
 import styles from '../styles/PathPages2.module.css';
 
+// location.state (set by CreatePathModal, kept in history so a reload shows the same preview):
+//   preview      response of /generate_ai_2
+//   baseRequest  G1 request exactly as the learner first submitted it (never modified)
+//   form         the modal's form state, to reopen "Sửa mục tiêu" prefilled
+//   clarified    [{field, question, answer}] answers given in earlier clarification rounds
 export default function PathPreview2Page() {
   const location = useLocation();
   const navigate = useNavigate();
   const [preview, setPreview] = useState(location.state?.preview ?? null);
-  const [request, setRequest] = useState(location.state?.request ?? null);
-  const [answers, setAnswers] = useState({});
+  const baseRequest = location.state?.baseRequest ?? location.state?.request ?? null;
+  const clarified = location.state?.clarified ?? [];
+  const [answers, setAnswers] = useState({});           // question index -> chosen option
+  const [showEdit, setShowEdit] = useState(false);
   const [selected, setSelected] = useState(null);
   const [tab, setTab] = useState('graph');
   const [busy, setBusy] = useState('');          // '' | 'regenerate' | 'save'
   const [error, setError] = useState('');
   const [showFeedback, setShowFeedback] = useState(false);
+
+  // Re-generation and "Sửa mục tiêu" navigate to this same page with new state: take it.
+  useEffect(() => {
+    setPreview(location.state?.preview ?? null);
+    setAnswers({});
+    setSelected(null);
+    setTab('graph');
+    setShowEdit(false);
+  }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!preview) {
     return (
@@ -33,21 +51,29 @@ export default function PathPreview2Page() {
 
   const canSave = preview.nodes.length > 0;
   const questions = preview.clarification_required ?? [];
+  const choiceQuestions = questions.filter(isChoiceQuestion);
+  const openQuestions = questions.filter((q) => !isChoiceQuestion(q));
+  // AI could not build a path and asked nothing answerable with a click: the goal is too vague.
+  const goalUnclear = !canSave && choiceQuestions.length === 0;
   const stats = preview.stats;
+  const title = baseRequest?.original_query ?? preview.original_query;
 
+  // Stateless re-generation: original input + all answers so far -> one fresh request.
   async function regenerate() {
-    const extra = questions
-      .map((q, i) => answers[i]?.trim() && `${q.question} ${answers[i].trim()}`)
-      .filter(Boolean)
-      .join('\n');
-    if (!extra || !request) return;
-    const next = { ...request, original_query: `${request.original_query}\n${extra}`.slice(0, 2000) };
+    const picked = questions
+      .map((q, i) => (isChoiceQuestion(q) && answers[i]
+        ? { field: q.field, question: q.question, answer: answers[i] } : null))
+      .filter(Boolean);
+    if (!picked.length || !baseRequest) return;
+    const nextClarified = mergeAnswers(clarified, picked);
     setBusy('regenerate');
     setError('');
     try {
-      setPreview(await generateLearningPath2(next));
-      setRequest(next);
-      setAnswers({});
+      const next = await generateLearningPath2(buildClarifiedRequest(baseRequest, nextClarified));
+      navigate(location.pathname, {
+        replace: true,
+        state: { ...location.state, preview: next, baseRequest, clarified: nextClarified },
+      });
     } catch {
       setError('Không tạo lại được lộ trình. Vui lòng thử lại.');
     } finally {
@@ -74,7 +100,12 @@ export default function PathPreview2Page() {
       <header className={styles.previewHero}>
         <div className={styles.previewHeroText}>
           <span className={styles.eyebrow}>Bản xem trước · chưa lưu</span>
-          <h1>{preview.original_query}</h1>
+          <h1>{title}</h1>
+          {clarified.length > 0 && (
+            <p className={styles.clarifiedNote}>
+              Bạn đã chọn: {clarified.map((a) => a.answer).join(' · ')}
+            </p>
+          )}
           <div className={styles.tagRow}>
             <span className={styles.tag}>{preview.goal_type === 'project' ? '🛠 Dự án' : '🎓 Nghề nghiệp'}</span>
             {preview.role && <span className={styles.tagAccent}>Vị trí: {preview.role.role_name}</span>}
@@ -85,38 +116,56 @@ export default function PathPreview2Page() {
           <div className={styles.statGrid}>
             <div><strong>{stats.remaining_to_learn}</strong><span>kỹ năng cần học</span></div>
             <div><strong>{stats.eligible_now}</strong><span>học được ngay</span></div>
-            <div><strong>{stats.known_or_satisfied}</strong><span>đã biết / đủ nền</span></div>
-            <div><strong>{stats.trimmed_nodes}</strong><span>đã bỏ qua</span></div>
+            <div><strong>{(stats.known ?? 0) + (stats.completed ?? 0)}</strong><span>đã biết / hoàn thành</span></div>
+            <div><strong>{stats.learning ?? 0}</strong><span>đang học</span></div>
           </div>
         )}
       </header>
 
-      {questions.length > 0 && (
+      {(questions.length > 0 || goalUnclear) && (
         <section className={styles.clarify} aria-labelledby="lp2-clarify">
           <h2 id="lp2-clarify">🤔 AI cần bạn làm rõ thêm</h2>
-          {questions.map((q, i) => (
+
+          {/* Multiple choice: pick one option per question, then re-generate. */}
+          {questions.map((q, i) => isChoiceQuestion(q) && (
             <div key={`${q.field}-${i}`} className={styles.question}>
               <p>{q.question}</p>
-              {q.options?.length ? (
-                <div className={styles.optionRow}>
-                  {q.options.map((o) => (
-                    <button key={o} type="button" aria-pressed={answers[i] === o}
-                      className={answers[i] === o ? styles.optionActive : styles.option}
-                      onClick={() => setAnswers((a) => ({ ...a, [i]: o }))}>{o}</button>
-                  ))}
-                </div>
-              ) : (
-                <input className={styles.search} value={answers[i] ?? ''} placeholder="Câu trả lời của bạn…"
-                  onChange={(e) => setAnswers((a) => ({ ...a, [i]: e.target.value }))} />
-              )}
+              <div className={styles.optionRow} role="radiogroup" aria-label={q.question}>
+                {q.options.map((o) => (
+                  <button key={o} type="button" role="radio" aria-checked={answers[i] === o}
+                    className={answers[i] === o ? styles.optionActive : styles.option}
+                    onClick={() => setAnswers((prev) => ({ ...prev, [i]: o }))}>{o}</button>
+                ))}
+              </div>
             </div>
           ))}
+
+          {/* Open question (options = null): the goal itself is ambiguous. Show it only;
+              the learner answers by rewriting the goal (no free-text box). */}
+          {openQuestions.map((q, i) => (
+            <div key={`open-${q.field}-${i}`} className={styles.question}>
+              <p>{q.question}</p>
+            </div>
+          ))}
+          {goalUnclear && (
+            <p className={styles.muted}>
+              {questions.length === 0 && 'AI chưa đủ thông tin để dựng lộ trình từ mô tả này. '}
+              Hãy sửa mục tiêu và nêu rõ hơn vị trí công việc hoặc công nghệ bạn muốn học.
+            </p>
+          )}
+
           <div className={styles.clarifyActions}>
             {canSave && <span className={styles.muted}>Bạn vẫn có thể lưu lộ trình hiện tại.</span>}
-            <button type="button" className="btn btn-primary" onClick={regenerate}
-              disabled={busy !== '' || !Object.values(answers).some((a) => a?.trim())}>
-              {busy === 'regenerate' ? 'Đang tạo lại…' : 'Trả lời & tạo lại'}
-            </button>
+            {(openQuestions.length > 0 || goalUnclear) && (
+              <button type="button" className="btn btn-soft" disabled={busy !== ''}
+                onClick={() => setShowEdit(true)}>Sửa mục tiêu</button>
+            )}
+            {choiceQuestions.length > 0 && (
+              <button type="button" className="btn btn-primary" onClick={regenerate}
+                disabled={busy !== '' || !questions.some((q, i) => isChoiceQuestion(q) && answers[i])}>
+                {busy === 'regenerate' ? 'Đang tạo lại…' : 'Trả lời & tạo lại'}
+              </button>
+            )}
           </div>
         </section>
       )}
@@ -181,6 +230,11 @@ export default function PathPreview2Page() {
           {busy === 'save' ? 'Đang lưu…' : 'Lưu lộ trình'}
         </button>
       </footer>
+
+      {showEdit && (
+        <CreatePathModal onClose={() => setShowEdit(false)} initialForm={location.state?.form}
+          initialQuery={baseRequest?.original_query ?? ''} />
+      )}
 
       {showFeedback && <LearningPathFeedbackModal onClose={() => navigate('/me/my-learning-path')} />}
     </main>

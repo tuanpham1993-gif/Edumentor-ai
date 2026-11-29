@@ -1,9 +1,8 @@
 from sqlalchemy import Select, func, select, case
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from typing import Literal
-
 from app.models.learning_path import LearningPath
-
+from app.models.user import Users
 from app.services.learning_path_node_service import add_new_learning_path_nodes
 from app.services.learning_path_edge_service import add_new_learning_path_edges
 
@@ -40,9 +39,74 @@ def list_learning_path(db: Session, skip: int = 0, limit: int = 10, **filters) -
     items = db.execute(select_query.offset(skip).limit(limit)).unique().scalars().all()
     return total, list(items)
 
+
+def list_users_with_learning_paths(db: Session, search: str | None = None) -> list[dict]:
+    """List student users along with their learning path counts (for admin view)."""
+    path_counts = (
+        select(
+            LearningPath.student_id.label("student_id"),
+            func.count(LearningPath.record_id).label("total_paths"),
+            func.count(case((LearningPath.status == "ongoing", 1))).label("ongoing_paths"),
+        )
+        .group_by(LearningPath.student_id)
+        .subquery()
+    )
+    query = (
+        select(
+            Users.user_id,
+            Users.full_name,
+            Users.email,
+            Users.created_at,
+            func.coalesce(path_counts.c.total_paths, 0).label("total_paths"),
+            func.coalesce(path_counts.c.ongoing_paths, 0).label("ongoing_paths"),
+        )
+        .outerjoin(path_counts, Users.user_id == path_counts.c.student_id)
+        .where(Users.role == "student")
+    )
+    if search and search.strip():
+        pattern = f"%{search.strip()}%"
+        query = query.where(
+            Users.full_name.ilike(pattern) | Users.email.ilike(pattern)
+        )
+    query = query.order_by(
+        func.coalesce(path_counts.c.total_paths, 0).desc(),
+        Users.user_id.asc(),
+    )
+    rows = db.execute(query).all()
+    return [
+        {
+            "user_id": row.user_id,
+            "full_name": row.full_name,
+            "email": row.email,
+            "created_at": row.created_at,
+            "total_paths": row.total_paths,
+            "ongoing_paths": row.ongoing_paths,
+        }
+        for row in rows
+    ]
+
+
+def list_learning_path_for_admin(
+    db: Session,
+    student_id: int,
+    skip: int = 0,
+    limit: int = 100,
+    status: Literal["completed", "ongoing", "abandoned"] | None = None,
+) -> tuple[int, list[LearningPath]]:
+    select_query = build_learning_path_query(student_id=student_id, status=status).options(
+        selectinload(LearningPath.generated_graph)
+    )
+    total = db.execute(count_total_learning_path(select_query)).scalar_one()
+    items = db.execute(select_query.offset(skip).limit(limit)).unique().scalars().all()
+    return total, list(items)
+
 def get_learning_path(db: Session, record_id: int, student_id: int | None = None) -> LearningPath | None:
     query = select(LearningPath).where(LearningPath.record_id == record_id)
-
+    query = (
+        select(LearningPath)
+        .options(selectinload(LearningPath.generated_graph))
+        .where(LearningPath.record_id == record_id)
+    )
     if student_id is not None:
         query = query.where(LearningPath.student_id == student_id)
     return db.scalar(query)
@@ -99,163 +163,6 @@ def create_learning_path(
     except Exception:
         db.rollback()
         raise
-
-"""
-{
-  "original_query": "I want to become a backend developer using Python.",
-  "goal_type": "career",
-  "nodes": [
-    {
-      "skill_id": 101,
-      "skill_name": "Cascading Style Sheets (CSS)",
-      "node_role": "prerequisite",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 1000
-    },
-    {
-      "skill_id": 102,
-      "skill_name": "Computer Programming",
-      "node_role": "prerequisite",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 2000
-    },
-    {
-      "skill_id": 103,
-      "skill_name": "Database (DBMS)",
-      "node_role": "prerequisite",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 3000
-    },
-    {
-      "skill_id": 104,
-      "skill_name": "HTML",
-      "node_role": "prerequisite",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 4000
-    },
-    {
-      "skill_id": 105,
-      "skill_name": "Web Development",
-      "node_role": "prerequisite",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 5000
-    },
-    {
-      "skill_id": 106,
-      "skill_name": "Backend Systems",
-      "node_role": null,
-      "is_target": true,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 6000
-    },
-    {
-      "skill_id": 167,
-      "skill_name": "Python Programming",
-      "node_role": null,
-      "is_target": true,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 7000
-    },
-    {
-      "skill_id": 107,
-      "skill_name": "RESTful API",
-      "node_role": null,
-      "is_target": true,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 8000
-    },
-    {
-      "skill_id": 108,
-      "skill_name": "SQL",
-      "node_role": null,
-      "is_target": true,
-      "added_by": "system",
-      "is_required": true,
-      "display_order": 9000
-    },
-    {
-      "skill_id": 109,
-      "skill_name": "Flask",
-      "node_role": "related",
-      "is_target": false,
-      "added_by": "system",
-      "is_required": false,
-      "display_order": 10000
-    }
-  ],
-  "edges": [
-    {
-      "from_skill_id": 101,
-      "from_skill_name": "Cascading Style Sheets (CSS)",
-      "to_skill_id": 105,
-      "to_skill_name": "Web Development",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 102,
-      "from_skill_name": "Computer Programming",
-      "to_skill_id": 167,
-      "to_skill_name": "Python Programming",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 103,
-      "from_skill_name": "Database (DBMS)",
-      "to_skill_id": 108,
-      "to_skill_name": "SQL",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 104,
-      "from_skill_name": "HTML",
-      "to_skill_id": 105,
-      "to_skill_name": "Web Development",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 105,
-      "from_skill_name": "Web Development",
-      "to_skill_id": 106,
-      "to_skill_name": "Backend Systems",
-      "relation_type": "extension"
-    },
-    {
-      "from_skill_id": 105,
-      "from_skill_name": "Web Development",
-      "to_skill_id": 107,
-      "to_skill_name": "RESTful API",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 167,
-      "from_skill_name": "Python Programming",
-      "to_skill_id": 109,
-      "to_skill_name": "Flask",
-      "relation_type": "prerequisite"
-    },
-    {
-      "from_skill_id": 107,
-      "from_skill_name": "RESTful API",
-      "to_skill_id": 109,
-      "to_skill_name": "Flask",
-      "relation_type": "related"
-    }
-  ]
-}
-"""
 
 def abandon_learning_path(db: Session, record_id: int, student_id: int,) -> LearningPath | None:
     try:

@@ -69,8 +69,11 @@ class RoleMatch:
     def to_normalized_target_role(self) -> dict:
         """Fields of NormalizedTargetRole (learner_analyzer/schemas.py)."""
         return {
-            "raw_name": self.raw_name, "canonical_name": self.canonical_name, "role_id": self.role_id,
-            "match_method": self.match_method, "match_score": self.match_score,
+            "raw_name": self.raw_name, 
+            "canonical_name": self.canonical_name, 
+            "role_id": self.role_id,
+            "match_method": self.match_method, 
+            "match_score": self.match_score,
             "resolution_status": self.resolution_status,
         }
 
@@ -90,41 +93,44 @@ def strip_accents(text: str) -> str:
 
 
 def tokens(text: str) -> list[str]:
-    text = strip_accents(text).lower().replace("&", " and ")
-    text = re.sub(r"[^a-z0-9+#]+", " ", text)  # keep + and # (C++, C#)
-    text = " " + " ".join(text.split()) + " "
+    text = strip_accents(text).lower().replace("&", " and ") #remove mark in vietnamese => lower => change & to and
+    text = re.sub(r"[^a-z0-9+#]+", " ", text)  # keep + and # (C++, C#): replace unwanted char difference it a-z0-9 except # to " "
+    text = " " + " ".join(text.split()) + " " #=> result similar to => " string with space " 
     # "mảng AI" / "lĩnh vực data" / "ngành IT": a leading field marker, not a word of the role.
     # (Needed because "mảng" (area) and "mạng" (network) are both "mang" without accents.)
     for marker in ("mang", "linh vuc", "nganh"):
-        if text.startswith(" " + marker + " ") and len(text.split()) > len(marker.split()):
-            text = text[len(marker) + 1:]
+        if text.startswith(" " + marker + " ") and len(text.split()) > len(marker.split()): 
+            #detect difference between "mang" vs "mang may tiinh"
+            text = text[len(marker) + 1:] #if detect successfully then ignore marker example: text = " mang AI " => "AI"
             break
     head = None
+    #" " + text " ": create boundary for word
     for vi, en in VI_HEADS:  # Vietnamese head comes first; move it to the end like English
-        if text.startswith(" " + vi + " "):
-            text, head = text[len(vi) + 1:], en
+        if text.startswith(" " + vi + " "): 
+            text, head = text[len(vi) + 1:], en 
+            #ignore any word consider necessary in vietnamese, and translate some word to english
             break
     out = []
     for t in text.split():
-        t = TOKEN_SYNONYMS.get(t, t)
-        if t not in FILLER_WORDS and t not in VI_FILLERS:
+        t = TOKEN_SYNONYMS.get(t, t) #turn dev to developer then check not stopword
+        if t not in FILLER_WORDS and t not in VI_FILLERS: #ignore stopwords append only matter word
             out.append(t)
     if head:
         out.append(head)
     elif len(out) > 1 and out[0] == "developer":  # "dev backend" -> "backend developer"
-        out = out[1:] + ["developer"]
+        out = out[1:] + ["developer"] # "dev backend" -> "backend developer"
     return out
 
 
 def strip_levels(toks: list[str]) -> list[str]:
-    kept = [t for t in toks if t not in LEVEL_WORDS]
+    kept = [t for t in toks if t not in LEVEL_WORDS] #choose any word that not indicate level of user
     return kept or toks
 
 
 def compact(toks: list[str]) -> str:
     return "".join(toks)
 
-
+#Sørensen–Dice coefficient, is a mathematical method for measuring how similar two sets are.
 def _dice(a: list[str], b: list[str]) -> float:
     sa = {HEAD_SYNONYMS.get(t, t) for t in a}
     sb = {HEAD_SYNONYMS.get(t, t) for t in b}
@@ -146,25 +152,29 @@ class RoleMatcher:
     def __init__(self, roles: list[RoleEntry],
                  semantic_search: Optional[Callable[[str], list[tuple[int, float]]]] = None):
         """semantic_search(text) -> [(role_id, score), ...] best first (e.g. a Qdrant query)."""
-        self.roles = {r.role_id: r for r in roles}
-        self.semantic_search = semantic_search
+        self.roles = {r.role_id: r for r in roles} #[{role_id: roleEntry object}]
+        self.semantic_search = semantic_search #semantic function take from qdrant_semantic_search() in this code
         self._exact: dict[str, dict[int, str]] = {}   # compact key -> {role_id: method}
         self._strings: list[tuple[int, list[str]]] = []
-        for r in roles:
+        for r in roles: #list of job role -> RoleEntry Class: role_id, role_name, (tuple of alias name for this role_name)
             for text, method in [(r.role_name, "exact")] + [(a, "alias") for a in r.aliases]:
-                toks = tokens(text)
+                                #[(role_name, "exact"), (a1, "alias"), (a2, "alias"), (a3, "alias")]
+                toks = tokens(text)#normalized text, with compact() it remove space
                 self._exact.setdefault(compact(toks), {}).setdefault(r.role_id, method)
-                self._strings.append((r.role_id, toks))
+                #toks1 = tokens(role_name), toks2 = tokens(a1), toks3 = token(a2)
+                #{toks1: {role_id, method}} 
+                # for example {toks1: {role_id, "exact"}, toks2: {role_id, "aliases"}}
+                self._strings.append((r.role_id, toks)) #list of tuple{(role_id, toks)}
 
     def _result(self, raw: str, role_id: int, method: str, score: Optional[float]) -> RoleMatch:
         return RoleMatch(raw, role_id, self.roles[role_id].role_name, method, score, "matched")
 
     def match(self, raw_name: Optional[str]) -> RoleMatch:
-        if not raw_name or not raw_name.strip():
-            return RoleMatch(raw_name or "", resolution_status="unresolved")
-        toks = tokens(raw_name)
+        if not raw_name or not raw_name.strip(): #in case role field is omitted
+            return RoleMatch(raw_name or "", resolution_status="unresolved") #return as unresolved
+        toks = tokens(raw_name) #raw name is role name receive from LLM, this is to check if any role match it
         if not toks:
-            return RoleMatch(raw_name, resolution_status="unresolved")
+            return RoleMatch(raw_name, resolution_status="unresolved") #in case normalized version return [] then it unresolve as well 
 
         # 1-2. exact on name/alias, then without level words
         for key in (compact(toks), compact(strip_levels(toks))):
@@ -217,10 +227,15 @@ def load_roles_from_qdrant(role_q=None) -> list[RoleEntry]:
     if role_q is None:
         from app.services.qdrant_service import qdrant_role_service as role_q
     aliases: dict[int, list[str]] = {}
-    for a in role_q.list_aliases():
-        aliases.setdefault(a["role_id"], []).append(a["alias"])
+    for a in role_q.list_aliases(): #for loop list of job role difference name
+        aliases.setdefault(a["role_id"], []).append(a["alias"]) #key = role_id, value = [list of alias]
+    
+    """
+    return RoleEntry Class: role_id, role_name, (tuple of alias name for this role_name) 
+    """
     return [RoleEntry(r["role_id"], r["role_name"], tuple(aliases.get(r["role_id"], [])))
             for r in role_q.list_roles(active_only=True)]
+
 
 
 def qdrant_semantic_search(role_q=None, embed=None, limit: int = 10) -> Callable[[str], list[tuple[int, float]]]:
@@ -231,6 +246,7 @@ def qdrant_semantic_search(role_q=None, embed=None, limit: int = 10) -> Callable
         from app.core.embedding_model import generate_embedding_skills_name as embed
 
     def search(text: str) -> list[tuple[int, float]]:
-        return role_q.search_roles(embed([text])[0], limit=limit)
-
-    return search
+        #embed([txt])[0] embedding vector generate from embedding model -> the function receive list of str and return list of vector set 
+        return role_q.search_roles(embed([text])[0], limit=limit) 
+    return search #return a function that take str as argument and that function return list[tuple(int, float)] => callable
+ 

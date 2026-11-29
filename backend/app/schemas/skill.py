@@ -1,6 +1,8 @@
 from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.schemas.course import CourseDetailResponse
+
 
 class SkillCreate(BaseModel):
     skill: str = Field(min_length=1, max_length=255)
@@ -37,6 +39,7 @@ class SkillRequestResponse(BaseModel):
 
 class SkillWithCoursesResponse(SkillRequestResponse):
     total_courses: int
+    courses: list[CourseDetailResponse] = Field(default_factory=list)
 
 
 class SkillListResponse(BaseModel):

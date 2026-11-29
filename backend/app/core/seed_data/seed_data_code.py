@@ -103,6 +103,7 @@ def seed_data(dbSession) -> None:
                 db.commit()
 
         #learning_path
+        """
         if (db.execute(select(func.count()).select_from(LearningPath)).scalar_one() == 0 and 
             db.execute(select(func.count()).select_from(LearningPathNode)).scalar_one() == 0 and
             db.execute(select(func.count()).select_from(LearningPathEdge)).scalar_one() == 0) :
@@ -169,8 +170,8 @@ def seed_data(dbSession) -> None:
                     print(f"Loaded {len(edges)} learning path edges")
                 db.commit()
             return
+        """
         
-    
     except Exception:
         db.rollback()
         raise Exception

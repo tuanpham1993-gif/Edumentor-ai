@@ -42,7 +42,8 @@ def norm(text: str) -> str:
 
 
 def concept_key(name: str) -> str:
-    """'Python (Programming Language)' -> 'python'."""
+    """'Python (Programming Language)' 
+    -> remove (Programming Language) => 'python'."""
     return norm(re.sub(r"\([^)]*\)", " ", name))
 
 
@@ -87,13 +88,13 @@ class SkillLinker:
         return min(same) if same else sid
 
     def _matched(self, raw: str, sid: int, method: MatchMethod, score: Optional[float] = None) -> SkillLink:
-        sid = self._to_graph(sid)
+        sid = self._to_graph(sid)#check a list of similar name and return lowest id in case it in that group
         return SkillLink(raw_name=raw, skill_id=sid, canonical_name=self.name_by_id.get(sid),
                          match_method=method, match_score=score, resolution_status=ResolutionStatus.MATCHED)
 
     def _alias(self, raw: str) -> Optional[int]:
         try:
-            payload = self.skill_q.get_alias(raw)
+            payload = self.skill_q.get_alias(raw)#raw skill name
         except Exception as exc:  # noqa: BLE001 - Qdrant down: skip this step
             logger.warning("Skill alias lookup skipped: %s", exc)
             return None
@@ -106,15 +107,15 @@ class SkillLinker:
         for i, raw in enumerate(names):
             sid = self._alias(raw)
             if sid is not None:
-                out[i] = self._matched(raw, sid, MatchMethod.ALIAS)
+                out[i] = self._matched(raw, sid, MatchMethod.ALIAS) #check in graph_node
                 continue
             ids = self.by_name.get(norm(raw))
             if ids:
-                out[i] = self._matched(raw, self._pick(ids), MatchMethod.EXACT)
+                out[i] = self._matched(raw, self._pick(ids), MatchMethod.EXACT) #check in graph_node
                 continue
             pending.append((i, raw))
         if pending:
-            out.update(self._semantic(pending))
+            out.update(self._semantic(pending)) #list of index, skill name find semantics
         return [out[i] for i in range(len(names))]
 
     def _semantic(self, pending: list[tuple[int, str]]) -> dict[int, SkillLink]:
@@ -132,11 +133,11 @@ class SkillLinker:
                 logger.warning("Semantic skill linking skipped: %s", exc)
                 return unresolved
             best: dict[int, float] = {}
-            for h in hits:
-                sid = int(h.payload["skill_id"])
+            for each_score in hits:
+                sid = int(each_score.payload["skill_id"])
                 if sid in self.name_by_id:
-                    best[sid] = max(best.get(sid, 0.0), float(h.score))
-            ranked = sorted(best.items(), key=lambda kv: -kv[1])
+                    best[sid] = max(best.get(sid, 0.0), float(each_score.score))
+            ranked = sorted(best.items(), key=lambda kv: kv[1], reverse = True)
             if not ranked:
                 continue
             top_id, top = ranked[0]
@@ -174,7 +175,8 @@ class EntityLinker:
 def build_role_matcher(role_q=None, embed: Optional[Embed] = None) -> Optional[RoleMatcher]:
     """RoleMatcher over the Qdrant job roles; None when Qdrant is unavailable."""
     try:
-        roles = load_roles_from_qdrant(role_q)
+        #Load list of job role -> RoleEntry Class: role_id, role_name, (tuple of alias name for this role_name)
+        roles = load_roles_from_qdrant(role_q) 
     except Exception as exc:  # noqa: BLE001
         logger.warning("Job roles unavailable (Qdrant): %s", exc)
         return None
@@ -183,7 +185,8 @@ def build_role_matcher(role_q=None, embed: Optional[Embed] = None) -> Optional[R
     except Exception as exc:  # noqa: BLE001
         logger.warning("Semantic role search disabled: %s", exc)
         semantic = None
-    return RoleMatcher(roles, semantic_search=semantic)
+    #semantic now is function receive (text: str) -> list[tuple[int, float]]
+    return RoleMatcher(roles, semantic_search=semantic) #load function and list of roles to roleMatcher class
 
 
 def safe_role_match(matcher: Optional[RoleMatcher], raw: Optional[str]) -> RoleMatch:

@@ -49,10 +49,10 @@ def normalize_g1(out: G1Output, link_skills: LinkSkills, match_role: MatchRole,
         [s.skill_name for s in out.skill_profiles]
         + list(goal.target_technologies)
         + [r for p in out.practical_experience for r in p.related_skills]
-    ))
+    ))#make dict then return to list => remove duplicated key
     links = dict(zip(names, link_skills(names))) if names else {}
-
-    raw_role = goal.target_role.raw_name
+    #check out each skill with it profile (SkillLink)
+    raw_role = goal.target_role.raw_name #check for role next
     if raw_role and raw_role.strip():
         rm = match_role(raw_role)
         target_role = NormalizedTargetRole(**{**rm.to_normalized_target_role(), "raw_name": raw_role})
@@ -79,8 +79,10 @@ def normalize_g1(out: G1Output, link_skills: LinkSkills, match_role: MatchRole,
             relevant_it_work_experience=cb.relevant_it_work_experience,
         ),
         skill_profiles=[
-            LinkedSkillProfile(skill_name=s.skill_name, proficiency_level=s.proficiency_level,
-                               experience_duration=s.experience_duration, evidence_type=s.evidence_type,
+            LinkedSkillProfile(skill_name=s.skill_name, 
+                               proficiency_level=s.proficiency_level,
+                               experience_duration=s.experience_duration, 
+                               evidence_type=s.evidence_type,
                                link=links[s.skill_name])
             for s in out.skill_profiles
         ],

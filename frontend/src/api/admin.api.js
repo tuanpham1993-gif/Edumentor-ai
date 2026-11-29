@@ -23,9 +23,10 @@ export const adminApi = {
     client.delete(`/admin/courses/${courseId}`).then((res) => res.data),
 
   // 2. Kỹ năng
-  getSkills: ({ page = 1, pageSize = 100, search = '' } = {}) => {
+  getSkills: ({ page = 1, pageSize = 100, search = '', isActive } = {}) => {
     const params = { page, page_size: pageSize };
     if (search && search.trim()) params.search = search.trim();
+    if (typeof isActive === 'boolean') params.is_active = isActive;
     return client.get('/admin/skills', { params }).then((res) => res.data);
   },
 
@@ -38,5 +39,31 @@ export const adminApi = {
   deleteCourseSkill: (courseId, skillId) =>
     client
       .delete(`/admin/course-skill-relations/${courseId}/${skillId}`)
+      .then((res) => res.data),
+
+  // 4. Vai trò nghề nghiệp & Kỹ năng đích (AI Reference / Qdrant)
+  getJobRoles: ({ activeOnly = false } = {}) =>
+    client.get('/admin/job-roles', { params: { active_only: activeOnly } }).then((res) => res.data),
+
+  getJobRole: (roleId) =>
+    client.get(`/admin/job-roles/${roleId}`).then((res) => res.data),
+
+  createJobRole: (data) =>
+    client.post('/admin/job-roles', data).then((res) => res.data),
+
+  updateJobRole: (roleId, data) =>
+    client.patch(`/admin/job-roles/${roleId}`, data).then((res) => res.data),
+
+  deleteJobRoleWithCandidates: (roleId) =>
+    client.delete(`/admin/job-roles/${roleId}/with-candidates`).then((res) => res.data),
+
+  addRoleCandidateSkill: (roleId, skillId) =>
+    client
+      .post(`/admin/job-roles/${roleId}/candidate-skills`, { skill_id: skillId })
+      .then((res) => res.data),
+
+  removeRoleCandidateSkill: (roleId, skillId) =>
+    client
+      .delete(`/admin/job-roles/${roleId}/candidate-skills/${skillId}`)
       .then((res) => res.data),
 };

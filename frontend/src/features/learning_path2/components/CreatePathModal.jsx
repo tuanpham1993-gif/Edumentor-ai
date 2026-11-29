@@ -55,16 +55,24 @@ export function toG1Input(f) {
       skill_profiles: f.skill_profiles,
       certifications: f.certifications,
       learning_constraints: {
-        available_study_time: study > 0 ? { value: study, unit: f.study_unit, period: f.study_period } : null,
+        available_study_time: study > 0 ? {
+           value: study, 
+           unit: f.study_unit, 
+           period: f.study_period 
+          } : null,
         deadline,
       },
     },
   };
 }
 
-export default function CreatePathModal({ onClose, initialQuery = '' }) {
+// initialForm: form state of an earlier submit ("Sửa mục tiêu" on the preview page reopens it prefilled).
+export default function CreatePathModal({ onClose, initialQuery = '', initialForm = null }) {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ ...EMPTY, original_query: initialQuery });
+  const [form, setForm] = useState(() => (
+    initialForm
+    ? { ...EMPTY, ...initialForm }
+    : { ...EMPTY, original_query: initialQuery }));
   const [options, setOptions] = useState(null);
   const [showMore, setShowMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
@@ -74,8 +82,11 @@ export default function CreatePathModal({ onClose, initialQuery = '' }) {
   useEffect(() => {
     getLearningPathFormOptions()
       .then(setOptions)
-      .catch(() => setOptions({ career_levels: Object.keys(CAREER_LEVEL_LABELS), proficiency_levels: [],
-                                certifications: [], technical_domains: [] }));
+      .catch(() => setOptions({ 
+        career_levels: Object.keys(CAREER_LEVEL_LABELS), 
+        proficiency_levels: [],
+        certifications: [], 
+        technical_domains: [] }));
   }, []);
 
   useEffect(() => {
@@ -92,7 +103,11 @@ export default function CreatePathModal({ onClose, initialQuery = '' }) {
   }, [isLoading, onClose]);
 
   const certOptions = useMemo(() => (options?.certifications ?? [])
-    .map((c) => ({ value: c.name, label: c.name, sub: c.issuer ?? undefined })), [options]);
+    .map((c) => ({ 
+      value: c.name,
+       label: c.name,
+        sub: c.issuer ?? undefined 
+      })), [options]);
   const domainOptions = useMemo(() => (options?.technical_domains ?? [])
     .map((d) => ({ value: d.name, label: d.name })), [options]);
 
@@ -108,7 +123,17 @@ export default function CreatePathModal({ onClose, initialQuery = '' }) {
     try {
       const preview = await generateLearningPath2(request);
       onClose?.();
-      navigate('/me/make-learning-path-generate', { state: { preview, request } });
+      // baseRequest = this exact request. Clarification answers are added to a copy of it later
+      // (clarification.js), so every call to the backend is a complete, stateless request.
+      navigate('/me/make-learning-path-generate',
+        { 
+          state: { 
+            preview, 
+            baseRequest: request, 
+            form, 
+            clarified: [] 
+          } 
+        });
     } catch (err) {
       const status = err.response?.status;
       setError(status === 502
@@ -123,8 +148,12 @@ export default function CreatePathModal({ onClose, initialQuery = '' }) {
 
   return createPortal(
     <div className={styles.backdrop} onClick={() => !isLoading && onClose?.()}>
-      <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="lp2-title"
-        aria-busy={isLoading} onClick={(e) => e.stopPropagation()}>
+      <section className={styles.modal} 
+      role="dialog" 
+      aria-modal="true"
+      aria-labelledby="lp2-title"
+      aria-busy={isLoading} 
+      onClick={(e) => e.stopPropagation()}>
         <header className={styles.header}>
           <div>
             <span className={styles.eyebrow}>✦ Lộ trình AI</span>
@@ -222,7 +251,9 @@ export default function CreatePathModal({ onClose, initialQuery = '' }) {
                         <option value="fixed_date">Đến ngày</option>
                       </select>
                       {form.deadline_type === 'fixed_date' && (
-                        <input type="date" className={styles.input} aria-label="Ngày hoàn thành"
+                        <input type="date" 
+                          className={styles.input} 
+                          aria-label="Ngày hoàn thành"
                           min={new Date().toISOString().slice(0, 10)} {...field('deadline_date')} />
                       )}
                       {form.deadline_type === 'relative_duration' && (<>

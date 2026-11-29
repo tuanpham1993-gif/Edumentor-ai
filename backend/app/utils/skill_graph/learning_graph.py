@@ -13,27 +13,29 @@ Pure functions: no database, no Qdrant. The service
                        with a visited set, so a cycle in the data cannot loop forever; depth,
                        node and edge limits stop runaway graphs.
 3. break_cycles        drop back edges (if the data has a cycle) so layering is well defined.
-4. personalize + trim  known skills = explicit skills from the G1 output
-                       (explicitly_reported, user_provided_structured; never inferred_from_context)
-                       + skills marked "known" in the learner's account profile (user_skills).
-                       A known skill also satisfies its prerequisite ancestors (closure over the
-                       full graph, Phase 7 §7.2.2). The path keeps:
-                         - every skill still needed to reach the targets, and
-                         - the known skills directly in front of them, as context ("you start here").
-                       Deeper known ancestors are trimmed.
+4. personalize         the WHOLE retrieved graph is kept (nothing is trimmed); each node gets a
+                       state from what the learner already has:
+                         - completed: user_skills status "known" with source "review"
+                                      (passed the review test, module 09) -> "Hoàn thành"
+                         - known    : explicit skills from the G1 output (explicitly_reported,
+                                      user_provided_structured; never inferred_from_context)
+                                      + user_skills status "known" (manual / course) -> "Đã biết"
+                         - learning : user_skills status "learning" -> "Đang học"
+                       A known/completed skill also satisfies its prerequisite ancestors (closure
+                       over the full graph, Phase 7 §7.2.2); those are shown as "satisfied".
 5. layer               longest-path layering (prerequisites first) for the React Flow layout.
 
-Node states: known (learner has it) | satisfied (implied by a known skill) | learning
-(user_skills status "learning") | eligible (all prerequisites satisfied) | locked.
+Node states (priority order): completed | known | learning | satisfied (implied by a known skill)
+| eligible (all prerequisites satisfied) | locked.
 """
 from __future__ import annotations
 
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 
-from app.utils.skill_graph.graph_ops import retrieve_prerequisite_graph, trim_by_known_skills
+from app.utils.skill_graph.graph_ops import expand_known_with_prerequisites, retrieve_prerequisite_graph
 
-GENERATOR_VERSION = "lp2-v1"
+GENERATOR_VERSION = "lp2-v2"   # v2: full graph kept, no trimming; "completed" state
 EXPLICIT_EVIDENCE = {"explicitly_reported", "user_provided_structured"}
 
 
@@ -48,7 +50,9 @@ class TargetSelection:
         return [sid for sid, _ in self.targets]
 
 
-def select_targets(goal_type: str, role_candidate_ids: list[int], technology_ids: list[int],
+def select_targets(goal_type: str, 
+                   role_candidate_ids: list[int], 
+                   technology_ids: list[int],
                    graph_nodes: set[int]) -> TargetSelection:
     sel = TargetSelection()
     seen: set[int] = set()
@@ -59,8 +63,9 @@ def select_targets(goal_type: str, role_candidate_ids: list[int], technology_ids
             sel.targets.append((sid, source))
 
     techs_in_graph = []
-    for sid in dict.fromkeys(technology_ids):
-        (techs_in_graph if sid in graph_nodes else sel.outside_graph).append(sid)
+    for sid in dict.fromkeys(technology_ids): #turn to dict to remove dup
+        (techs_in_graph if sid in graph_nodes 
+         else sel.outside_graph).append(sid)
     if sel.outside_graph:
         sel.warnings.append(f"{len(sel.outside_graph)} target technologies have no prerequisite data "
                             f"and were not added as targets.")
@@ -136,56 +141,82 @@ def longest_path_layers(nodes: list[int], edges: list[tuple[int, int]]) -> dict[
     return layer
 
 
-def build_personalized_graph(target_ids: list[int], prereq_idx: dict[int, list[int]],
-                             known_ids: set[int], learning_ids: set[int] | None = None) -> dict:
-    """Retrieve, personalize and trim. Returns nodes/edges/layer ready for the service to name."""
-    learning_ids = (learning_ids or set()) - known_ids
-    full = retrieve_prerequisite_graph(target_ids, prereq_idx)
-    edges, removed = break_cycles(full["nodes"], [tuple(e) for e in full["edges"]])
-    full = {**full, "edges": edges}
+def build_personalized_graph(target_ids: list[int], 
+                             prereq_idx: dict[int, list[int]],
+                             known_ids: set[int], 
+                             learning_ids: set[int] | None = None,
+                             completed_ids: set[int] | None = None) -> dict:
+    """Retrieve the full prerequisite graph and mark every node's state. Nothing is removed.
+
+    known_ids     explicit G1 skills + user_skills "known" (any source)
+    completed_ids user_skills "known" with source "review" (subset shown as "Hoàn thành")
+    learning_ids  user_skills "learning"
+    """
+    completed_ids = set(completed_ids or set())
+    known_all = set(known_ids) | completed_ids
+    learning_ids = set(learning_ids or set()) - known_all
+
+    full = retrieve_prerequisite_graph(target_ids,prereq_idx)
+    targets = list(dict.fromkeys(target_ids))
+    nodes = sorted(set(full["nodes"]) | set(targets))
+    edges, removed = break_cycles(nodes, [tuple(e) for e in full["edges"]])
+    edges = sorted(edges)
     warnings = [f"retrieval stopped at skill {w['skill_id']} ({w['reason']})" for w in full["retrieval_warnings"]]
     if removed:
         warnings.append(f"{len(removed)} cyclic prerequisite relations were ignored: {removed}")
 
-    trim = trim_by_known_skills(full, known_ids, known_implies_prerequisites=True, prereq_idx=prereq_idx)
-    satisfied = set(trim["satisfied_skill_ids"])
-    remaining = set(trim["remaining_skill_ids"])
-    eligible = set(trim["eligible_now"])
-    targets = list(dict.fromkeys(target_ids))
-
-    # Targets always stay visible (a known target is shown as "known").
-    context = {a for a, b in edges if b in remaining and a in satisfied}
-    keep = remaining | context | set(targets)
-    kept_edges = sorted((a, b) for a, b in edges if a in keep and b in keep)
-    kept_nodes = sorted(keep)
-    layers = longest_path_layers(kept_nodes, kept_edges)
+    # A known skill implies its prerequisite ancestors (closure over the FULL graph).
+    satisfied = set(nodes) & expand_known_with_prerequisites(known_all, prereq_idx)
+    preds: dict[int, set[int]] = defaultdict(set)
+    for a, b in edges:
+        preds[b].add(a)
+    remaining = set(nodes) - satisfied
+    eligible = {n for n in remaining if preds[n] <= satisfied}
+    layers = longest_path_layers(nodes, edges)
 
     def state(n: int) -> str:
-        if n in satisfied:
-            return "known" if n in known_ids else "satisfied"
+        if n in completed_ids:
+            return "completed"
+        if n in known_all:
+            return "known"
         if n in learning_ids:
             return "learning"
+        if n in satisfied:
+            return "satisfied"
         return "eligible" if n in eligible else "locked"
 
     target_set = set(targets)
-    nodes = [{"skill_id": n, "is_target": n in target_set, "state": state(n), "layer": layers[n]} for n in kept_nodes]
+    out_nodes = [
+                    {
+                        "skill_id": n, 
+                        "is_target": n in target_set, 
+                        "state": state(n), 
+                        "layer": layers[n]
+                    } for n in nodes
+                ]
+    counts = defaultdict(int)
+    for n in out_nodes:
+        counts[n["state"]] += 1
     layer_map: dict[int, list[int]] = defaultdict(list)
-    for n in kept_nodes:
+    for n in nodes:
         layer_map[layers[n]].append(n)
     return {
         "target_skill_ids": targets,
-        "nodes": nodes,
-        "edges": kept_edges,
+        "nodes": out_nodes,
+        "edges": edges,
         "layer": dict(sorted(layer_map.items())),
         "retrieval_status": full["retrieval_status"],
         "warnings": warnings,
         "stats": {
-            "full_graph_nodes": len(full["nodes"]),
-            "kept_nodes": len(kept_nodes),
+            "full_graph_nodes": len(nodes),
+            "kept_nodes": len(nodes),
             "known_or_satisfied": len(satisfied),
-            "trimmed_nodes": len(full["nodes"]) - len(kept_nodes),
+            "trimmed_nodes": 0,
             "remaining_to_learn": len(remaining),
             "eligible_now": len(eligible),
-            "all_targets_satisfied": trim["all_targets_satisfied"],
+            "all_targets_satisfied": target_set <= satisfied,
+            "known": counts["known"],
+            "learning": counts["learning"],
+            "completed": counts["completed"],
         },
     }

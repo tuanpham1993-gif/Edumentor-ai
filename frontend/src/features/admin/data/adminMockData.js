@@ -383,7 +383,6 @@ export const POPULAR_GOALS = [
   { title: 'Backend Python', pathCount: 3, userCount: 3 },
   { title: 'Data Analyst', pathCount: 2, userCount: 2 },
   { title: 'Web Frontend', pathCount: 2, userCount: 2 },
-  { title: 'Tự tạo', pathCount: 4, userCount: 3 },
 ];
 
 export const INITIAL_USER_PATHS = [

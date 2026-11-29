@@ -96,6 +96,18 @@ export async function getSkillDetail(skillId) {
 }
 
 /**
+ * Lấy thông tin kỹ năng kèm danh sách khóa học gợi ý đã sắp xếp.
+ * Endpoint: GET /api/skills/{skill_id}/courses
+ *
+ * @param {number|string} skillId
+ * @returns {Promise<{skill_id: number, skill: string, is_active: boolean, total_courses: number, courses: Array}>}
+ */
+export async function getSkillCourses(skillId) {
+  const response = await client.get(`/skills/${skillId}/courses`);
+  return response.data;
+}
+
+/**
  * Lấy danh sách kỹ năng sắp xếp theo độ phổ biến (nhiều khóa học nhất lên đầu)
  * kèm số lượng khóa học (course_count).
  * Ưu tiên GET /api/me/skills/catalog?sort=popular; tự động fallback sang GET /api/skills nếu 401.

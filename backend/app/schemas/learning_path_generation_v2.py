@@ -5,7 +5,7 @@ Request of /generate_ai_2 is the G1 input itself (app/utils/learner_analyzer/sch
 
 Preview nodes/edges keep the field names of the v1 preview (learning_path_generation.py) so the
 saved path uses the same learning_path_nodes / learning_path_edges tables, plus:
-    node.state  known | satisfied | learning | eligible | locked
+    node.state  completed | known | learning | satisfied | eligible | locked
     node.layer  column in the graph (0 = start)
 """
 from datetime import datetime
@@ -17,7 +17,7 @@ from app.schemas.learner_profile import LearnerProfileResponse
 from app.schemas.learning_path_generation import GoalType, LearningPathPreviewEdge, LearningPathPreviewNode
 from app.utils.learner_analyzer.schemas import ClarificationItem, NormalizedG1Output
 
-NodeState = Literal["known", "satisfied", "learning", "eligible", "locked"]
+NodeState = Literal["completed", "known", "learning", "satisfied", "eligible", "locked"]
 TargetSource = Literal["role", "technology"]
 
 
@@ -43,10 +43,13 @@ class GraphStats(BaseModel):
     full_graph_nodes: int = 0
     kept_nodes: int = 0
     known_or_satisfied: int = 0
-    trimmed_nodes: int = 0
+    trimmed_nodes: int = 0                      # always 0 since lp2-v2 (graph is no longer trimmed)
     remaining_to_learn: int = 0
     eligible_now: int = 0
     all_targets_satisfied: bool = False
+    known: int = 0                              # nodes in state "known"     (Đã biết)
+    learning: int = 0                           # nodes in state "learning"  (Đang học)
+    completed: int = 0                          # nodes in state "completed" (Hoàn thành)
 
 
 class LearningPathPreview2Response(BaseModel):

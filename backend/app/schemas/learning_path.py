@@ -72,12 +72,32 @@ class LearningPathCreate(BaseModel):
     nodes: list[LearningPathNodeCreate]
     edges: list[LearningPathEdgeCreate]
 
+class LearningPathGraphResponse(BaseModel):
+    graph_id: int
+    path_id: int
+    profile_id: int
+
+    role_id: int | None = None
+    role_name: str | None = None
+    targets: list[dict] = []
+    node_states: dict[str, str] = {}
+    layer: dict = {}
+    node_time_requirements: dict[str, float | None] = {}
+    total_hours_requirement: float | None = None
+
+    retrieval_status: str
+    warnings: list
+    generator_version: str
+
+    model_config = ConfigDict(from_attributes=True)
+
 class LearningPathResponse(LearningPathBase):
     record_id: int
     nodes: list[LearningPathNodeResponse]
     edges: list[LearningPathEdgeResponse]
     # True when the path was made by AI v2 and has a learner profile (GET /learning-paths/{id}/profile)
     has_profile: bool = Field(default=False, validation_alias=AliasChoices("learner_profile", "has_profile"))
+    generated_graph: LearningPathGraphResponse | None = None
     model_config = ConfigDict(from_attributes=True)
 
     @field_validator("has_profile", mode="before")

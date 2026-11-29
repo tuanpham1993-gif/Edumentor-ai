@@ -47,8 +47,6 @@ def build_learning_graph_basic(db: Session, skill_input, all_type = False):
     visited_skill = createVisited(db, skill_input) #expaneded till root
     node_freq_to_skills = {}
     edges_list = set()
-    #this step need to be adjust to database later
-
     if visited_skill:
         if(all_type):
             statement = select(SkillRelation).where(

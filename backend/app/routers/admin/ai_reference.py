@@ -51,6 +51,14 @@ def delete_job_role(role_id: int, svc: AIReferenceService = Depends(_svc)):
     return svc.delete_role(role_id)
 
 
+@router.delete(
+    "/job-roles/{role_id}/with-candidates",
+    summary="Xóa vai trò nghề cùng toàn bộ kỹ năng đích (candidate skills)",
+)
+def delete_job_role_with_candidates(role_id: int, svc: AIReferenceService = Depends(_svc)):
+    return svc.delete_role_with_candidates(role_id)
+
+
 # ------------------------------------------------------------- role aliases
 @router.post("/job-roles/{role_id}/aliases", response_model=JobRoleAliasResponse,
              status_code=status.HTTP_201_CREATED, summary="Thêm alias cho vai trò")

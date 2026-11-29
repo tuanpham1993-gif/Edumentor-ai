@@ -53,27 +53,37 @@ def test_nothing_known_keeps_full_graph_and_starts_at_roots():
     assert g["layer"][0] == [1] and 5 in g["layer"][max(g["layer"])]
 
 
-def test_known_skill_trims_its_ancestors_and_stays_as_context():
-    # knows 2 -> 1 satisfied by closure; 4 still needed (its prerequisite 1 is satisfied -> eligible)
+def test_known_skill_keeps_full_graph_and_marks_ancestors_satisfied():
+    # knows 2 -> 1 satisfied by closure; nothing is removed from the graph
     g = build_personalized_graph([5], IDX, known_ids={2})
     states = {n["skill_id"]: n["state"] for n in g["nodes"]}
-    assert states[2] == "known"            # direct prerequisite of a remaining skill: kept as context
-    assert states[1] == "satisfied"        # kept: it feeds 4, which is still needed
-    assert states[3] == "eligible" and states[4] == "eligible" and states[5] == "locked"
+    assert states == {1: "satisfied", 2: "known", 3: "eligible", 4: "eligible", 5: "locked"}
     g2 = build_personalized_graph([5], IDX, known_ids={3, 4})
-    assert {n["skill_id"] for n in g2["nodes"]} == {3, 4, 5}      # 1 and 2 trimmed
-    assert g2["stats"]["trimmed_nodes"] == 2
+    assert {n["skill_id"] for n in g2["nodes"]} == {1, 2, 3, 4, 5}   # 1 and 2 kept (not trimmed)
+    assert {n["skill_id"]: n["state"] for n in g2["nodes"]} == {
+        1: "satisfied", 2: "satisfied", 3: "known", 4: "known", 5: "eligible"}
+    assert g2["stats"]["trimmed_nodes"] == 0 and g2["stats"]["known"] == 2
+    assert len(g2["edges"]) == 5                                  # every edge kept
 
 
-def test_known_target_is_kept_as_known():
+def test_known_target_keeps_its_prerequisites():
     g = build_personalized_graph([5], IDX, known_ids={5})
-    assert [(n["skill_id"], n["state"]) for n in g["nodes"]] == [(5, "known")]
+    states = {n["skill_id"]: n["state"] for n in g["nodes"]}
+    assert states == {1: "satisfied", 2: "satisfied", 3: "satisfied", 4: "satisfied", 5: "known"}
     assert g["stats"]["all_targets_satisfied"]
 
 
 def test_learning_skill_from_profile_is_marked_learning():
     g = build_personalized_graph([5], IDX, known_ids=set(), learning_ids={1})
     assert {n["skill_id"]: n["state"] for n in g["nodes"]}[1] == "learning"
+
+
+def test_completed_skill_from_review_is_marked_completed():
+    # completed (passed review) beats known; a G1 claim beats a profile "learning"
+    g = build_personalized_graph([5], IDX, known_ids={2}, learning_ids={2, 4}, completed_ids={3})
+    states = {n["skill_id"]: n["state"] for n in g["nodes"]}
+    assert states == {1: "satisfied", 2: "known", 3: "completed", 4: "learning", 5: "locked"}
+    assert g["stats"]["completed"] == 1 and g["stats"]["learning"] == 1
 
 
 def test_cycle_in_data_terminates_and_is_reported():
@@ -174,7 +184,7 @@ def test_career_preview_uses_role_candidates_and_known_skills(world):
     assert {t.skill_id for t in p.targets} == cands and all(t.source == "role" for t in p.targets)
     by_id = {n.skill_id: n for n in p.nodes}
     assert all(t.skill_id in by_id and by_id[t.skill_id].is_target for t in p.targets)
-    # Python / SQL are explicit -> known (or trimmed) and never locked
+    # Python / SQL are explicit -> known (or satisfied) and never locked
     py, sql = p.profile.skill_profiles[0].link.skill_id, p.profile.skill_profiles[1].link.skill_id
     assert py and sql
     for sid in (py, sql):
@@ -219,7 +229,25 @@ def test_profile_skills_from_account_are_known(world):
                    "target_role": {"raw_name": None, "canonical_name": None, "role_id": None},
                    "target_technologies": ["Kubernetes"], "goal_type": "project"}, skill_profiles=[])
     p = _preview(world, g1, user_id=7)
-    assert [(n.skill_id, n.state) for n in p.nodes] == [(k8s, "known")]
+    states = {n.skill_id: n.state for n in p.nodes}
+    assert states[k8s] == "known"
+    # its prerequisites stay in the path, implied by the known target
+    assert all(st == "satisfied" for sid, st in states.items() if sid != k8s)
+    assert all(not n.is_required for n in p.nodes)
+
+
+def test_profile_skill_passed_in_review_is_completed(world):
+    Session, *_ = world
+    with Session() as db:
+        k8s = db.scalar(select(m.Skills.skill_id).where(m.Skills.skill == "Kubernetes"))
+        db.add(m.UserSkill(user_id=8, skill_id=k8s, status="known", source="review"))
+        db.commit()
+    g1 = _g1(goal={"original_query": "build a deployment platform with Kubernetes",
+                   "target_role": {"raw_name": None, "canonical_name": None, "role_id": None},
+                   "target_technologies": ["Kubernetes"], "goal_type": "project"}, skill_profiles=[])
+    p = _preview(world, g1, user_id=8)
+    assert {n.skill_id: n.state for n in p.nodes}[k8s] == "completed"
+    assert p.stats.completed == 1
 
 
 def test_confirm_saves_path_profile_and_graph_in_one_transaction(world):

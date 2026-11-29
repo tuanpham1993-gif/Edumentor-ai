@@ -35,6 +35,10 @@ async def generate_g1_response(
             "type": "json_object"
         },
         "chat_template_kwargs": {"enable_thinking": False},
+        # llama.cpp reuses the KV cache of the longest matching token prefix (the system
+        # prompt, ~3.1k tokens), so only the learner input is computed. Default is true;
+        # set explicitly so it is not turned off by accident.
+        "cache_prompt": True,
     }
 
     try:
@@ -104,3 +108,35 @@ async def generate_g1_response(
         raise LLMInferenceError(
             "The LLM server returned an invalid response."
         ) from exc
+
+
+async def warm_up_g1_cache(client: httpx.AsyncClient) -> None:
+    """Fill the llama.cpp prompt cache with the G1 system prompt at backend startup.
+
+    The first real request then computes only the learner input (~130 tokens) instead of
+    the whole ~3.2k-token prompt. The user message here differs from real ones, which is
+    fine: the cache is matched by prefix, and the system prompt comes first.
+    Never fails startup: if the LLM server is down, the first request just warms the cache.
+    """
+    from app.utils.learner_analyzer.prompt import SYSTEM_PROMPT
+
+    try:
+        response = await client.post(
+            "/v1/chat/completions",
+            json={
+                "model": settings.LLM_MODEL_NAME,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": "{}"},
+                ],
+                "temperature": 0,
+                "max_tokens": 1,
+                "stream": False,
+                "chat_template_kwargs": {"enable_thinking": False},
+                "cache_prompt": True,
+            },
+        )
+        response.raise_for_status()
+        logger.info("G1 prompt cache warmed.")
+    except httpx.HTTPError as exc:
+        logger.warning("G1 prompt cache warm-up skipped (LLM server not reachable): %s", exc)

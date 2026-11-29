@@ -37,7 +37,7 @@ import MyCoursesPage from '../features/courses/pages/MyCoursesPage.jsx';
 import AdminLayout from '../features/admin/components/AdminLayout.jsx';
 import AdminCoursesPage from '../features/admin/pages/AdminCoursesPage.jsx';
 import AdminSkillsPage from '../features/admin/pages/AdminSkillsPage.jsx';
-import AdminBasePathsPage from '../features/admin/pages/AdminBasePathsPage.jsx';
+import AdminJobRoleCandidate from '../features/admin/pages/AdminJobRoleCandidate.jsx';
 import AdminHistoricalPage from '../features/admin/pages/AdminHistoricalPage.jsx';
 import AdminFeedbackPage from '../features/admin/pages/AdminFeedbackPage.jsx';
 import AdminUserPathsPage from '../features/admin/pages/AdminUserPathsPage.jsx';
@@ -126,7 +126,7 @@ export default function AppRoutes() {
           <Route path="/admin" element={<Navigate to="/admin/courses" replace />} />
           <Route path="/admin/courses" element={<AdminCoursesPage />} />
           <Route path="/admin/skills" element={<AdminSkillsPage />} />
-          <Route path="/admin/base-paths" element={<AdminBasePathsPage />} />
+          <Route path="/admin/base-paths" element={<AdminJobRoleCandidate />} />
           <Route path="/admin/historical" element={<AdminHistoricalPage />} />
           <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
           <Route path="/admin/user-paths" element={<AdminUserPathsPage />} />

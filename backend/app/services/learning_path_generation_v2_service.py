@@ -9,8 +9,10 @@ Targets (final nodes):
   career  -> candidate skills of the matched job role (Qdrant edumentor_job_roles)
              + target technologies that are skill-graph nodes
   project -> each target technology that is a skill-graph node
-Known skills = explicit G1 skill_profiles + user_skills.status == "known" (the account profile,
-"Hồ sơ của tôi" -> Kỹ năng, module 01). user_skills "learning" is shown, not treated as known.
+The whole prerequisite graph is kept; nothing is trimmed. Node states:
+  completed  user_skills "known" + source "review" (passed review test)        -> "Hoàn thành"
+  known      explicit G1 skill_profiles + user_skills "known"                   -> "Đã biết"
+  learning   user_skills "learning" ("Hồ sơ của tôi" -> Kỹ năng, module 01)     -> "Đang học"
 Graph rules: app/utils/skill_graph/learning_graph.py.
 """
 from __future__ import annotations
@@ -66,6 +68,11 @@ from app.utils.skill_graph.learning_graph import (
     select_targets,
 )
 
+from app.services.skills_service import get_skill_with_courses
+import statistics
+from app.utils.scheduler_parser.scheduler_parser import parse_schedule
+
+
 logger = logging.getLogger(__name__)
 
 _VI_CHARS = re.compile(r"[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]", re.IGNORECASE)
@@ -80,21 +87,42 @@ def _vi(text: str) -> bool:
 def load_prerequisite_graph(db: Session) -> tuple[dict[int, list[int]], set[int]]:
     rows = db.execute(select(SkillRelation.from_skill_id, SkillRelation.to_skill_id, SkillRelation.relation_type)
                       .where(SkillRelation.relation_type == "prerequisite")).all()
-    relations = [{"from_skill_id": a, "to_skill_id": b, "relation_type": t} for a, b, t in rows]
+    relations = [
+        {
+            "from_skill_id": a, 
+            "to_skill_id": b, 
+            "relation_type": t
+        } 
+        for a, b, t in rows]
     nodes = {a for a, _, _ in rows} | {b for _, b, _ in rows}
     return prerequisite_index(relations), nodes
 
 
-def user_skill_ids(db: Session, user_id: int) -> tuple[set[int], set[int]]:
-    rows = db.execute(select(UserSkill.skill_id, UserSkill.status).where(UserSkill.user_id == user_id)).all()
-    return {s for s, st in rows if st == "known"}, {s for s, st in rows if st == "learning"}
+def user_skill_ids(db: Session, user_id: int) -> tuple[set[int], set[int], set[int]]:
+    """(known, learning, completed) skill ids from the account profile (user_skills).
+
+    completed = status "known" set by a passed review test (source "review") -> "Hoàn thành".
+    known     = every status "known" (completed included).
+    """
+    rows = db.execute(select(UserSkill.skill_id, 
+                                UserSkill.status,
+                                UserSkill.source)
+                      .where(UserSkill.user_id == user_id)).all()
+    known = {s for s, st, _ in rows if st == "known"}
+    learning = {s for s, st, _ in rows if st == "learning"}
+    completed = {s for s, st, src in rows if st == "known" and src == "review"}
+    return known, learning, completed
 
 
 def skill_names(db: Session, ids: set[int]) -> dict[int, str]:
     if not ids:
         return {}
-    return {sid: name.strip() for sid, name in db.execute(
-        select(Skills.skill_id, Skills.skill).where(Skills.skill_id.in_(ids))).all()}
+    return {
+            skill_id: skill_name.strip() 
+            for skill_id, skill_name in db.execute(
+                select(Skills.skill_id, Skills.skill).where(
+                    Skills.skill_id.in_(ids))).all()
+            }
 
 
 def _role_payload(role_q, role_id: int) -> Optional[dict]:
@@ -145,12 +173,17 @@ def _clarifications(normalized: NormalizedG1Output, role_options: list[str], has
 
 # ---- preview -----------------------------------------------------------------
 
-def build_preview(db: Session, user_id: int, g1: G1Output, *, skill_q=None, role_q=None, embed=None,
+def build_preview(db: Session, 
+                  user_id: int, 
+                  g1: G1Output, *, 
+                  skill_q=None, 
+                  role_q=None, 
+                  embed=None,
                   role_matcher=None) -> LearningPathPreview2Response:
     prereq_idx, graph_nodes = load_prerequisite_graph(db)
     linker = SkillLinker(db, graph_nodes, skill_q=skill_q, embed=embed)
     entities = EntityLinker(db)
-    matcher = role_matcher if role_matcher is not None else build_role_matcher(role_q, embed)
+    matcher = role_matcher if role_matcher is not None else build_role_matcher(role_q, embed)#roleMatcher Object
 
     normalized = normalize_g1(g1, linker.link, lambda raw: safe_role_match(matcher, raw), entities.match)
     goal = normalized.goal
@@ -180,54 +213,117 @@ def build_preview(db: Session, user_id: int, g1: G1Output, *, skill_q=None, role
     clarifications += _clarifications(normalized, role_options, bool(sel.targets))
     clarifications = clarifications[:3]
 
-    base = dict(original_query=goal.original_query, goal_type=goal.goal_type.value, profile=normalized,
-                role=role, generator_version=GENERATOR_VERSION, warnings=list(sel.warnings))
+    base = dict(original_query=goal.original_query, 
+                goal_type=goal.goal_type.value, 
+                profile=normalized,
+                role=role, 
+                generator_version=GENERATOR_VERSION, 
+                warnings=list(sel.warnings))
     if not sel.targets:
         return LearningPathPreview2Response(status="needs_clarification", clarification_required=clarifications, **base)
-
-    known_profile, learning_profile = user_skill_ids(db, user_id)
+    #set of knows, set of learning, set of completed
+    known_profile, learning_profile, completed_profile = user_skill_ids(db, user_id)
     known = explicit_known_ids([(s.link.skill_id, s.evidence_type.value) for s in normalized.skill_profiles])
     known |= known_profile
-    graph = build_personalized_graph(sel.target_ids, prereq_idx, known, learning_profile)
+    graph = build_personalized_graph(sel.target_ids, prereq_idx, known, learning_profile, completed_profile)
 
     names = skill_names(db, {n["skill_id"] for n in graph["nodes"]} | set(sel.target_ids))
     source = dict(sel.targets)
-    ordered = sorted(graph["nodes"], key=lambda n: (n["layer"], n["is_target"], names.get(n["skill_id"], "").lower()))
+    ordered = sorted(graph["nodes"], key=lambda n: (n["layer"], 
+                                                    n["is_target"], 
+                                                    names.get(n["skill_id"], "").lower()))
     nodes = [
         PreviewNode2(
-            skill_id=n["skill_id"], skill_name=names.get(n["skill_id"], f"#{n['skill_id']}"),
-            node_role=None if n["is_target"] else "prerequisite", is_target=n["is_target"], added_by="system",
-            is_required=n["state"] not in ("known", "satisfied"), display_order=(i + 1) * 1000,
-            state=n["state"], layer=n["layer"])
+            skill_id=n["skill_id"], 
+            skill_name=names.get(n["skill_id"], f"#{n['skill_id']}"),
+            node_role=None if n["is_target"] else "prerequisite", 
+            is_target=n["is_target"], 
+            added_by="system",
+            is_required=n["state"] not in ("known", "satisfied", "completed"), 
+            display_order=(i + 1) * 1000,
+            state=n["state"], 
+            layer=n["layer"])
         for i, n in enumerate(ordered)
     ]
-    edges = [LearningPathPreviewEdge(from_skill_id=a, from_skill_name=names.get(a, f"#{a}"),
-                                     to_skill_id=b, to_skill_name=names.get(b, f"#{b}"),
+    edges = [LearningPathPreviewEdge(from_skill_id=a, 
+                                     from_skill_name=names.get(a, f"#{a}"),
+                                     to_skill_id=b, 
+                                     to_skill_name=names.get(b, f"#{b}"),
                                      relation_type="prerequisite")
              for a, b in graph["edges"]]
-    targets = [GraphTarget(skill_id=sid, skill_name=names.get(sid, f"#{sid}"), source=source[sid])
-               for sid in graph["target_skill_ids"]]
+    targets =   [
+                    GraphTarget(skill_id=sid, 
+                            skill_name=names.get(sid, f"#{sid}"), 
+                            source=source[sid])
+                    for sid in graph["target_skill_ids"]
+                ]
     return LearningPathPreview2Response(
         status="needs_clarification" if clarifications else "ready",
         clarification_required=clarifications,
-        targets=targets, nodes=nodes, edges=edges, layer=graph["layer"],
-        retrieval_status=graph["retrieval_status"], stats=GraphStats(**graph["stats"]),
+        targets=targets, 
+        nodes=nodes, 
+        edges=edges, 
+        layer=graph["layer"],
+        retrieval_status=graph["retrieval_status"], 
+        stats=GraphStats(**graph["stats"]),
         **{**base, "warnings": base["warnings"] + graph["warnings"]},
     )
 
-
 # ---- confirm -----------------------------------------------------------------
+
+def estimate_skill_workload_hours(db: Session,skill_id: int,) -> float | None:
+    result = get_skill_with_courses(db, skill_id)
+    if result is None: return None
+    _, _, courses = result
+    durations = []
+    for course in courses:
+        parsed = parse_schedule(course.schedule)
+        if parsed.known and parsed.total_hours is not None:
+            if parsed.total_hours > 0: durations.append(parsed.total_hours)
+    if not durations: return None
+    return statistics.median(durations)
+
+
+def estimate_path_node_hours(db: Session, skill_ids: list[int]) -> tuple[dict[str, float | None], float | None]:
+    node_time_requirements = {}
+
+    for skill_id in sorted(set(skill_ids)):
+        node_time_requirements[str(skill_id)] = (
+            estimate_skill_workload_hours(db=db,skill_id=skill_id,)
+        )
+
+    if not node_time_requirements or any(
+        hours is None for hours in node_time_requirements.values()
+    ):
+        return node_time_requirements, None
+    total_hours = sum(node_time_requirements.values())
+    return node_time_requirements, total_hours
 
 def confirm(db: Session, user_id: int, req: LearningPathConfirm2Request) -> LearningPathConfirm2Response:
     """Save path + nodes + edges + learner profile + generated graph in ONE transaction."""
     try:
-        path = add_learning_path(db=db, student_id=user_id, original_query=req.original_query.strip(),
+        path = add_learning_path(db=db, 
+                                 student_id=user_id, 
+                                 original_query=req.original_query.strip(),
                                  goal_type=req.goal_type)
-        nodes = [{"skill_id": n.skill_id, "node_role": n.node_role, "is_target": n.is_target,
-                  "added_by": "system", "is_required": n.is_required, "display_order": n.display_order}
+        nodes = [{"skill_id": n.skill_id, 
+                  "node_role": n.node_role, 
+                  "is_target": n.is_target,
+                  "added_by": "system", 
+                  "is_required": n.is_required, 
+                  "display_order": n.display_order}
                  for n in req.nodes]
         edges = [{"from_skill_id": e.from_skill_id, "to_skill_id": e.to_skill_id, "relation_type": e.relation_type}
                  for e in req.edges]
+
+        excluded_states = {"known", "completed", "satisfied"}
+        skill_ids_filter = [n.skill_id for n in req.nodes if n.state not in excluded_states]
+        node_time_requirements, total_hours_requirement = (
+            estimate_path_node_hours(
+                db=db,
+                skill_ids=skill_ids_filter,
+            )
+        )
         add_new_learning_path_nodes(db=db, path_id=path.record_id, nodes=nodes)
         add_new_learning_path_edges(db=db, path_id=path.record_id, edges=edges, nodes=nodes)
 
@@ -239,13 +335,19 @@ def confirm(db: Session, user_id: int, req: LearningPathConfirm2Request) -> Lear
         db.flush()
 
         graph = LearningPathGraph(
-            path_id=path.record_id, profile_id=profile.profile_id,
+            path_id=path.record_id, 
+            profile_id=profile.profile_id,
             role_id=req.role.role_id if req.role else None,
             targets=[t.model_dump() for t in req.targets],
-            node_states={str(n.skill_id): n.state for n in req.nodes},
+            node_states={
+                str(n.skill_id): n.state for n in req.nodes
+                },
             layer={str(k): v for k, v in req.layer.items()},
-            retrieval_status=req.retrieval_status, warnings=req.warnings,
+            retrieval_status=req.retrieval_status, 
+            warnings=req.warnings,
             generator_version=req.generator_version or GENERATOR_VERSION,
+            total_hours_requirement=total_hours_requirement,
+            node_time_requirements=node_time_requirements,
         )
         db.add(graph)
         db.commit()

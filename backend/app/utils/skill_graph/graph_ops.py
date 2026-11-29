@@ -21,6 +21,7 @@ def prerequisite_index(relations: list[dict]) -> dict[int, list[int]]:
     idx: dict[int, list[int]] = defaultdict(list)
     for r in relations:
         if r["relation_type"] == "prerequisite":
+            #list of node come before node r
             idx[r["to_skill_id"]].append(r["from_skill_id"])
     return idx
 

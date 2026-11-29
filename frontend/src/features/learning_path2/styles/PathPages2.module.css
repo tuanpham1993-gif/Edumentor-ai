@@ -279,6 +279,7 @@
 }
 .option:hover { border-color: var(--accent-soft-border); }
 .optionActive { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.clarifiedNote { margin: 6px 0 0; color: var(--text-muted); font-size: 0.86rem; }
 .clarifyActions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 8px; }
 
 /* ---------- targets + tabs ---------- */
@@ -316,7 +317,60 @@
 }
 .tabs .tabActive { color: var(--text); border-bottom-color: var(--accent); }
 
-.graphLayout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.graphLayout { 
+  display: grid; 
+  grid-template-columns: minmax(0, 1fr) 300px; 
+  gap: 16px; 
+  align-items: start; 
+}
+.detailGraphSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.graphAnchor {
+  scroll-margin-top: 84px;
+}
+.courseSectionWrap {
+  position: relative;
+  scroll-margin-top: 84px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-xl);
+  background: var(--card);
+}
+.stickyBackWrap {
+  position: sticky;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 22px 16px;
+  pointer-events: none;
+}
+.stickyBackBtn {
+  pointer-events: auto;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-soft-border);
+  background: var(--card);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(var(--shadow-rgb), 0.35);
+  transition:
+    background var(--d-fast) var(--e-std),
+    color var(--d-fast) var(--e-std),
+    border-color var(--d-fast) var(--e-std),
+    transform var(--d-fast) var(--e-std);
+}
+.stickyBackBtn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-2px);
+}
 .sidePanel {
   position: sticky;
   top: 84px;

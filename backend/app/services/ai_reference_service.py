@@ -202,6 +202,15 @@ class AIReferenceService:
         self.role_q.delete_role(role_id)
         return {"action": "deleted", "role_id": role_id, "message": "Đã xóa vai trò."}
 
+    def delete_role_with_candidates(self, role_id: int) -> dict:
+        """Clear all candidate skills on a role, then delete (or deactivate) the role."""
+        role = self._get_role_payload(role_id)
+        removed_ids = list(role.get("candidate_skill_ids", []))
+        if removed_ids:
+            self.role_q.set_candidates(role_id, [])
+        result = self.delete_role(role_id)
+        return {**result, "removed_candidate_skill_ids": removed_ids}
+
     # ----------------------------------------------------------- role aliases
     def add_role_alias(self, role_id: int, alias: str) -> JobRoleAliasResponse:
         role = self._get_role_payload(role_id)

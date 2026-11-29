@@ -58,6 +58,7 @@ async def generate_learning_path_async(
             detail="The LLM returned an invalid response."
         ) from exc
 
+#old 
 @router.post("/generate",
     response_model=LearningPathPreviewResponse,
     status_code=status.HTTP_200_OK,
@@ -123,7 +124,8 @@ async def generate_learning_path(
         )
 
 
-async def _run_g1(request: G1Input, client: httpx.AsyncClient) -> G1Output:
+async def _run_g1(request: G1Input, 
+                  client: httpx.AsyncClient) -> G1Output:
     """Call the fine-tuned Qwen3 (llama.cpp + LoRA) and validate its JSON against G1Output."""
     messages = build_messages(request)
     try:
@@ -215,7 +217,7 @@ def confirm_learning_path_2(
 
 
 # ======================================================
-# Confirm learning path preview
+# Confirm learning path preview #old
 # ======================================================
 
 @router.post(

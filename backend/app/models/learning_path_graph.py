@@ -9,11 +9,11 @@ it to the learner profile snapshot it was built from:
 
 JSON shapes (app/schemas/learning_path_generation_v2.py):
     targets      [{skill_id, skill_name, source: "role" | "technology"}]
-    node_states  {"<skill_id>": "known" | "satisfied" | "learning" | "eligible" | "locked"}
+    node_states  {"<skill_id>": "completed" | "known" | "learning" | "satisfied" | "eligible" | "locked"}
     layer        {"<layer>": [skill_id, ...]}   (prerequisites first)
     warnings     [str]
 """
-from sqlalchemy import JSON, Column, DateTime, ForeignKey, Integer, String, func
+from sqlalchemy import JSON, Column, DateTime, ForeignKey, Integer, String, func, Float
 from sqlalchemy.orm import backref, relationship
 
 from app.core.database import Base
@@ -36,7 +36,8 @@ class LearningPathGraph(Base):
     warnings = Column(JSON, nullable=False, default=list)
     generator_version = Column(String(30), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-
+    total_hours_requirement = Column(Float, nullable=True)
+    node_time_requirements = Column(JSON,nullable=False,default=dict,)
     learning_path = relationship(
         "LearningPath",
         backref=backref("generated_graph", uselist=False, cascade="all, delete-orphan", passive_deletes=True),

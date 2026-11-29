@@ -147,3 +147,23 @@ export async function getLearningPathProfile(recordId) {
   const response = await client.get(`/learning-paths/${recordId}/profile`);
   return response.data;
 }
+
+// ---------------- Admin user learning paths (AdminUserPathsPage) ----------------
+export async function getAdminUsersWithPaths({ search = '' } = {}) {
+  const params = {};
+  if (search && search.trim()) params.search = search.trim();
+  const response = await client.get('/learning-paths/admin/users', { params });
+  return response.data;
+}
+
+export async function getAdminUserLearningPaths(studentId, { skip = 0, limit = 100, status = '' } = {}) {
+  const params = { skip, limit };
+  if (status) params.status = status;
+  const response = await client.get(`/learning-paths/admin/users/${studentId}`, { params });
+  return response.data;
+}
+
+export async function getAdminLearningPathProfile(recordId) {
+  const response = await client.get(`/learning-paths/admin/paths/${recordId}/profile`);
+  return response.data;
+}

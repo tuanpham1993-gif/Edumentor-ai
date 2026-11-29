@@ -1,5 +1,8 @@
 /* AI learning path v2 graph. Colours come from styles/tokens.css (light + dark). */
 .canvas {
+  --st-completed: var(--ok-fg);
+  --st-completed-bg: var(--ok-bg);
+  --st-completed-bd: var(--ok-fg);
   --st-known: var(--ok-fg);
   --st-known-bg: var(--ok-bg);
   --st-known-bd: var(--ok-border);
@@ -40,13 +43,14 @@
 /* ---- node ---- */
 .node {
   position: relative;
-  width: 210px;
-  min-height: 78px;
-  padding: 12px 14px 10px;
+  box-sizing: border-box;
+  width: 228px;
+  min-height: 92px;
+  padding: 14px 16px 12px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   border-radius: var(--r-lg);
   border: 1.5px solid var(--bd);
   background: var(--bgc);
@@ -57,6 +61,7 @@
 }
 .node:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(var(--shadow-rgb), calc(0.28 * var(--shadow-k))); }
 
+.state_completed { --fg: var(--st-completed); --bgc: var(--st-completed-bg); --bd: var(--st-completed-bd); }
 .state_known     { --fg: var(--st-known);     --bgc: var(--st-known-bg);     --bd: var(--st-known-bd); }
 .state_satisfied { --fg: var(--st-satisfied); --bgc: var(--st-satisfied-bg); --bd: var(--st-satisfied-bd); }
 .state_learning  { --fg: var(--st-learning);  --bgc: var(--st-learning-bg);  --bd: var(--st-learning-bd); }
@@ -72,6 +77,33 @@
   background:
     linear-gradient(135deg, var(--accent-tint-strong), transparent 70%),
     var(--bgc);
+}
+/* Đã biết / Đang học / Hoàn thành: green border wins over the state (and target) colour. */
+.progress { --bd: var(--ok-fg); border-width: 2px; border-color: var(--ok-fg); }
+.progress .nodeState { color: var(--ok-fg); }
+.progress .dot { background: var(--ok-fg); }
+.statusPill {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--ok-border);
+  background: var(--ok-bg);
+  font-size: 0.66rem;
+}
+.doneTick {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ok-fg);
+  color: var(--card);
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--card);
 }
 .selected { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
 
@@ -89,13 +121,24 @@
 }
 
 .nodeName {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.nodeEstimate {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .nodeState {
@@ -139,6 +182,7 @@
 .swatchTarget { border: 2px solid var(--accent); background: var(--accent-tint-strong); }
 
 .minimap { background: var(--card) !important; border: 1px solid var(--card-border); border-radius: var(--r-md); }
+.mini_completed { fill: var(--ok-fg); }
 .mini_known { fill: var(--ok-fg); }
 .mini_satisfied { fill: var(--text-dim); }
 .mini_learning { fill: var(--info-fg); }

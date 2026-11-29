@@ -58,6 +58,82 @@ def list_learning_paths(
 def get_learning_path_statistics(student_id: int = Query(...), db: Session = Depends(get_db)):
     return path_service.get_learning_path_statistics(db=db, student_id=student_id)
 
+
+@router.get("/admin/users", summary="List student users and their learning path counts (admin)")
+def admin_list_users_with_paths(
+    search: str | None = Query(default=None),
+    _: Users = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return path_service.list_users_with_learning_paths(db=db, search=search)
+
+
+@router.get(
+    "/admin/users/{student_id}",
+    response_model=LearningPathListResponse,
+    summary="List learning paths of a user with role_name resolved from Qdrant (admin)",
+)
+def admin_list_user_learning_paths(
+    student_id: int,
+    path_status: Literal["completed", "ongoing", "abandoned"] | None = Query(default=None, alias="status"),
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=200),
+    _: Users = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    total, items = path_service.list_learning_path_for_admin(
+        db=db,
+        student_id=student_id,
+        skip=skip,
+        limit=limit,
+        status=path_status,
+    )
+    role_names: dict[int, str] = {}
+    if any(p.generated_graph and p.generated_graph.role_id is not None for p in items):
+        try:
+            from app.services.qdrant_service import qdrant_role_service
+
+            role_names = {r["role_id"]: r["role_name"] for r in qdrant_role_service.list_roles()}
+        except Exception:
+            role_names = {}
+
+    serialized = []
+    for lp in items:
+        resp = LearningPathResponse.model_validate(lp)
+        if resp.generated_graph and resp.generated_graph.role_id is not None:
+            resp.generated_graph.role_name = role_names.get(resp.generated_graph.role_id)
+        serialized.append(resp)
+
+    return LearningPathListResponse(
+        total=total,
+        skip=skip,
+        limit=limit,
+        current_total=len(serialized),
+        data=serialized,
+    )
+
+
+@router.get(
+    "/admin/paths/{record_id}/profile",
+    response_model=LearningPathProfileResponse,
+    summary="Get learner profile snapshot + generated graph of a user's learning path (admin)",
+)
+def admin_get_learning_path_profile(
+    record_id: int,
+    _: Users = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    lp = path_service.get_learning_path(db=db, record_id=record_id)
+    if lp is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Learning path not found.")
+    result = lp2_service.get_path_profile(db=db, user_id=lp.student_id, record_id=record_id)
+    if result is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="This learning path has no learner profile.",
+        )
+    return result
+
 @router.get("/{record_id}", response_model=LearningPathResponse, 
             summary="Get a learning path from student id + record id or from record_id only")
 def get_learning_path(record_id: int, 

@@ -1,4 +1,5 @@
 import logging
+import re
 from typing import Optional, Literal
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
@@ -153,12 +154,77 @@ def list_skills(db: Session, skip: int = 0, limit: int = 6, keyword: Optional[st
 def get_skill(db: Session, skill_id: int):
     return SkillRepository(db).get_by_id(skill_id)
 
+_DURATION_UNIT_HOURS = {
+    "minute": 1.0 / 60.0,
+    "minutes": 1.0 / 60.0,
+    "min": 1.0 / 60.0,
+    "mins": 1.0 / 60.0,
+    "hour": 1.0,
+    "hours": 1.0,
+    "hr": 1.0,
+    "hrs": 1.0,
+    "day": 24.0,
+    "days": 24.0,
+    "week": 168.0,
+    "weeks": 168.0,
+    "wk": 168.0,
+    "wks": 168.0,
+    "month": 720.0,
+    "months": 720.0,
+    "mo": 720.0,
+    "mos": 720.0,
+    "year": 8760.0,
+    "years": 8760.0,
+}
+
+_SCHEDULE_PATTERN = re.compile(
+    r"(\d+(?:\.\d+)?)\s*(minutes?|mins?|hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?)\b",
+    re.IGNORECASE,
+)
+
+
+def _has_schedule(schedule: Optional[str]) -> bool:
+    if schedule is None:
+        return False
+    cleaned = schedule.strip().lower()
+    return bool(cleaned) and cleaned not in {"none", "null", "n/a", "not found"}
+
+
+def _parse_schedule_hours(schedule: Optional[str]) -> Optional[float]:
+    if not _has_schedule(schedule):
+        return None
+    match = _SCHEDULE_PATTERN.search(schedule)
+    if not match:
+        return None
+    value = float(match.group(1))
+    unit = match.group(2).lower()
+    return value * _DURATION_UNIT_HOURS[unit]
+
+
+def _course_sort_key(course) -> tuple:
+    has_rating = 1 if course.rating is not None else 0
+    rating_val = float(course.rating) if course.rating is not None else 0.0
+    has_reviews = 1 if course.num_reviews is not None else 0
+    reviews_val = int(course.num_reviews) if course.num_reviews is not None else 0
+    has_sched = 1 if _has_schedule(course.schedule) else 0
+    sched_hours = _parse_schedule_hours(course.schedule)
+    return (
+        -has_rating,
+        -rating_val,
+        -has_reviews,
+        -reviews_val,
+        -has_sched,
+        sched_hours if sched_hours is not None else float("inf"),
+        course.course_id,
+    )
+
+
 def get_skill_with_courses(db: Session, skill_id: int):
     skill = SkillRepository(db).get_by_id(skill_id)
     if not skill:
         return None
-    total_courses = len(skill.courses_info)
-    return skill, total_courses
+    courses = sorted(skill.courses_info, key=_course_sort_key)
+    return skill, len(courses), courses
 
 def create_skill(db: Session, skill_name: str) -> Skills:
     return SkillRepository(db).create(skill_name)

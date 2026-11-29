@@ -47,13 +47,14 @@ def get_skill_courses(skill_id: int,db: Session = Depends(get_db)):
             detail="Skill not found.",
         )
 
-    skill, total_courses = result
+    skill, total_courses, courses = result
 
     return SkillWithCoursesResponse(
         skill=skill.skill,
         skill_id=skill.skill_id,
         is_active=skill.is_active,
         total_courses=total_courses,
+        courses=courses,
     )
 
 @router.post("",response_model=SkillRequestResponse, status_code=status.HTTP_201_CREATED, summary="Create skill")

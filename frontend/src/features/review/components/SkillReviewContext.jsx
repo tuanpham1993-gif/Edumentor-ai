@@ -12,7 +12,7 @@ import * as reviewApi from '../../../api/review.api.js';
 
 const SkillReviewContext = createContext(null);
 
-export function SkillReviewProvider({ skillIds, children }) {
+export function SkillReviewProvider({ skillIds, refreshTrigger = 0, children }) {
   const key = useMemo(() => [...new Set((skillIds ?? []).map(Number))].sort((a, b) => a - b).join(','), [skillIds]);
   const [bySkill, setBySkill] = useState({});
   const [version, setVersion] = useState(0);
@@ -31,7 +31,7 @@ export function SkillReviewProvider({ skillIds, children }) {
     return () => {
       active = false;
     };
-  }, [key, version]);
+  }, [key, version, refreshTrigger]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
   const value = useMemo(() => ({ bySkill, reload }), [bySkill, reload]);

@@ -1,4 +1,5 @@
 
+import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -14,6 +15,7 @@ import os
 import logging
 from app.routers.v1.api import api_router
 from app.services.review_rag_service import warm_up_in_background
+from app.utils.learner_analyzer.inference import warm_up_g1_cache
 
 
 @asynccontextmanager
@@ -25,7 +27,11 @@ async def lifespan(app: FastAPI):
         base_url=settings.LLM_URL_ADAPTER,
         timeout=180.0
     )
+    # Fill the llama.cpp prompt cache with the G1 system prompt in the background
+    # (does not block startup; keep a reference so the task is not garbage-collected).
+    app.state.g1_warm_up = asyncio.create_task(warm_up_g1_cache(app.state.llm_client))
     yield
+    app.state.g1_warm_up.cancel()
     await app.state.llm_client.aclose()
     print("Close app")
 

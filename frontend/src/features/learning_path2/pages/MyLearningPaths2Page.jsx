@@ -60,7 +60,7 @@ export default function MyLearningPaths2Page() {
         <div>
           <span className={styles.eyebrow}>✦ Lộ trình học cá nhân</span>
           <h1>Lộ trình của tôi</h1>
-          <p>AI đọc mục tiêu và hồ sơ của bạn, dựng đồ thị kỹ năng và bỏ qua những gì bạn đã biết.</p>
+          <p>AI đọc mục tiêu và hồ sơ của bạn, dựng đồ thị kỹ năng cá nhân hóa.</p>
         </div>
         <button type="button" className={`btn btn-primary btn-lg ${styles.heroButton}`} onClick={() => setIsCreateOpen(true)}>
           ＋ Tạo lộ trình với AI

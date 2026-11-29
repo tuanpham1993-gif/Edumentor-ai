@@ -129,8 +129,10 @@ class QdrantSkillService(_QdrantCollection):
     def upsert_aliases(self, aliases: list[dict], embeddings) -> None:
         """aliases: [{"skill_id", "skill", "alias"}], embeddings of the alias texts."""
         points = [PointStruct(id=alias_point_id(a["alias"]), vector=e,
-                              payload={"kind": "alias", "skill_id": int(a["skill_id"]),
-                                       "skill": a["skill"], "alias": a["alias"]})
+                              payload={"kind": "alias", 
+                                       "skill_id": int(a["skill_id"]),
+                                       "skill": a["skill"], 
+                                       "alias": a["alias"]})
                   for a, e in zip(aliases, embeddings)]
         self._upsert(points)
 
@@ -149,19 +151,33 @@ class QdrantSkillService(_QdrantCollection):
 class QdrantJobRoleService(_QdrantCollection):
     def upsert_role(self, role: dict, embedding) -> None:
         """role: {role_id, role_name, description, is_active, candidate_skill_ids}"""
-        payload = {"kind": "role", "role_id": int(role["role_id"]), "role_name": role["role_name"],
-                   "description": role.get("description"), "is_active": bool(role.get("is_active", True)),
-                   "candidate_skill_ids": [int(x) for x in role.get("candidate_skill_ids", [])]}
-        self._upsert([PointStruct(id=role_point_id(role["role_id"]), vector=embedding, payload=payload)])
+        payload = {
+            "kind": "role", 
+            "role_id": int(role["role_id"]), 
+            "role_name": role["role_name"],
+            "description": role.get("description"), 
+            "is_active": bool(role.get("is_active", True)),
+            "candidate_skill_ids": [int(x) for x in role.get("candidate_skill_ids", [])]}
+        self._upsert([
+            PointStruct(
+                id=role_point_id(role["role_id"]), 
+                vector=embedding, 
+                payload=payload)
+            ])
         # role aliases keep the current role name in their payload
         self.client.set_payload(collection_name=self.COLLECTION_NAME, payload={"role_name": role["role_name"]},
                                 points=_match(kind="role_alias", role_id=int(role["role_id"])), wait=True)
 
     def upsert_roles(self, roles: list[dict], embeddings) -> None:
         points = [PointStruct(id=role_point_id(r["role_id"]), vector=e,
-                              payload={"kind": "role", "role_id": int(r["role_id"]), "role_name": r["role_name"],
-                                       "description": r.get("description"), "is_active": bool(r.get("is_active", True)),
-                                       "candidate_skill_ids": [int(x) for x in r.get("candidate_skill_ids", [])]})
+                              payload={
+                                  "kind": "role", 
+                                  "role_id": int(r["role_id"]), 
+                                  "role_name": r["role_name"],
+                                  "description": r.get("description"), 
+                                  "is_active": bool(r.get("is_active", True)),
+                                  "candidate_skill_ids": [int(x) for x in r.get("candidate_skill_ids", [])]
+                                  })
                   for r, e in zip(roles, embeddings)]
         self._upsert(points)
 
@@ -171,6 +187,7 @@ class QdrantJobRoleService(_QdrantCollection):
                                 points=[role_point_id(role_id)], wait=True)
 
     def get_role(self, role_id: int):
+        #find with id return payload
         found = self.client.retrieve(collection_name=self.COLLECTION_NAME, ids=[role_point_id(role_id)], with_payload=True)
         return found[0].payload if found else None
 
@@ -184,14 +201,21 @@ class QdrantJobRoleService(_QdrantCollection):
 
     def upsert_aliases(self, aliases: list[dict], embeddings) -> None:
         """aliases: [{"role_id", "role_name", "alias"}]"""
-        points = [PointStruct(id=role_alias_point_id(a["alias"]), vector=e,
-                              payload={"kind": "role_alias", "role_id": int(a["role_id"]),
-                                       "role_name": a["role_name"], "alias": a["alias"]})
+        points = [PointStruct(id=role_alias_point_id(a["alias"]), 
+                                vector=e,
+                                payload={
+                                    "kind": "role_alias", 
+                                    "role_id": int(a["role_id"]),
+                                    "role_name": a["role_name"], 
+                                    "alias": a["alias"]
+                                })
                   for a, e in zip(aliases, embeddings)]
         self._upsert(points)
 
     def get_alias(self, alias: str):
-        found = self.client.retrieve(collection_name=self.COLLECTION_NAME, ids=[role_alias_point_id(alias)], with_payload=True)
+        found = self.client.retrieve(collection_name=self.COLLECTION_NAME, 
+                                     ids=[role_alias_point_id(alias)], 
+                                     with_payload=True)
         return found[0].payload if found else None
 
     def list_aliases(self, role_id: int | None = None) -> list[dict]:

@@ -2,13 +2,13 @@ import { useMemo } from 'react';
 import { Background, Controls, MarkerType, MiniMap, Panel, ReactFlow } from '@xyflow/react';
 
 import StateSkillNode from './StateSkillNode.jsx';
-import { STATE_META } from '../labels.js';
+import { DONE_STATES, PROGRESS_STATES, STATE_META } from '../labels.js';
 import styles from '../styles/PathGraph2.module.css';
 
 const nodeTypes = { stateSkill: StateSkillNode };
 
-const NODE_W = 210;
-const NODE_H = 78;
+const NODE_W = 228;
+const NODE_H = 92;
 const COL_GAP = 110;
 const ROW_GAP = 34;
 
@@ -67,6 +67,7 @@ export function buildFlow({ nodes = [], edges = [], layer = {} }, { states = {},
           state: n.state ?? states[id] ?? 'locked',
           isTarget: n.is_target,
           nodeRole: n.node_role,
+          estimatedHours: n.estimated_hours ?? null,
           selected: selectedId != null && String(selectedId) === id,
         },
         draggable: false,
@@ -78,7 +79,7 @@ export function buildFlow({ nodes = [], edges = [], layer = {} }, { states = {},
     .filter((e) => byId.has(String(e.from_skill_id)) && byId.has(String(e.to_skill_id)))
     .map((e) => {
       const fromState = byId.get(String(e.from_skill_id)).state ?? states[String(e.from_skill_id)];
-      const done = fromState === 'known' || fromState === 'satisfied';
+      const done = DONE_STATES.has(fromState);
       const relation = e.relation_type ?? 'prerequisite';
       const className = relation !== 'prerequisite' ? styles.edgeOther : done ? styles.edgeDone : styles.edgeTodo;
       return {
@@ -126,7 +127,8 @@ export default function PathGraph2({ graph, states, selectedId, onSelect, height
         <Panel position="top-left" className={styles.legend} aria-label="Chú thích">
           {Object.entries(STATE_META).map(([key, meta]) => (
             <span key={key} title={meta.hint}>
-              <i className={`${styles.swatch} ${styles[`state_${key}`]}`} aria-hidden="true" />
+              <i className={[styles.swatch, styles[`state_${key}`], PROGRESS_STATES.has(key) && styles.progress]
+                .filter(Boolean).join(' ')} aria-hidden="true" />
               {meta.label}
             </span>
           ))}

@@ -44,7 +44,7 @@ services:
       - "--port"
       - "8080"
       - "--ctx-size"
-      - "12288"           # G1 prompt (system + few-shot + JSON schema) is ~7k tokens + 2048 output
+      - "6144"            # measured (prompt G1-v4): worst prompt 4,144 + LLM_MAX_TOKENS 1536 = 5,680 (realistic worst output 1,294)
       - "--parallel"
       - "1"               # one slot gets the whole context (newer builds default to several slots)
       - "--threads"
