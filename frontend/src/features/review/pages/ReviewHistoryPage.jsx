@@ -1,7 +1,8 @@
 // Lịch sử ôn tập (module 09 · Tuấn · GĐ4, 09/11/2026) — màn demo ReviewHistory, route /me/review-history
-// (mục "Ôn tập" trên thanh điều hướng). Lọc theo khóa học + kết quả (giữ trên URL: ?course=312&result=passed),
-// phân trang 10 dòng. Mỗi dòng: Xem chi tiết / Làm lại.
-import { useCallback, useEffect, useMemo, useState } from 'react';
+// (mục "Ôn tập" trên thanh điều hướng). Lọc theo khóa học HOẶC kỹ năng + kết quả (giữ trên URL:
+// ?course=312 | ?skill=1111, &result=passed), phân trang 10 dòng. Mỗi dòng: Xem chi tiết / Làm lại.
+// 29/11: ô lọc liệt kê cả kỹ năng đã ôn; chưa có bài thì hướng dẫn ôn theo kỹ năng từ Lộ trình.
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
 import * as reviewApi from '../../../api/review.api.js';
@@ -17,33 +18,28 @@ const RESULT_FILTER = { all: undefined, passed: true, failed: false };
 export default function ReviewHistoryPage() {
   const [params, setParams] = useSearchParams();
   const course = params.get('course') ?? '';
+  const skill = params.get('skill') ?? '';
   const resultFilter = params.get('result') ?? 'all';
   const page = Math.max(1, Number(params.get('page')) || 1);
 
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [knownCourses, setKnownCourses] = useState(() => new Map(DEMO_COURSES.map((c) => [String(c.courseId), c.title])));
 
   const load = useCallback(async () => {
     setError('');
     try {
       const page_ = await reviewApi.getHistory({
         courseId: course || undefined,
+        skillId: skill || undefined,
         passed: RESULT_FILTER[resultFilter],
         page,
         size: PAGE_SIZE,
       });
       setData(page_);
-      setKnownCourses((current) => {
-        const next = new Map(current);
-        // bộ lọc theo khóa: bỏ lượt ôn theo kỹ năng (không có khóa — G2)
-        page_.items.forEach((item) => item.course_id && next.set(String(item.course_id), item.course_title));
-        return next;
-      });
     } catch (err) {
       setError(parseApiError(err).message);
     }
-  }, [course, resultFilter, page]);
+  }, [course, skill, resultFilter, page]);
 
   useEffect(() => {
     load();
@@ -57,6 +53,17 @@ export default function ReviewHistoryPage() {
     setParams(next, { replace: true });
   }
 
+  // Một ô chọn cho cả hai loại: "course:312" | "skill:1111" | "" (tất cả)
+  function setTarget(value) {
+    const [kind, id] = value.split(':');
+    const next = new URLSearchParams(params);
+    next.delete('course');
+    next.delete('skill');
+    if (id) next.set(kind, id);
+    next.delete('page');
+    setParams(next, { replace: true });
+  }
+
   function setPage(value) {
     const next = new URLSearchParams(params);
     if (value > 1) next.set('page', String(value));
@@ -64,9 +71,13 @@ export default function ReviewHistoryPage() {
     setParams(next);
   }
 
-  const courseOptions = useMemo(() => [...knownCourses.entries()], [knownCourses]);
+  const courses = data?.courses ?? [];
+  const skills = data?.skills ?? [];
+  const target = course ? `course:${course}` : skill ? `skill:${skill}` : '';
+  // Đang lọc theo mục chưa có bài nào (vd mở từ trang Bắt đầu ôn) → vẫn giữ lựa chọn trong ô.
+  const targetMissing = target && ![...courses.map((c) => `course:${c.id}`), ...skills.map((s) => `skill:${s.id}`)].includes(target);
   const totalPages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
-  const filtered = Boolean(course) || resultFilter !== 'all';
+  const filtered = Boolean(target) || resultFilter !== 'all';
 
   return (
     <>
@@ -80,14 +91,28 @@ export default function ReviewHistoryPage() {
       <section className={`card ${styles.panel}`}>
         <div className={styles.filters}>
           <label className="field">
-            <span>Khóa học</span>
-            <select className="select" value={course} onChange={(e) => setFilter('course', e.target.value)}>
-              <option value="">Tất cả khóa học</option>
-              {courseOptions.map(([id, title]) => (
-                <option key={id} value={id}>
-                  {title}
-                </option>
-              ))}
+            <span>Khóa học / Kỹ năng</span>
+            <select className="select" value={target} onChange={(e) => setTarget(e.target.value)}>
+              <option value="">Tất cả</option>
+              {targetMissing && <option value={target}>{course ? 'Khóa học đang lọc' : 'Kỹ năng đang lọc'}</option>}
+              {skills.length > 0 && (
+                <optgroup label="Kỹ năng">
+                  {skills.map((s) => (
+                    <option key={s.id} value={`skill:${s.id}`}>
+                      {s.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {courses.length > 0 && (
+                <optgroup label="Khóa học">
+                  {courses.map((c) => (
+                    <option key={c.id} value={`course:${c.id}`}>
+                      {c.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
             </select>
           </label>
           <label className="field">
@@ -117,11 +142,21 @@ export default function ReviewHistoryPage() {
               <p className="muted">Không có lần làm bài nào khớp bộ lọc.</p>
             ) : (
               <>
-                <p className="muted">Bạn chưa làm bài ôn tập nào. Bắt đầu với khóa đã có đề ôn tập:</p>
+                <p className="muted">Bạn chưa làm bài ôn tập nào.</p>
+                <p className="muted">
+                  <b>Ôn theo kỹ năng:</b> mở lộ trình của bạn, bấm biểu tượng ôn tập trên kỹ năng <b>Đã biết</b> hoặc{' '}
+                  <b>Đang học</b>.
+                </p>
+                <p>
+                  <Link to="/me/my-learning-path" className="btn btn-primary">
+                    Mở Lộ trình của tôi →
+                  </Link>
+                </p>
+                <p className="muted">Hoặc ôn theo khóa đã có đề:</p>
                 <ul className={styles.demo}>
                   {DEMO_COURSES.map((c) => (
                     <li key={c.courseId}>
-                      <Link to={`/courses/${c.courseId}/review`} className="btn btn-primary">
+                      <Link to={`/courses/${c.courseId}/review`} className="btn">
                         Ôn tập: {c.title} →
                       </Link>
                     </li>

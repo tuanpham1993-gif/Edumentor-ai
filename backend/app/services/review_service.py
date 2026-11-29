@@ -924,13 +924,14 @@ def history_list(
     user: Users,
     *,
     course_id: int | None = None,
+    skill_id: int | None = None,
     passed: bool | None = None,
     page: int = 1,
     size: int = 10,
 ) -> dict:
     recover_stuck_grading(db, user)
     rows, total = repo.list_history(
-        db, user.user_id, course_id=course_id, passed=passed, offset=(page - 1) * size, limit=size
+        db, user.user_id, course_id=course_id, skill_id=skill_id, passed=passed, offset=(page - 1) * size, limit=size
     )
     names = target_names(db, rows)
     return {
@@ -938,7 +939,20 @@ def history_list(
         "total": total,
         "page": page,
         "size": size,
+        **_history_options(db, user.user_id),
     }
+
+
+def _history_options(db: Session, user_id: int) -> dict:
+    """Khóa và kỹ năng người học đã nộp bài (không phụ thuộc bộ lọc đang chọn), xếp theo tên."""
+    targets = repo.history_targets(db, user_id)
+    courses = repo.course_titles(db, [c for c, _ in targets if c is not None])
+    skills = repo.skill_names(db, [s for c, s in targets if c is None and s is not None])
+
+    def options(names: dict[int, str]) -> list[dict]:
+        return [{"id": i, "name": n} for i, n in sorted(names.items(), key=lambda x: x[1].lower())]
+
+    return {"courses": options(courses), "skills": options(skills)}
 
 
 def history_detail(db: Session, user: Users, attempt_id: int) -> dict:

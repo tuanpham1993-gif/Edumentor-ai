@@ -272,17 +272,20 @@ def read_skill_reviews(
 @router.get(
     "/me/review-history",
     response_model=HistoryPage,
-    summary="Lịch sử ôn tập (lượt đã nộp) — lọc ?course_id=&passed=, phân trang",
+    summary="Lịch sử ôn tập (lượt đã nộp) — lọc ?course_id= | skill_id= &passed=, phân trang",
 )
 def read_review_history(
     course_id: int | None = Query(None),
+    skill_id: int | None = Query(None, description="Chỉ bài ôn theo kỹ năng này"),
     passed: bool | None = Query(None),
     page: int = Query(1, ge=1),
     size: int = Query(10, ge=1, le=50),
     current_user: Users = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return review_service.history_list(db, current_user, course_id=course_id, passed=passed, page=page, size=size)
+    return review_service.history_list(
+        db, current_user, course_id=course_id, skill_id=skill_id, passed=passed, page=page, size=size
+    )
 
 
 @router.get(
