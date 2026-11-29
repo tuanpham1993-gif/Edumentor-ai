@@ -53,6 +53,7 @@ import AdminRoute from './AdminRoute.jsx';
 import MentorRoute from './MentorRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import PublicRoute from './PublicRoute.jsx';
+import { EXAM_ROUTE } from '../utils/examRoute.js';
 import MyLearningPathsPage from '../features/learning_path/pages/MyLearningPathPage.jsx';
 import LearningPathPreviewPage from '../features/learning_path/pages/LearningPathPreviewPage.jsx';
 import LearningPathDetailPage from '../features/learning_path/pages/LearningPathDetailPage.jsx';
@@ -107,7 +108,7 @@ export default function AppRoutes() {
           <Route path="/me/review-history" element={<ReviewHistoryPage />} />
           <Route path="/courses/:courseId/review" element={<ReviewStartPage />} />
           <Route path="/skills/:skillId/review" element={<ReviewStartPage />} /> {/* G2: ôn theo kỹ năng */}
-          <Route path="/review/:attemptId" element={<ReviewQuizPage />} />
+          <Route path={EXAM_ROUTE} element={<ReviewQuizPage />} /> {/* chế độ tập trung — utils/examRoute.js */}
           <Route path="/review/:attemptId/result" element={<ReviewResultPage />} />
           {/* Khóa học — module Khôi */}
           <Route path="/courses" element={<CoursesPage />} />
