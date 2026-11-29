@@ -46,3 +46,9 @@ backend/data/cache/
 backend/data/bank_runs/
 # danh sách user ID tài khoản thử của từng máy (mẫu: backend/scripts/bank/test_users.example.json)
 backend/scripts/bank/*.local.json
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+#
