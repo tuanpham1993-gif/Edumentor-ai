@@ -72,10 +72,12 @@ export async function getSkillReviews(skillIds) {
   return response.data;
 }
 
-// GET /me/review-history?course_id=&passed=&page=&size= → { items, total, page, size }
-export async function getHistory({ courseId, passed, page = 1, size = 10 } = {}) {
+// GET /me/review-history?course_id=&skill_id=&passed=&page=&size= → { items, total, page, size, courses, skills }
+// courses / skills = [{ id, name }] người học đã nộp bài (cho ô lọc).
+export async function getHistory({ courseId, skillId, passed, page = 1, size = 10 } = {}) {
   const params = { page, size };
   if (courseId) params.course_id = courseId;
+  if (skillId) params.skill_id = skillId;
   if (passed !== undefined && passed !== null) params.passed = passed;
   const response = await client.get('/me/review-history', { params });
   return response.data;

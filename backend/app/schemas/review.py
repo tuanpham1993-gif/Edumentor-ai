@@ -266,11 +266,18 @@ class SkillReviewInfoOut(BaseModel):
     generation: GenerationOut | None = None  # việc soạn gần nhất của kỹ năng (đang chạy / lỗi gần đây)
 
 
+class HistoryOptionOut(BaseModel):
+    id: int
+    name: str
+
+
 class HistoryPage(BaseModel):
     items: list[HistoryItemOut]
     total: int
     page: int
     size: int
+    courses: list[HistoryOptionOut] = []  # khóa / kỹ năng đã nộp bài → ô lọc của trang Lịch sử
+    skills: list[HistoryOptionOut] = []
 
 
 class AttemptTraceOut(BaseModel):

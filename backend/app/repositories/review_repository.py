@@ -444,6 +444,16 @@ def user_names(db: Session, user_ids) -> dict[int, tuple[str, str]]:
     return {uid: (name, email) for uid, name, email in rows}
 
 
+def history_targets(db: Session, user_id: int) -> list[tuple[int | None, int | None]]:
+    """Các (course_id, skill_id) khác nhau trong những lượt ĐÃ NỘP — cho ô lọc của trang Lịch sử."""
+    stmt = (
+        select(ReviewAttempt.course_id, ReviewAttempt.skill_id)
+        .where(ReviewAttempt.user_id == user_id, ReviewAttempt.status != "in_progress")
+        .distinct()
+    )
+    return [(row.course_id, row.skill_id) for row in db.execute(stmt)]
+
+
 def course_titles(db: Session, course_ids) -> dict[int, str]:
     ids = list(set(course_ids))
     if not ids:
@@ -456,6 +466,7 @@ def list_history(
     user_id: int,
     *,
     course_id: int | None = None,
+    skill_id: int | None = None,
     passed: bool | None = None,
     offset: int = 0,
     limit: int = 10,
@@ -464,6 +475,8 @@ def list_history(
     conditions = [ReviewAttempt.user_id == user_id, ReviewAttempt.status != "in_progress"]
     if course_id is not None:
         conditions.append(ReviewAttempt.course_id == course_id)
+    if skill_id is not None:
+        conditions.append(ReviewAttempt.skill_id == skill_id)
     if passed is not None:
         conditions.append(ReviewAttempt.passed.is_(passed))
     total = db.scalar(select(func.count()).select_from(ReviewAttempt).where(*conditions))
