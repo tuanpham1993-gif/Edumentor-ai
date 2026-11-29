@@ -18,7 +18,7 @@
 .avatarHover {
   position: absolute; inset: 3px; border-radius: 50%; display: grid; place-content: center;
   justify-items: center; gap: 2px; z-index: 1; background: #0a0908c7; color: #fff;
-  font-size: 11.5px; font-weight: 600; opacity: 0; transition: opacity var(--d-base) var(--e-std);
+  font-size: 12px; font-weight: 600; opacity: 0; transition: opacity var(--d-base) var(--e-std);
 }
 .avatarBtn:hover .avatarHover,
 .avatarBtn:focus-visible .avatarHover,
@@ -53,6 +53,11 @@
 .rows :global(.field),
 .row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 12px; }
 .rows > div:not(.row) > :not(label) { margin-left: 142px; } /* dòng lỗi / ghi chú dưới ô thẳng hàng với ô nhập */
+/* 29/11: nhãn Họ và tên, Ngày sinh, Giới tính… in đậm, sáng và to hơn; chữ trong ô giữ nét thường */
+.rows :global(.field) { font-size: 15px; font-weight: 700; color: var(--text); }
+.rows input { font-weight: 400; }
+.pwGrid :global(.field) { font-size: 15px; font-weight: 700; color: var(--text); }
+.pwGrid input { font-weight: 400; }
 .genderBox { display: inline-flex; align-items: center; gap: 12px; }
 .linkBtn { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
 .linkBtn:hover { text-decoration: underline; }

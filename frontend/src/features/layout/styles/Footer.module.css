@@ -22,37 +22,39 @@
   margin: 0 auto;
   padding: 40px 40px 28px;
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  /* 29/11: chữ to hơn → chia lại cột, cột Liên hệ rộng hơn để email nằm trên một dòng */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 32px;
 }
 
 .about { display: flex; flex-direction: column; gap: 14px; }
-.about p { margin: 0; max-width: 360px; font-size: 13px; line-height: 1.65; color: var(--text-muted); }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 17px; }
+.about p { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.7; color: var(--text-soft); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 30px; }
 .brand:hover { color: var(--text); }
+.brand svg { width: 44px; height: 44px; flex: none; }
 .brand b { color: var(--accent); font-weight: 600; }
 
-.column { display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+.column { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; }
 .column h3 {
   margin: 0 0 4px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--accent);
 }
-.column a { color: var(--text-soft); width: fit-content; transition: color var(--d-fast), transform var(--d-fast); }
+.column a { color: var(--text); width: fit-content; transition: color var(--d-fast), transform var(--d-fast); }
 .column a:hover { color: var(--accent); transform: translateX(2px); }
 
 /* Liên hệ / Địa chỉ */
 .withIcon { display: inline-flex; align-items: center; gap: 8px; word-break: break-word; }
 .withIcon svg, .address svg { flex: none; color: var(--accent); }
-.note { font-size: 12.5px; color: var(--text-dim); }
+.note { font-size: 14px; color: var(--text); }
 .column a.cta { color: var(--accent); font-weight: 600; margin-top: 2px; }
 .column a.cta:hover { color: var(--accent-hover); }
 .address {
   display: flex; gap: 8px; align-items: flex-start;
-  font-style: normal; line-height: 1.6; color: var(--text-soft);
+  font-style: normal; line-height: 1.6; color: var(--text);
 }
 .address svg { margin-top: 3px; }
 .address > span { display: flex; flex-direction: column; }
@@ -77,15 +79,15 @@
   align-items: center;
   gap: 8px 16px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--text-dim);
+  font-size: 14px;
+  color: var(--text-muted);
 }
 .top {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--text-muted);
-  font-size: 12px;
+  color: var(--text-soft);
+  font-size: 14px;
   cursor: pointer;
 }
 .top:hover { color: var(--accent); }
@@ -96,5 +98,5 @@
   .bottom { padding: 14px 16px 22px; }
 }
 @media (max-width: 480px) {
-  .inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .inner { grid-template-columns: minmax(0, 1fr); } /* 29/11: một cột để email không bị ngắt giữa chừng */
 }

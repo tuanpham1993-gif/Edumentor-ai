@@ -128,11 +128,11 @@
 .options li.correct { border-color: var(--ok-border); background: var(--ok-bg); }
 .options li.explain { border-style: dashed; color: var(--text-soft); }
 .letter { font-weight: 700; color: var(--text-muted); }
-.tag { margin-left: 8px; font-size: 11.5px; font-weight: 600; color: var(--ok-fg); }
+.tag { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--ok-fg); }
 .rubricBox { display: flex; flex-direction: column; gap: 8px; }
 .rubricBox p { margin: 0; }
 .keywords { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.kw { font-size: 11.5px; }
+.kw { font-size: 12px; }
 .explain {
   padding: 10px 14px;
   border-radius: var(--r-md);

@@ -43,7 +43,7 @@
 .manage { justify-self: end; font-weight: 600; }
 .scored li > span:first-child { overflow-wrap: anywhere; }
 .score { display: flex; flex-direction: column; align-items: center; line-height: 1.25; text-align: center; }
-.level { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.level { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 .weak { color: var(--danger-fg); }
 .medium { color: var(--accent); }
 .strong { color: var(--ok-fg); }

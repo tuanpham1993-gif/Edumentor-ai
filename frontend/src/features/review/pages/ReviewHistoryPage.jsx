@@ -139,7 +139,7 @@ export default function ReviewHistoryPage() {
                 <thead>
                   <tr>
                     <th>Thời gian nộp</th>
-                    <th>Khóa học</th>
+                    <th>Khóa học / Kỹ năng</th>
                     <th>Điểm</th>
                     <th>Kết quả</th>
                     <th className={styles.actionsCol}>Thao tác</th>
