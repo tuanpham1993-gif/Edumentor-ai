@@ -408,6 +408,113 @@
   color: #141211;
 }
 
+/* Delete / Action Buttons */
+.drawerActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.deleteFeedbackBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deleteFeedbackBtn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+}
+
+/* Image attachment in drawer */
+.drawerImageWrap {
+  margin: 16px 0;
+  padding: 12px;
+  background: var(--card-inner, #16171a);
+  border: 1px solid var(--line, #2b2622);
+  border-radius: 10px;
+}
+
+.drawerImageTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted, #8a8070);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.drawerImg {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--line, #2b2622);
+  background: #000;
+}
+
+/* Toast Undo Notification */
+.undoToast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #1c1d20;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  padding: 14px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 999;
+  animation: slideUp 0.3s ease-out;
+}
+
+.undoText {
+  font-size: 14px;
+  color: #f3efe8;
+}
+
+.undoBtn {
+  background: #f59e0b;
+  color: #16171a;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.undoBtn:hover {
+  opacity: 0.9;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 @media (max-width: 1050px) {
   .feedbackSplit {
     grid-template-columns: 1fr;

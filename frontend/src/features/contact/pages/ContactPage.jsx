@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../../hooks/useAuth.js';
 import { feedbackApi } from '../../../api/feedback.api.js';
 import { getCourses } from '../../../api/courses.api.js';
@@ -35,8 +35,19 @@ export default function ContactPage() {
   const [targetType, setTargetType] = useState('course'); // 'course' | 'skill' | 'system' | 'other'
   const [courses, setCourses] = useState([]);
   const [skills, setSkills] = useState([]);
-  const [selectedCourseId, setSelectedCourseId] = useState('');
-  const [selectedSkillId, setSelectedSkillId] = useState('');
+  
+  // Trạng thái tìm kiếm và chọn khóa học
+  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [courseSearchText, setCourseSearchText] = useState('');
+  const [isCourseDropdownOpen, setIsCourseDropdownOpen] = useState(false);
+  const [isSearchingCourses, setIsSearchingCourses] = useState(false);
+
+  // Trạng thái tìm kiếm và chọn kỹ năng
+  const [selectedSkill, setSelectedSkill] = useState(null);
+  const [skillSearchText, setSkillSearchText] = useState('');
+  const [isSkillDropdownOpen, setIsSkillDropdownOpen] = useState(false);
+  const [isSearchingSkills, setIsSearchingSkills] = useState(false);
+
   const [feedbackType, setFeedbackType] = useState(FEEDBACK_OPTIONS.course[0]);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -46,35 +57,92 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [alert, setAlert] = useState(null); // { type: 'success' | 'error', text: '' }
 
-  // 1. Tải danh sách khóa học và kỹ năng từ hệ thống
+  const courseDropdownRef = useRef(null);
+  const skillDropdownRef = useRef(null);
+
+  // 1. Tải và tìm kiếm khóa học từ CSDL (debounce 250ms)
   useEffect(() => {
     let isMounted = true;
+    setIsSearchingCourses(true);
 
-    getCourses({ page: 1, page_size: 50 })
-      .then((res) => {
-        if (!isMounted) return;
-        const list = res.data || res.items || [];
-        setCourses(list);
-        if (list.length > 0 && !selectedCourseId) {
-          setSelectedCourseId(list[0].course_id);
-        }
-      })
-      .catch((err) => console.error('Lỗi tải danh mục khóa học:', err));
+    const timer = setTimeout(() => {
+      const params = { page: 1, page_size: 20 };
+      if (courseSearchText.trim()) {
+        params.search = courseSearchText.trim();
+      }
 
-    getSkills({ limit: 100 })
-      .then((res) => {
-        if (!isMounted) return;
-        const data = res.data?.items || res.data || [];
-        setSkills(data);
-        if (data.length > 0 && !selectedSkillId) {
-          setSelectedSkillId(data[0].skill_id);
-        }
-      })
-      .catch((err) => console.error('Lỗi tải danh mục kỹ năng:', err));
+      getCourses(params)
+        .then((res) => {
+          if (!isMounted) return;
+          const list = res.data || res.items || [];
+          setCourses(list);
+          if (list.length > 0 && !selectedCourse && !courseSearchText.trim()) {
+            setSelectedCourse(list[0]);
+          }
+        })
+        .catch((err) => {
+          if (!isMounted) return;
+          console.error('Lỗi tải danh mục khóa học:', err);
+        })
+        .finally(() => {
+          if (isMounted) setIsSearchingCourses(false);
+        });
+    }, 250);
 
     return () => {
       isMounted = false;
+      clearTimeout(timer);
     };
+  }, [courseSearchText]);
+
+  // 2. Tải và tìm kiếm kỹ năng từ CSDL (debounce 250ms, giới hạn limit <= 50 theo validator FastAPI)
+  useEffect(() => {
+    let isMounted = true;
+    setIsSearchingSkills(true);
+
+    const timer = setTimeout(() => {
+      const params = { limit: 30 };
+      if (skillSearchText.trim()) {
+        params.keyword = skillSearchText.trim();
+      }
+
+      getSkills(params)
+        .then((res) => {
+          if (!isMounted) return;
+          const raw = res.data;
+          const list = Array.isArray(raw) ? raw : (raw?.data || raw?.items || []);
+          setSkills(list);
+          if (list.length > 0 && !selectedSkill && !skillSearchText.trim()) {
+            setSelectedSkill(list[0]);
+          }
+        })
+        .catch((err) => {
+          if (!isMounted) return;
+          console.error('Lỗi tải danh mục kỹ năng:', err);
+        })
+        .finally(() => {
+          if (isMounted) setIsSearchingSkills(false);
+        });
+    }, 250);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [skillSearchText]);
+
+  // Đóng dropdown khi click bên ngoài
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (courseDropdownRef.current && !courseDropdownRef.current.contains(event.target)) {
+        setIsCourseDropdownOpen(false);
+      }
+      if (skillDropdownRef.current && !skillDropdownRef.current.contains(event.target)) {
+        setIsSkillDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   // Đổi targetType -> cập nhật feedbackType mặc định
@@ -92,19 +160,46 @@ export default function ContactPage() {
     }
   };
 
-  // Khóa học hiện đang được chọn
-  const currentCourse = courses.find((c) => String(c.course_id) === String(selectedCourseId)) || null;
-
-  // Xử lý chọn ảnh đính kèm (chuyển sang base64 data url để gửi)
+  // Xử lý chọn ảnh đính kèm có BẮT LỖI ĐỊNH DẠNG PNG/JPG & TÊN ẢNH
   const handleImageChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 2 * 1024 * 1024) {
-      setAlert({ type: 'error', text: 'Kích thước ảnh đính kèm không được vượt quá 2MB.' });
+    const validExtensions = ['png', 'jpg', 'jpeg'];
+    const fileName = file.name || '';
+    const fileExt = fileName.split('.').pop()?.toLowerCase();
+
+    // 1. Kiểm tra phần mở rộng file
+    if (!validExtensions.includes(fileExt)) {
+      setAlert({
+        type: 'error',
+        text: `Định dạng tệp "${fileName}" không hợp lệ. Vui lòng chỉ tải lên ảnh có định dạng PNG hoặc JPG/JPEG.`,
+      });
+      e.target.value = '';
       return;
     }
 
+    // 2. Kiểm tra MIME type
+    if (file.type && !['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+      setAlert({
+        type: 'error',
+        text: 'Tệp tải lên không phải là ảnh PNG hoặc JPG hợp lệ.',
+      });
+      e.target.value = '';
+      return;
+    }
+
+    // 3. Kiểm tra kích thước (tối đa 2MB)
+    if (file.size > 2 * 1024 * 1024) {
+      setAlert({
+        type: 'error',
+        text: `Ảnh "${fileName}" vượt quá dung lượng cho phép (tối đa 2MB).`,
+      });
+      e.target.value = '';
+      return;
+    }
+
+    setAlert(null);
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result);
@@ -133,13 +228,13 @@ export default function ContactPage() {
       return;
     }
 
-    if (targetType === 'course' && !selectedCourseId) {
-      setAlert({ type: 'error', text: 'Vui lòng chọn khóa học từ danh sách có sẵn.' });
+    if (targetType === 'course' && !selectedCourse) {
+      setAlert({ type: 'error', text: 'Vui lòng tìm và chọn khóa học từ danh sách có sẵn.' });
       return;
     }
 
-    if (targetType === 'skill' && !selectedSkillId) {
-      setAlert({ type: 'error', text: 'Vui lòng chọn kỹ năng từ danh sách có sẵn.' });
+    if (targetType === 'skill' && !selectedSkill) {
+      setAlert({ type: 'error', text: 'Vui lòng tìm và chọn kỹ năng từ danh sách có sẵn.' });
       return;
     }
 
@@ -149,8 +244,8 @@ export default function ContactPage() {
       title: title.trim() || null,
       content: content.trim(),
       image_url: imageUrl || null,
-      course_id: targetType === 'course' ? Number(selectedCourseId) : null,
-      skill_id: targetType === 'skill' ? Number(selectedSkillId) : null,
+      course_id: targetType === 'course' ? Number(selectedCourse.course_id) : null,
+      skill_id: targetType === 'skill' ? Number(selectedSkill.skill_id) : null,
     };
 
     setIsSubmitting(true);
@@ -231,45 +326,146 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* 2A. Chọn khóa học nếu target = course */}
+            {/* 2A. Tìm kiếm và chọn khóa học (Search box thay vì Combobox tĩnh) */}
             {targetType === 'course' && (
-              <div className={styles.formGroup}>
-                <label className={styles.fieldLabel} htmlFor="selectCourse">
-                  Chọn khóa học
+              <div className={styles.formGroup} ref={courseDropdownRef}>
+                <label className={styles.fieldLabel}>
+                  Tìm và chọn khóa học <span style={{ color: '#f59e0b' }}>*</span>
                 </label>
-                <select
-                  id="selectCourse"
-                  className={styles.selectInput}
-                  value={selectedCourseId}
-                  onChange={(e) => setSelectedCourseId(e.target.value)}
-                >
-                  {courses.map((c) => (
-                    <option key={c.course_id} value={c.course_id}>
-                      {c.title}
-                    </option>
-                  ))}
-                </select>
+
+                {selectedCourse && (
+                  <div className={styles.selectedBadgeCard}>
+                    <div className={styles.selectedBadgeText}>
+                      <span>✓ Đã chọn:</span>
+                      <span>{selectedCourse.title}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.clearSelectBtn}
+                      onClick={() => setSelectedCourse(null)}
+                    >
+                      Đổi khóa khác
+                    </button>
+                  </div>
+                )}
+
+                <div className={styles.searchSelectBox}>
+                  <input
+                    type="text"
+                    className={styles.textInput}
+                    placeholder="Nhập tên khóa học để tìm kiếm (vd: Python, SQL, Machine Learning...)"
+                    value={courseSearchText}
+                    onFocus={() => setIsCourseDropdownOpen(true)}
+                    onChange={(e) => {
+                      setCourseSearchText(e.target.value);
+                      setIsCourseDropdownOpen(true);
+                    }}
+                  />
+
+                  {isCourseDropdownOpen && (
+                    <div className={styles.searchDropdownList}>
+                      {isSearchingCourses ? (
+                        <div className={styles.searchDropdownLoading}>
+                          Đang tìm kiếm khóa học trong hệ thống...
+                        </div>
+                      ) : courses.length === 0 ? (
+                        <div className={styles.searchDropdownEmpty}>
+                          {courseSearchText.trim()
+                            ? `Không tìm thấy khóa học phù hợp với "${courseSearchText}"`
+                            : 'Không có dữ liệu khóa học'}
+                        </div>
+                      ) : (
+                        courses.map((c) => (
+                          <div
+                            key={c.course_id}
+                            className={styles.searchDropdownItem}
+                            onClick={() => {
+                              setSelectedCourse(c);
+                              setIsCourseDropdownOpen(false);
+                              setCourseSearchText('');
+                            }}
+                          >
+                            <strong>{c.title}</strong>
+                            {(c.organization || c.instructor) && (
+                              <span style={{ fontSize: '12px', color: '#9ca3af', marginLeft: '8px' }}>
+                                ({c.organization || ''}{c.organization && c.instructor ? ' · ' : ''}{c.instructor || ''})
+                              </span>
+                            )}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 
-            {/* 2B. Chọn kỹ năng nếu target = skill */}
+            {/* 2B. Tìm kiếm và chọn kỹ năng (Search box thay vì Combobox tĩnh) */}
             {targetType === 'skill' && (
-              <div className={styles.formGroup}>
-                <label className={styles.fieldLabel} htmlFor="selectSkill">
-                  Chọn kỹ năng
+              <div className={styles.formGroup} ref={skillDropdownRef}>
+                <label className={styles.fieldLabel}>
+                  Tìm và chọn kỹ năng <span style={{ color: '#f59e0b' }}>*</span>
                 </label>
-                <select
-                  id="selectSkill"
-                  className={styles.selectInput}
-                  value={selectedSkillId}
-                  onChange={(e) => setSelectedSkillId(e.target.value)}
-                >
-                  {skills.map((s) => (
-                    <option key={s.skill_id} value={s.skill_id}>
-                      {s.skill}
-                    </option>
-                  ))}
-                </select>
+
+                {selectedSkill && (
+                  <div className={styles.selectedBadgeCard}>
+                    <div className={styles.selectedBadgeText}>
+                      <span>✓ Đã chọn:</span>
+                      <span>{selectedSkill.skill}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.clearSelectBtn}
+                      onClick={() => setSelectedSkill(null)}
+                    >
+                      Đổi kỹ năng khác
+                    </button>
+                  </div>
+                )}
+
+                <div className={styles.searchSelectBox}>
+                  <input
+                    type="text"
+                    className={styles.textInput}
+                    placeholder="Nhập tên kỹ năng để tìm kiếm (vd: Python, React, Pandas, Git...)"
+                    value={skillSearchText}
+                    onFocus={() => setIsSkillDropdownOpen(true)}
+                    onChange={(e) => {
+                      setSkillSearchText(e.target.value);
+                      setIsSkillDropdownOpen(true);
+                    }}
+                  />
+
+                  {isSkillDropdownOpen && (
+                    <div className={styles.searchDropdownList}>
+                      {isSearchingSkills ? (
+                        <div className={styles.searchDropdownLoading}>
+                          Đang tìm kiếm kỹ năng trong hệ thống...
+                        </div>
+                      ) : skills.length === 0 ? (
+                        <div className={styles.searchDropdownEmpty}>
+                          {skillSearchText.trim()
+                            ? `Không tìm thấy kỹ năng phù hợp với "${skillSearchText}"`
+                            : 'Không có dữ liệu kỹ năng'}
+                        </div>
+                      ) : (
+                        skills.map((s) => (
+                          <div
+                            key={s.skill_id}
+                            className={styles.searchDropdownItem}
+                            onClick={() => {
+                              setSelectedSkill(s);
+                              setIsSkillDropdownOpen(false);
+                              setSkillSearchText('');
+                            }}
+                          >
+                            {s.skill}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 
@@ -329,9 +525,9 @@ export default function ContactPage() {
               <div className={styles.charCount}>{content.length}/1000</div>
             </div>
 
-            {/* 6. Đính kèm ảnh minh chứng */}
+            {/* 6. Đính kèm ảnh minh chứng (PNG/JPG) */}
             <div className={styles.imageUploadSection}>
-              <label className={styles.fieldLabel}>Ảnh minh chứng (tùy chọn, tối đa 2MB)</label>
+              <label className={styles.fieldLabel}>Ảnh minh chứng (chỉ chấp nhận PNG, JPG, JPEG - tối đa 2MB)</label>
               <div className={styles.fileInputWrapper}>
                 <label className={styles.uploadBtn}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -339,10 +535,10 @@ export default function ContactPage() {
                     <circle cx="9" cy="9" r="2" />
                     <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                   </svg>
-                  Đính kèm ảnh minh chứng
+                  Đính kèm ảnh PNG/JPG
                   <input
                     type="file"
-                    accept="image/*"
+                    accept=".png, .jpg, .jpeg, image/png, image/jpeg"
                     onChange={handleImageChange}
                     style={{ display: 'none' }}
                   />
@@ -381,12 +577,12 @@ export default function ContactPage() {
           {targetType === 'course' && (
             <div className={styles.sideCard}>
               <h3 className={styles.sideCardTitle}>Thông tin liên hệ của khóa học</h3>
-              <p className={styles.sideCardSub}>Khóa học: {currentCourse?.title || 'Đang chọn...'}</p>
+              <p className={styles.sideCardSub}>Khóa học: {selectedCourse?.title || 'Đang chọn...'}</p>
 
               <div className={styles.infoItem}>
                 <span className={styles.infoIcon}>👤</span>
                 <span className={styles.infoLabel}>Người đăng / giảng viên</span>
-                <span className={styles.infoVal}>{currentCourse?.instructor || 'TS. Lê Minh Quân'}</span>
+                <span className={styles.infoVal}>{selectedCourse?.instructor || 'TS. Lê Minh Quân'}</span>
               </div>
 
               <div className={styles.infoItem}>

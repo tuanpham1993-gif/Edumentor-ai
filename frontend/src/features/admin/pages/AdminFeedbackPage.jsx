@@ -1,5 +1,5 @@
 // Trang Quản trị phản hồi (/admin/feedback) — F13
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { feedbackApi } from '../../../api/feedback.api.js';
 import { INITIAL_FEEDBACKS } from '../data/adminMockData.js';
 import AdminFeedbackDrawer from '../components/AdminFeedbackDrawer.jsx';
@@ -39,6 +39,44 @@ export default function AdminFeedbackPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFeedbackId, setSelectedFeedbackId] = useState(null);
   const [sortDesc, setSortDesc] = useState(true);
+
+  // Backup / Undo State
+  const [recentlyDeleted, setRecentlyDeleted] = useState(null); // { feedback, timer }
+
+  // Lọc dữ liệu mẫu dự phòng khi chưa có dữ liệu thật trong CSDL hoặc lỗi kết nối
+  const getFilteredFallbackFeedbacks = (query, tab, type) => {
+    return INITIAL_FEEDBACKS.filter((item) => {
+      // 1. Target tab
+      if (tab === 'course' && item.target !== 'Khóa học') return false;
+      if (tab === 'skill' && item.target !== 'Kỹ năng') return false;
+      if (tab === 'system' && item.target !== 'Hệ thống') return false;
+      if (tab === 'other' && item.target !== 'Khác') return false;
+
+      // 2. Feedback type
+      if (type !== 'Mọi loại phản hồi' && item.type !== type) return false;
+
+      // 3. Search query
+      if (query.trim()) {
+        const q = query.toLowerCase().trim();
+        const cleanId = q.replace(/^#/, '');
+        const matchId = String(item.id).includes(cleanId);
+        const matchSender =
+          (item.senderName || '').toLowerCase().includes(q) ||
+          (item.senderEmail || '').toLowerCase().includes(q);
+        const matchTarget =
+          (item.target || '').toLowerCase().includes(q) ||
+          (item.targetDetail || '').toLowerCase().includes(q);
+        const matchContent = (item.content || '').toLowerCase().includes(q);
+        const matchType = (item.type || '').toLowerCase().includes(q);
+
+        if (!matchId && !matchSender && !matchTarget && !matchContent && !matchType) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  };
 
   // 1. Tải dữ liệu thật từ backend API
   const fetchFeedbacks = async () => {
@@ -99,9 +137,10 @@ export default function AdminFeedbackPage() {
         };
       });
 
-      // Nếu backend chưa có dữ liệu nào (database mới), fallback sang dữ liệu mẫu ban đầu để giữ UI đẹp
-      if (formatted.length === 0 && !searchQuery.trim() && targetTab === 'all' && selectedType === 'Mọi loại phản hồi') {
-        setFeedbacks(INITIAL_FEEDBACKS);
+      // Nếu backend chưa có dữ liệu nào trong CSDL (stats.total === 0), fallback sang dữ liệu mẫu ban đầu có áp dụng bộ lọc
+      if (res.stats && res.stats.total === 0) {
+        const fallbackList = getFilteredFallbackFeedbacks(searchQuery, targetTab, selectedType);
+        setFeedbacks(fallbackList);
         setStats({
           total: INITIAL_FEEDBACKS.length,
           course_count: INITIAL_FEEDBACKS.filter((f) => f.target === 'Khóa học').length,
@@ -109,21 +148,31 @@ export default function AdminFeedbackPage() {
           system_count: INITIAL_FEEDBACKS.filter((f) => f.target === 'Hệ thống').length,
           other_count: 0,
         });
-        if (!selectedFeedbackId && INITIAL_FEEDBACKS.length > 0) {
-          setSelectedFeedbackId(INITIAL_FEEDBACKS[0].id);
+        if (fallbackList.length > 0 && (!selectedFeedbackId || !fallbackList.some(f => f.id === selectedFeedbackId))) {
+          setSelectedFeedbackId(fallbackList[0].id);
+        } else if (fallbackList.length === 0) {
+          setSelectedFeedbackId(null);
         }
       } else {
         setFeedbacks(formatted);
         if (res.stats) {
           setStats(res.stats);
         }
-        if (formatted.length > 0 && !selectedFeedbackId) {
+        if (formatted.length > 0 && (!selectedFeedbackId || !formatted.some(f => f.id === selectedFeedbackId))) {
           setSelectedFeedbackId(formatted[0].id);
+        } else if (formatted.length === 0) {
+          setSelectedFeedbackId(null);
         }
       }
     } catch (err) {
-      console.warn('Không thể kết nối API admin/feedback, sử dụng dữ liệu dự phòng:', err);
-      setFeedbacks(INITIAL_FEEDBACKS);
+      console.warn('Không thể kết nối API admin/feedback, sử dụng dữ liệu dự phòng có lọc:', err);
+      const fallbackList = getFilteredFallbackFeedbacks(searchQuery, targetTab, selectedType);
+      setFeedbacks(fallbackList);
+      if (fallbackList.length > 0 && (!selectedFeedbackId || !fallbackList.some(f => f.id === selectedFeedbackId))) {
+        setSelectedFeedbackId(fallbackList[0].id);
+      } else if (fallbackList.length === 0) {
+        setSelectedFeedbackId(null);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -133,13 +182,67 @@ export default function AdminFeedbackPage() {
     fetchFeedbacks();
   }, [targetTab, selectedType, selectedTimeRange]);
 
-  // Tìm kiếm debounce hoặc khi gõ xong
+  // Tìm kiếm debounce
   useEffect(() => {
     const handler = setTimeout(() => {
       fetchFeedbacks();
     }, 350);
     return () => clearTimeout(handler);
   }, [searchQuery]);
+
+  // Xóa phản hồi (Soft delete có hỗ trợ hoàn tác / backup)
+  const handleDeleteFeedback = async (feedbackItem) => {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa phản hồi #${feedbackItem.id} không?`)) {
+      return;
+    }
+
+    try {
+      // 1. Gọi API soft delete
+      await feedbackApi.deleteAdminFeedback(feedbackItem.id);
+
+      // 2. Ẩn khỏi danh sách UI ngay lập tức
+      setFeedbacks((prev) => prev.filter((f) => f.id !== feedbackItem.id));
+      if (selectedFeedbackId === feedbackItem.id) {
+        setSelectedFeedbackId(null);
+      }
+
+      // 3. Thiết lập thông báo Hoàn tác (Backup trong 8 giây)
+      if (recentlyDeleted?.timer) {
+        clearTimeout(recentlyDeleted.timer);
+      }
+
+      const timer = setTimeout(() => {
+        setRecentlyDeleted(null);
+      }, 8000);
+
+      setRecentlyDeleted({
+        feedback: feedbackItem,
+        timer,
+      });
+    } catch (err) {
+      console.error('Lỗi khi xóa phản hồi:', err);
+      alert('Không thể xóa phản hồi lúc này. Vui lòng thử lại sau.');
+    }
+  };
+
+  // Khôi phục phản hồi đã xóa (Restore / Undo)
+  const handleRestoreFeedback = async () => {
+    if (!recentlyDeleted?.feedback) return;
+    const item = recentlyDeleted.feedback;
+
+    try {
+      await feedbackApi.restoreAdminFeedback(item.id);
+      if (recentlyDeleted.timer) {
+        clearTimeout(recentlyDeleted.timer);
+      }
+      setRecentlyDeleted(null);
+      // Tải lại danh sách
+      fetchFeedbacks();
+    } catch (err) {
+      console.error('Lỗi khi hoàn tác phản hồi:', err);
+      alert('Không thể khôi phục phản hồi lúc này.');
+    }
+  };
 
   const selectedFeedback = feedbacks.find((f) => f.id === selectedFeedbackId) || null;
 
@@ -363,8 +466,25 @@ export default function AdminFeedbackPage() {
         <AdminFeedbackDrawer
           feedback={selectedFeedback}
           onClose={() => setSelectedFeedbackId(null)}
+          onDelete={handleDeleteFeedback}
         />
       </div>
+
+      {/* Toast thông báo khôi phục / hoàn tác nếu xóa nhầm */}
+      {recentlyDeleted && (
+        <div className={styles.undoToast}>
+          <span className={styles.undoText}>
+            Đã xóa phản hồi #{recentlyDeleted.feedback.id}. Bạn có muốn khôi phục không?
+          </span>
+          <button
+            type="button"
+            className={styles.undoBtn}
+            onClick={handleRestoreFeedback}
+          >
+            Hoàn tác
+          </button>
+        </div>
+      )}
     </>
   );
 }

@@ -139,24 +139,56 @@ def get_all_feedback(
         thirty_days_ago = now - timedelta(days=30)
         filtered_query = filtered_query.filter(Feedback.created_at >= thirty_days_ago)
 
-    # 5. Lọc tìm kiếm theo từ khóa (nội dung, tên người gửi, email người gửi, tên khóa học, tên kỹ năng)
+    # 5. Lọc tìm kiếm theo từ khóa (nội dung, tiêu đề, loại, người gửi, email, tên khóa học, tên kỹ năng, ID)
     if search and search.strip():
-        term = f"%{search.strip()}%"
-        filtered_query = filtered_query.outerjoin(Users, Feedback.user_id == Users.user_id).outerjoin(
-            Courses, Feedback.course_id == Courses.course_id
-        ).outerjoin(
-            Skills, Feedback.skill_id == Skills.skill_id
-        ).filter(
-            or_(
-                Feedback.content.ilike(term),
-                Feedback.title.ilike(term),
-                Feedback.feedback_type.ilike(term),
-                Users.full_name.ilike(term),
-                Users.email.ilike(term),
-                Courses.title.ilike(term),
-                Skills.skill.ilike(term),
-            )
+        search_raw = search.strip()
+        clean_id = search_raw.lstrip("#").strip()
+        tokens = [t for t in search_raw.split() if t]
+
+        # Dùng quan hệ ORM để outerjoin không bị nhân đôi bảng
+        filtered_query = (
+            filtered_query
+            .outerjoin(Feedback.user)
+            .outerjoin(Feedback.course)
+            .outerjoin(Feedback.skill)
         )
+
+        from sqlalchemy import cast, String
+
+        token_filters = []
+        for token in tokens:
+            t = f"%{token}%"
+            tok_lower = token.lower()
+            token_or = [
+                Feedback.content.ilike(t),
+                Feedback.title.ilike(t),
+                Feedback.feedback_type.ilike(t),
+                Feedback.target_type.ilike(t),
+                Users.full_name.ilike(t),
+                Users.email.ilike(t),
+                Courses.title.ilike(t),
+                Skills.skill.ilike(t),
+            ]
+            # Nếu token là số (hoặc #số), tìm theo feedback_id
+            tok_clean = token.lstrip("#").strip()
+            if tok_clean.isdigit():
+                token_or.append(cast(Feedback.feedback_id, String).ilike(f"%{tok_clean}%"))
+
+            # Khớp từ khóa tiếng Việt cho loại đối tượng
+            if tok_lower in ("khóa", "khoa", "học", "hoc", "course"):
+                token_or.append(Feedback.target_type == "course")
+            elif tok_lower in ("kỹ", "ky", "năng", "nang", "skill"):
+                token_or.append(Feedback.target_type == "skill")
+            elif tok_lower in ("hệ", "he", "thống", "thong", "system"):
+                token_or.append(Feedback.target_type == "system")
+            elif tok_lower in ("khác", "khac", "other"):
+                token_or.append(Feedback.target_type == "other")
+
+            token_filters.append(or_(*token_or))
+
+        if token_filters:
+            from sqlalchemy import and_
+            filtered_query = filtered_query.filter(and_(*token_filters)).distinct()
 
     total_filtered = filtered_query.count()
     items = filtered_query.order_by(Feedback.created_at.desc()).offset(skip).limit(limit).all()
