@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 
 import * as reviewApi from '../../../api/review.api.js';
 import { formatDate } from '../../../utils/formatters.js';
+import { formatScore, targetTitle } from '../../review/reviewFormat.js';
 import styles from '../styles/SkillsSummary.module.css'; // cùng kiểu khối với "Kỹ năng của tôi"
 
 const SIZE = 3;
@@ -54,14 +55,14 @@ export default function RecentReviews() {
           {items.map((a) => (
             <li key={a.attempt_id}>
               <Link to={`/review/${a.attempt_id}/result`} style={{ color: 'inherit', minWidth: 0 }}>
-                <span style={{ display: 'block', fontWeight: 600 }}>{a.course_title}</span>
+                <span style={{ display: 'block', fontWeight: 600 }}>{targetTitle(a)}</span>
                 <span className="small muted">
                   {formatDate(a.submitted_at)} ·{' '}
                   {a.status === 'grading' ? 'Đang chấm' : a.passed ? 'Đạt' : 'Chưa đạt'}
                 </span>
               </Link>
               <strong style={{ color: a.passed ? 'var(--accent)' : 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-                {a.status === 'grading' ? '…' : `${a.score}/10`}
+                {a.status === 'grading' ? '…' : `${formatScore(a.score)}/10`}
               </strong>
             </li>
           ))}

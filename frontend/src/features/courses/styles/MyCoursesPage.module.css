@@ -10,7 +10,8 @@
 /* Đèn treo nghệ thuật ấm cúng bên trái */
 .ambientLamp {
   position: fixed;
-  left: 24px;
+  /* 29/11: đẩy đèn ra lề trái để dây không cắt tiêu đề (khung trang có transform nên "fixed" tính theo khung) */
+  left: -84px;
   top: 72px;
   width: 120px;
   pointer-events: none;
@@ -44,6 +45,11 @@
 @keyframes breatheLampGlow {
   0% { opacity: 0.75; transform: scale(0.96); }
   100% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Màn hẹp không đủ lề cho đèn → ẩn */
+@media (max-width: 1399px) {
+  .ambientLamp { display: none; }
 }
 
 /* Khung nội dung chính */
@@ -389,7 +395,9 @@
 }
 
 .reviewBtn:hover {
-  background: #fbbf24;
+  /* Nút là thẻ link: không đặt color thì a:hover chung đổi chữ thành màu cam → chìm vào nền (29/11) */
+  color: var(--on-accent, #181614);
+  background: var(--accent-hover, #fbbf24);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
 }
