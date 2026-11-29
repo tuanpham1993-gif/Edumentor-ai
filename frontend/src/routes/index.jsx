@@ -39,7 +39,6 @@ import AdminLayout from '../features/admin/components/AdminLayout.jsx';
 import AdminCoursesPage from '../features/admin/pages/AdminCoursesPage.jsx';
 import AdminSkillsPage from '../features/admin/pages/AdminSkillsPage.jsx';
 import AdminJobRoleCandidate from '../features/admin/pages/AdminJobRoleCandidate.jsx';
-import AdminHistoricalPage from '../features/admin/pages/AdminHistoricalPage.jsx';
 import AdminFeedbackPage from '../features/admin/pages/AdminFeedbackPage.jsx';
 import AdminUserPathsPage from '../features/admin/pages/AdminUserPathsPage.jsx';
 import AdminReviewQuestionsPage from '../features/review-admin/pages/AdminReviewQuestionsPage.jsx'; // Tuấn · duyệt câu AI
@@ -151,7 +150,6 @@ export default function AppRoutes() {
           <Route path="/admin/courses" element={<AdminCoursesPage />} />
           <Route path="/admin/skills" element={<AdminSkillsPage />} />
           <Route path="/admin/base-paths" element={<AdminJobRoleCandidate />} />
-          <Route path="/admin/historical" element={<AdminHistoricalPage />} />
           <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
           <Route path="/admin/user-paths" element={<AdminUserPathsPage />} />
           <Route path="/admin/questions" element={<AdminReviewQuestionsPage />} />{/* Tuấn: duyệt câu AI (7.5c) */}
