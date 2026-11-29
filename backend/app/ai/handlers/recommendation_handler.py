@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from app.ai.client import generate_text
 from app.services import sql_retrieval
-from app.services.qdrant_service import qdrant_course_service
+from app.services.tutor_qdrant_service import qdrant_course_service
 
 # Re-export for backward compatibility
 from app.ai.handlers.curriculum_handler import (

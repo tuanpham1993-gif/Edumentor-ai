@@ -9,6 +9,7 @@ from sqlalchemy import (
     CheckConstraint,
     func
 )
+from sqlalchemy.orm import relationship
 
 from app.core.database import Base
 
@@ -86,6 +87,11 @@ class Feedback(Base):
         server_default=func.now(),
         nullable=False
     )
+
+    # Quan hệ ORM
+    user = relationship("Users", foreign_keys=[user_id], lazy="joined")
+    course = relationship("Courses", foreign_keys=[course_id], lazy="joined")
+    skill = relationship("Skills", foreign_keys=[skill_id], lazy="joined")
 
     # Ràng buộc dữ liệu
     __table_args__ = (

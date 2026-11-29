@@ -13,7 +13,10 @@ from app.ai.query_router.config import (
 )
 from app.ai.query_router.normalizer import normalize_text
 from app.services.embedding_service import embedding_service
-from app.services.qdrant_service import qdrant_course_service, qdrant_tutor_skill_service
+from app.services.tutor_qdrant_service import (
+    qdrant_course_service,
+    qdrant_tutor_skill_service,
+)
 from app.services.sql_retrieval import (
     course_to_dict,
     get_course_by_id,

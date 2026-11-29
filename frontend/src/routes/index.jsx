@@ -34,6 +34,7 @@ import ReviewResultPage from '../features/review/pages/ReviewResultPage.jsx';
 import ReviewStartPage from '../features/review/pages/ReviewStartPage.jsx';
 import CoursesPage from '../features/courses/pages/CoursesPage.jsx';
 import MyCoursesPage from '../features/courses/pages/MyCoursesPage.jsx';
+import ContactPage from '../features/contact/pages/ContactPage.jsx';
 import AdminLayout from '../features/admin/components/AdminLayout.jsx';
 import AdminCoursesPage from '../features/admin/pages/AdminCoursesPage.jsx';
 import AdminSkillsPage from '../features/admin/pages/AdminSkillsPage.jsx';
@@ -98,6 +99,8 @@ export default function AppRoutes() {
           <Route path="/me/courses" element={<MyCoursesPage />} />
           {/* AI Tutor — Tâm */}
           <Route path="/tutor" element={<TutorPage />} />
+          {/* Liên hệ & Góp ý (Feedback) — Tâm */}
+          <Route path="/contact" element={<ContactPage />} />
           {/* Trang của nhóm khác / module 09 chưa làm → "Tạm thời chưa khả dụng" (08/11).
               Nhóm làm xong: thêm <Route path="..." element={<TrangThat />} /> PHÍA TRÊN dòng này
               (React Router chọn route khớp cụ thể nhất, route thật sẽ được dùng). */}
