@@ -1,294 +1,139 @@
-/* Quản trị lộ trình người dùng (FĐ Admin · F14) — Tuân thủ Design Tokens cho Sáng & Tối */
+/* Quản trị lộ trình người dùng (FĐ Admin · F14) */
 .pageHead h1 {
   margin: 0;
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  color: var(--text, #ede8e3);
 }
 
 .pageSubtitle {
-  margin: 5px 0 0;
-  font-size: 13.5px;
-  color: var(--text-muted);
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-muted, #8a8070);
 }
 
-/* Thanh chỉ số tổng hợp hệ thống (hairline strip, tránh lạm dụng card) */
-.statsStrip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  background: var(--surface-sunk);
-  border-radius: var(--r-lg, 12px);
-  overflow: hidden;
-}
-
-.statCell {
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  border-right: 1px solid var(--line);
-}
-
-.statCell:last-child {
-  border-right: none;
-}
-
-.statLabel {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.statValue {
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-.statInfo {
-  color: var(--info-fg);
-}
-
-.statOk {
-  color: var(--ok-fg);
-}
-
-.statAccent {
-  color: var(--accent);
-}
-
-.statSub {
-  font-size: 11px;
-  color: var(--text-dim);
-}
-
-.statsSkeleton {
-  grid-column: 1 / -1;
-  padding: 16px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-/* Dải mục tiêu phổ biến (gọn, wrap không cắt chip mép phải) */
+/* Thanh mục tiêu phổ biến ở trên */
 .goalStrip {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.goalStripHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .goalStripTitle {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-
-.goalStripActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.goalActionBtn,
-.goalActionMutedBtn {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
-}
-
-.goalActionBtn {
-  color: var(--accent);
-}
-
-.goalActionMutedBtn {
-  color: var(--text-muted);
-}
-
-.goalActionBtn:hover,
-.goalActionBtn:focus-visible,
-.goalActionMutedBtn:hover,
-.goalActionMutedBtn:focus-visible {
-  text-decoration: underline;
-  outline: none;
+  color: var(--text-muted, #8a8070);
 }
 
 .goalChips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
 }
 
 .goalChip {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-width: 265px;
-  padding: 8px 14px;
-  border-radius: var(--r-md, 10px);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
+  color: var(--text, #ede8e3);
   font: inherit;
-  text-align: left;
   cursor: pointer;
-  transition:
-    border-color var(--d-fast, 0.15s),
-    background-color var(--d-fast, 0.15s),
-    transform var(--d-fast, 0.15s);
+  white-space: nowrap;
+  transition: all var(--d-fast, 0.15s);
 }
 
-.goalChip:hover,
-.goalChip:focus-visible {
-  border-color: var(--accent-soft-border);
-  transform: translateY(-1px);
-  outline: none;
+.goalChip:hover {
+  border-color: rgba(245, 165, 36, 0.4);
+  transform: translateY(-2px);
 }
 
 .goalChipActive {
-  background: var(--accent-tint);
-  border-color: var(--accent);
+  background: rgba(245, 165, 36, 0.1);
+  border-color: var(--accent, #f5a524);
 }
 
 .goalChipTitle {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .goalChipActive .goalChipTitle {
-  color: var(--accent);
+  color: var(--accent, #f5a524);
 }
 
 .goalChipSub {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-muted, #8a8070);
 }
 
-/* Bố cục Master-Detail 2 cột */
+/* Layout 2 cột */
 .splitLayout {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
-  gap: 22px;
+  gap: 24px;
   align-items: start;
 }
 
-/* Cột trái cố định khi cuộn */
+/* Cột trái: Segmented toggle + Search + User list */
 .leftCol {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  position: sticky;
-  top: 84px;
+  gap: 14px;
 }
 
 .segmentedToggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 4px;
-  border-radius: var(--r-md, 10px);
-  background: var(--surface-sunk);
-  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sunk, #141211);
+  border: 1px solid var(--line, #2b2622);
 }
 
 .segBtn {
-  padding: 7px 8px;
+  padding: 8px;
   border-radius: 7px;
   border: none;
   background: none;
-  color: var(--text-muted);
+  color: var(--text-muted, #8a8070);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: color var(--d-fast, 0.15s), background-color var(--d-fast, 0.15s);
-}
-
-.segBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  transition: all var(--d-fast, 0.15s);
 }
 
 .segBtnActive {
-  background: var(--card);
-  color: var(--accent);
-  box-shadow: 0 2px 6px rgba(var(--shadow-rgb), 0.18);
+  background: var(--card, #1c1815);
+  color: var(--accent, #f5a524);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .searchBox {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: var(--r-md, 10px);
-  background: var(--input);
-  border: 1px solid var(--input-border);
-  color: var(--text);
-  transition: border-color var(--d-fast, 0.15s);
-}
-
-.searchBox:focus-within {
-  border-color: var(--accent);
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
+  color: var(--text, #ede8e3);
 }
 
 .searchBox input {
   flex: 1;
-  min-width: 0;
   background: none;
   border: none;
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   outline: none;
-}
-
-.clearSearchBtn {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 18px;
-  line-height: 1;
-  padding: 2px 6px;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.clearSearchBtn:hover,
-.clearSearchBtn:focus-visible {
-  color: var(--text);
-  outline: none;
-}
-
-.filterContextHint {
-  font-size: 11.5px;
-  color: var(--accent-soft-fg);
-  background: var(--accent-soft-bg);
-  border: 1px solid var(--accent-soft-border);
-  padding: 6px 10px;
-  border-radius: var(--r-sm, 8px);
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .userList {
@@ -300,52 +145,40 @@
 .userCard {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 12px;
-  border-radius: var(--r-lg, 12px);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  color: var(--text);
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
+  color: var(--text, #ede8e3);
   font: inherit;
   cursor: pointer;
   text-align: left;
-  transition:
-    transform var(--d-fast, 0.15s),
-    border-color var(--d-fast, 0.15s),
-    background-color var(--d-fast, 0.15s);
+  transition: all var(--d-fast, 0.15s);
 }
 
-.userCard:hover,
-.userCard:focus-visible {
+.userCard:hover {
   transform: translateX(2px);
-  border-color: var(--accent-soft-border);
-  outline: none;
+  border-color: rgba(245, 165, 36, 0.4);
 }
 
 .userCardActive {
-  border-color: var(--accent);
-  background: var(--accent-tint);
+  border-color: var(--accent, #f5a524);
+  background: rgba(245, 165, 36, 0.08);
 }
 
 .userAvatar {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--accent-soft-bg);
-  color: var(--accent);
+  background: rgba(245, 165, 36, 0.15);
+  color: var(--accent, #f5a524);
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  border: 1px solid var(--accent-soft-border);
+  border: 1px solid rgba(245, 165, 36, 0.3);
   flex: none;
-}
-
-.userAvatarImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
 }
 
 .userMeta {
@@ -353,40 +186,17 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  flex: 1;
-}
-
-.userNameRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
 }
 
 .userName {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.userRoleTag,
-.roleBadge {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--accent-soft-bg);
-  color: var(--accent-soft-fg);
-  border: 1px solid var(--accent-soft-border);
-  white-space: nowrap;
+  color: var(--text, #ede8e3);
 }
 
 .userEmail {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-muted, #8a8070);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -394,122 +204,97 @@
 
 .userSummary {
   font-size: 11.5px;
-  color: var(--text-dim);
-  margin-top: 1px;
-  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, #8a8070);
+  margin-top: 2px;
 }
 
 /* Cột phải: Chi tiết người dùng */
 .rightCol {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-width: 0;
+  gap: 20px;
 }
 
-/* Khối Header người dùng + Tab trạng thái gộp nhất quán */
-.inspectorHeaderCard {
-  padding: 16px 20px 14px;
-  border-radius: var(--r-lg, 12px);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.userHeaderRow {
+.userHeaderCard {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
 }
 
 .userHeaderLeft {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-width: 0;
+  gap: 16px;
 }
 
 .userHeaderAvatar {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  background: var(--accent-soft-bg);
-  color: var(--accent);
+  background: rgba(245, 165, 36, 0.15);
+  color: var(--accent, #f5a524);
   display: grid;
   place-items: center;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
-  border: 1px solid var(--accent-soft-border);
-  flex: none;
-}
-
-.userHeaderInfo {
-  min-width: 0;
+  border: 1px solid rgba(245, 165, 36, 0.4);
 }
 
 .userHeaderInfo h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  color: var(--text);
+  color: var(--text, #ede8e3);
 }
 
 .userHeaderMeta {
-  font-size: 12.5px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--text-muted, #8a8070);
   margin-top: 2px;
-  font-variant-numeric: tabular-nums;
 }
 
 .readonlyBadge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--chip-bg);
-  border: 1px solid var(--card-border);
-  color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line, #2b2622);
+  color: var(--text-muted, #8a8070);
+  font-size: 12px;
+  font-weight: 500;
 }
 
-/* Tab trạng thái lộ trình (nằm dưới hairline divider trong cùng header card) */
+/* Tab trạng thái lộ trình */
 .pathStatusTabs {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
 }
 
 .statusTabBtn {
-  padding: 6px 13px;
-  border-radius: var(--r-sm, 8px);
-  background: var(--surface-sunk);
-  border: 1px solid var(--line);
-  color: var(--text-soft);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
+  color: var(--text-soft, #a89f91);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: all var(--d-fast, 0.15s);
 }
 
-.statusTabBtn:hover,
-.statusTabBtn:focus-visible {
-  color: var(--text);
-  border-color: var(--card-border);
-  outline: none;
+.statusTabBtn:hover {
+  color: var(--text, #ede8e3);
 }
 
 .statusTabBtnActive {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--accent, #f5a524);
+  color: #141211;
   font-weight: 600;
-  border-color: var(--accent);
+  border-color: var(--accent, #f5a524);
 }
 
 /* Thẻ các lộ trình của học viên: lưới 3 cột x 3 hàng */
@@ -526,251 +311,141 @@
 }
 
 .pathCard {
-  padding: 12px 14px;
-  border-radius: var(--r-lg, 12px);
-  background: var(--card);
-  border: 1px solid var(--card-border);
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 8px;
   text-align: left;
   cursor: pointer;
-  transition:
-    transform var(--d-fast, 0.15s),
-    border-color var(--d-fast, 0.15s),
-    background-color var(--d-fast, 0.15s);
+  transition: all var(--d-fast, 0.15s);
 }
 
-.pathCard:hover,
-.pathCard:focus-visible {
-  transform: translateY(-1px);
-  border-color: var(--accent-soft-border);
-  outline: none;
+.pathCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 165, 36, 0.4);
 }
 
 .pathCardActive {
-  border-color: var(--accent);
-  background: var(--accent-tint);
+  border-color: var(--accent, #f5a524);
+  background: rgba(245, 165, 36, 0.06);
 }
 
 .pathCardTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
 }
 
 .pathGoalLabel {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--accent);
-  letter-spacing: 0.6px;
-  font-variant-numeric: tabular-nums;
+  color: var(--accent, #f5a524);
+  letter-spacing: 0.8px;
 }
 
 .pathStatusBadge {
-  font-size: 11px;
-  padding: 2px 8px;
+  font-size: 11.5px;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-weight: 600;
-  white-space: nowrap;
+  font-weight: 500;
 }
 
 .badgeOngoing {
-  background: var(--info-bg);
-  color: var(--info-fg);
-  border: 1px solid var(--info-border);
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
 }
 
 .badgeCompleted {
-  background: var(--ok-bg);
-  color: var(--ok-fg);
-  border: 1px solid var(--ok-border);
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
 }
 
 .badgeAbandoned {
-  background: var(--chip-bg);
-  color: var(--text-muted);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted, #8a8070);
 }
 
 .pathCardTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text, #ede8e3);
 }
 
-.pathCardFooter {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.pathProgressRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.progressTrack {
-  flex: 1;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--track);
-  overflow: hidden;
-}
-
-.progressFill {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--accent);
-  transition: width var(--d-base, 0.22s) var(--ease-out);
+.pathCardTemplate {
+  font-size: 12px;
+  color: var(--text-muted, #8a8070);
 }
 
 .pathCardProgress {
-  font-size: 11.5px;
-  color: var(--text-soft);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.pathMetaChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.shareChip {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ok-bg);
-  color: var(--ok-fg);
-  border: 1px solid var(--ok-border);
-}
-
-.cloneChip {
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--info-bg);
-  color: var(--info-fg);
-  border: 1px solid var(--info-border);
+  font-size: 12px;
+  color: var(--text-soft, #a89f91);
+  margin-top: 4px;
 }
 
 /* Khung chi tiết lộ trình đang chọn */
 .pathDetailCard {
-  padding: 22px;
-  border-radius: var(--r-2xl, 18px);
-  background: linear-gradient(180deg, var(--accent-tint) 0%, var(--card) 130px);
-  border: 1px solid var(--card-border);
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--card, #1c1815);
+  border: 1px solid var(--line, #2b2622);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .pathDetailHead {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 16px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 14px;
-}
-
-.pathDetailMain {
-  min-width: 0;
-}
-
-.pathDetailEyebrowRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  border-bottom: 1px solid var(--line, #2b2622);
+  padding-bottom: 16px;
 }
 
 .pathDetailHead h3 {
   margin: 0;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.9px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--accent);
-}
-
-.viewModeSwitch {
-  display: inline-flex;
-  padding: 4px;
-  gap: 2px;
-  border-radius: var(--r-pill, 999px);
-  background: var(--card);
-  border: 1px solid var(--card-border);
-}
-
-.viewModeBtn {
-  padding: 5px 14px;
-  border-radius: var(--r-pill, 999px);
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color var(--d-fast, 0.15s), background-color var(--d-fast, 0.15s);
-}
-
-.viewModeBtn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.viewModeBtnActive {
-  background: var(--accent);
-  color: var(--on-accent);
+  color: var(--text-muted, #8a8070);
 }
 
 .pathDetailTitle {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  color: var(--text);
-  margin-top: 6px;
+  color: var(--text, #ede8e3);
+  margin-top: 4px;
 }
 
 .pathDetailSubtitle {
-  font-size: 12.5px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--text-muted, #8a8070);
   margin-top: 4px;
-  font-variant-numeric: tabular-nums;
 }
 
 .pathMetaKv {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 5px 14px;
-  font-size: 12.5px;
+  gap: 6px 14px;
+  font-size: 13px;
   align-content: start;
 }
 
 .pathMetaKv dt {
-  color: var(--text-muted);
+  color: var(--text-muted, #8a8070);
 }
 
 .pathMetaKv dd {
   margin: 0;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
+  color: var(--text, #ede8e3);
 }
 
 .highlightTarget {
-  color: var(--accent);
+  color: var(--accent, #f5a524);
   font-weight: 600;
 }
 
@@ -855,19 +530,7 @@
 }
 
 @media (max-width: 960px) {
-  .statsStrip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .statCell {
-    border-bottom: 1px solid var(--line);
-  }
   .splitLayout {
-    grid-template-columns: 1fr;
-  }
-  .leftCol {
-    position: static;
-  }
-  .pathCardsGrid {
     grid-template-columns: 1fr;
   }
   .pathDetailHead {
