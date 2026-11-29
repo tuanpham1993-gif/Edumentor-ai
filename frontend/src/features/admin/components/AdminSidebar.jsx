@@ -1,6 +1,6 @@
 // Sidebar điều hướng dành riêng cho phân hệ Quản trị (Admin)
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import styles from '../styles/AdminLayout.module.css';
 
 const ADMIN_NAV_LINKS = [
@@ -30,10 +30,6 @@ export default function AdminSidebar() {
           {item.label}
         </NavLink>
       ))}
-
-      <Link to="/courses" className={`${styles.navItem} ${styles.backItem}`}>
-        ← Về trang học viên
-      </Link>
 
       {/* Đèn vàng treo đặc trưng EduMentor */}
       <div className={styles.lampContainer} aria-hidden="true">

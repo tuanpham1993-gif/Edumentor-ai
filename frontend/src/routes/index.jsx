@@ -52,6 +52,7 @@ import AdminRoute from './AdminRoute.jsx';
 import MentorRoute from './MentorRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 import PublicRoute from './PublicRoute.jsx';
+import StudentRoute from './StudentRoute.jsx';
 import { EXAM_ROUTE } from '../utils/examRoute.js';
 import MyLearningPathsPage from '../features/learning_path/pages/MyLearningPathPage.jsx';
 import LearningPathPreviewPage from '../features/learning_path/pages/LearningPathPreviewPage.jsx';
@@ -97,12 +98,14 @@ export default function AppRoutes() {
       {/* Học viên (đã đăng nhập) */}
       <Route element={<ProtectedRoute />}>
         <Route element={<PageLayout />}>
-          <Route path="/me" element={<ProfilePage />} />
           <Route path="/me/edit" element={<EditProfilePage />} />
           <Route path="/me/password" element={<ChangePasswordPage />} />
           {/* Cài đặt: Giao diện + Thông báo qua email (11/11) */}
           <Route path="/me/appearance" element={<AppearancePage />} />
           <Route path="/me/email-notifications" element={<EmailNotificationsPage />} />
+          {/* 29/11: từ đây là phần học — admin vào thì về /admin. 4 trang tài khoản ở trên admin vẫn dùng. */}
+          <Route element={<StudentRoute />}>
+          <Route path="/me" element={<ProfilePage />} />
           {/* Ôn tập — module 09 (Tuấn, GĐ4 09/11) */}
           <Route path="/me/review-history" element={<ReviewHistoryPage />} />
           <Route path="/courses/:courseId/review" element={<ReviewStartPage />} />
@@ -133,6 +136,7 @@ export default function AppRoutes() {
             ))}
           <Route path="/me/skills" element={<SkillsPage />} />
           <Route path="/me/skills/browse" element={<SkillBrowsePage />} />
+          </Route>
         </Route>
       </Route>
 
