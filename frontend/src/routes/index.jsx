@@ -47,6 +47,7 @@ import AdminReviewFlagsPage from '../features/review-admin/pages/AdminReviewFlag
 import AdminSkillScopesPage from '../features/review-admin/pages/AdminSkillScopesPage.jsx'; // Tuấn · G3.0 phạm vi kỹ năng
 import AdminReviewReportsPage from '../features/review-admin/pages/AdminReviewReportsPage.jsx'; // Tuấn · G3f câu bị phản ánh
 import AdminReviewMentorsPage from '../features/review-admin/pages/AdminReviewMentorsPage.jsx'; // Tuấn · G3f mentor ôn tập
+import AdminAISettingsPage from '../features/admin/pages/AdminAISettingsPage.jsx'; // Cấu hình Gemini AI Key cho Admin
 import MentorReviewPage from '../features/mentor-review/pages/MentorReviewPage.jsx'; // Tuấn · G3f mentor duyệt câu
 import TutorPage from '../features/tutor/pages/TutorPage.jsx';
 import AdminRoute from './AdminRoute.jsx';
@@ -164,6 +165,7 @@ export default function AppRoutes() {
           <Route path="/admin/skill-scopes" element={<AdminSkillScopesPage />} />{/* Tuấn: phạm vi kỹ năng (G3.0) */}
           <Route path="/admin/review-reports" element={<AdminReviewReportsPage />} />{/* Tuấn: câu bị phản ánh (G3f) */}
           <Route path="/admin/review-mentors" element={<AdminReviewMentorsPage />} />{/* Tuấn: mentor ôn tập (G3f) */}
+          <Route path="/admin/ai-settings" element={<AdminAISettingsPage />} />{/* Cấu hình Gemini API Key hệ thống */}
         </Route>
       </Route>
 

@@ -25,6 +25,8 @@ from typing import Any
 # Tắt cảnh báo không cần thiết để bảng hiển thị đẹp mắt
 warnings.filterwarnings("ignore")
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 # Đảm bảo đường dẫn import tương đối chuẩn
 CURRENT_DIR = Path(__file__).resolve().parent

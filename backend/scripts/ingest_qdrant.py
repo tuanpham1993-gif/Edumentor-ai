@@ -10,13 +10,13 @@ Embedding Model:
 - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (dim=384, Cosine)
 """
 
-import argparse
-import logging
-import os
-import sys
-import time
-from pathlib import Path
-from typing import Any
+import argparse#Nhận tham số khi chạy file bằng Terminal
+import logging #Ghi log quá trình thực thi
+import os #Đọc biến môi trường
+import sys #Quản lý đường dẫn và mã thoát chương trình tức là sys quyển định các chức năng liên quan đến hệ thống và môi trường thực thi của Python
+import time  #Tạm dừng và tính thời gian
+from pathlib import Path #Xử lý đường dẫn file
+from typing import Any 
 from uuid import NAMESPACE_URL, uuid5
 
 from qdrant_client import QdrantClient
@@ -24,30 +24,30 @@ from qdrant_client.models import Distance, Filter, PointStruct, VectorParams
 from sentence_transformers import SentenceTransformer
 
 # Add backend directory to sys.path
-_current_file_dir = Path(__file__).resolve().parent
-_backend_dir = _current_file_dir.parent
-if str(_backend_dir) not in sys.path:
-    sys.path.insert(0, str(_backend_dir))
+_current_file_dir = Path(__file__).resolve().parent # Lấy đường dẫn đầy đủ của file Python đang chạy.
+_backend_dir = _current_file_dir.parent # tức là thư mục cha của backend/scripts
+if str(_backend_dir) not in sys.path: # nếu chưa có trong sys.path thì thêm vào để Python có thể tìm kiếm các module trong thư mục backend
+    sys.path.insert(0, str(_backend_dir)) # thêm vào đầu sys.path để ưu tiên tìm kiếm các module trong thư mục backend
 
 # Setup logging
-logging.basicConfig(
+logging.basicConfig(    
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-)
-logger = logging.getLogger("ingest_qdrant")
-
+) # ghi nhật ký chương trình 
+logger = logging.getLogger("ingest_qdrant") # lấy logger với tên "ingest_qdrant" để ghi log cho quá trình ingest dữ liệu vào Qdrant
+#asctime: Thời gian. ,levelname: Mức độ log., - message: Nội dung thông báo.
 # ==========================================
 # CONFIGURATION CONSTANTS
 # ==========================================
-EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-EMBEDDING_DIMENSION = 384
-MAX_SEQ_LENGTH = 128
-DEFAULT_BATCH_SIZE = 128
+EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"# model embedding  miniLM-L12-v2 của thư viện sentence-transformers, được huấn luyện để tạo ra các vector embedding cho văn bản, hỗ trợ nhiều ngôn ngữ và tối ưu hóa cho các tác vụ so sánh ngữ nghĩa.
+EMBEDDING_DIMENSION = 384 #cái này là số chiều của vector embedding được tạo ra bởi mô hình embedding. Mỗi văn bản sẽ được biểu diễn dưới dạng một vector có 384 giá trị số thực, giúp mô hình hiểu và so sánh các văn bản dựa trên ngữ nghĩa của chúng.
+MAX_SEQ_LENGTH = 128 #128 CHIỀU CHO 1 VĂN BẢN, tức là số lượng token tối đa mà mô hình embedding sẽ xử lý cho mỗi văn bản. Nếu văn bản dài hơn 128 token, nó sẽ bị cắt bớt để phù hợp với giới hạn này.
+DEFAULT_BATCH_SIZE = 128 # Kích thước lô dữ liệu mặc định
 
-COURSE_COLLECTION_NAME = "edumentor_courses"
-SKILL_COLLECTION_NAME = "edumentor_skills"
-TUTOR_SKILL_COLLECTION_NAME = "tutor_skills"
-
+COURSE_COLLECTION_NAME = "edumentor_courses" #tạo collection tương đương 1 bảng trong cơ sở dữ liệu, nơi lưu trữ các điểm embedding của khóa học. Mỗi điểm trong collection này sẽ đại diện cho một khóa học cụ thể, với vector embedding và thông tin liên quan.
+SKILL_COLLECTION_NAME = "edumentor_skills" 
+TUTOR_SKILL_COLLECTION_NAME = "tutor_skills" # tạo bảng 
+#1 point là 1 đoạn được embedding, mỗi đoạn embedding sẽ được lưu trữ dưới dạng một điểm trong collection. Mỗi điểm sẽ có một vector embedding (dạng mảng số thực) và các thông tin liên quan (payload) như ID, tên khóa học, mô tả, kỹ năng liên quan, v.v.
 TABLE_COURSES = "courses"
 TABLE_SKILLS = "skills"
 TABLE_COURSE_SKILL = "course_skill"

@@ -16,6 +16,7 @@ export default function TutorPage() {
   const [isOpenMobile, setIsOpenMobile] = useState(false);
 
   // 1. Tải danh sách phiên chat ban đầu
+  //usecallback 
   const loadSessions = useCallback(async () => {
     try {
       setIsFetchingSessions(true);

@@ -174,6 +174,115 @@ class ChatOrchestrator:
 
         return f"*(Hiện tại không thể kết nối đến dịch vụ AI để xử lý câu hỏi: {error})*"
 
+    def _resolve_target_skill_for_reinforcement(
+        self,
+        db: Session | None,
+        route_result: dict,
+        user_content: str,
+        conversation_history: str = "",
+        retrieval_context: dict | None = None,
+    ) -> dict | None:
+        """
+        Tìm kiếm kỹ năng mục tiêu (skill_id, skill_name) từ DB cho luồng reinforcement.
+        Nếu người dùng hỏi về khóa học, tìm các skill liên quan đến khóa học đó trong CSDL.
+        Nếu người dùng hỏi theo kỹ năng, tìm skill trong CSDL.
+        """
+        if db is None:
+            return None
+
+        try:
+            # 1. Thử lấy từ retrieval_context nếu search_handler đã tìm thấy skill
+            if retrieval_context:
+                sql_data = retrieval_context.get("sql_data") or {}
+                if sql_data.get("skill") and isinstance(sql_data["skill"], dict):
+                    s = sql_data["skill"]
+                    if s.get("skill_id") and s.get("skill"):
+                        return {"skill_id": s["skill_id"], "skill_name": s["skill"]}
+                skills = sql_data.get("skills") or []
+                if skills and isinstance(skills, list):
+                    first_s = skills[0]
+                    if isinstance(first_s, dict) and first_s.get("skill_id") and first_s.get("skill"):
+                        return {"skill_id": first_s["skill_id"], "skill_name": first_s["skill"]}
+                course = sql_data.get("course")
+                if course and isinstance(course, dict) and course.get("course_id"):
+                    c_skills = sql_retrieval.get_skills_by_course(db, course["course_id"], limit=3)
+                    if c_skills:
+                        return {
+                            "skill_id": c_skills[0]["skill_id"],
+                            "skill_name": c_skills[0]["skill"],
+                            "course_title": course.get("title", ""),
+                        }
+
+            # 2. Kiểm tra entity_name và entity_type từ route_result
+            entity_name = (route_result.get("entity_name") or "").strip()
+            entity_type = route_result.get("entity_type")
+
+            # 2a. Nếu là course hoặc có nhắc đến khóa học
+            if entity_type == "course" or (entity_name and any(kw in user_content.lower() for kw in ["khoa hoc", "course"])):
+                if entity_name:
+                    c = sql_retrieval.find_course(db, entity_name)
+                    if not c:
+                        cands = sql_retrieval.search_courses(db, entity_name, limit=1)
+                        if cands:
+                            c = cands[0]
+                    if c:
+                        cid = c["course_id"] if isinstance(c, dict) else c.course_id
+                        ctitle = c["title"] if isinstance(c, dict) else c.title
+                        c_skills = sql_retrieval.get_skills_by_course(db, cid, limit=3)
+                        if c_skills:
+                            return {
+                                "skill_id": c_skills[0]["skill_id"],
+                                "skill_name": c_skills[0]["skill"],
+                                "course_title": ctitle,
+                            }
+
+            # 2b. Nếu là skill
+            if entity_name:
+                s = sql_retrieval.find_skill(db, entity_name)
+                if not s:
+                    s_cands = sql_retrieval.search_skills(db, entity_name, limit=1)
+                    if s_cands:
+                        s = s_cands[0]
+                if s:
+                    sid = s["skill_id"] if isinstance(s, dict) else s.skill_id
+                    sname = s["skill"] if isinstance(s, dict) else s.skill
+                    return {"skill_id": sid, "skill_name": sname}
+
+            # 3. Quét conversation_history tìm khóa học hoặc kỹ năng gần nhất
+            if conversation_history:
+                import re
+                bold_matches = re.findall(r"\*\*([^*]+)\*\*", conversation_history)
+                for cand in reversed(bold_matches):
+                    cand_clean = cand.strip()
+                    if len(cand_clean) < 3 or any(
+                        kw in cand_clean.lower()
+                        for kw in ["luu y", "chu y", "tong quan", "goi y", "de xuat", "module", "tuan", "rating", "danh gia", "thong tin", "dap an", "kien thuc"]
+                    ):
+                        continue
+                    # Thử tìm course trước
+                    c = sql_retrieval.find_course(db, cand_clean)
+                    if c:
+                        cid = c["course_id"] if isinstance(c, dict) else c.course_id
+                        ctitle = c["title"] if isinstance(c, dict) else c.title
+                        c_skills = sql_retrieval.get_skills_by_course(db, cid, limit=3)
+                        if c_skills:
+                            return {
+                                "skill_id": c_skills[0]["skill_id"],
+                                "skill_name": c_skills[0]["skill"],
+                                "course_title": ctitle,
+                            }
+                    # Thử tìm skill
+                    s = sql_retrieval.find_skill(db, cand_clean)
+                    if s:
+                        sid = s["skill_id"] if isinstance(s, dict) else s.skill_id
+                        sname = s["skill"] if isinstance(s, dict) else s.skill
+                        return {"skill_id": sid, "skill_name": sname}
+
+        except Exception as e:
+            print(f"[ORCHESTRATOR] Error resolving skill for reinforcement: {e}")
+
+        return None
+
     def process(
         self,
         db: Session,
@@ -404,12 +513,20 @@ class ChatOrchestrator:
                         "reinforcement_request",
                         "skill_review",
                     ):
+                        target_skill = self._resolve_target_skill_for_reinforcement(
+                            db=db,
+                            route_result=sub_route,
+                            user_content=sub_query_text,
+                            conversation_history=conversation,
+                            retrieval_context=sub_context,
+                        )
                         raw_sub = self.reinforcement_handler.handle(
                             route_result=sub_route,
                             user_content=sub_query_text,
                             retrieval_context=sub_context,
                             conversation_history=conversation,
                             custom_api_key=custom_api_key,
+                            target_skill=target_skill,
                         )
                     else:
                         raw_sub = self.knowledge_handler.handle(
@@ -500,12 +617,20 @@ class ChatOrchestrator:
                     "skill_review",
                 ):
                     print("\n========== ROUTED TO REINFORCEMENT HANDLER ==========")
+                    target_skill = self._resolve_target_skill_for_reinforcement(
+                        db=db,
+                        route_result=route_result,
+                        user_content=user_content,
+                        conversation_history=conversation,
+                        retrieval_context=retrieval_context,
+                    )
                     raw_response = self.reinforcement_handler.handle(
                         route_result=route_result,
                         user_content=user_content,
                         retrieval_context=retrieval_context,
                         conversation_history=conversation,
                         custom_api_key=custom_api_key,
+                        target_skill=target_skill,
                     )
                 else:
                     print("\n========== ROUTED TO KNOWLEDGE HANDLER ==========")

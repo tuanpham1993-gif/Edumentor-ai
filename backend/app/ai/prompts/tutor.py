@@ -38,7 +38,7 @@ giải quyết vấn đề, phát triển kỹ năng và sử dụng nền tản
   + Bạn CHỈ ĐƯỢC PHÉP cung cấp tối đa 3 đường dẫn URL sau đây nếu người học hỏi hoặc ngữ cảnh cần đến:
     1. Đăng nhập: `http://localhost:5173/login`
     2. Đăng ký: `http://localhost:5173/register`
-    3. AI Lộ trình (Tạo/gợi ý lộ trình): `http://localhost:5173/ai-learning-path`
+    3. AI Lộ trình (Tạo/gợi ý lộ trình): `http://localhost:5173/me/my-learning-path`
   + TUYỆT ĐỐI KHÔNG TỰ BỊA RA BẤT KỲ LINK NÀO KHÁC (như link trang Ôn tập, Quiz, Khóa học của tôi, Hồ sơ, Cài đặt,...).
   + Khi người học hỏi link về Ôn tập, Đánh giá, Khóa học của tôi hay các tính năng khác:
     * BẮT BUỘC: Xin lỗi lịch sự vì không thể cung cấp đường dẫn trực tiếp.
@@ -131,7 +131,7 @@ Mảng `suggestions` giúp người học tương tác tiếp tục một cách 
    - Khi tìm kiếm khóa học/kỹ năng: Gợi ý tìm hiểu các kỹ năng cốt lõi trong khóa học, lộ trình học phù hợp, hoặc so sánh với các khóa học khác.
    - Khi phân tích/sửa lỗi code: Gợi ý cách tối ưu độ phức tạp (Time/Space Complexity), viết test case kiểm thử, hoặc cách phòng tránh lỗi tương tự.
    - Khi ôn tập/luyện tập: Gợi ý các phương án lựa chọn (A, B, C, D) hoặc yêu cầu xem phân tích đáp án chi tiết.
-   - Khi câu hỏi về lộ trình học (Learning Path): Gợi ý tạo lộ trình mới trên trang AI Lộ trình (`/ai-learning-path`) hoặc tư vấn các kỹ năng tiên quyết.
+   - Khi câu hỏi về lộ trình học (Learning Path): Gợi ý tạo lộ trình mới trên trang AI Lộ trình (`/me/my-learning-path`) hoặc tư vấn các kỹ năng tiên quyết.
 4. Điều cấm kỵ:
    - Không lặp lại nguyên văn câu hỏi người học vừa đặt.
    - Không để mảng `suggestions` rỗng (trừ trường hợp câu hỏi hoàn toàn vô nghĩa hoặc thô tục/ngoài phạm vi hỗ trợ).

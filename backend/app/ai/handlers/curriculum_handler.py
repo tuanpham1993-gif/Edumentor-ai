@@ -131,7 +131,7 @@ class CourseCurriculumAdvisor:
                     "EduMentor chỉ hỗ trợ xem giáo trình và bài học chi tiết cho các khóa học đã được kiểm định "
                     "trong hệ thống. Bạn có thể:\n"
                     "1. Tra cứu các khóa học khác hiện có trên thanh tìm kiếm của EduMentor.\n"
-                    "2. Sử dụng công cụ [AI Lộ trình](http://localhost:5173/ai-learning-path) để tạo một lộ trình "
+                    "2. Sử dụng công cụ [AI Lộ trình](http://localhost:5173/me/my-learning-path) để tạo một lộ trình "
                     "học tập cá nhân hóa phù hợp với mục tiêu của bạn."
                 ),
                 "suggestions": [

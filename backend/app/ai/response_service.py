@@ -37,6 +37,9 @@ def sanitize_links(text: str) -> str:
         for allowed in ALLOWED_URLS:
             if clean == allowed.rstrip("/"):
                 return True
+        # Cho phép đường dẫn ôn tập theo kỹ năng: /skills/{skill_id}/review
+        if re.search(r"^https?://(?:localhost|127\.0\.0\.1)(?::\d+)?/skills/\d+/review/?$", clean):
+            return True
         return False
 
     def _replace_markdown_link(match: re.Match) -> str:
