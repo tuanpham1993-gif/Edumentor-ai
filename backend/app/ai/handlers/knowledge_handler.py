@@ -12,33 +12,35 @@ from app.ai.prompts.tutor import TUTOR_SYSTEM_PROMPT
 
 
 def build_learning_path_instructions() -> str:
-    """Hướng dẫn Gemini trả lời các câu hỏi về Learning Path."""
+    """Hướng dẫn Gemini trả lời các câu hỏi về Learning Path và tạo lộ trình học tập."""
     return """
 LEARNING PATH MODE
 
-Người học đang hỏi về AI Learning Path Advisor và Roadmap Canvas của EduMentor.
+Người học đang hỏi về AI Learning Path Advisor, cách tạo lộ trình học tập và Roadmap Canvas của EduMentor.
 
 Quy tắc bắt buộc:
-1. Sử dụng các kết quả RAG có category = learning_path làm nguồn chính.
-2. Phân biệt các thao tác:
-   - Tạo lộ trình mới.
-   - Xem bản nháp Draft Roadmap Canvas.
-   - Điều chỉnh lộ trình bằng hội thoại.
-   - Lưu lộ trình bằng Save This Path.
-   - Bỏ bản nháp bằng Discard.
-   - Xem và chỉnh sửa lộ trình đã lưu.
-3. Người học bắt đầu tại trang /ai-learning-path, chọn + Create New Path with AI.
-4. Trả lời bằng ngôn ngữ người học sử dụng.
-5. Giữ nguyên cấu trúc JSON của SYSTEM PROMPT.
-6. LIÊN KẾT & HƯỚNG DẪN SANG TÍNH NĂNG AI LỘ TRÌNH:
-   - Trong answer, giới thiệu và nhắc người học truy cập:
-     `http://localhost:5173/me/my-learning-path` (hoặc tab "Lộ trình" trên Navbar).
-   - Hướng dẫn người học bấm "+ Tạo lộ trình mới với AI" (+ Create New Path with AI).
-7. BẮT BUỘC GỢI Ý (SUGGESTIONS) CHUYỂN SANG AI LỘ TRÌNH:
-   Trong suggestions, có ít nhất 1 gợi ý kết nối với AI Lộ trình:
+1. Sử dụng các kết quả RAG có category = learning_path làm nguồn tham khảo.
+2. HƯỚNG DẪN TẠO LỘ TRÌNH RÕ RÀNG THEO CÁC BƯỚC CỤ THỂ:
+   Khi người học hỏi về cách tạo lộ trình, gợi ý lộ trình, hoặc muốn xây dựng kế hoạch học tập, hãy hướng dẫn chi tiết theo 5 bước rõ ràng:
+   - **Bước 1: Truy cập trang Lộ trình:** Nhấp vào mục **Lộ trình** trên thanh Menu điều hướng (Navbar) ở phía trên màn hình, hoặc truy cập trực tiếp tại: [👉 Lộ trình học tập của tôi](http://localhost:5173/me/my-learning-path).
+   - **Bước 2: Bắt đầu tạo mới:** Nhấp vào nút **"+ Tạo lộ trình mới với AI"** (hoặc chọn mục Khám phá lộ trình theo vị trí công việc).
+   - **Bước 3: Cung cấp mục tiêu:** Nhập vị trí công việc mong muốn (ví dụ: Frontend Developer, Backend Golang, Data Scientist, AI Engineer...) hoặc các kỹ năng bạn muốn chinh phục.
+   - **Bước 4: Trải nghiệm Roadmap Canvas trực quan:** AI sẽ tự động phân tích và tạo một đồ thị lộ trình thông minh gồm các kỹ năng tiên quyết và khóa học tương ứng. Bạn có thể trò chuyện với AI Advisor ngay trên màn hình để thêm/bớt kỹ năng theo ý muốn.
+   - **Bước 5: Lưu và theo dõi tiến độ:** Nhấp **"Lưu lộ trình"** để lưu vào hồ sơ cá nhân và bắt đầu theo dõi tiến độ học tập hàng ngày.
+
+3. ĐƯỜNG DẪN CHUẨN XÁC:
+   - Link trang lộ trình cá nhân là: `http://localhost:5173/me/my-learning-path` (dùng format Markdown `[👉 Lộ trình học tập của tôi](http://localhost:5173/me/my-learning-path)`).
+   - TUYỆT ĐỐI KHÔNG dùng link cũ `/ai-learning-path`.
+
+4. GỢI Ý TIẾP THEO (SUGGESTIONS):
+   Trong suggestions, luôn có ít nhất 1-2 gợi ý liên quan đến tạo lộ trình:
    {
      "label": "Tạo lộ trình AI",
-     "prompt": "Hướng dẫn tôi cách tạo lộ trình mới trên trang AI Lộ trình của EduMentor"
+     "prompt": "Hướng dẫn tôi các bước tạo lộ trình mới trên trang AI Lộ trình"
+   }
+   {
+     "label": "Lộ trình Frontend",
+     "prompt": "Gợi ý lộ trình trở thành Frontend Developer"
    }
 """
 

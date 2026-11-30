@@ -124,7 +124,7 @@ def send_message(
             db=db,
             session_id=session_id,
             user_content=data.content,
-            allow_sql_retrieval=True,
+            allow_sql_retrieval=True, #cái này dùng để cho phép truy vấn SQL dữ liệu cá nhân của người dùng, ví dụ như thông tin về khóa học, kỹ năng, v.v. để AI có thể trả lời chính xác hơn dựa trên dữ liệu của người dùng.
             custom_api_key=custom_key,
         )
 

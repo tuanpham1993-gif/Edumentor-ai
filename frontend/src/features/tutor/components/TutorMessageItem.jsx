@@ -88,14 +88,14 @@ function FormattedContent({ content }) {
               if (trimmed.startsWith('### ')) {
                 return (
                   <h4 key={lIdx} className={styles.heading4}>
-                    {trimmed.replace(/^###\s+/, '')}
+                    {renderInlineFormatted(trimmed.replace(/^###\s+/, ''))}
                   </h4>
                 );
               }
               if (trimmed.startsWith('## ') || trimmed.startsWith('# ')) {
                 return (
                   <h3 key={lIdx} className={styles.heading3}>
-                    {trimmed.replace(/^#+\s+/, '')}
+                    {renderInlineFormatted(trimmed.replace(/^#+\s+/, ''))}
                   </h3>
                 );
               }
@@ -123,23 +123,103 @@ function FormattedContent({ content }) {
 }
 
 /**
- * Xử lý in đậm **text** và inline code `code`
+ * Xử lý in đậm **text**, inline code `code`, và link [text](url) hoặc URL thuần
  */
 function renderInlineFormatted(text) {
-  const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
+  if (!text) return null;
 
-  return parts.map((seg, i) => {
-    if (seg.startsWith('**') && seg.endsWith('**')) {
-      return <strong key={i}>{seg.slice(2, -2)}</strong>;
+  // Regex nhận diện:
+  // 1. `inline code`
+  // 2. **in đậm**
+  // 3. [Tên liên kết](http(s)://...)
+  // 4. URL thuần http(s)://...
+  const tokenRegex = /(`[^`]+`|\*\*[^*]+\*\*|\[(?:[^\]]+)\]\((?:https?:\/\/[^\s)]+)\)|https?:\/\/[^\s<]+[^<.,:;"')\]\s])/g;
+
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push({
+        type: 'text',
+        value: text.substring(lastIndex, match.index),
+      });
     }
-    if (seg.startsWith('`') && seg.endsWith('`')) {
+
+    const token = match[0];
+    if (token.startsWith('`') && token.endsWith('`')) {
+      parts.push({
+        type: 'code',
+        value: token.slice(1, -1),
+      });
+    } else if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push({
+        type: 'bold',
+        value: token.slice(2, -2),
+      });
+    } else if (token.startsWith('[') && token.includes('](')) {
+      const linkMatch = token.match(/^\[(.*?)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (linkMatch) {
+        parts.push({
+          type: 'link',
+          text: linkMatch[1] || linkMatch[2],
+          href: linkMatch[2],
+        });
+      } else {
+        parts.push({
+          type: 'text',
+          value: token,
+        });
+      }
+    } else if (token.startsWith('http://') || token.startsWith('https://')) {
+      parts.push({
+        type: 'link',
+        text: token,
+        href: token,
+      });
+    } else {
+      parts.push({
+        type: 'text',
+        value: token,
+      });
+    }
+
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push({
+      type: 'text',
+      value: text.substring(lastIndex),
+    });
+  }
+
+  return parts.map((part, i) => {
+    if (part.type === 'code') {
       return (
         <code key={i} className={styles.inlineCode}>
-          {seg.slice(1, -1)}
+          {part.value}
         </code>
       );
     }
-    return seg;
+    if (part.type === 'bold') {
+      return <strong key={i}>{part.value}</strong>;
+    }
+    if (part.type === 'link') {
+      return (
+        <a
+          key={i}
+          href={part.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.messageLink}
+        >
+          {part.text}
+        </a>
+      );
+    }
+    return part.value;
   });
 }
 

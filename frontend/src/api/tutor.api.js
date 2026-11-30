@@ -110,13 +110,13 @@ export async function getChatMessages(sessionId) {
  * @param {string} [apiKey] - Gemini API Key tùy chọn của người dùng
  */
 export async function sendChatMessage(sessionId, content, apiKey = null) {
-  const customKey = apiKey || getStoredApiKey();
+  const customKey = apiKey || undefined;
   const headers = customKey ? { 'X-Gemini-API-Key': customKey } : {};
   const response = await client.post(
     `/chat/sessions/${sessionId}/messages`,
     {
       content,
-      api_key: customKey || undefined,
+      api_key: customKey,
     },
     { headers }
   );
@@ -148,13 +148,13 @@ export async function deleteChatSession(sessionId) {
  * @param {string} [apiKey] - Gemini API Key tùy chọn của người dùng
  */
 export async function askPublicTutor(content, apiKey = null) {
-  const customKey = apiKey || getStoredApiKey();
+  const customKey = apiKey || undefined;
   const headers = customKey ? { 'X-Gemini-API-Key': customKey } : {};
   const response = await client.post(
     '/chat/ask',
     {
       content,
-      api_key: customKey || undefined,
+      api_key: customKey,
     },
     { headers }
   );

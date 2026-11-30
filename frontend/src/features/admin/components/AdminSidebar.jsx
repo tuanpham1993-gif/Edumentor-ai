@@ -14,6 +14,7 @@ const ADMIN_NAV_LINKS = [
   { to: '/admin/skill-scopes', label: 'Phạm vi kỹ năng' }, // Tuấn · module 09 G3.0 (24/11)
   { to: '/admin/review-reports', label: 'Câu bị phản ánh' }, // Tuấn · module 09 G3f (25/11 — mentor phản ánh)
   { to: '/admin/review-mentors', label: 'Mentor ôn tập' }, // Tuấn · module 09 G3f (25/11)
+  { to: '/admin/ai-settings', label: 'Cấu hình AI Key' },
 ];
 
 export default function AdminSidebar() {

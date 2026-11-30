@@ -93,10 +93,17 @@ class BaseTutorQdrantService:
         )
         return True
 
-    def search(self, embedding: list[float], limit: int = 5):
+    def search(self, embedding: list[float] | str, limit: int = 5):
+        # Nếu truyền vào là văn bản (str), tự động tạo vector embedding 384 chiều
+        if isinstance(embedding, str):
+            from app.services.embedding_service import embedding_service
+            vector = embedding_service.encode_text(embedding.strip())
+        else:
+            vector = embedding
+
         results = self.client.query_points(
             collection_name=self.collection_name,
-            query=embedding,
+            query=vector,
             limit=limit,
             with_payload=True,
         )

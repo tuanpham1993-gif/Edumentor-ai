@@ -12,6 +12,13 @@ def may_contain_multiple_requests(user_message: str) -> bool:
     Kiểm tra sơ bộ xem tin nhắn có khả năng chứa
     nhiều yêu cầu độc lập hay không.
     """
+    # Nếu tin nhắn chứa code (dấu ``` hoặc các từ khóa lập trình), không tách làm compound query
+    if "```" in user_message or any(
+        kw in user_message
+        for kw in ["bool ", "int ", "long long", "void ", "def ", "class ", "return ", "for (", "while (", "if (", "console.log"]
+    ):
+        return False
+
     text = normalize_text(user_message)
 
     connectors = [
@@ -33,8 +40,6 @@ def may_contain_multiple_requests(user_message: str) -> bool:
         " va cho minh ",
         " va tao ",
         " va kiem tra ",
-        ";",
-        "\n",
     ]
 
     has_multiple_questions = user_message.count("?") > 1
