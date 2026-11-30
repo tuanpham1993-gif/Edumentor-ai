@@ -53,6 +53,7 @@ QUY TẮC BẮT BUỘC (STRICT CONSTRAINTS):
      * Link khóa học nếu có trong dữ liệu (sử dụng link URL từ database).
 
 3. ĐỊNH DẠNG ĐƯỜNG DẪN (LINK URL):
+   - BẮT BUỘC dùng định dạng liên kết Markdown có thể nhấp được: `[👉 Xem khóa học trên nền tảng gốc](url)`.
    - Chỉ được dẫn URL khóa học có sẵn trong dữ liệu hoặc đường dẫn nội bộ:
      * AI Lộ trình: http://localhost:5173/ai-learning-path
    - TUYỆT ĐỐI không bịa link URL bên ngoài.
