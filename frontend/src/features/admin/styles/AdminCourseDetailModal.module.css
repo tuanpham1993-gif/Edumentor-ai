@@ -396,7 +396,7 @@
   padding: 8px 18px;
   border-radius: 8px;
   background: var(--accent, #f5a524);
-  color: #141211;
+  color: var(--on-accent, #141211);
   border: none;
   font: inherit;
   font-size: 13.5px;

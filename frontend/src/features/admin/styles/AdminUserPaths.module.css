@@ -292,7 +292,7 @@
 
 .statusTabBtnActive {
   background: var(--accent, #f5a524);
-  color: #141211;
+  color: var(--on-accent, #141211);
   font-weight: 600;
   border-color: var(--accent, #f5a524);
 }

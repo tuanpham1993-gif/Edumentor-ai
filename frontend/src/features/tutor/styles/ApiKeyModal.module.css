@@ -195,7 +195,7 @@
 
 .btnPrimary {
   background: var(--accent, #f5a524);
-  color: #121110;
+  color: var(--on-accent, #121110);
   border: none;
   padding: 9px 18px;
   border-radius: 8px;

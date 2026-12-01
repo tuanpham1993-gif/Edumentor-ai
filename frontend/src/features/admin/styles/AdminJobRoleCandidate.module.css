@@ -97,7 +97,7 @@
   padding: 0 20px;
   border-radius: 10px;
   background: var(--accent, #f5a524);
-  color: #141211;
+  color: var(--on-accent, #141211);
   font: inherit;
   font-weight: 600;
   font-size: 14px;
@@ -673,7 +673,7 @@
   padding: 9px 18px;
   border-radius: 8px;
   background: var(--accent, #f5a524);
-  color: #141211;
+  color: var(--on-accent, #141211);
   border: none;
   font: inherit;
   font-weight: 600;
