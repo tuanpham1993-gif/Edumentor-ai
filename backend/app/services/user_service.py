@@ -121,16 +121,12 @@ def update_avatar(db: Session, user: Users, *, data: bytes) -> Users:
 
 
 def summary(db: Session, user: Users) -> dict:
-    """GET /api/me/summary — 4 ô thống kê trang Hồ sơ.
-
-    - Khóa đang học / đã hoàn thành: bảng user_courses, đi qua course_gateway (không đọc thẳng).
+    """GET /api/me/summary — 3 ô thống kê trang Hồ sơ.
+    - Khóa đang học / đã hoàn thành: bảng user_courses của Khôi, đi qua course_gateway (không đọc thẳng).
     - Kỹ năng đã biết: user_skills 'known'.
-    - Lộ trình đang theo: None — learning_paths còn dùng `student_id` tạm (id học viên mẫu, nhận từ
-      query, không phải users.user_id) → đếm theo user_id sẽ ra số sai. Khi lộ trình chuyển sang user_id: chỉ sửa dòng này.
     """
     return {
         "courses_in_progress": course_gateway.count_courses(db, user, course_gateway.IN_PROGRESS),
         "courses_completed": course_gateway.count_courses(db, user, course_gateway.COMPLETED),
         "known_skills": len(user_skill_repository.list_by_user(db, user.user_id, "known")),
-        "active_paths": None,  # chưa đếm được: learning_paths chưa gắn users.user_id
     }
