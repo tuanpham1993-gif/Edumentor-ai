@@ -96,6 +96,20 @@
   border: 1px solid var(--card-border, #2c2b29);
 }
 
+.messageLink {
+  color: var(--accent, #f5a524);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+  font-weight: 500;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.messageLink:hover {
+  color: var(--accent-hover, #ffc35c);
+  opacity: 0.9;
+}
+
 /* Khối Code Block */
 .codeBlockWrapper {
   margin: 8px 0;

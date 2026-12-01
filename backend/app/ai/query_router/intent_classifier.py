@@ -42,10 +42,15 @@ def classify_by_rules(user_message: str) -> dict | None:
     # --------------------------------------
     code_fix_keywords = [
         "sua loi",
+        "sua sai",
+        "sua sai cho toi",
+        "sua giup",
+        "sua giup toi",
+        "sua code",
+        "sua doan code",
         "fix loi",
         "fix bug",
         "debug",
-        "sua giup",
         "fix this code",
         "fix this error",
         "fix error",
@@ -60,6 +65,10 @@ def classify_by_rules(user_message: str) -> dict | None:
         "chay khong duoc",
         "bao loi",
         "loi nay la sao",
+        "check loi code",
+        "kiem tra loi code",
+        "sai o dau",
+        "code nay sai o dau",
     ]
     code_analysis_keywords = [
         "giai thich code",
@@ -89,7 +98,10 @@ def classify_by_rules(user_message: str) -> dict | None:
     code_error_match = any(err in text for err in COMMON_CODE_ERRORS)
     code_syntax_match = any(
         kw in user_message
-        for kw in ["def ", "class ", "import ", "return ", "const ", "let ", "console.log", "SELECT "]
+        for kw in [
+            "def ", "class ", "import ", "return ", "const ", "let ", "console.log", "SELECT ",
+            "bool ", "int ", "long long", "void ", "for (", "while (", "if (", "isPrime", "std::"
+        ]
     )
 
     if (
@@ -98,7 +110,7 @@ def classify_by_rules(user_message: str) -> dict | None:
         or any(k in text for k in code_fix_keywords)
         or any(k in text for k in code_analysis_keywords)
         or any(k in text for k in code_general_keywords)
-        or (code_syntax_match and any(w in text for w in ["loi", "sao", "giup", "fix", "chay"]))
+        or (code_syntax_match and any(w in text for w in ["loi", "sao", "giup", "fix", "chay", "sai", "sua"]))
     ):
         err_entity = None
         for err in COMMON_CODE_ERRORS:
@@ -195,11 +207,44 @@ def classify_by_rules(user_message: str) -> dict | None:
     # 4. REVIEW & PRACTICE / REINFORCEMENT
     # --------------------------------------
     has_link_request_review = any(k in text for k in ["link", "duong dan", "url", "dia chi trang", "trang web", "web on tap"])
+    
+    # 4.1 Người học trả lời trắc nghiệm (Quiz Answer Submission)
+    quiz_answer_markers = [
+        "toi chon dap an",
+        "minh chon dap an",
+        "em chon dap an",
+        "chon dap an",
+        "dap an a",
+        "dap an b",
+        "dap an c",
+        "dap an d",
+        "phuong an a",
+        "phuong an b",
+        "phuong an c",
+        "phuong an d",
+        "cau a",
+        "cau b",
+        "cau c",
+        "cau d",
+        "chot a",
+        "chot b",
+        "chot c",
+        "chot d",
+    ]
+    if any(m in text for m in quiz_answer_markers) or re.search(r"\b(?:chon|dap an|phuong an)\s+[abcd]\b", text):
+        return {
+            "intent": "reinforcement_request",
+            "entity_type": "skill",
+            "entity_name": None,
+        }
+
     reinforcement_keywords = [
         "cau hoi on tap",
         "cau hoi luyen tap",
         "cho minh vai cau hoi",
         "cho minh cau hoi",
+        "cho toi vai cau hoi",
+        "cho toi cau hoi",
         "tao cau hoi",
         "kiem tra kien thuc",
         "quiz kien thuc",
@@ -221,6 +266,14 @@ def classify_by_rules(user_message: str) -> dict | None:
         "exercises on",
         "exercises",
         "exercise",
+        "cho toi bai tap",
+        "cho minh bai tap",
+        "bai tap khoa hoc",
+        "bai tap ve khoa hoc",
+        "bai tap cho khoa hoc",
+        "bai tap ve skill",
+        "bai tap ve ky nang",
+        "lam bai tap",
     ]
     review_keywords = [
         "on tap",

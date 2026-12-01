@@ -108,4 +108,14 @@ export const adminApi = {
 
   getUserPathsDetail: (userId) =>
     client.get(`/admin/user-paths/users/${userId}`).then((res) => res.data),
+
+  // 5. Cấu hình Gemini AI Key (Hệ thống)
+  getSystemAiKey: () =>
+    client.get('/admin/system-settings/ai-key').then((res) => res.data),
+
+  updateSystemAiKey: (apiKey) =>
+    client.post('/admin/system-settings/ai-key', { api_key: apiKey }).then((res) => res.data),
+
+  testSystemAiKey: (apiKey = '') =>
+    client.post('/admin/system-settings/ai-key/test', { api_key: apiKey || undefined }).then((res) => res.data),
 };

@@ -11,7 +11,7 @@ Nền tảng cố vấn học tập cá nhân hóa: tạo lộ trình học theo
 |---|---|---|---|
 | 01 | Tài khoản & hồ sơ | Đăng ký, đăng nhập, quên/đặt lại mật khẩu, hồ sơ, đổi ảnh đại diện (bấm vào avatar), đổi mật khẩu, kỹ năng cá nhân. | Tuấn |
 | 02 | Danh mục khóa học | Tìm kiếm, lọc theo kỹ năng/cấp độ, sắp xếp theo đánh giá. Khóa học dẫn tới nền tảng MOOC bên ngoài. | Khôi |
-| 03 | Đánh dấu (bookmark) | Lưu khóa học để học sau. | Tâm |
+| 03 | Đánh dấu (bookmark) | Lưu khóa học để học sau. | Khôi |
 | 04 | Theo dõi tiến trình | Bốn trạng thái `bookmarked`, `ongoing`, `completed`, `abandoned`; đề xuất khóa học theo node của lộ trình. | Hòa |
 | 05–07 | AI Consultant, lộ trình, node/cạnh | Trò chuyện về mục tiêu để nhận lộ trình dạng đồ thị kỹ năng. Thêm/xóa node và cạnh, chọn node để xem khóa học gợi ý. | Hòa |
 | 08 | AI Tutor | Giải thích kiến thức, ví dụ mã, phân tích lỗi, tạo câu trắc nghiệm củng cố. | Tâm |

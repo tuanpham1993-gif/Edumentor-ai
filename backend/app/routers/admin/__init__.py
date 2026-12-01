@@ -7,6 +7,7 @@ from app.routers.admin.course_skill_relations import (
 )
 from app.routers.admin.courses import router as admin_courses_router
 from app.routers.admin.skills import router as admin_skills_router
+from app.routers.admin.system_settings import router as admin_system_settings_router
 from app.routers.v1.endpoints.admin.users import router as admin_user_paths_router
 
 admin_router = APIRouter(
@@ -32,6 +33,11 @@ admin_router.include_router(
     admin_user_paths_router,
     prefix="/user-paths",
     tags=["Admin User Paths"],
+)
+admin_router.include_router(
+    admin_system_settings_router,
+    prefix="/system-settings",
+    tags=["Admin System Settings"],
 )
 admin_router.include_router(
     admin_ai_reference_router,

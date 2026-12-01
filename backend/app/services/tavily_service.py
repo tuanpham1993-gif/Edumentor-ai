@@ -155,7 +155,7 @@ class TavilyService:
                     return {
                         "success": True,
                         "url": url,
-                        "content": content[:2500],  # Controlled length
+                        "content": content[:5000],  # Increased length to capture full syllabus
                     }
 
                 return {

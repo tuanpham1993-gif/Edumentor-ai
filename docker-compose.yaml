@@ -73,6 +73,9 @@ services:
     image: edumentor/backend:dev
     container_name: edumentor_ingestion
     restart: "no"
+    # 01/12: KHÔNG tự chạy khi `docker compose up` — script này xóa sạch kho edumentor_skills rồi nạp lại
+    # (mất alias vai trò và trường kind). Chủ động nạp: docker compose --profile ingest run --rm ingestion
+    profiles: ["ingest"]
     env_file: 
       .env
     environment:

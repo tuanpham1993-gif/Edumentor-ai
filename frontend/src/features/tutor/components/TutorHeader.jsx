@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth.js';
-import { getStoredApiKey } from '../../../api/tutor.api.js';
-import ApiKeyModal from './ApiKeyModal.jsx';
 import styles from '../styles/TutorHeader.module.css';
 
 /**
@@ -21,14 +20,9 @@ export default function TutorHeader({
   onRenameSession,
 }) {
   const { user } = useAuth();
-  const [isKeyModalOpen, setIsKeyModalOpen] = useState(false);
-  const [hasCustomKey, setHasCustomKey] = useState(false);
+  const isAdmin = user?.role === 'admin';
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [headerTitle, setHeaderTitle] = useState(topic);
-
-  useEffect(() => {
-    setHasCustomKey(Boolean(getStoredApiKey(user?.user_id)));
-  }, [user]);
 
   useEffect(() => {
     setHeaderTitle(topic);
@@ -123,26 +117,19 @@ export default function TutorHeader({
           </div>
         </div>
 
-        <div className={styles.actionsArea}>
-          <button
-            type="button"
-            className={`${styles.apiKeyBtn} ${hasCustomKey ? styles.apiKeyBtnActive : ''}`}
-            onClick={() => setIsKeyModalOpen(true)}
-            title="Cài đặt Gemini API Key cá nhân"
-          >
-            <span>🔑</span>
-            <span>{hasCustomKey ? 'Key cá nhân' : 'Nhập API Key'}</span>
-            {hasCustomKey && <span className={styles.activeDot} />}
-          </button>
-        </div>
+        {isAdmin && (
+          <div className={styles.actionsArea}>
+            <Link
+              to="/admin/ai-settings"
+              className={styles.apiKeyBtn}
+              title="Cấu hình Gemini API Key hệ thống (Chỉ Admin)"
+            >
+              <span>🔑</span>
+              <span>Cấu hình AI Key</span>
+            </Link>
+          </div>
+        )}
       </header>
-
-      <ApiKeyModal
-        isOpen={isKeyModalOpen}
-        onClose={() => setIsKeyModalOpen(false)}
-        onKeyChanged={(hasKey) => setHasCustomKey(hasKey)}
-        userId={user?.user_id}
-      />
     </>
   );
 }

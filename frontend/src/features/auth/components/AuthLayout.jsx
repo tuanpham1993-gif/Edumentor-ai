@@ -1,7 +1,7 @@
 // Khung trang Đăng nhập / Đăng ký (FĐ3, theo màn demo Main-LampOff / Register).
 //
-// Mở trang: 3 đèn TẮT, form ẩn và bị khóa. Kéo dây ở đèn đầu tiên → cả 3 đèn sáng, form hiện.
-// Kéo lần nữa → tắt. Cảnh 3D ánh sáng (AuthScene, FĐ7 08/11) sáng / tối theo đèn. Thẻ `children` là nội dung bên trong thẻ form (do từng trang truyền vào).
+// Mở trang: 3 đèn SÁNG sẵn, form hiện (đổi 01/12; trước đây phải kéo dây mới sáng). Kéo dây ở đèn đầu tiên → tắt cả 3 đèn,
+// form ẩn và bị khóa; kéo lần nữa → sáng lại. Cảnh 3D ánh sáng (AuthScene, FĐ7 08/11) sáng / tối theo đèn. Thẻ `children` là nội dung bên trong thẻ form (do từng trang truyền vào).
 //
 // Trạng thái đèn được NHỚ trong sessionStorage (theo tab): kéo 1 lần ở Đăng nhập thì sang
 // Đăng ký / Quên mật khẩu đèn vẫn sáng. Tab mới hoặc mở lại trình duyệt → đèn tắt như demo.
@@ -21,9 +21,10 @@ const LAMP_KEY = 'em-lamp-on';
 
 function readLampOn() {
   try {
-    return sessionStorage.getItem(LAMP_KEY) === '1';
+    // 01/12: mở trang là đèn SÁNG sẵn (không cần kéo dây); chỉ tắt khi người dùng tự kéo tắt trong tab này.
+    return sessionStorage.getItem(LAMP_KEY) !== '0';
   } catch {
-    return false; // trình duyệt chặn storage → mặc định đèn tắt
+    return true; // trình duyệt chặn storage → mặc định đèn sáng
   }
 }
 
