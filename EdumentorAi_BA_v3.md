@@ -1,9 +1,5 @@
     # BUSINESS ANALYSIS DOCUMENT
 ## Dự án EduMentor AI
-
-Phiên bản 3.0 (05/11/2026). Thiết kế giao diện demo (bộ `docs/EduMentor-UI-design/ui-design`) là chuẩn; tài liệu này được viết lại để khớp với demo.
-
-
 ---
 
 # 1. Bối cảnh và vấn đề thực tiễn
@@ -1540,41 +1536,66 @@ Mọi thao tác quản trị phải được kiểm tra quyền ở phía máy c
 
 # 10. Đặc tả API Endpoint.
 
+> Cập nhật 01/12/2026: đối chiếu với code thực tế trong `backend/app/routers` (OpenAPI của FastAPI) và `frontend/src/api`. Endpoint mà BA có nêu nhưng chưa triển khai vẫn được giữ lại, ghi trạng thái **Chưa có**.
 
 ## 10.1. Quy ước API
 
-- Tất cả endpoint đều bắt đầu bằng `/api/`.
-- Sử dụng các HTTP method theo chuẩn RESTful: `GET`, `POST`, `PATCH` và `DELETE`.
-- `{id}` đại diện cho mã định danh của một tài nguyên.
-- Các endpoint dành riêng cho người dùng sẽ thao tác trên dữ liệu của người dùng đã xác thực.
+- Tất cả endpoint bắt đầu bằng `/api/` (không có tiền tố phiên bản như `/api/v1`). Tài liệu tương tác: `/api/docs`.
+- HTTP method: `GET`, `POST`, `PATCH`, `PUT` và `DELETE`. `PATCH` dùng cho cập nhật một phần; `PUT` hiện chỉ dùng ở quan hệ kỹ năng và phiên chat (tương đương `PATCH`).
+- `{id}` đại diện cho mã định danh của một tài nguyên. Riêng lộ trình học tập, mã định danh ở đường dẫn là `record_id`; một số chỗ trong code còn đặt tên là `path_id` nhưng cùng ý nghĩa.
+- Danh sách có phân trang dùng `page` + `page_size` hoặc `page` + `size` (theo từng module); một số endpoint cũ dùng `skip` + `limit`.
+- Các endpoint `/api/me/*` thao tác trên dữ liệu của người dùng đã xác thực.
 - Liên kết khóa học trỏ đến các nền tảng MOOC bên ngoài. EduMentor không lưu trữ nội dung khóa học và không trực tiếp quản lý việc đăng ký khóa học trên các nền tảng đó.
-- Xóa một lộ trình học tập có nghĩa là chuyển trạng thái sang `abandoned`, thay vì xóa vĩnh viễn lịch sử.
+- Từ bỏ một lộ trình học tập nghĩa là chuyển trạng thái sang `abandoned`, không xóa vĩnh viễn lịch sử.
 - EduMentor chỉ theo dõi tiến trình học tập ở mức cơ bản, không theo dõi từng bài học, tiến độ xem video hoặc mức độ hoàn thành nội dung khóa học.
+
+**Cột "Quyền"** trong các bảng:
+
+- `Công khai`: Khách gọi được, không cần token.
+- `Đăng nhập`: cần access token (`Authorization: Bearer <token>`), mọi vai trò.
+- `Admin`: chỉ vai trò `admin` (chưa đăng nhập → `401`, sai vai trò → `403`).
+- `Mentor`: vai trò `mentor` hoặc `admin`.
+
+**Cột "Trạng thái"**:
+
+- `Dùng`: backend đã có và frontend đang gọi.
+- `Chỉ BE`: backend đã có, frontend chưa gọi.
+- `Chưa có`: có trong yêu cầu nghiệp vụ nhưng backend chưa triển khai.
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/health/health` | Công khai | Kiểm tra trạng thái hệ thống và kết nối cơ sở dữ liệu. | Dùng |
 
 ---
 
 ## 10.2. Xác thực và hồ sơ người dùng
 
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/auth/register` | Công khai | Đăng ký tài khoản mới. | Dùng |
+| POST | `/api/auth/login` | Công khai | Xác thực người dùng và đăng nhập. | Dùng |
+| POST | `/api/auth/refresh` | Công khai | Cấp cặp token mới bằng refresh token (xoay vòng refresh token). | Dùng |
+| POST | `/api/auth/logout` | Công khai | Đăng xuất, thu hồi refresh token. | Dùng |
+| POST | `/api/auth/forgot-password` | Công khai | Gửi email liên kết đặt lại mật khẩu (luôn trả thông báo chung). | Dùng |
+| POST | `/api/auth/reset-password` | Công khai | Đặt mật khẩu mới bằng token trong liên kết. | Dùng |
+| GET | `/api/me` | Đăng nhập | Lấy hồ sơ người dùng đã xác thực. | Dùng |
+| PATCH | `/api/me` | Đăng nhập | Cập nhật họ tên, ngày sinh, giới tính, quê quán, số điện thoại, CCCD (email không đổi được). | Dùng |
+| POST | `/api/me/avatar` | Đăng nhập | Tải ảnh đại diện lên. | Dùng |
+| POST | `/api/me/change-password` | Đăng nhập | Đổi mật khẩu. | Dùng |
+| GET | `/api/me/summary` | Đăng nhập | Thống kê cho trang Hồ sơ: khóa đang học, đã hoàn thành, kỹ năng đã biết, lộ trình đang theo. | Dùng |
+| GET | `/api/me/skills?status=known\|learning` | Đăng nhập | Kỹ năng trong hồ sơ người dùng, lọc theo trạng thái. | Dùng |
+| PATCH | `/api/me/skills` | Đăng nhập | Thêm, đổi trạng thái hoặc gỡ kỹ năng — lưu tất cả trong một request. | Dùng |
+| GET | `/api/me/skills/suggestions?limit=` | Đăng nhập | Gợi ý kỹ năng chưa có trong hồ sơ (học tiếp / liên quan / phổ biến). | Dùng |
+| GET | `/api/me/skills/catalog/categories` | Đăng nhập | Danh mục kỹ năng kèm số kỹ năng mỗi mục (trang Khám phá kỹ năng). | Dùng |
+| GET | `/api/me/skills/catalog` | Đăng nhập | Duyệt kỹ năng theo `category`, tìm `q`, sắp xếp `sort`, phân trang `page`/`size`. | Dùng |
+| GET | `/api/me/email-preferences` | Đăng nhập | Tùy chọn nhận email của người dùng. | Dùng |
+| PATCH | `/api/me/email-preferences` | Đăng nhập | Bật / tắt từng loại email. | Dùng |
+| GET | `/api/me/notifications?unread_only=` | Đăng nhập | Danh sách thông báo, phân trang `page`/`size`. | Dùng |
+| GET | `/api/me/notifications/unread-count` | Đăng nhập | Số thông báo chưa đọc. | Dùng |
+| PATCH | `/api/me/notifications/{notification_id}/read` | Đăng nhập | Đánh dấu một thông báo đã đọc. | Dùng |
+| POST | `/api/me/notifications/read-all` | Đăng nhập | Đánh dấu tất cả thông báo đã đọc. | Dùng |
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/auth/register` | Đăng ký tài khoản mới. |
-| POST | `/api/auth/login` | Xác thực người dùng và đăng nhập. |
-| POST | `/api/auth/refresh` | Cấp access token mới bằng refresh token. |
-| POST | `/api/auth/logout` | Đăng xuất, thu hồi refresh token. |
-| POST | `/api/auth/forgot-password` | Gửi email liên kết đặt lại mật khẩu (công khai, luôn trả thông báo chung). |
-| POST | `/api/auth/reset-password` | Đặt mật khẩu mới bằng token trong liên kết. |
-| GET | `/api/me` | Lấy thông tin hồ sơ của người dùng đã xác thực. |
-| PATCH | `/api/me` | Cập nhật họ tên, ngày sinh, giới tính, số điện thoại (email không đổi được). |
-| POST | `/api/me/avatar` | Tải ảnh đại diện lên. |
-| POST | `/api/me/change-password` | Đổi mật khẩu. |
-| GET | `/api/me/summary` | Thống kê cho trang Hồ sơ: khóa đang học, đã hoàn thành, kỹ năng đã biết, lộ trình đang theo. |
-| GET | `/api/me/skills` | Lấy danh sách kỹ năng được ghi nhận trong hồ sơ người dùng. |
-| PATCH | `/api/me/skills` | Thêm, cập nhật hoặc xóa kỹ năng trong hồ sơ người dùng. |
-| GET | `/api/me/courses` | Lấy danh sách khóa học người dùng đang theo dõi, mặc định loại trừ các khóa học đã từ bỏ. |
-| GET | `/api/me/courses?status=ongoing` | Lấy danh sách khóa học người dùng đã tham gia và đang theo dõi. |
-| GET | `/api/me/courses?status=bookmarked` | Lấy danh sách khóa học đã lưu để học sau. |
-| GET | `/api/me/courses?status=completed` | Lấy danh sách khóa học được đánh dấu đã hoàn thành. |
+Danh sách khóa học của người dùng (`GET /api/me/courses`) được mô tả ở mục 10.4.
 
 Các API `register`, `login`, `forgot-password`, `reset-password` có giới hạn tần suất (NFR-04); vượt giới hạn trả `429 Too Many Requests` kèm header `Retry-After` (số giây phải chờ).
 
@@ -1582,28 +1603,28 @@ Các API `register`, `login`, `forgot-password`, `reset-password` có giới h�
 
 Sau khi người dùng hoàn thành bài kiểm tra ôn tập gắn với một khóa học, hệ thống cập nhật hồ sơ người dùng bằng các kỹ năng liên quan đến khóa học đó.
 
-Frontend có thể sử dụng `PATCH /api/me/skills` để cập nhật hồ sơ kỹ năng thủ công. Tuy nhiên, trong quy trình ôn tập, backend nên tự động cập nhật hồ sơ thông qua logic nghiệp vụ, thay vì yêu cầu frontend gửi thêm một request riêng.
+Frontend có thể sử dụng `PATCH /api/me/skills` để cập nhật hồ sơ kỹ năng thủ công. Tuy nhiên, trong quy trình ôn tập, backend tự động cập nhật hồ sơ thông qua logic nghiệp vụ, thay vì yêu cầu frontend gửi thêm một request riêng.
 
 ---
 
-## 10.3. Danh mục khóa học
+## 10.3. Danh mục khóa học và kỹ năng
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/courses` | Lấy danh mục khóa học. |
-| GET | `/api/courses/{course_id}` | Lấy thông tin chi tiết của một khóa học. |
-| GET | `/api/courses?search={keyword}` | Tìm kiếm khóa học theo từ khóa. |
-| GET | `/api/courses?skill_id={skill_id}` | Lọc khóa học theo kỹ năng. |
-| GET | `/api/courses?level={level}` | Lọc khóa học theo cấp độ. |
-| GET | `/api/courses?sort_by=rating` | Sắp xếp khóa học theo điểm đánh giá. |
-| GET | `/api/courses?sort_by=num_reviews` | Sắp xếp khóa học theo số lượng lượt đánh giá. |
-| GET | `/api/courses/{course_id}/skills` | Lấy danh sách kỹ năng liên quan đến một khóa học. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/courses` | Công khai | Danh mục khóa học: `search`, `skill_id`, `level`, `sort_by` (`rating` \| `num_reviews`), phân trang `page`/`page_size`. | Dùng |
+| GET | `/api/courses/{course_id}` | Công khai | Chi tiết một khóa học. | Dùng |
+| GET | `/api/courses/{course_id}/skills` | Công khai | Danh sách kỹ năng liên quan đến một khóa học. | Chỉ BE |
+| GET | `/api/courses/{course_id}/contact` | Công khai | Thông tin liên hệ của khóa học (người đăng, email, số điện thoại) cho trang Liên hệ. | Chưa có |
+| GET | `/api/skills?keyword=&skip=&limit=` | Công khai | Danh sách kỹ năng đang hoạt động, tìm theo từ khóa. | Dùng |
+| GET | `/api/skills/{skill_id}` | Công khai | Chi tiết một kỹ năng. | Dùng |
+| GET | `/api/skills/{skill_id}/courses` | Công khai | Kỹ năng kèm số khóa học và danh sách khóa học. | Dùng |
+| POST | `/api/skills` | Công khai ⚠️ | Tạo kỹ năng. | Chỉ BE |
+| PUT | `/api/skills/{skill_id}` | Công khai ⚠️ | Đổi tên kỹ năng. | Chỉ BE |
+| DELETE | `/api/skills/{skill_id}` | Công khai ⚠️ | Vô hiệu hóa kỹ năng. | Chỉ BE |
 
-Có thể kết hợp nhiều bộ lọc và tùy chọn sắp xếp bằng các query parameter. Các endpoint danh mục khóa học là công khai (Khách gọi được). Giao diện demo dùng tìm kiếm, cấp độ và sắp xếp; tham số `skill_id` được giữ để dùng nội bộ (ví dụ gợi ý theo kỹ năng).
+Có thể kết hợp nhiều bộ lọc và tùy chọn sắp xếp bằng các query parameter. Giao diện dùng tìm kiếm, cấp độ và sắp xếp; tham số `skill_id` được dùng nội bộ (ví dụ gợi ý theo kỹ năng).
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/courses/{course_id}/contact` | Lấy thông tin liên hệ của khóa học (người đăng, email, số điện thoại) cho trang Liên hệ. |
+⚠️ `POST/PUT/DELETE /api/skills` hiện **không yêu cầu đăng nhập** và trùng chức năng với `/api/admin/skills` (mục 10.11). Cần gắn quyền Admin hoặc gỡ bỏ (xem mục 10.20).
 
 ---
 
@@ -1618,22 +1639,23 @@ EduMentor sử dụng bốn trạng thái theo dõi khóa học:
 
 Đây là các trạng thái theo dõi của EduMentor, không phải trạng thái đăng ký hoặc hoàn thành được báo cáo từ nền tảng MOOC bên ngoài.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/me/bookmarks` | Lưu một khóa học để học sau bằng `course_id`. |
-| GET | `/api/me/bookmarks` | Lấy danh sách khóa học đã lưu. |
-| DELETE | `/api/me/bookmarks/{course_id}` | Xóa khóa học khỏi danh sách đã lưu. |
-| POST | `/api/courses/{course_id}/join` | Ghi nhận khóa học ở trạng thái `ongoing` và trả về URL bên ngoài để chuyển hướng người dùng. |
-| GET | `/api/me/courses/{course_id}/status` | Lấy trạng thái theo dõi hiện tại của người dùng đối với khóa học. |
-| PATCH | `/api/me/courses/{course_id}/status` | Cập nhật trạng thái theo dõi khi cần chuyển sang một trạng thái được phép. |
-| DELETE | `/api/me/courses/{course_id}` | Ngừng theo dõi khóa học bằng cách chuyển trạng thái sang `abandoned`. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/me/bookmarks` | Đăng nhập | Lưu một khóa học để học sau bằng `course_id`. | Dùng |
+| GET | `/api/me/bookmarks` | Đăng nhập | Danh sách khóa học đã lưu, phân trang `page`/`page_size`. | Dùng |
+| DELETE | `/api/me/bookmarks/{course_id}` | Đăng nhập | Xóa khóa học khỏi danh sách đã lưu (xóa hẳn bản ghi bookmark). | Dùng |
+| POST | `/api/courses/{course_id}/join` | Đăng nhập | Ghi nhận `ongoing` (idempotent) và trả về URL bên ngoài để chuyển hướng. | Dùng |
+| GET | `/api/me/courses?status=` | Đăng nhập | Khóa học của người dùng; `status` = `ongoing` \| `bookmarked` \| `completed` \| `abandoned`; mặc định loại trừ `abandoned`; phân trang `page`/`page_size`. | Dùng |
+| GET | `/api/me/courses/{course_id}/status` | Đăng nhập | Trạng thái theo dõi hiện tại đối với khóa học. | Dùng |
+| PATCH | `/api/me/courses/{course_id}/status` | Đăng nhập | Chuyển sang một trạng thái được phép. | Dùng |
+| DELETE | `/api/me/courses/{course_id}` | Đăng nhập | Ngừng theo dõi: chuyển `ongoing` sang `abandoned`. | Dùng |
 
 ### Quy tắc theo dõi khóa học
 
 1. Lưu khóa học sẽ tạo một bản ghi bookmark.
 2. Tham gia khóa học sẽ ghi nhận trạng thái `ongoing` và trả về URL khóa học bên ngoài. Thao tác này không đăng ký khóa học thay người dùng trên nền tảng bên ngoài.
 3. Xóa bookmark sẽ xóa bản ghi bookmark. Thao tác này không tự động chuyển khóa học sang `abandoned`, trừ khi đã có bản ghi theo dõi khóa học và người dùng chủ động từ bỏ khóa học.
-4. Các khóa học ở trạng thái `abandoned` bị loại khỏi danh sách mặc định, nhưng có thể được xem thông qua bộ lọc lịch sử nếu cần.
+4. Các khóa học ở trạng thái `abandoned` bị loại khỏi danh sách mặc định, nhưng có thể được xem thông qua bộ lọc `status=abandoned`.
 5. Hoàn thành bài kiểm tra ôn tập sẽ đánh dấu khóa học là `completed` và kích hoạt cập nhật các kỹ năng liên quan trong hồ sơ người dùng.
 6. Không đánh dấu khóa học là hoàn thành chỉ vì người dùng đã mở URL bên ngoài.
 
@@ -1641,16 +1663,41 @@ EduMentor sử dụng bốn trạng thái theo dõi khóa học:
 
 ## 10.5. Tạo lộ trình học tập và AI Consultant
 
-Lộ trình học tập được tạo thông qua cuộc hội thoại với AI Consultant. Mô hình diễn giải mục tiêu của người dùng, trong khi backend chịu trách nhiệm ánh xạ kỹ năng, mở rộng các quan hệ liên quan, tham khảo những lộ trình lịch sử tương tự và lưu lộ trình kết quả.
+Lộ trình học tập được tạo qua AI Consultant: người dùng điền mục tiêu, AI trích xuất hồ sơ người học và kỹ năng đích, backend ánh xạ kỹ năng vào danh mục, dựng đồ thị tiên quyết cá nhân hóa và trả về **bản xem trước**. Lộ trình chỉ được lưu khi người dùng xác nhận.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/chat/learning-path` | Gửi mục tiêu để AI Consultant tạo lộ trình học tập đề xuất. |
-| GET | `/api/me/learning-paths` | Lấy các lộ trình học tập của người dùng đã xác thực. |
-| GET | `/api/learning-paths/{path_id}` | Lấy thông tin chi tiết của lộ trình, bao gồm trạng thái và các node. |
-| POST | `/api/learning-paths` | Lưu hoặc chấp nhận một lộ trình học tập được đề xuất. |
-| PATCH | `/api/learning-paths/{path_id}` | Cập nhật thông tin hoặc trạng thái lộ trình. |
-| DELETE | `/api/learning-paths/{path_id}` | Từ bỏ lộ trình bằng cách chuyển trạng thái sang `abandoned`. |
+### Sinh lộ trình
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/learning-paths-generation/options` | Công khai | Lựa chọn cho form tạo lộ trình: cấp độ nghề nghiệp, mức thành thạo, chứng chỉ, lĩnh vực. | Dùng |
+| POST | `/api/learning-paths-generation/generate_ai_2` | Đăng nhập | AI v2: trích xuất hồ sơ → kỹ năng đích → đồ thị tiên quyết cá nhân hóa (bản xem trước). | Dùng |
+| POST | `/api/learning-paths-generation/confirm-2` | Đăng nhập | Chấp nhận (lưu lộ trình + hồ sơ người học + đồ thị) hoặc từ chối bản xem trước v2. | Dùng |
+| POST | `/api/learning-paths-generation/generate` | Công khai ⚠️ | Sinh bản xem trước theo luồng v1. | Dùng |
+| POST | `/api/learning-paths-generation/confirm` | Đăng nhập | Xác nhận hoặc từ chối bản xem trước v1. | Dùng |
+| POST | `/api/learning-paths-generation/learning_path_generate` | Công khai ⚠️ | Sinh lộ trình bất đồng bộ (luồng cũ). | Chỉ BE |
+| POST | `/api/learning-paths-generation/generate_ai_2/raw` | Công khai ⚠️ | Đầu ra thô của mô hình (chỉ để kiểm thử). | Chỉ BE |
+| POST | `/api/chat/learning-path` | Đăng nhập | Tạo lộ trình qua hội thoại với AI Consultant. Đã được thay bằng luồng form + `generate_ai_2`. | Chưa có |
+
+### Quản lý lộ trình
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/learning-paths` | Đăng nhập | Lộ trình của người dùng: `keyword`, `goal_type`, `status`, `skip`/`limit`. (Thay cho `/api/me/learning-paths` trong bản BA cũ.) | Dùng |
+| GET | `/api/learning-paths/{record_id}` | Đăng nhập | Chi tiết lộ trình, gồm trạng thái, node và cạnh. | Dùng |
+| GET | `/api/learning-paths/{record_id}/profile` | Đăng nhập | Ảnh chụp hồ sơ người học và thông tin đồ thị đã sinh của lộ trình AI v2. | Dùng |
+| POST | `/api/learning-paths` | Admin | Tạo trực tiếp một lộ trình mới (không qua AI). | Chỉ BE |
+| PATCH | `/api/learning-paths/{record_id}/abandon?student_id=` | Công khai ⚠️ | Từ bỏ lộ trình (chuyển sang `abandoned`). | Chỉ BE |
+| GET | `/api/learning-paths/stat?student_id=` | Công khai ⚠️ | Thống kê lộ trình của một học viên. | Chỉ BE |
+| PATCH | `/api/learning-paths/{record_id}` | Đăng nhập | Cập nhật thông tin lộ trình. | Chưa có |
+
+### Chia sẻ lộ trình
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/learning-paths/{record_id}/share` | Đăng nhập | Bật chia sẻ, trả về `share_code`. | Dùng |
+| DELETE | `/api/learning-paths/{record_id}/share` | Đăng nhập | Tắt chia sẻ. | Dùng |
+| GET | `/api/learning-paths/shared/{share_code}` | Đăng nhập | Xem lộ trình được chia sẻ. | Dùng |
+| POST | `/api/learning-paths/shared/{share_code}/clone` | Đăng nhập | Sao chép lộ trình được chia sẻ vào danh sách của người dùng. | Dùng |
 
 ### Trạng thái lộ trình học tập
 
@@ -1658,7 +1705,7 @@ Lộ trình học tập được tạo thông qua cuộc hội thoại với AI 
 - `completed`: Tất cả node bắt buộc đã hoàn thành hoặc được công nhận là đã biết.
 - `abandoned`: Người dùng đã ngừng theo đuổi lộ trình.
 
-Lộ trình được đề xuất không nên tự động trở thành lộ trình đã được chấp nhận cho đến khi người dùng xác nhận hoặc lưu lại.
+Lộ trình được đề xuất không tự động trở thành lộ trình đã được chấp nhận cho đến khi người dùng xác nhận (`confirm` / `confirm-2`).
 
 Nếu người dùng chỉ thực hiện các thay đổi nhỏ, hệ thống nên cập nhật lộ trình hiện tại. Nếu họ thay thế lộ trình bằng một mục tiêu hoặc lộ trình khác biệt đáng kể, hệ thống nên tạo lộ trình mới và giữ lại lịch sử của lộ trình cũ.
 
@@ -1666,15 +1713,14 @@ Nếu người dùng chỉ thực hiện các thay đổi nhỏ, hệ thống n�
 
 ## 10.6. Các node trong lộ trình học tập
 
-Mỗi node đại diện cho một kỹ năng thuộc một lộ trình học tập cụ thể.
+Mỗi node đại diện cho một kỹ năng thuộc một lộ trình học tập cụ thể. Danh sách node được trả về trong `GET /api/learning-paths/{record_id}`.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/learning-paths/{path_id}/nodes` | Lấy tất cả node kỹ năng trong lộ trình. |
-| POST | `/api/learning-paths/{path_id}/nodes` | Thêm một node kỹ năng vào lộ trình. |
-| GET | `/api/learning-paths/{path_id}/nodes/{skill_id}` | Lấy thông tin chi tiết của một node. |
-| PATCH | `/api/learning-paths/{path_id}/nodes/{skill_id}` | Cập nhật thuộc tính node như `node_role`, `added_by` hoặc `display_order`. |
-| DELETE | `/api/learning-paths/{path_id}/nodes/{skill_id}` | Xóa node kỹ năng và các cạnh liên quan trong lộ trình. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/learning-paths-nodes/{record_id}/nodes/{skill_id}` | Công khai ⚠️ | Chi tiết một node. | Chỉ BE |
+| POST | `/api/learning-paths-nodes/{record_id}/nodes` | Đăng nhập | Thêm một node kỹ năng vào lộ trình. | Dùng |
+| PATCH | `/api/learning-paths-nodes/{record_id}/nodes/{skill_id}` | Đăng nhập | Cập nhật thuộc tính node như `node_role`, `added_by`, `display_order`. | Dùng |
+| DELETE | `/api/learning-paths-nodes/{record_id}/nodes/{skill_id}` | Đăng nhập | Xóa node kỹ năng và các cạnh liên quan trong lộ trình. | Dùng |
 
 ### Quy tắc node
 
@@ -1692,14 +1738,13 @@ Mỗi node đại diện cho một kỹ năng thuộc một lộ trình học t�
 
 ## 10.7. Các cạnh trong lộ trình học tập
 
-Các cạnh đại diện cho mối liên kết giữa những node kỹ năng trong một lộ trình cụ thể.
+Các cạnh đại diện cho mối liên kết giữa những node kỹ năng trong một lộ trình cụ thể. Mã lộ trình truyền qua query `record_id`; `from_skill_id`, `to_skill_id` và `relation_type` nằm trong body. Danh sách cạnh được trả về trong `GET /api/learning-paths/{record_id}`.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/learning-paths/{path_id}/edges` | Lấy tất cả kết nối trong lộ trình. |
-| POST | `/api/learning-paths/{path_id}/edges` | Thêm kết nối giữa hai node hiện có. |
-| PATCH | `/api/learning-paths/{path_id}/edges/{from_skill_id}/{to_skill_id}` | Cập nhật loại quan hệ của một cạnh. |
-| DELETE | `/api/learning-paths/{path_id}/edges/{from_skill_id}/{to_skill_id}` | Xóa một kết nối. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/learning-path-edges/add?record_id=` | Đăng nhập | Thêm kết nối giữa hai node hiện có. | Dùng |
+| PATCH | `/api/learning-path-edges/update?record_id=` | Đăng nhập | Cập nhật loại quan hệ của một cạnh. | Dùng |
+| DELETE | `/api/learning-path-edges/remove?record_id=` | Đăng nhập | Xóa một kết nối. | Dùng |
 
 ### Quy tắc cạnh
 
@@ -1714,11 +1759,10 @@ Các cạnh đại diện cho mối liên kết giữa những node kỹ năng t
 
 Hệ thống chỉ truy xuất gợi ý khi người dùng chọn một node kỹ năng, thay vì tự động gợi ý khóa học cho tất cả node ngay khi tạo lộ trình.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/learning-paths/{path_id}/nodes/{skill_id}/courses` | Lấy các khóa học được đề xuất cho kỹ năng đã chọn. |
-| GET | `/api/learning-paths/{path_id}/nodes/{skill_id}/courses?sort_by=rating` | Sắp xếp khóa học được đề xuất theo điểm đánh giá. |
-| GET | `/api/learning-paths/{path_id}/nodes/{skill_id}/courses?sort_by=num_reviews` | Sắp xếp khóa học được đề xuất theo số lượt đánh giá. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/courses/recommendations?skill_id=&level=&limit=` | Đăng nhập | Gợi ý khóa học cho node kỹ năng đang chọn. | Dùng |
+| GET | `/api/learning-paths-nodes/{record_id}/nodes/{skill_id}/recommendation` | Công khai ⚠️ | Gợi ý khóa học theo lộ trình và kỹ năng (đang trong giai đoạn cập nhật). | Chỉ BE |
 
 ### Quy trình gợi ý
 
@@ -1737,14 +1781,16 @@ API không nên xem điểm đánh giá cao là bằng chứng duy nhất cho th
 
 AI Tutor duy trì ngữ cảnh hội thoại trong từng phiên và hỗ trợ giải thích kiến thức, gỡ lỗi và tạo bài tập củng cố.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/chat/sessions` | Tạo một phiên hội thoại mới với gia sư AI. |
-| GET | `/api/chat/sessions` | Lấy danh sách phiên hội thoại của người dùng. |
-| GET | `/api/chat/sessions/{session_id}` | Lấy thông tin phiên và lịch sử hội thoại. |
-| POST | `/api/chat/sessions/{session_id}/messages` | Gửi tin nhắn và nhận phản hồi từ AI. |
-| GET | `/api/chat/sessions/{session_id}/messages` | Lấy danh sách tin nhắn trong một phiên. |
-| DELETE | `/api/chat/sessions/{session_id}` | Xóa hoặc lưu trữ phiên hội thoại theo chính sách lưu trữ dữ liệu. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/chat/sessions` | Đăng nhập | Tạo một phiên hội thoại mới với gia sư AI. | Dùng |
+| GET | `/api/chat/sessions` | Đăng nhập | Danh sách phiên hội thoại của người dùng. | Dùng |
+| GET | `/api/chat/sessions/{session_id}` | Đăng nhập | Thông tin một phiên. | Dùng |
+| PATCH | `/api/chat/sessions/{session_id}` | Đăng nhập | Cập nhật phiên (ví dụ đổi tiêu đề). `PUT` cùng đường dẫn có tác dụng tương tự. | Dùng |
+| DELETE | `/api/chat/sessions/{session_id}` | Đăng nhập | Xóa phiên hội thoại. | Dùng |
+| GET | `/api/chat/sessions/{session_id}/messages` | Đăng nhập | Danh sách tin nhắn trong một phiên. | Dùng |
+| POST | `/api/chat/sessions/{session_id}/messages` | Đăng nhập | Gửi tin nhắn và nhận phản hồi từ AI. | Dùng |
+| POST | `/api/chat/ask` | Công khai | Hỏi đáp nhanh cho Khách (không lưu phiên) — dùng cho bong bóng hỗ trợ. | Dùng |
 
 ### Hành vi của AI Tutor
 
@@ -1753,32 +1799,28 @@ AI Tutor duy trì ngữ cảnh hội thoại trong từng phiên và hỗ trợ 
 - Tạo bài tập củng cố, bao gồm ba câu hỏi trắc nghiệm dựa trên chủ đề vừa thảo luận khi phù hợp.
 - Liên kết mỗi phiên hội thoại với người dùng đã xác thực.
 
-Chức năng tạo lộ trình và chức năng gia sư có thể cùng sử dụng namespace `/api/chat/`, nhưng cần có endpoint và loại phiên riêng biệt.
-
 ---
 
-## 10.10. Hệ thống ôn tập theo khóa học
+## 10.10. Hệ thống ôn tập
 
-Mỗi bài ôn tập thuộc một khóa học, gồm 15 câu (12 trắc nghiệm, 3 tự luận) lấy từ các kỹ năng của khóa; câu trắc nghiệm chia đều giữa các kỹ năng.
+Mỗi bài ôn tập theo khóa học gồm 15 câu (12 trắc nghiệm, 3 tự luận) lấy từ các kỹ năng của khóa; câu trắc nghiệm chia đều giữa các kỹ năng. Ngoài ra học viên có thể ôn tập theo từng kỹ năng trên đồ thị lộ trình; khi ngân hàng thiếu câu, AI soạn đề ở nền.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/courses/{course_id}/review` | Thông tin trước khi làm: kỹ năng của khóa, số câu, ngưỡng đạt, bài đang làm dở (nếu có), lý do chưa thể ôn tập. |
-| POST | `/api/courses/{course_id}/review-attempts` | Bắt đầu bài mới, hoặc trả lại bài đang làm dở nếu đã có. |
-| GET | `/api/review-attempts/{attempt_id}` | Lấy câu hỏi và câu trả lời đã lưu của bài đang làm (không lộ đáp án). |
-| PATCH | `/api/review-attempts/{attempt_id}/answers` | Lưu câu trả lời khi Tạm rời, làm tiếp sau. |
-| DELETE | `/api/review-attempts/{attempt_id}` | Bỏ bài làm dở: xóa hẳn, không điểm, không vào lịch sử. Bài đã nộp → 409. |
-| GET | `/api/me/review/skills?skill_ids=1,2,3` | Ôn tập trên đồ thị lộ trình: mỗi kỹ năng → các khóa đã tham gia ôn tập được, kèm lần làm gần nhất. |
-| POST | `/api/review-attempts/{attempt_id}/submit` | Nộp bài, chấm điểm, cập nhật khóa học và kỹ năng nếu đạt, gửi email kết quả. |
-| GET | `/api/me/review-history` | Lịch sử ôn tập, lọc theo `course_id` và `passed`, có phân trang. |
-| GET | `/api/me/review-history/{attempt_id}` | Chi tiết một lần làm: từng câu, đáp án đã chọn, đáp án đúng, giải thích. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/courses/{course_id}/review` | Đăng nhập | Thông tin trước khi làm: kỹ năng của khóa, số câu, ngưỡng đạt, bài đang làm dở, lý do chưa thể ôn tập. | Dùng |
+| POST | `/api/courses/{course_id}/review-attempts` | Đăng nhập | Bắt đầu bài mới, hoặc trả lại bài đang làm dở (`resumed=true`). | Dùng |
+| GET | `/api/skills/{skill_id}/review` | Đăng nhập | Ôn tập theo kỹ năng: thông tin và lý do chưa thể ôn. | Dùng |
+| POST | `/api/skills/{skill_id}/review-attempts?path=` | Đăng nhập | Bắt đầu ôn theo kỹ năng (`path` = lộ trình đang mở). Thiếu câu → `202` kèm `generation`: AI đang soạn đề ở nền. | Dùng |
+| GET | `/api/skills/{skill_id}/generation?job_id=` | Đăng nhập | Tiến độ việc AI soạn đề của kỹ năng (`404` nếu chưa có việc nào). | Dùng |
+| GET | `/api/review-attempts/{attempt_id}` | Đăng nhập | Câu hỏi và câu trả lời đã lưu của bài đang làm (không lộ đáp án / barem). | Dùng |
+| PATCH | `/api/review-attempts/{attempt_id}/answers` | Đăng nhập | Lưu câu trả lời khi Tạm rời, làm tiếp sau (gửi một phần hoặc tất cả). | Dùng |
+| DELETE | `/api/review-attempts/{attempt_id}` | Đăng nhập | Bỏ bài làm dở: xóa hẳn, không điểm, không vào lịch sử. Bài đã nộp → `409`. | Dùng |
+| POST | `/api/review-attempts/{attempt_id}/submit` | Đăng nhập | Nộp bài, chấm điểm, cập nhật khóa học và kỹ năng nếu đạt, gửi email kết quả. | Dùng |
+| GET | `/api/me/review/skills?skill_ids=1,2,3` | Đăng nhập | Ôn tập trên đồ thị lộ trình: mỗi kỹ năng → các khóa đã tham gia ôn tập được, kèm lần làm gần nhất. | Dùng |
+| GET | `/api/me/review-history` | Đăng nhập | Lịch sử ôn tập, lọc `course_id`, `skill_id`, `passed`, phân trang `page`/`size`. | Dùng |
+| GET | `/api/me/review-history/{attempt_id}` | Đăng nhập | Chi tiết một lần làm: từng câu, đáp án đã chọn, đáp án đúng, giải thích, điểm từng ý. | Dùng |
 
-API quản trị xem lại bài AI chấm (Admin, FR-57):
-
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/admin/review/flags` | Danh sách câu tự luận cần xem lại; lọc `status` (open / resolved / all), `reason`, `course_id`, có phân trang và số lượng theo từng lý do. |
-| POST | `/api/admin/review/flags/{attempt_id}/{position}/resolve` | Admin chọn lại Đạt / Không đạt cho từng ý (kèm ghi chú); trả điểm mới, kết quả bài có đổi không, khóa học có chuyển Hoàn thành không. |
+API quản trị ngân hàng câu hỏi, chấm lại tự luận và mentor: xem mục 10.12.
 
 ### Quy trình nộp bài
 
@@ -1791,56 +1833,115 @@ API quản trị xem lại bài AI chấm (Admin, FR-57):
 
 ---
 
-## 10.11. Quản trị — Danh mục khóa học và kỹ năng
+## 10.11. Quản trị — Khóa học, kỹ năng và quan hệ
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/admin/courses` | Lấy danh sách khóa học để quản trị. |
-| POST | `/api/admin/courses` | Thêm khóa học mới. |
-| GET | `/api/admin/courses/{course_id}` | Lấy chi tiết khóa học. |
-| PATCH | `/api/admin/courses/{course_id}` | Cập nhật thông tin khóa học. |
-| DELETE | `/api/admin/courses/{course_id}` | Xóa khóa học khỏi danh mục. |
-| GET | `/api/admin/skills` | Lấy danh sách kỹ năng. |
-| POST | `/api/admin/skills` | Thêm kỹ năng mới. |
-| PATCH | `/api/admin/skills/{skill_id}` | Cập nhật thông tin kỹ năng. |
-| DELETE | `/api/admin/skills/{skill_id}` | Xóa kỹ năng khi việc xóa không gây ảnh hưởng không mong muốn. |
-| GET | `/api/admin/course-skill-relations` | Lấy danh sách liên kết giữa khóa học và kỹ năng. |
-| POST | `/api/admin/course-skill-relations` | Liên kết một khóa học với một kỹ năng. |
-| DELETE | `/api/admin/course-skill-relations/{course_id}/{skill_id}` | Xóa liên kết giữa khóa học và kỹ năng. |
-| GET | `/api/admin/skill-relations` | Lấy danh sách quan hệ giữa các kỹ năng. |
-| POST | `/api/admin/skill-relations` | Tạo quan hệ `prerequisite`, `extension` hoặc `related` giữa các kỹ năng. |
-| PATCH | `/api/admin/skill-relations/{from_skill_id}/{to_skill_id}` | Cập nhật quan hệ giữa hai kỹ năng. |
-| DELETE | `/api/admin/skill-relations/{from_skill_id}/{to_skill_id}` | Xóa quan hệ giữa hai kỹ năng. |
-| GET | `/api/admin/questions?skill_id=` | Lấy câu hỏi ôn tập theo kỹ năng. |
-| POST | `/api/admin/questions` | Thêm câu hỏi (nội dung, 4 lựa chọn, đáp án đúng, giải thích). |
-| PATCH | `/api/admin/questions/{question_id}` | Sửa câu hỏi. |
-| DELETE | `/api/admin/questions/{question_id}` | Xóa câu hỏi. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/courses` | Admin | Danh sách khóa học: `search`, `level`, phân trang `page`/`page_size`. | Dùng |
+| POST | `/api/admin/courses` | Admin | Thêm khóa học mới. | Dùng |
+| GET | `/api/admin/courses/{course_id}` | Admin | Chi tiết khóa học. | Dùng |
+| PATCH | `/api/admin/courses/{course_id}` | Admin | Cập nhật thông tin khóa học. | Dùng |
+| DELETE | `/api/admin/courses/{course_id}` | Admin | Xóa khóa học khỏi danh mục. | Dùng |
+| GET | `/api/admin/skills` | Admin | Danh sách kỹ năng: `search`, `is_active`, phân trang `page`/`page_size` (tối đa 100). | Dùng |
+| POST | `/api/admin/skills` | Admin | Thêm kỹ năng mới (trùng tên → `409`). | Dùng |
+| PATCH | `/api/admin/skills/{skill_id}` | Admin | Đổi tên hoặc trạng thái kích hoạt của kỹ năng. | Chỉ BE |
+| DELETE | `/api/admin/skills/{skill_id}` | Admin | Xóa kỹ năng; nếu đang được dùng trong khóa học, lộ trình hoặc quan hệ kỹ năng thì chỉ vô hiệu hóa (`action`: `deleted` \| `deactivated`). | Dùng |
+| GET | `/api/admin/course-skill-relations` | Admin | Danh sách liên kết khóa học – kỹ năng, lọc `course_id`, `skill_id`. | Chỉ BE |
+| POST | `/api/admin/course-skill-relations` | Admin | Liên kết một khóa học với một kỹ năng. | Dùng |
+| DELETE | `/api/admin/course-skill-relations/{course_id}/{skill_id}` | Admin | Xóa liên kết giữa khóa học và kỹ năng. | Dùng |
+| GET | `/api/skills/skill_relation/{skill_id}` | Công khai | Các quan hệ đi vào và đi ra của một kỹ năng, kèm tên hai kỹ năng. | Dùng |
+| POST | `/api/skills/skill_relation` | Admin | Tạo quan hệ `prerequisite`, `extension` hoặc `related` (`from_skill_id` → `to_skill_id`). | Dùng |
+| PUT | `/api/skills/skill_relation/{from_skill_id}/{to_skill_id}` | Admin | Đổi loại quan hệ giữa hai kỹ năng. | Dùng |
+| DELETE | `/api/skills/skill_relation/{from_skill_id}/{to_skill_id}` | Admin | Xóa quan hệ giữa hai kỹ năng. | Dùng |
 
-Các endpoint quản trị chỉ được phép sử dụng bởi quản trị viên đã được cấp quyền.
+Quan hệ kỹ năng nằm dưới `/api/skills/skill_relation` (không phải `/api/admin/skill-relations` như bản BA cũ). Quy tắc tạo quan hệ: không tự liên kết, hai kỹ năng phải tồn tại (`404`), không trùng quan hệ và không tạo quan hệ ngược chiều khi đã có chiều kia (`400`).
 
 ---
 
-## 10.12. Quản trị admin — Lộ trình học tập cơ bản (Base Learning Paths)
+## 10.12. Quản trị — Ngân hàng câu hỏi ôn tập và mentor
+
+Thay cho nhóm `/api/admin/questions` trong bản BA cũ.
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/review/questions` | Admin | Danh sách câu hỏi: lọc `course_id`, `skill_id`, `type`, `level`, `source`, `is_active`, `review_status`, `q`, `latest_only`; phân trang `page`/`size`. | Dùng |
+| POST | `/api/admin/review/questions` | Admin | Thêm câu hỏi. | Dùng |
+| GET | `/api/admin/review/questions/{question_id}` | Admin | Chi tiết câu hỏi kèm lịch sử phiên bản. | Dùng |
+| PATCH | `/api/admin/review/questions/{question_id}` | Admin | Sửa câu hỏi (câu đã có bài làm → tự tạo phiên bản mới). | Dùng |
+| DELETE | `/api/admin/review/questions/{question_id}` | Admin | Xóa câu hỏi (đã có bài làm → chỉ tắt). | Chỉ BE |
+| POST | `/api/admin/review/questions/{question_id}/activate` | Admin | Bật câu hỏi. | Dùng |
+| POST | `/api/admin/review/questions/{question_id}/deactivate` | Admin | Tắt câu hỏi. | Dùng |
+| POST | `/api/admin/review/questions/{question_id}/approve` | Admin | Duyệt câu do AI soạn. | Dùng |
+| POST | `/api/admin/review/questions/{question_id}/reject` | Admin | Từ chối câu do AI soạn. | Dùng |
+| GET | `/api/admin/review/questions/{question_id}/suggested-code` | Admin | Mã gợi ý khi duyệt (ví dụ `VAR-TN-15`). | Dùng |
+| GET | `/api/admin/review/skills/{skill_id}/suggested-code?type=` | Admin | Mã gợi ý cho câu sắp thêm của kỹ năng. | Dùng |
+| GET | `/api/admin/review/readiness?course_id=` | Admin | Mức sẵn sàng ôn tập của khóa (đủ câu để ráp đề chưa). | Dùng |
+| GET | `/api/admin/review/skills/search?q=&limit=` | Admin | Tìm kỹ năng theo tên → `skill_id`. | Dùng |
+| GET | `/api/admin/review/skills/{skill_id}/chunks` | Admin | Đoạn tri thức của kỹ năng (nguồn RAG để soạn và chấm). | Dùng |
+| POST | `/api/admin/review/skills/{skill_id}/chunks` | Admin | Thêm đoạn tri thức. | Dùng |
+| POST | `/api/admin/review/skills/{skill_id}/chunks/generate` | Admin | AI viết đoạn tri thức còn thiếu từ mô tả khóa học, lưu ngay. | Dùng |
+| PATCH | `/api/admin/review/chunks/{chunk_id}` | Admin | Sửa đoạn tri thức. | Dùng |
+| DELETE | `/api/admin/review/chunks/{chunk_id}` | Admin | Xóa đoạn tri thức (đang có câu dùng → `409`). | Dùng |
+| GET | `/api/admin/review/skill-scopes` | Admin | Phạm vi ôn tập theo kỹ năng (nhãn AI / admin): lọc `label`, `category`, `source`, `q`, `skill_id`; phân trang. | Dùng |
+| PATCH | `/api/admin/review/skill-scopes/{skill_id}` | Admin | Đặt nhãn phạm vi cho kỹ năng. | Dùng |
+| GET | `/api/admin/review/flags` | Admin | Câu tự luận cần xem lại (FR-57): lọc `status` (open / resolved / all), `reason`, `course_id`; phân trang; kèm số lượng theo từng lý do. | Dùng |
+| POST | `/api/admin/review/flags/{attempt_id}/{position}/resolve` | Admin | Chấm lại Đạt / Không đạt cho từng ý (kèm ghi chú); trả điểm mới, kết quả bài có đổi không, khóa học có chuyển Hoàn thành không. | Dùng |
+| GET | `/api/admin/review-attempts/{attempt_id}/trace` | Admin | Vết RAG, prompt và kết quả chấm của một lượt ôn tập. | Chỉ BE |
+| GET | `/api/admin/review/reports` | Admin | Câu bị mentor phản ánh (gom theo câu hỏi): lọc `status`, `reason`, `skill_id`; phân trang. | Dùng |
+| GET | `/api/admin/review/reports/count` | Admin | Số câu đang có phản ánh chờ xử lý. | Dùng |
+| POST | `/api/admin/review/reports/{question_id}/resolve` | Admin | Xử lý phản ánh: `dismiss` (bật lại, coi như Đạt) hoặc `keep_disabled`; báo lại mentor. | Dùng |
+| GET | `/api/admin/review/mentors` | Admin | Danh sách mentor ôn tập. | Dùng |
+| POST | `/api/admin/review/mentors` | Admin | Gán vai trò mentor cho tài khoản có sẵn (theo email). | Dùng |
+| DELETE | `/api/admin/review/mentors/{user_id}` | Admin | Thu hồi vai trò mentor (về học viên). | Dùng |
+| GET | `/api/mentor/review-questions` | Mentor | Hàng chờ duyệt câu AI soạn: lọc `status`, `skill_id`; phân trang. | Dùng |
+| POST | `/api/mentor/review-questions/{question_id}/pass` | Mentor | Đánh dấu câu Đạt. | Dùng |
+| POST | `/api/mentor/review-questions/{question_id}/report` | Mentor | Phản ánh lỗi — câu bị tắt ngay, chờ admin xử lý. | Dùng |
+
+---
+
+## 10.13. Quản trị — Dữ liệu tham chiếu AI và cấu hình hệ thống
+
+Vai trò nghề nghiệp, alias và kỹ năng đích được lưu trong Qdrant để AI Consultant ánh xạ mục tiêu của người dùng.
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/job-roles?active_only=` | Admin | Danh sách vai trò nghề. | Dùng |
+| POST | `/api/admin/job-roles` | Admin | Tạo vai trò nghề (kèm alias và kỹ năng đích). | Dùng |
+| GET | `/api/admin/job-roles/{role_id}` | Admin | Chi tiết vai trò nghề. | Dùng |
+| PATCH | `/api/admin/job-roles/{role_id}` | Admin | Sửa vai trò nghề. | Dùng |
+| DELETE | `/api/admin/job-roles/{role_id}` | Admin | Xóa vai trò (vô hiệu hóa nếu lộ trình còn tham chiếu). | Chỉ BE |
+| DELETE | `/api/admin/job-roles/{role_id}/with-candidates` | Admin | Xóa vai trò nghề cùng toàn bộ kỹ năng đích. | Dùng |
+| POST | `/api/admin/job-roles/{role_id}/aliases` | Admin | Thêm alias cho vai trò. | Chỉ BE |
+| DELETE | `/api/admin/job-role-aliases/{alias_name}` | Admin | Xóa alias vai trò. | Chỉ BE |
+| POST | `/api/admin/job-roles/{role_id}/candidate-skills` | Admin | Thêm kỹ năng đích cho vai trò. | Dùng |
+| DELETE | `/api/admin/job-roles/{role_id}/candidate-skills/{skill_id}` | Admin | Gỡ kỹ năng đích khỏi vai trò. | Dùng |
+| GET | `/api/admin/skill-aliases?skill_id=` | Admin | Danh sách alias kỹ năng. | Chỉ BE |
+| POST | `/api/admin/skill-aliases` | Admin | Thêm alias kỹ năng. | Chỉ BE |
+| PATCH | `/api/admin/skill-aliases/{alias_name}` | Admin | Sửa alias kỹ năng. | Chỉ BE |
+| DELETE | `/api/admin/skill-aliases/{alias_name}` | Admin | Xóa alias kỹ năng. | Chỉ BE |
+| GET | `/api/admin/system-settings/ai-key` | Admin | Trạng thái Gemini API Key của hệ thống. | Dùng |
+| POST | `/api/admin/system-settings/ai-key` | Admin | Cập nhật Gemini API Key. | Dùng |
+| POST | `/api/admin/system-settings/ai-key/test` | Admin | Kiểm tra kết nối Gemini API Key. | Dùng |
+
+---
+
+## 10.14. Quản trị — Lộ trình học tập cơ bản (Base Learning Paths)
 
 Base learning path là các mẫu lộ trình có thể tái sử dụng, mô tả những kỹ năng mục tiêu ban đầu và mối quan hệ giữa chúng cho các mục tiêu phổ biến. Chúng giúp AI Consultant tạo ra điểm xuất phát nhất quán trước khi mở rộng lộ trình bằng đồ thị kỹ năng chung và các lộ trình lịch sử tương tự.
 
-### API admin quản lý mẫu lộ trình
+Backend chưa triển khai nhóm API này (`routers/v1/endpoints/admin/base_paths.py` mới là khung TODO); trang quản trị hiện dùng dữ liệu mẫu. Vai trò nghề và kỹ năng đích ở mục 10.13 đang đảm nhận phần "điểm xuất phát" cho AI Consultant.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/admin/base-learning-paths` | Lấy danh sách mẫu lộ trình học tập cơ sở. |
-| POST | `/api/admin/base-learning-paths` | Tạo mẫu lộ trình mới. |
-| GET | `/api/admin/base-learning-paths/{template_id}` | Lấy chi tiết mẫu, bao gồm kỹ năng mục tiêu và các kết nối. |
-| PATCH | `/api/admin/base-learning-paths/{template_id}` | Cập nhật thông tin hoặc cấu hình mẫu. |
-| DELETE | `/api/admin/base-learning-paths/{template_id}` | Vô hiệu hóa hoặc xóa mẫu theo quy tắc sử dụng và lưu trữ lịch sử. |
-| GET | `/api/admin/base-learning-paths/{template_id}/nodes` | Lấy các kỹ năng trong mẫu lộ trình. |
-| POST | `/api/admin/base-learning-paths/{template_id}/nodes` | Thêm kỹ năng vào mẫu. |
-| PATCH | `/api/admin/base-learning-paths/{template_id}/nodes/{skill_id}` | Cập nhật node trong mẫu. |
-| DELETE | `/api/admin/base-learning-paths/{template_id}/nodes/{skill_id}` | Xóa kỹ năng khỏi mẫu. |
-| GET | `/api/admin/base-learning-paths/{template_id}/edges` | Lấy các kết nối giữa kỹ năng trong mẫu. |
-| POST | `/api/admin/base-learning-paths/{template_id}/edges` | Thêm kết nối giữa các kỹ năng trong mẫu. |
-| PATCH | `/api/admin/base-learning-paths/{template_id}/edges/{from_skill_id}/{to_skill_id}` | Cập nhật kết nối trong mẫu (tùy chọn). |
-| DELETE | `/api/admin/base-learning-paths/{template_id}/edges/{from_skill_id}/{to_skill_id}` | Xóa kết nối trong mẫu (tùy chọn). |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/base-learning-paths` | Admin | Danh sách mẫu lộ trình học tập cơ sở. | Chưa có |
+| POST | `/api/admin/base-learning-paths` | Admin | Tạo mẫu lộ trình mới. | Chưa có |
+| GET | `/api/admin/base-learning-paths/{template_id}` | Admin | Chi tiết mẫu, gồm kỹ năng mục tiêu và các kết nối. | Chưa có |
+| PATCH | `/api/admin/base-learning-paths/{template_id}` | Admin | Cập nhật thông tin hoặc cấu hình mẫu. | Chưa có |
+| DELETE | `/api/admin/base-learning-paths/{template_id}` | Admin | Vô hiệu hóa hoặc xóa mẫu theo quy tắc sử dụng và lưu trữ lịch sử. | Chưa có |
+| GET / POST | `/api/admin/base-learning-paths/{template_id}/nodes` | Admin | Lấy / thêm kỹ năng trong mẫu. | Chưa có |
+| PATCH / DELETE | `/api/admin/base-learning-paths/{template_id}/nodes/{skill_id}` | Admin | Cập nhật / xóa node trong mẫu. | Chưa có |
+| GET / POST | `/api/admin/base-learning-paths/{template_id}/edges` | Admin | Lấy / thêm kết nối giữa các kỹ năng trong mẫu. | Chưa có |
+| PATCH / DELETE | `/api/admin/base-learning-paths/{template_id}/edges/{from_skill_id}/{to_skill_id}` | Admin | Cập nhật / xóa kết nối trong mẫu (tùy chọn). | Chưa có |
 
 ### Quy trình tạo lộ trình từ mẫu cơ sở
 
@@ -1857,59 +1958,92 @@ Mẫu lộ trình cơ sở cung cấp điểm xuất phát có thể tái sử d
 
 ---
 
-## 10.13. Quản trị — Dữ liệu lộ trình học tập lịch sử (tùy chọn)
+## 10.15. Quản trị — Dữ liệu lộ trình học tập lịch sử (tùy chọn)
 
-Các endpoint này không bắt buộc đối với phiên bản thử nghiệm ban đầu, nhưng hữu ích nếu quản trị viên cần kiểm tra hoặc nhập dữ liệu lịch sử phục vụ Collaborative Filtering.
+Các endpoint này không bắt buộc đối với phiên bản thử nghiệm ban đầu, nhưng hữu ích nếu quản trị viên cần kiểm tra hoặc nhập dữ liệu lịch sử phục vụ Collaborative Filtering. Backend chưa triển khai.
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/admin/historical-learning-paths` | Lấy danh sách bản ghi lộ trình lịch sử. |
-| GET | `/api/admin/historical-learning-paths/{record_id}` | Lấy chi tiết một bản ghi lịch sử. |
-| POST | `/api/admin/historical-learning-path-imports` | Nhập một nhóm bản ghi lịch sử đã được kiểm tra. |
-| GET | `/api/admin/historical-learning-path-imports/{import_id}` | Kiểm tra trạng thái và kết quả của một lần nhập dữ liệu. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/historical-learning-paths` | Admin | Danh sách bản ghi lộ trình lịch sử. | Chưa có |
+| GET | `/api/admin/historical-learning-paths/{record_id}` | Admin | Chi tiết một bản ghi lịch sử. | Chưa có |
+| POST | `/api/admin/historical-learning-path-imports` | Admin | Nhập một nhóm bản ghi lịch sử đã được kiểm tra. | Chưa có |
+| GET | `/api/admin/historical-learning-path-imports/{import_id}` | Admin | Trạng thái và kết quả của một lần nhập dữ liệu. | Chưa có |
 
 Quá trình nhập dữ liệu lịch sử cần kiểm tra các tham chiếu kỹ năng, quan hệ giữa các bản ghi, dữ liệu trùng lặp và sự phân biệt giữa dữ liệu tổng hợp với dữ liệu người dùng thực tế. Dữ liệu được nhập không được tự động ghi đè lên lộ trình đang sử dụng của người dùng.
 
 ---
 
-## 10.14. Liên hệ và phản hồi
+## 10.16. Liên hệ và phản hồi
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/feedback` | Học viên gửi phản hồi: `target` (`course` hoặc `system`), `course_id` khi về khóa học, `feedback_type`, `content` (tối đa 1000 ký tự). |
-| GET | `/api/admin/feedback` | Admin xem danh sách phản hồi: tìm kiếm, lọc theo đối tượng, loại, khoảng thời gian; sắp xếp theo thời gian; phân trang; kèm số liệu tổng hợp. |
-| GET | `/api/admin/feedback/{feedback_id}` | Admin xem chi tiết một phản hồi. |
-
----
-
-## 10.15. Quản trị — Lộ trình của người dùng
-
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| GET | `/api/admin/users` | Danh sách người dùng kèm số lộ trình và số lộ trình đang theo; tìm theo tên hoặc email. |
-| GET | `/api/admin/users/{user_id}/learning-paths` | Lộ trình của một người dùng: mục tiêu, nguồn, trạng thái, tiến độ kỹ năng, node và cạnh (chỉ đọc). |
-| GET | `/api/admin/learning-path-goals` | Các mục tiêu lộ trình phổ biến kèm số lộ trình và số người. |
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/feedback` | Đăng nhập | Gửi phản hồi: `target` (`course` hoặc `system`), `course_id` khi về khóa học, `feedback_type`, `content` (tối đa 1000 ký tự). | Dùng |
+| GET | `/api/feedback/my` | Đăng nhập | Các phản hồi người dùng đã gửi. | Dùng |
+| GET | `/api/admin/feedback` | Admin | Danh sách phản hồi: `search`, `target_type`, `feedback_type`, `time_range`, `status`; phân trang `skip`/`limit`; kèm số liệu tổng hợp. | Dùng |
+| GET | `/api/admin/feedback/{feedback_id}` | Admin | Chi tiết một phản hồi. | Dùng |
+| PATCH | `/api/admin/feedback/{feedback_id}` | Admin | Cập nhật phản hồi (ví dụ trạng thái xử lý). | Dùng |
+| DELETE | `/api/admin/feedback/{feedback_id}` | Admin | Xóa phản hồi. | Dùng |
+| PATCH | `/api/admin/feedback/{feedback_id}/restore` | Admin | Khôi phục phản hồi đã xóa. | Dùng |
 
 ---
 
-## 10.16. AI tư vấn khóa học
+## 10.17. Quản trị — Lộ trình của người dùng
 
-| Method | Endpoint | Mô tả |
-|---|---|---|
-| POST | `/api/chat/course-advisor` | Gửi câu hỏi tới AI tư vấn khóa học. Công khai; nếu có token thì dùng thêm kỹ năng của học viên. Chỉ gợi ý khóa học có trong danh mục. |
+Hiện có hai nhóm API cùng phục vụ màn này; frontend đang gọi cả hai.
+
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| GET | `/api/admin/user-paths/overview` | Admin | Số liệu tổng hợp lộ trình toàn hệ thống. | Dùng |
+| GET | `/api/admin/user-paths/users` | Admin | Danh sách người dùng kèm số liệu lộ trình: `search`, `search_by` (`user` …), `goal`; phân trang `page`/`page_size`. | Dùng |
+| GET | `/api/admin/user-paths/users/{user_id}` | Admin | Chi tiết các lộ trình của một người dùng (chỉ đọc). | Dùng |
+| GET | `/api/learning-paths/admin/users?search=` | Admin | Danh sách học viên kèm số lộ trình. | Dùng |
+| GET | `/api/learning-paths/admin/users/{student_id}` | Admin | Lộ trình của một học viên, kèm tên vai trò nghề (Qdrant): lọc `status`, `skip`/`limit`. | Dùng |
+| GET | `/api/learning-paths/admin/paths/{record_id}/profile` | Admin | Ảnh chụp hồ sơ người học và đồ thị đã sinh của một lộ trình. | Dùng |
 
 ---
 
-## 10.17. Quy tắc chung cho API
+## 10.18. AI tư vấn khóa học
 
-- **Xác thực:** Endpoint công khai (Khách gọi được): đăng ký, đăng nhập, refresh, quên và đặt lại mật khẩu, danh mục và chi tiết khóa học, kỹ năng của khóa, thông tin liên hệ khóa học, AI tư vấn khóa học. Các endpoint `/api/me*` và chức năng học tập yêu cầu đăng nhập; endpoint `/api/admin/*` yêu cầu vai trò admin.
+| Method | Endpoint | Quyền | Mô tả | Trạng thái |
+|---|---|---|---|---|
+| POST | `/api/chat/course-advisor` | Công khai | Gửi câu hỏi tới AI tư vấn khóa học; nếu có token thì dùng thêm kỹ năng của học viên. Chỉ gợi ý khóa học có trong danh mục. | Chưa có |
+
+Frontend `courseAdvisor.api.js` mới là khung TODO; hỏi đáp nhanh cho Khách hiện đi qua `POST /api/chat/ask` (mục 10.9).
+
+---
+
+## 10.19. Quy tắc chung cho API
+
+- **Xác thực:** Endpoint công khai (Khách gọi được): đăng ký, đăng nhập, refresh, quên và đặt lại mật khẩu, danh mục và chi tiết khóa học, kỹ năng (chỉ đọc), quan hệ kỹ năng (chỉ đọc), tùy chọn form tạo lộ trình, hỏi đáp nhanh `/api/chat/ask`. Các endpoint `/api/me*` và chức năng học tập yêu cầu đăng nhập; endpoint `/api/admin/*` và các thao tác ghi quan hệ kỹ năng yêu cầu vai trò admin; `/api/mentor/*` yêu cầu vai trò mentor hoặc admin.
 - **Kiểm tra dữ liệu:** Kiểm tra request body, ID, giá trị trạng thái được phép và các tham chiếu trước khi sửa dữ liệu.
 - **Tính nhất quán:** Sử dụng transaction cho các thao tác sửa nhiều bản ghi liên quan, chẳng hạn như xóa node cùng các cạnh của nó.
 - **Lịch sử:** Ưu tiên thay đổi trạng thái thay vì xóa vĩnh viễn đối với lộ trình và bản ghi theo dõi khóa học khi lịch sử cần được giữ lại để phân tích.
-- **Xử lý lỗi:** Trả về cấu trúc lỗi nhất quán cho dữ liệu đầu vào không hợp lệ, truy cập trái phép, tài nguyên không tồn tại và chuyển trạng thái xung đột.
+- **Xử lý lỗi:** Trả về cấu trúc lỗi nhất quán `{"detail": ...}` cho dữ liệu đầu vào không hợp lệ (`422`), truy cập trái phép (`401`/`403`), tài nguyên không tồn tại (`404`) và chuyển trạng thái xung đột (`409`).
 - **Phân trang:** Các endpoint trả về danh sách nên hỗ trợ phân trang khi số lượng kết quả có thể lớn.
 - **Kiểm tra đầu ra AI:** Xác thực mục tiêu và kỹ năng do mô hình tạo ra bằng danh mục kỹ năng trước khi tạo lộ trình.
 - **Gợi ý:** Không đưa điểm ôn tập vào xếp hạng khóa học, trừ khi quy tắc nghiệp vụ này được thay đổi rõ ràng sau đó.
+
+---
+
+## 10.20. Chênh lệch cần xử lý (đối chiếu 01/12/2026)
+
+**Rủi ro phân quyền** — các endpoint đánh dấu ⚠️ ở trên:
+
+| Endpoint | Vấn đề | Đề xuất |
+|---|---|---|
+| `POST/PUT/DELETE /api/skills…` | Ai cũng tạo, sửa, vô hiệu hóa kỹ năng được, không cần đăng nhập. | Gắn `require_admin` hoặc gỡ bỏ, dùng `/api/admin/skills`. |
+| `PATCH /api/learning-paths/{record_id}/abandon?student_id=` | Không cần đăng nhập; truyền `student_id` bất kỳ là từ bỏ được lộ trình của người khác. | Lấy người dùng từ token (`get_current_user`), bỏ `student_id`. |
+| `GET /api/learning-paths/stat?student_id=` | Xem thống kê của học viên bất kỳ mà không cần đăng nhập. | Lấy từ token hoặc chỉ cho admin. |
+| `GET /api/learning-paths-nodes/{record_id}/nodes/{skill_id}` và `…/recommendation` | Đọc node của lộ trình bất kỳ mà không cần đăng nhập. | Gắn xác thực, kiểm tra quyền sở hữu lộ trình. |
+| `POST /api/learning-paths-generation/generate`, `learning_path_generate`, `generate_ai_2/raw` | Gọi mô hình AI không cần đăng nhập → dễ bị lạm dụng tài nguyên. | Yêu cầu đăng nhập; `raw` chỉ bật ở môi trường dev. |
+
+**Khác biệt so với bản BA cũ:**
+
+- Đường dẫn đổi tên: `/api/me/learning-paths` → `/api/learning-paths`; node `/api/learning-paths/{id}/nodes…` → `/api/learning-paths-nodes/{record_id}/nodes…`; cạnh `/api/learning-paths/{id}/edges/{from}/{to}` → `/api/learning-path-edges/{add|update|remove}?record_id=`; `/api/admin/skill-relations` → `/api/skills/skill_relation`; `/api/admin/questions` → `/api/admin/review/questions`; `/api/admin/users`, `/api/admin/learning-path-goals` → `/api/admin/user-paths/*`.
+- Chưa triển khai: `GET /api/courses/{course_id}/contact`, `POST /api/chat/learning-path`, `PATCH /api/learning-paths/{record_id}`, `GET` danh sách node / cạnh riêng (đang trả về trong chi tiết lộ trình), toàn bộ base learning paths, dữ liệu lịch sử, `POST /api/chat/course-advisor`.
+- Từ bỏ lộ trình dùng `PATCH …/abandon` thay cho `DELETE /api/learning-paths/{path_id}`.
+- Đặt tên chưa thống nhất (snake_case `skill_relation`, `generate_ai_2`, `learning_path_generate` lẫn với kebab-case; `/api/health/health` bị lặp). Nên chuẩn hóa sang kebab-case khi nhóm thống nhất.
+- Frontend: `consultant.api.js`, `nodeSuggestions.api.js`, `pathGraph.api.js` đang rỗng; `courseAdvisor.api.js` là khung TODO.
 
 # 11. TIÊU CHÍ NGHIỆM THU (ACCEPTANCE CRITERIA)
 
