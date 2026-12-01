@@ -1,4 +1,4 @@
-"""Khung + bộ kiểm tra đoạn tri thức do AI viết (module 09 · Tuấn · G3a, 24/11/2026).
+"""Khung + bộ kiểm tra đoạn tri thức do AI viết.
 
     GEMINI_KNOWLEDGE_SCHEMA         gửi cho Gemini (responseSchema)
     check_passages(data, n, ...)    kiểm LẠI phía server → (đoạn hợp lệ, danh sách lỗi). Có lỗi → service cho viết lại 1 lần

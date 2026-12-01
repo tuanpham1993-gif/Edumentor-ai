@@ -1,4 +1,4 @@
-"""Router /api/me* — hồ sơ người dùng đang đăng nhập (module 01 · Tuấn · GĐ2–GĐ3, 05–06/11/2026).
+"""Router /api/me* — hồ sơ người dùng đang đăng nhập.
 
 Mọi API ở đây đều có `Depends(get_current_user)`: không token / token sai → 401,
 và người dùng luôn được lấy từ TOKEN — không bao giờ nhận user_id từ client
@@ -8,12 +8,12 @@ Gắn vào app trong routers/v1/api.py với prefix "/me".
     GET   /api/me                  — xem hồ sơ
     PATCH /api/me                  — sửa họ tên (PATCH = sửa một phần)
     POST  /api/me/change-password  — đổi mật khẩu (POST = một hành động có kiểm tra)
-    POST  /api/me/avatar           — đổi ảnh đại diện, multipart/form-data (GĐ7, 07/11)
-    GET   /api/me/skills           — kỹ năng trong hồ sơ, lọc ?status=known|learning (GĐ4, 08/11)
-    PATCH /api/me/skills           — thêm / đổi / gỡ nhiều kỹ năng trong MỘT lần lưu (GĐ4, 08/11)
-    GET   /api/me/skills/suggestions — gợi ý kỹ năng cho ô "Thêm kỹ năng" (FĐ6, 08/11)
-    GET   /api/me/skills/catalog/categories — danh mục kỹ năng + số lượng (FĐ6, 08/11)
-    GET   /api/me/skills/catalog   — duyệt kỹ năng theo danh mục, phân trang (FĐ6, 08/11)
+    POST  /api/me/avatar           — đổi ảnh đại diện, multipart/form-data
+    GET   /api/me/skills           — kỹ năng trong hồ sơ, lọc ?status=known|learning
+    PATCH /api/me/skills           — thêm / đổi / gỡ nhiều kỹ năng trong MỘT lần lưu
+    GET   /api/me/skills/suggestions — gợi ý kỹ năng cho ô "Thêm kỹ năng"
+    GET   /api/me/skills/catalog/categories — danh mục kỹ năng + số lượng
+    GET   /api/me/skills/catalog   — duyệt kỹ năng theo danh mục, phân trang
 """
 
 from typing import Literal

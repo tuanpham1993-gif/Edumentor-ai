@@ -1,4 +1,4 @@
-// Nền chuyển động cho các trang SAU KHI đăng nhập (FĐ7, 08/11/2026) — cùng tông trang chủ.
+// Nền chuyển động cho các trang SAU KHI đăng nhập — cùng tông trang chủ.
 //   - Quầng sáng vàng lớn phía trên, "thở" chậm
 //   - 2 vầng sáng mờ trôi chậm hai bên (aurora)
 //   - Hạt bụi sáng bay lên

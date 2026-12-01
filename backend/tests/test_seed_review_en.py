@@ -1,4 +1,4 @@
-"""Test B2 — ngân hàng tiếng Anh + chuyển từ bản tiếng Việt (module 09 · Tuấn · 14/11/2026).
+"""Test ngân hàng tiếng Anh + chuyển từ bản tiếng Việt.
 
 Chạy:  python -m pytest tests/test_seed_review_en.py -v      (trong thư mục backend)
 """
@@ -26,7 +26,7 @@ def test_english_bank_is_valid_and_complete():
     questions = EN["questions"]
     assert len(questions) == 100 and len(EN["chunks"]) == 15
     assert sum(q["type"] == "essay" for q in questions) == 30
-    assert all(not q["code"].startswith("312-") for q in questions)  # QT9: mã theo kỹ năng, bỏ tiền tố khóa
+    assert all(not q["code"].startswith("312-") for q in questions)  # mã theo kỹ năng, bỏ tiền tố khóa
 
 
 def test_english_bank_mirrors_vietnamese(bank):

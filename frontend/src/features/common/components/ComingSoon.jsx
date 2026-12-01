@@ -1,6 +1,6 @@
-// "Tạm thời chưa khả dụng" cho tính năng chưa làm xong (module 01 · Tuấn · FĐ7, 08/11/2026).
+// "Tạm thời chưa khả dụng" cho tính năng chưa làm xong.
 // Không phải lỗi máy chủ → KHÔNG dùng 500 / 503. Mã đúng nghĩa: 501 Not Implemented.
-// Dùng: <ComingSoon feature="Kỹ năng của tôi" />  (vd /me/skills cho tới khi có FĐ6)
+// Dùng: <ComingSoon feature="Kỹ năng của tôi" />  (trang chưa làm xong)
 // Nhóm khác dùng lại cho trang chưa làm (khóa học, AI Tutor…).
 import { Link } from 'react-router-dom';
 

@@ -1,5 +1,5 @@
-"""Truy vấn bảng review_skill_scopes (module 09 · Tuấn · G3.0, 24/11/2026). Chỉ ĐỌC skills / courses (bảng của Hòa /
-Khôi); chỉ GHI review_skill_scopes. Không commit — service commit."""
+"""Truy vấn bảng review_skill_scopes. Chỉ ĐỌC skills / courses;
+chỉ GHI review_skill_scopes. Không commit — service commit."""
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session

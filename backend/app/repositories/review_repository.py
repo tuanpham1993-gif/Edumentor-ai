@@ -1,6 +1,6 @@
-"""Repository ôn tập: CHỈ truy vấn DB, không chứa nghiệp vụ (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Repository ôn tập: CHỈ truy vấn DB, không chứa nghiệp vụ.
 
-Bảng courses, skills, course_skill là của Hòa/Khôi — ở đây chỉ ĐỌC.
+Bảng courses, skills, course_skill — ở đây chỉ ĐỌC.
 """
 
 from sqlalchemy import func, select
@@ -36,7 +36,7 @@ def course_skills(db: Session, course_id: int) -> list[tuple[int, str]]:
 
 
 def course_skills_many(db: Session, course_ids: list[int]) -> dict[int, list[tuple[int, str]]]:
-    """Như course_skills nhưng cho nhiều khóa trong 1 truy vấn (7.4: ~200 khóa dùng chung kỹ năng)."""
+    """Như course_skills nhưng cho nhiều khóa trong 1 truy vấn (~200 khóa dùng chung kỹ năng)."""
     out: dict[int, list[tuple[int, str]]] = {cid: [] for cid in course_ids}
     if not course_ids:
         return out
@@ -56,8 +56,8 @@ def course_skills_many(db: Session, course_ids: list[int]) -> dict[int, list[tup
 
 def _usable(stmt, include_auto: bool):
     """Câu ĐƯỢC DÙNG ra đề. Ôn theo KHÓA (mặc định): chỉ câu đã duyệt / chưa có meta (nạp trước 13/11) — KHÔNG lẫn câu
-    AI tự duyệt (D2). Ôn theo KỸ NĂNG (include_auto=True, G3d): thêm câu `auto_approved`; câu soạn sẵn ban đêm
-    (origin='nightly') chỉ dùng khi mentor đã Đạt (D26)."""
+    AI tự duyệt. Ôn theo KỸ NĂNG (include_auto=True): thêm câu `auto_approved`; câu soạn sẵn ban đêm
+    (origin='nightly') chỉ dùng khi mentor đã Đạt."""
     stmt = stmt.outerjoin(ReviewQuestionMeta, ReviewQuestionMeta.question_id == ReviewQuestion.question_id)
     approved = ReviewQuestionMeta.question_id.is_(None) | (ReviewQuestionMeta.review_status == "approved")
     if not include_auto:
@@ -80,7 +80,7 @@ def bank_counts(db: Session, skill_ids: list[int], *, include_auto: bool = False
 
 
 def stocked_counts(db: Session, skill_id: int) -> dict[str, int]:
-    """G3d-3: số câu ĐANG BẬT theo mức, gồm cả câu soạn sẵn ban đêm chưa được mentor Đạt (đã soạn rồi → không soạn
+    """Số câu ĐANG BẬT theo mức, gồm cả câu soạn sẵn ban đêm chưa được mentor Đạt (đã soạn rồi → không soạn
     thêm). Không tính câu chờ duyệt / bị từ chối (luôn tắt)."""
     stmt = (
         select(ReviewQuestion.level, func.count())
@@ -97,7 +97,7 @@ def bank_questions(db: Session, skill_id: int, *, include_auto: bool = False) ->
 
 
 def pending_count(db: Session, skill_id: int) -> int:
-    """Số câu của kỹ năng đang CHỜ DUYỆT (AI soạn — QT6-A, 7.5c). Tính vào ngưỡng "ngân hàng đủ câu" để mỗi lượt
+    """Số câu của kỹ năng đang CHỜ DUYỆT (AI soạn). Tính vào ngưỡng "ngân hàng đủ câu" để mỗi lượt
     làm bài không bắt AI soạn thêm một loạt câu chờ duyệt trùng nhau."""
     return db.scalar(
         select(func.count())
@@ -108,7 +108,7 @@ def pending_count(db: Session, skill_id: int) -> int:
 
 
 def pending_counts(db: Session, skill_ids: list[int]) -> dict[int, int]:
-    """{skill_id: số câu CHỜ DUYỆT} — một truy vấn cho cả khóa (7.4 mức sẵn sàng)."""
+    """{skill_id: số câu CHỜ DUYỆT} — một truy vấn cho cả khóa (mức sẵn sàng)."""
     if not skill_ids:
         return {}
     rows = db.execute(
@@ -165,7 +165,7 @@ def get_attempt(db: Session, attempt_id: int, *, for_update: bool = False) -> Re
 
 
 def stuck_grading_ids(db: Session, user_id: int, submitted_before) -> list[int]:
-    """Lượt 'grading' nộp TRƯỚC mốc thời gian — luồng chấm nền đã mất (server khởi động lại / lỗi) (T1)."""
+    """Lượt 'grading' nộp TRƯỚC mốc thời gian — luồng chấm nền đã mất (server khởi động lại / lỗi)."""
     return list(
         db.scalars(
             select(ReviewAttempt.attempt_id).where(
@@ -178,7 +178,7 @@ def stuck_grading_ids(db: Session, user_id: int, submitted_before) -> list[int]:
 
 
 def _target(course_id: int | None, skill_id: int | None):
-    """Lượt theo khóa (course_id) hoặc theo kỹ năng (skill_id — G2c, 22/11)."""
+    """Lượt theo khóa (course_id) hoặc theo kỹ năng (skill_id)."""
     if skill_id is not None:
         return ReviewAttempt.skill_id == skill_id
     return ReviewAttempt.course_id == course_id
@@ -219,7 +219,7 @@ def count_in_progress(db: Session, user_id: int) -> int:
 def list_attempts(
     db: Session, user_id: int, course_id: int | None = None, *, skill_id: int | None = None
 ) -> list[ReviewAttempt]:
-    """Mới nhất trước. Theo khóa, hoặc theo kỹ năng (skill_id — G2d)."""
+    """Mới nhất trước. Theo khóa, hoặc theo kỹ năng (skill_id)."""
     return list(
         db.scalars(
             select(ReviewAttempt)
@@ -230,7 +230,7 @@ def list_attempts(
 
 
 def family_questions(db: Session, question_ids: list[int]) -> list[ReviewQuestion]:
-    """MỌI phiên bản cùng họ với các câu đã cho (7.5a, 16/11). Họ = review_question_meta.family_id; câu chưa có meta
+    """MỌI phiên bản cùng họ với các câu đã cho . Họ = review_question_meta.family_id; câu chưa có meta
     (nạp trước 13/11) là họ của chính nó. Vd lượt trước làm câu v1, admin sửa thành v2 → trả cả v1 lẫn v2."""
     if not question_ids:
         return []
@@ -254,7 +254,7 @@ def family_questions(db: Session, question_ids: list[int]) -> list[ReviewQuestio
 def recent_submitted_question_ids(
     db: Session, user_id: int, course_id: int | None = None, *, skill_id: int | None = None, attempts: int = 3
 ) -> dict[int, int]:
-    """G3e P2 (D29): {question_id: mức phạt} của N lượt ĐÃ NỘP gần nhất (cùng khóa / kỹ năng). Lượt gần nhất phạt N,
+    """{question_id: mức phạt} của N lượt ĐÃ NỘP gần nhất (cùng khóa / kỹ năng). Lượt gần nhất phạt N,
     lượt cũ nhất phạt 1 → khi phải lặp câu thì lặp câu CŨ NHẤT trước. Câu có ở nhiều lượt lấy mức phạt cao nhất."""
     attempt_ids = list(
         db.scalars(
@@ -279,7 +279,7 @@ def recent_submitted_question_ids(
 
 
 def question_sources(db: Session, *, question_ids: list[int] | None = None, skill_id: int | None = None) -> list:
-    """Bước A chống trùng ý (25/11): (question_id, type, chunk_id, nội dung đoạn, ai_check, is_active, disabled_reason,
+    """Chống trùng ý: (question_id, type, chunk_id, nội dung đoạn, ai_check, is_active, disabled_reason,
     mentor_status) của câu CÓ meta (câu AI soạn / qua kho) — theo danh sách id hoặc theo kỹ năng."""
     stmt = (
         select(
@@ -316,7 +316,7 @@ def family_ids(db: Session, question_ids: list[int]) -> dict[int, int]:
 def last_submitted_questions(
     db: Session, user_id: int, course_id: int | None = None, *, skill_id: int | None = None
 ) -> list[ReviewQuestion]:
-    """Các câu của lượt ĐÃ NỘP gần nhất (cùng khóa, hoặc cùng kỹ năng) — để lượt mới tránh lặp (A1)."""
+    """Các câu của lượt ĐÃ NỘP gần nhất (cùng khóa, hoặc cùng kỹ năng) — để lượt mới tránh lặp."""
     last_id = db.scalar(
         select(ReviewAttempt.attempt_id)
         .where(
@@ -350,7 +350,7 @@ def get_active_skill_name(db: Session, skill_id: int) -> str | None:
 
 
 def path_has_skill(db: Session, path_id: int, user_id: int, skill_id: int) -> bool:
-    """Lộ trình là của người học này VÀ có node kỹ năng này (bảng của Hòa — chỉ đọc). G2c, 22/11."""
+    """Lộ trình là của người học này VÀ có node kỹ năng này (chỉ đọc bảng lộ trình)."""
     return (
         db.scalar(
             select(LearningPathNode.skill_id)
@@ -365,7 +365,7 @@ def path_has_skill(db: Session, path_id: int, user_id: int, skill_id: int) -> bo
     )
 
 
-# ─────────────── "Đến hạn ôn" (21/11, Q12 guide.md) ───────────────
+# ─────────────── "Đến hạn ôn" ───────────────
 
 
 def skill_review_history(db: Session, user_id: int, skill_ids) -> list[tuple[int, object, bool, object]]:
@@ -386,7 +386,7 @@ def skill_review_history(db: Session, user_id: int, skill_ids) -> list[tuple[int
         )
         .order_by(ReviewAttempt.submitted_at, ReviewAttempt.attempt_id)
     )
-    # G2d: lượt ôn THẲNG theo kỹ năng cũng là một lần ôn kỹ năng đó
+    # lượt ôn THẲNG theo kỹ năng cũng là một lần ôn kỹ năng đó
     direct = (
         select(ReviewAttempt.skill_id, ReviewAttempt.submitted_at, ReviewAttempt.passed, ReviewAttempt.score)
         .where(
@@ -403,7 +403,7 @@ def skill_review_history(db: Session, user_id: int, skill_ids) -> list[tuple[int
 
 
 def known_skill_ids(db: Session, user_id: int, skill_ids=None) -> set[int]:
-    """Kỹ năng người học đang để "Đã biết" (bảng user_skills, module 01)."""
+    """Kỹ năng người học đang để "Đã biết" (bảng user_skills)."""
     stmt = select(UserSkill.skill_id).where(UserSkill.user_id == user_id, UserSkill.status == "known")
     if skill_ids is not None:
         stmt = stmt.where(UserSkill.skill_id.in_(list(set(skill_ids))))
@@ -422,7 +422,7 @@ def users_with_passed_review(db: Session) -> list[int]:
 
 
 def graded_attempts(db: Session, course_id: int | None = None) -> list[ReviewAttempt]:
-    """Mọi lượt ĐÃ CHẤM (mới nộp trước), kèm câu trả lời + câu hỏi — trang "Bài cần xem lại" (17/11).
+    """Mọi lượt ĐÃ CHẤM (mới nộp trước), kèm câu trả lời + câu hỏi — trang "Bài cần xem lại".
     Cờ nằm trong trace JSON nên lọc ở service; số lượt ôn tập của đồ án nhỏ (vài trăm) nên đọc hết được."""
     stmt = (
         select(ReviewAttempt)
@@ -480,7 +480,7 @@ def list_history(
     if passed is not None:
         conditions.append(ReviewAttempt.passed.is_(passed))
     total = db.scalar(select(func.count()).select_from(ReviewAttempt).where(*conditions))
-    # G2d: không JOIN courses — lượt theo kỹ năng (course_id NULL) vẫn phải có trong lịch sử; tên do service lấy
+    # không JOIN courses — lượt theo kỹ năng (course_id NULL) vẫn phải có trong lịch sử; tên do service lấy
     rows = db.scalars(
         select(ReviewAttempt)
         .where(*conditions)
@@ -491,7 +491,7 @@ def list_history(
     return list(rows), total
 
 
-# ─────────────── Quản trị ngân hàng câu hỏi (GĐ7 · 13/11) ───────────────
+# ─────────────── Quản trị ngân hàng câu hỏi ───────────────
 
 
 def get_question(db: Session, question_id: int, *, for_update: bool = False) -> ReviewQuestion | None:
@@ -515,7 +515,7 @@ def get_meta(db: Session, question_id: int) -> ReviewQuestionMeta | None:
 
 
 def exclusion_groups(db: Session, question_ids: list[int]) -> dict[int, str]:
-    """7.5b (27/11): {question_id: nhóm loại trừ} cho các câu CÓ nhóm — một truy vấn cho cả danh sách ứng viên."""
+    """{question_id: nhóm loại trừ} cho các câu CÓ nhóm — một truy vấn cho cả danh sách ứng viên."""
     if not question_ids:
         return {}
     rows = db.execute(
@@ -622,7 +622,7 @@ def list_questions(
                 status.label("review_status"),
                 func.coalesce(used.c.n, 0).label("used_count"),
                 Skills.skill.label("skill_name"),
-                ReviewQuestionMeta.mentor_status.label("mentor_status"),  # G3f (25/11): mentor duyệt câu AI soạn
+                ReviewQuestionMeta.mentor_status.label("mentor_status"),  # mentor duyệt câu AI soạn
             ).select_from(ReviewQuestion)
         )
         .outerjoin(used, used.c.question_id == ReviewQuestion.question_id)

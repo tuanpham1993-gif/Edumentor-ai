@@ -1,4 +1,4 @@
-"""G2c — ráp đề ôn tập theo KỸ NĂNG (module 09 · Tuấn · 22/11/2026 — app/services/skill_review_service.py).
+"""Ráp đề ôn tập theo KỸ NĂNG (app/services/skill_review_service.py).
 
 Chạy:  python -m pytest tests/test_skill_review.py -v      (trong thư mục backend)
 """
@@ -142,7 +142,7 @@ def test_next_attempt_avoids_questions_of_the_previous_one_when_possible(world):
     assert len(ids & mcq_prev) == 8
 
 
-# ─────────────── G2d · API + trọn luồng ───────────────
+# ─────────────── API + trọn luồng ───────────────
 
 STUDENT = "student.test@edumentor.vn"
 

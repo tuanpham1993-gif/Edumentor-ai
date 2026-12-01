@@ -1,4 +1,4 @@
-"""G3b — AI soạn câu ôn theo kỹ năng: khung, đoạn nguồn, câu trích, chống trùng, soạn lại kèm lỗi (Tuấn · 25/11/2026).
+"""AI soạn câu ôn theo kỹ năng: khung, đoạn nguồn, câu trích, chống trùng, soạn lại kèm lỗi.
 
 AI giả (không gọi mạng). Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.3.
 Chạy:  python -m pytest tests/test_question_gen.py -v
@@ -18,7 +18,7 @@ P2 = "A Dockerfile begins with a FROM instruction that names the base image. RUN
 
 
 def fact(k: int) -> str:
-    """Câu nguồn riêng thứ k (Bước A 25/11: mỗi câu giả trích MỘT câu nguồn khác → không bị cổng trùng ý loại)."""
+    """Câu nguồn riêng thứ k (mỗi câu giả trích MỘT câu nguồn khác → không bị cổng trùng ý loại)."""
     return f"Docker fact number {k} is written in this passage"
 
 
@@ -58,7 +58,7 @@ ESSAYS = {
 }
 
 
-# (từ khóa từng ý, bài mẫu) — bài mẫu chứa đủ từ khóa (cổng G3c: bài mẫu ≥ 7/10), đề không chứa từ khóa (L7)
+# (từ khóa từng ý, bài mẫu) — bài mẫu chứa đủ từ khóa (cổng kiểm: bài mẫu ≥ 7/10), đề không chứa từ khóa
 ESSAY_KEYS = {
     ("easy", 1): ([["read-only", "template"], ["running", "instance"]],
                   "An image is a read-only template. A container is a running instance of it."),

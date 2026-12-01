@@ -1,4 +1,4 @@
-"""Lỗi nhỏ sau review 25/11 (Tuấn · 26/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.7):
+"""Các lỗi nhỏ đã sửa:
 3a lý do câu bị loại lưu vào việc soạn · 3b lời giải thích không nhắc "the text" · 3c cấu hình REVIEW_REVEAL_ON_FAIL.
 
 AI giả, không gọi mạng. Chạy:  python -m pytest tests/test_generation_detail.py -v

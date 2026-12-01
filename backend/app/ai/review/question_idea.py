@@ -1,5 +1,4 @@
-"""Ý kiến thức của câu AI soạn — Bước A chống trùng ý (module 09 · Tuấn · 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md
-mục 7.7).
+"""Ý kiến thức của câu AI soạn — chống trùng ý.
 
 Thử thật 25/11: 30 câu Kubernetes chỉ dùng 15 câu trích; cổng gần trùng theo nghĩa (embedding) chấm các cặp diễn đạt lại
 chỉ 0,52–0,80 nên không chặn được. Mỗi câu AI soạn đã có `source_quote` (chép nguyên văn từ đoạn tài liệu) → dùng nó:

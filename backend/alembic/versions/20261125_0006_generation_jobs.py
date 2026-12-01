@@ -1,4 +1,4 @@
-"""Việc AI soạn câu ở nền + nguồn câu (Tuấn · G3d, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md D9, D24, D26, mục 7.5).
+"""Việc AI soạn câu ở nền + nguồn câu.
 
 - Bảng mới review_generation_jobs (mỗi kỹ năng tối đa MỘT việc đang chờ / chạy — index duy nhất có điều kiện).
 - review_question_meta + origin ('on_demand' | 'nightly').

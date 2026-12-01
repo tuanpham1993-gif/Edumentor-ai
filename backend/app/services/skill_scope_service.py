@@ -1,10 +1,10 @@
-"""Phạm vi ôn tập theo kỹ năng — AI gắn nhãn open / closed / unsure (module 09 · Tuấn · G3.0, 24/11/2026).
+"""Phạm vi ôn tập theo kỹ năng — AI gắn nhãn open / closed / unsure.
 
-    is_open(db, skill_id)          → AI có được tự soạn câu cho kỹ năng này không (G3d dùng). Chưa có nhãn = False.
+    is_open(db, skill_id)          → AI có được tự soạn câu cho kỹ năng này không (dùng khi soạn câu ở nền). Chưa có nhãn = False.
     run(db, classify, ...)         → phân loại kỹ năng CHƯA có nhãn theo lô (script classify_skill_scopes gọi)
     list_page / set_scope          → API admin "Phạm vi kỹ năng"
 
-Tiêu chí (docs/guide.md Q8, sửa 22/11): câu có ĐÁP ÁN ĐÚNG RÕ RÀNG và nhóm / học viên NHẬN RA khi AI soạn sai.
+Tiêu chí: câu có ĐÁP ÁN ĐÚNG RÕ RÀNG và nhóm / học viên NHẬN RA khi AI soạn sai.
 Nhãn admin (source="admin") không bao giờ bị phân loại lại ghi đè. `classify(items) -> JSON thô` truyền vào → test dùng
 AI giả, không gọi mạng.
 """

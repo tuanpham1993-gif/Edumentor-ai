@@ -16,7 +16,7 @@ Pure functions: no database, no Qdrant. The service
 4. personalize         the WHOLE retrieved graph is kept (nothing is trimmed); each node gets a
                        state from what the learner already has:
                          - completed: user_skills status "known" with source "review"
-                                      (passed the review test, module 09) -> "Hoàn thành"
+                                      (passed the review test) -> "Hoàn thành"
                          - known    : explicit skills from the G1 output (explicitly_reported,
                                       user_provided_structured; never inferred_from_context)
                                       + user_skills status "known" (manual / course) -> "Đã biết"

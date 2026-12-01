@@ -1,18 +1,17 @@
-"""Việc AI soạn câu ôn theo kỹ năng chạy ở NỀN (module 09 · Tuấn · G3d-1, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md
-D9, D25, P14, mục 7.5).
+"""Việc AI soạn câu ôn theo kỹ năng chạy ở NỀN.
 
     request(db, skill_id, user_id)   học viên bấm ôn mà thiếu câu → tạo việc soạn (hoặc trả việc đang chạy của kỹ năng —
-                                      D9: nhiều người bấm cùng lúc chỉ soạn 1 lần) rồi chạy ở luồng nền, trả về NGAY
-    run_job(job_id, ...)              4 bước: (1) đoạn tài liệu (G3a, chưa có thì AI viết) → (2) trắc nghiệm → (3) tự luận
-                                      (G3b soạn + G3c cổng, lưu NGAY câu đạt: `auto_approved`, origin 'on_demand' — dùng ngay, D1)
+                                      nhiều người bấm cùng lúc chỉ soạn 1 lần) rồi chạy ở luồng nền, trả về NGAY
+    run_job(job_id, ...)              4 bước: (1) đoạn tài liệu (chưa có thì AI viết) → (2) trắc nghiệm → (3) tự luận
+                                      (AI soạn + cổng kiểm, lưu NGAY câu đạt: `auto_approved`, origin 'on_demand' — dùng ngay)
                                       → (4) kiểm đủ một đề
     job_view / latest_job             màn "Đang soạn đề… bước x/4" hỏi tiến độ
     recover_on_startup()              server khởi động lại → việc đang chạy dở thành 'failed' (học viên bấm lại là tạo mới)
 
-Loại việc: 'exam' (đủ MỘT đề — học viên đang chờ) → xong thì tự tạo 'topup' (bổ sung tới ~30 câu, D25, ở nền);
+Loại việc: 'exam' (đủ MỘT đề — học viên đang chờ) → xong thì tự tạo 'topup' (bổ sung tới ~30 câu, ở nền);
 'topup' cũng được tạo khi học viên làm lại mà hết câu chưa làm; 'nightly' (soạn sẵn ban đêm, D24 — câu chỉ dùng khi
 mentor Đạt, D26) do review_pregen_service tạo.
-Gemini quá tải (503) → chờ 20 / 40 / 60 giây rồi thử lại bước đó; vẫn lỗi → 'failed' + thông báo dễ hiểu (P14), câu đã
+Gemini quá tải (503) → chờ 20 / 40 / 60 giây rồi thử lại bước đó; vẫn lỗi → 'failed' + thông báo dễ hiểu, câu đã
 lưu vẫn giữ. Không có AI thật (AI_MODE=mock / thiếu khóa) → không tạo việc, học viên thấy "Chưa có đề" như G2.
 """
 
@@ -39,13 +38,13 @@ from app.services import question_gen_service, skill_scope_service
 logger = logging.getLogger(__name__)
 
 STEPS = 4
-WAITS = (20, 40, 60)  # giây chờ khi Gemini quá tải (P14)
-ROUNDS = 2  # số vòng soạn mỗi bước (mỗi vòng = 1 lần soạn + tối đa 2 lần soạn lại — D3)
-TOPUP_ENABLED = True  # D25: đủ đề → tự soạn bổ sung tới ~30 câu (test tắt để đếm lượt gọi gọn)
-# 25/11: làm lại ngay sau một việc bổ sung đã kết thúc (xong mà vẫn thiếu / lỗi) → không tạo việc mới trong N phút, ráp
+WAITS = (20, 40, 60)  # giây chờ khi Gemini quá tải
+ROUNDS = 2  # số vòng soạn mỗi bước (mỗi vòng = 1 lần soạn + tối đa 2 lần soạn lại)
+TOPUP_ENABLED = True  # đủ đề → tự soạn bổ sung tới ~30 câu (test tắt để đếm lượt gọi gọn)
+# làm lại ngay sau một việc bổ sung đã kết thúc (xong mà vẫn thiếu / lỗi) → không tạo việc mới trong N phút, ráp
 # đề lặp một phần. Chặn vòng "xong → bấm lại → vẫn thiếu → soạn tiếp" tốn lượt Gemini mãi.
 TOPUP_RETRY_MINUTES = 10
-# Bước B (25/11, sửa D25): số câu theo số ý trong tài liệu — hết ý thì AI viết thêm đoạn (chủ đề con khác), tối đa N đoạn.
+# Số câu theo số ý trong tài liệu — hết ý thì AI viết thêm đoạn (chủ đề con khác), tối đa N đoạn.
 MAX_CHUNKS = 6
 SENTENCES_PER_CHUNK = 5  # ước lượng số câu (ý) mỗi đoạn AI viết (80–200 từ) khi tính số đoạn cần viết thêm
 _sleep = time.sleep  # test thay bằng hàm không chờ
@@ -130,7 +129,7 @@ def latest_job(db: Session, skill_id: int) -> ReviewGenerationJob | None:
 
 
 def get_job(db: Session, skill_id: int, job_id: int) -> ReviewGenerationJob | None:
-    """Đúng việc học viên đang chờ (25/11): màn chờ hỏi theo job_id — việc 'exam' xong tự tạo 'topup', nếu hỏi
+    """Đúng việc học viên đang chờ: màn chờ hỏi theo job_id — việc 'exam' xong tự tạo 'topup', nếu hỏi
     latest_job thì màn chờ theo nhầm việc bổ sung thêm vài phút dù đề đã sẵn. Việc của kỹ năng khác → None."""
     job = db.get(ReviewGenerationJob, job_id)
     return job if job is not None and job.skill_id == skill_id else None
@@ -157,7 +156,7 @@ def cannot_generate(db: Session, skill_id: int) -> str | None:
     if not knowledge_repository.chunks_for_skill(db, skill_id) and not knowledge_repository.course_sources(
         db, skill_id
     ):
-        return "no_source"  # không có đoạn tài liệu, cũng không có mô tả khóa để AI viết đoạn (D7)
+        return "no_source"  # không có đoạn tài liệu, cũng không có mô tả khóa để AI viết đoạn
     return None
 
 
@@ -176,9 +175,9 @@ def missing_for_exam(db: Session, skill_id: int) -> dict[str, int]:
 
 
 def missing_for(db: Session, skill_id: int, kind: str) -> dict[str, int]:
-    """exam: đủ 1 đề · topup: tới ~30 câu dùng được (D25) · nightly: tới ~30 câu ĐÃ SOẠN (kể cả câu soạn sẵn chờ mentor
+    """exam: đủ 1 đề · topup: tới ~30 câu dùng được · nightly: tới ~30 câu ĐÃ SOẠN (kể cả câu soạn sẵn chờ mentor
     — không soạn lại mỗi đêm khi mentor chưa kịp duyệt).
-    Bước B (25/11, sửa D25): đã đủ MAX_CHUNKS đoạn → không vượt số ý còn trống (hết ý = không cần soạn thêm)."""
+    Đã đủ MAX_CHUNKS đoạn → không vượt số ý còn trống (hết ý = không cần soạn thêm)."""
     if kind == "exam":
         return missing_for_exam(db, skill_id)
     have = repo.stocked_counts(db, skill_id) if kind == "nightly" else usable_counts(db, skill_id)
@@ -189,7 +188,7 @@ def missing_for(db: Session, skill_id: int, kind: str) -> dict[str, int]:
 
 
 def _ensure_ideas(db: Session, job: ReviewGenerationJob, deps: Deps) -> None:
-    """Bước 1 (G3a + Bước B): chưa có đoạn → AI viết TARGET_CHUNKS đoạn; thiếu ý cho số câu cần soạn → viết thêm
+    """Bước 1: chưa có đoạn → AI viết TARGET_CHUNKS đoạn; thiếu ý cho số câu cần soạn → viết thêm
     ceil(thiếu / SENTENCES_PER_CHUNK) đoạn chủ đề con KHÁC (ensure_chunks gửi kèm tên đoạn đã có), tối đa MAX_CHUNKS.
     Viết thêm lỗi khi đã có đoạn → vẫn soạn tiếp bằng đoạn cũ (không làm hỏng việc)."""
     from app.services import knowledge_service
@@ -220,7 +219,7 @@ def _ensure_ideas(db: Session, job: ReviewGenerationJob, deps: Deps) -> None:
 
 
 def request(db: Session, skill_id: int, user_id: int | None, *, kind: str = "exam") -> ReviewGenerationJob:
-    """Có việc đang chờ / chạy của kỹ năng → trả việc đó (D9). Không soạn được → GenerationError."""
+    """Có việc đang chờ / chạy của kỹ năng → trả việc đó. Không soạn được → GenerationError."""
     job = active_job(db, skill_id)
     if job is not None:
         return job
@@ -259,7 +258,7 @@ def _with_waits(fn, *args, **kwargs):
 
 
 def save_questions(db: Session, skill_id: int, questions: list[dict], origin: str) -> int:
-    """Lưu câu đã qua cổng vào ngân hàng: source='ai', review_status='auto_approved', BẬT ngay (D1). Không commit."""
+    """Lưu câu đã qua cổng vào ngân hàng: source='ai', review_status='auto_approved', BẬT ngay. Không commit."""
     from app.services import review_bank_service as bank
 
     fields = ("chunk_id", "type", "level", "content", "options", "correct_index", "rubric", "explanation")
@@ -294,12 +293,12 @@ def run_job(job_id: int, session_factory, deps: Deps | None) -> None:
         try:
             if deps is None:
                 raise GenerationError("ai_off", "ai_off")
-            # 1) đoạn tài liệu (G3a) — thiếu ý thì viết thêm (Bước B)
+            # 1) đoạn tài liệu — thiếu ý thì viết thêm
             _ensure_ideas(db, job, deps)
-            # 2) trắc nghiệm, 3) tự luận — G3b soạn + G3c cổng. Lưu NGAY sau mỗi vòng (vòng sau biết câu vừa lưu, không
+            # 2) trắc nghiệm, 3) tự luận — AI soạn + cổng kiểm. Lưu NGAY sau mỗi vòng (vòng sau biết câu vừa lưu, không
             #    soạn trùng). Còn thiếu → thêm một vòng (tự luận hay hỏng phép "bài mẫu ≥ 7" — đo 25/11).
             _generate_steps(db, job, deps, ROUNDS)
-            # Bước B dự phòng (26/11): soạn đề vẫn thiếu → viết thêm 1 đoạn (chưa đủ MAX_CHUNKS) rồi soạn thêm 1 vòng
+            # Dự phòng: soạn đề vẫn thiếu → viết thêm 1 đoạn (chưa đủ MAX_CHUNKS) rồi soạn thêm 1 vòng
             if job.kind == "exam" and missing_for_exam(db, job.skill_id) and _add_chunk(db, job, deps):
                 _generate_steps(db, job, deps, 1)
             # 4) kiểm đủ đề (soạn bổ sung / ban đêm: thiếu một ít vẫn tính xong — lần sau soạn tiếp)
@@ -316,7 +315,7 @@ def run_job(job_id: int, session_factory, deps: Deps | None) -> None:
 
 
 def _add_chunk(db: Session, job: ReviewGenerationJob, deps: Deps) -> bool:
-    """Bước B dự phòng: viết thêm MỘT đoạn chủ đề con khác. Đã đủ MAX_CHUNKS / AI lỗi / không có nguồn → False."""
+    """Dự phòng: viết thêm MỘT đoạn chủ đề con khác. Đã đủ MAX_CHUNKS / AI lỗi / không có nguồn → False."""
     from app.services import knowledge_service
 
     count = len(knowledge_repository.chunks_for_skill(db, job.skill_id))
@@ -333,7 +332,7 @@ def _add_chunk(db: Session, job: ReviewGenerationJob, deps: Deps) -> bool:
     return True
 
 
-# 26/11 (3a): nhóm lý do câu bị loại — so theo câu báo lỗi của question_schema (G3b) / question_gate (G3c, Bước A)
+# Nhóm lý do câu bị loại — so theo câu báo lỗi của question_schema / question_gate
 REASON_GROUPS = (
     ("same_idea", "same source sentence"),
     ("solver", "independent solver"),
@@ -398,7 +397,7 @@ def _generate_steps(db: Session, job: ReviewGenerationJob, deps: Deps, rounds: i
         _set(db, job, step=step)
         for _round in range(rounds):
             need = missing_for(db, job.skill_id, job.kind)
-            if job.kind != "exam":  # Bước B: bổ sung / ban đêm không soạn quá số ý còn trống
+            if job.kind != "exam":  # bổ sung / ban đêm không soạn quá số ý còn trống
                 need = question_gen_service.cap_by_ideas(need, question_gen_service.free_ideas(db, job.skill_id))
             part = {lv: need[lv] for lv in levels if need.get(lv)}
             if not part:
@@ -427,7 +426,7 @@ def _fail(db: Session, job_id: int, err: Exception) -> None:
 
 
 def _request_topup(db: Session, skill_id: int) -> None:
-    """D25: đủ một đề rồi → tự tạo việc soạn bổ sung tới ~30 câu ở nền (học viên không phải chờ)."""
+    """Đủ một đề rồi → tự tạo việc soạn bổ sung tới ~30 câu ở nền (học viên không phải chờ)."""
     try:
         request(db, skill_id, None, kind="topup")
     except Exception:  # bổ sung lỗi không ảnh hưởng đề vừa soạn

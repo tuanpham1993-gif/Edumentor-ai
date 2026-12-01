@@ -1,4 +1,4 @@
-// Màn chờ khi đang kiểm tra đăng nhập (status = 'loading'). (FĐ2)
+// Màn chờ khi đang kiểm tra đăng nhập (status = 'loading').
 export default function FullPageLoading() {
   return (
     <main className="container" aria-busy="true">

@@ -1,4 +1,4 @@
-// Trạng thái ôn tập của một dòng trong hộp "Ôn tập <kỹ năng>" trên đồ thị lộ trình (module 09 · Tuấn · 29/11/2026).
+// Trạng thái ôn tập của một dòng trong hộp "Ôn tập <kỹ năng>" trên đồ thị lộ trình.
 //   item: { in_progress_attempt_id, last_attempt } — dòng ôn riêng kỹ năng hoặc một khóa.
 
 /** 'in_progress' · 'none' (chưa ôn) · 'grading' · 'passed' · 'failed'. Bài đang làm dở được ưu tiên hiện. */

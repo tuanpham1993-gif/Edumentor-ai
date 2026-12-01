@@ -1,4 +1,4 @@
-"""Test ràng buộc tầng DB của 4 bảng ôn tập (module 09 · Tuấn · GĐ1, 10/11/2026).
+"""Test ràng buộc tầng DB của 4 bảng ôn tập.
 
 Chạy:  python -m pytest tests/test_review_models.py -v      (trong thư mục backend)
 """

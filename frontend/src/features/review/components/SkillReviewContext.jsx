@@ -1,7 +1,7 @@
-// Dữ liệu ôn tập cho cả đồ thị lộ trình (module 09 · Tuấn · 20/11/2026 — proposals/review-on-graph, bước 2).
+// Dữ liệu ôn tập cho cả đồ thị lộ trình.
 // Gọi GET /me/review/skills MỘT lần cho mọi node, các <SkillReviewBadge> đọc chung — không gọi API theo từng node.
 //
-// Cách gắn (Hòa — trang chi tiết lộ trình):
+// Cách gắn (trang chi tiết lộ trình):
 //   <SkillReviewProvider skillIds={learningPath.nodes.map((n) => n.skill_id)}>
 //     ...đồ thị...  // trong SkillNode: <SkillReviewBadge skillId={...} skillName={...} />
 //   </SkillReviewProvider>
@@ -12,7 +12,7 @@ import * as reviewApi from '../../../api/review.api.js';
 import { hasGrading } from '../../../utils/reviewStatus.js';
 
 const SkillReviewContext = createContext(null);
-const GRADING_POLL_MS = 5000; // 29/11: còn bài đang chấm → hỏi lại cho tới khi có điểm
+const GRADING_POLL_MS = 5000; // còn bài đang chấm → hỏi lại cho tới khi có điểm
 
 export function SkillReviewProvider({ skillIds, refreshTrigger = 0, children }) {
   const key = useMemo(() => [...new Set((skillIds ?? []).map(Number))].sort((a, b) => a - b).join(','), [skillIds]);
@@ -54,13 +54,13 @@ export function useSkillReview(skillId) {
   return context?.bySkill[Number(skillId)]?.courses ?? [];
 }
 
-/** G2 (22/11): ôn THẲNG theo kỹ năng — { ready, in_progress_attempt_id, last_attempt } hoặc null. */
+/** ôn THẲNG theo kỹ năng — { ready, in_progress_attempt_id, last_attempt } hoặc null. */
 export function useSkillDirect(skillId) {
   const context = useContext(SkillReviewContext);
   return context?.bySkill[Number(skillId)]?.skill ?? null;
 }
 
-/** 21/11 (Q12): "Đến hạn ôn" của kỹ năng — { due, due_at, last_reviewed_at, last_score, … } hoặc null (không xét). */
+/** "Đến hạn ôn" của kỹ năng — { due, due_at, last_reviewed_at, last_score, … } hoặc null (không xét). */
 export function useSkillDue(skillId) {
   const context = useContext(SkillReviewContext);
   return context?.bySkill[Number(skillId)]?.due ?? null;

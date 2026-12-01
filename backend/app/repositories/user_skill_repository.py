@@ -1,7 +1,7 @@
-"""Repository bảng `user_skills` (module 01 · Tuấn · GĐ4, 08/11/2026).
+"""Repository bảng `user_skills`.
 
 Chỉ truy vấn — KHÔNG commit (service quyết định khi nào lưu hẳn).
-Bảng `skills` là của Hòa: chỉ ĐỌC tên kỹ năng (join), không sửa.
+Bảng `skills`: chỉ ĐỌC tên kỹ năng (join), không sửa.
 """
 
 from sqlalchemy import func, or_, select
@@ -66,7 +66,7 @@ def delete(db: Session, row: UserSkill) -> None:
     db.delete(row)
 
 
-# ─────────────── Gợi ý kỹ năng (FĐ6) — CHỈ ĐỌC bảng skill_relation, course_skill của Hòa ───────────────
+# ─────────────── Gợi ý kỹ năng — CHỈ ĐỌC bảng skill_relation, course_skill ───────────────
 
 
 def relations_of(db: Session, skill_ids: list[int]):

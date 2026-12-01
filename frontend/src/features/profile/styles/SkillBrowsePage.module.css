@@ -1,4 +1,4 @@
-/* Trang Khám phá kỹ năng theo danh mục (FĐ6, 08/11/2026). */
+/* Trang Khám phá kỹ năng theo danh mục. */
 
 /* Chip danh mục */
 .cats { display: flex; flex-wrap: wrap; gap: 8px; }

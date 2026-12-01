@@ -1,4 +1,4 @@
-// "Bản nháp" của trang Kỹ năng (FĐ6, 08/11/2026) — hàm thuần, không có giao diện.
+// "Bản nháp" của trang Kỹ năng — hàm thuần, không có giao diện.
 //
 // Người dùng đổi / gỡ nhiều kỹ năng (thêm mới: ở trang Khám phá kỹ năng), nhưng CHƯA gửi gì lên server; chỉ khi bấm
 // "Lưu tất cả" mới gửi MỘT request PATCH (FR-04). Mỗi dòng trong bản nháp:

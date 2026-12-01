@@ -1,4 +1,4 @@
-// API /api/auth/* (module 01 · Tuấn · FĐ1, 07/11/2026). Mỗi hàm = một endpoint backend.
+// API /api/auth/*. Mỗi hàm = một endpoint backend.
 // Hàm trả về `response.data`; lỗi thì ném ra (bắt bằng try/catch + parseApiError).
 import client from './client.js';
 

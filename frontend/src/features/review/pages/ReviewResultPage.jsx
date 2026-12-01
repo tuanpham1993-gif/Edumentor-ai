@@ -1,10 +1,10 @@
-// Kết quả ôn tập (module 09 · Tuấn · GĐ4, 09/11/2026) — màn demo ReviewResult + ReviewDetail, route
+// Kết quả ôn tập — màn demo ReviewResult + ReviewDetail, route
 // /review/:attemptId/result.
 //   - Vòng điểm (thang 10), Đạt / Chưa đạt (ngưỡng từ backend), điểm trắc nghiệm / tự luận.
-//   - Đạt lần đầu: báo khóa Hoàn thành + kỹ năng "Đã biết" (B1). Kết quả cũng được gửi email.
+//   - Đạt lần đầu: báo khóa Hoàn thành + kỹ năng "Đã biết". Kết quả cũng được gửi email.
 //   - Chi tiết từng câu (lọc "Câu sai / bỏ trống", ẩn / hiện tất cả giải thích).
 // Vừa nộp xong: trang nhận kết quả qua state (khỏi gọi API lại); mở từ Lịch sử: gọi GET /me/review-history/{id}.
-// T1 (12/11): status "grading" (AI chấm quá 20 giây) → khối "Đang chấm", tự hỏi lại mỗi 5 giây tới khi có điểm.
+// status "grading" (AI chấm quá 20 giây) → khối "Đang chấm", tự hỏi lại mỗi 5 giây tới khi có điểm.
 //   Người học rời trang được: chấm xong có thông báo trên chuông + email.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -85,7 +85,7 @@ export default function ReviewResultPage() {
     return fromSubmit && String(fromSubmit.attempt_id) === attemptId ? fromSubmit : null;
   });
   const justSubmitted = Boolean(location.state?.result);
-  const returnTo = readReturn(attemptKey(attemptId)); // 20/11: vào từ huy hiệu trên đồ thị lộ trình
+  const returnTo = readReturn(attemptKey(attemptId)); // vào từ huy hiệu trên đồ thị lộ trình
   const [loadError, setLoadError] = useState(null);
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(() => new Set());

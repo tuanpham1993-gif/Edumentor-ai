@@ -1,4 +1,4 @@
-"""Quản trị ngân hàng câu hỏi ôn tập (module 09 · Tuấn · GĐ7 bước 7.3, 13/11/2026).
+"""Quản trị ngân hàng câu hỏi ôn tập.
 
 Lớp mỏng phía trên `review_bank_service` (7.2): kiểm tra tồn tại / kỹ năng / đoạn tri thức / mã trùng, gọi hàm ngân hàng,
 rồi COMMIT một lần cho mỗi thao tác (lỗi → rollback). Quy tắc phiên bản, sửa nhỏ, bật / tắt, xóa nằm ở review_bank_service.
@@ -86,7 +86,7 @@ def get_detail(db: Session, question_id: int) -> dict:
     return _detail(db, _get(db, question_id))
 
 
-# Mã câu: "<khóa>-<kỹ năng>-<TN|TL>-<số>" (câu cũ, vd 312-VAR-TN-09) hoặc "<kỹ năng>-<TN|TL>-<số>" (câu mới, QT9),
+# Mã câu: "<khóa>-<kỹ năng>-<TN|TL>-<số>" (câu cũ, vd 312-VAR-TN-09) hoặc "<kỹ năng>-<TN|TL>-<số>" (câu mới),
 # có thể kèm đuôi phiên bản cũ "~v1".
 CODE_PATTERN = re.compile(r"^(?:\d+-)?([A-Z][A-Z0-9]*)-(TN|TL)-(\d+)(?:~v\d+)?$")
 TYPE_TAG = {"mcq": "TN", "essay": "TL"}
@@ -98,7 +98,7 @@ def suggest_code(db: Session, question_id: int) -> dict:
 
 
 def suggest_code_for_skill(db: Session, skill_id: int, type: str) -> dict:
-    """Mã gợi ý cho câu SẮP THÊM (7.6 P3 — form "Thêm câu hỏi" điền sẵn). None = kỹ năng chưa có mã nào."""
+    """Mã gợi ý cho câu SẮP THÊM (form "Thêm câu hỏi" điền sẵn). None = kỹ năng chưa có mã nào."""
     if not repo.skill_exists(db, skill_id):
         raise InvalidReferenceError("Kỹ năng không tồn tại")
     return {"code": _suggest(db, skill_id, type)}
@@ -110,7 +110,7 @@ def _suggested_code(db: Session, question) -> str | None:
 
 def _suggest(db: Session, skill_id: int, type: str) -> str | None:
     """Lấy viết tắt kỹ năng từ các mã ĐÃ CÓ của kỹ năng đó (DB chưa lưu viết tắt — chỉ có trong data/review/*.json),
-    số = lớn nhất cùng loại + 1, bỏ tiền tố khóa (QT9). Vd kỹ năng đã có 312-VAR-TN-01..14 → "VAR-TN-15"."""
+    số = lớn nhất cùng loại + 1, bỏ tiền tố khóa. Vd kỹ năng đã có 312-VAR-TN-01..14 → "VAR-TN-15"."""
     parsed = [m.groups() for m in map(CODE_PATTERN.match, repo.codes_for_skill(db, skill_id)) if m]
     if not parsed:
         return None
@@ -141,7 +141,7 @@ def create(db: Session, body: QuestionCreate, admin_id: int) -> dict:
 
     def action():
         question = bank.create_question(db, data, user_id=admin_id)
-        if not question.code:  # 7.6 P3 (16/11): như lúc Duyệt — để trống mã → tự cấp mã gợi ý
+        if not question.code:  # như lúc Duyệt — để trống mã → tự cấp mã gợi ý
             question.code = _auto_code(db, question)
             db.flush()
         return question
@@ -161,7 +161,7 @@ def update(db: Session, question_id: int, body: QuestionUpdate, admin_id: int) -
 
     def action():
         result = bank.update_question(db, question, changes, minor=body.minor, user_id=admin_id, note=body.note)
-        if result.changed:  # G3f (25/11): câu được sửa → phản ánh của mentor tự đóng, câu bật lại + chuông báo mentor
+        if result.changed:  # câu được sửa → phản ánh của mentor tự đóng, câu bật lại + chuông báo mentor
             from app.services import review_report_service
 
             review_report_service.close_on_edit(db, admin_id, question_id, result.question)
@@ -187,9 +187,9 @@ def delete(db: Session, question_id: int) -> dict:
 
 
 def approve(db: Session, question_id: int, body: ApproveRequest, admin_id: int) -> dict:
-    """Duyệt câu AI soạn (QT6): cấp mã + đã duyệt + bật (nếu là phiên bản mới nhất).
+    """Duyệt câu AI soạn: cấp mã + đã duyệt + bật (nếu là phiên bản mới nhất).
 
-    Nhóm chốt 14/11: bấm Duyệt là xong — không gửi mã thì hệ thống tự cấp mã gợi ý; admin gửi mã thì dùng mã đó.
+    Bấm Duyệt là xong — không gửi mã thì hệ thống tự cấp mã gợi ý; admin gửi mã thì dùng mã đó.
     Mã cấp LÚC DUYỆT (không phải lúc AI soạn) để câu bị từ chối không chiếm mã, dãy số liền mạch."""
     question = _get(db, question_id, for_update=True)
 
@@ -291,7 +291,7 @@ def _detail(db: Session, question) -> dict:
         "family_id": meta.family_id,
         "version": meta.version,
         "review_status": meta.review_status,
-        "mentor_status": meta.mentor_status,  # G3f (25/11)
+        "mentor_status": meta.mentor_status,
         "used_count": repo.used_count(db, question.question_id),
         "chunk_id": question.chunk_id,
         "options": question.options,

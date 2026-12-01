@@ -1,4 +1,4 @@
-"""G1 — tìm kỹ năng theo tên → skill_id (module 09 · Tuấn · 21/11/2026 — docs/Review-Skill-Search.md).
+"""Tìm kỹ năng theo tên → skill_id.
 
 Embedder giả (không tải mô hình): mỗi tên ↦ vector cố định; truy vấn tiếng Việt ↦ gần vector tên tiếng Anh tương ứng.
 Chạy:  python -m pytest tests/test_skill_search.py -v      (trong thư mục backend)

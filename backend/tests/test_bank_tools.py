@@ -1,4 +1,4 @@
-"""Công cụ soạn đề scripts/bank (27/11/2026): rào chắn xóa lượt thử + kiểm mẫu câu mô tả ý + giới hạn gọi Gemini."""
+"""Công cụ soạn đề scripts/bank: rào chắn xóa lượt thử + kiểm mẫu câu mô tả ý + giới hạn gọi Gemini."""
 
 import json
 from datetime import UTC, datetime
@@ -147,7 +147,7 @@ def test_judge_rules():
 
 
 def test_both_items_lists_intended_gaps():
-    """check in danh sách ý "both needed" (lệch Gemini có chủ đích khi bài nêu thiếu) — 27/11."""
+    """check in danh sách ý "both needed" (lệch Gemini có chủ đích khi bài nêu thiếu)."""
     from scripts.bank.check import both_items
 
     data = {

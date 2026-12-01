@@ -1,19 +1,19 @@
-"""Nghiệp vụ ôn tập — luồng chính (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Nghiệp vụ ôn tập — luồng chính.
 
     review_info     GET   /courses/{id}/review             — thông tin + lý do chưa thể ôn
     start_attempt   POST  /courses/{id}/review-attempts    — có lượt dở → trả lại; không → sinh đề mới
     get_attempt     GET   /review-attempts/{id}            — đề + câu trả lời đã lưu (không lộ đáp án)
     save_answers    PATCH /review-attempts/{id}/answers    — lưu khi Tạm rời (FR-29)
     submit_attempt  POST  /review-attempts/{id}/submit     — chấm + (đạt lần đầu) Hoàn thành khóa + kỹ năng
-                                                            (AI chấm quá 20 giây → "grading", chấm tiếp ở nền — T1)
+                                                            (AI chấm quá 20 giây → "grading", chấm tiếp ở nền)
     history_list    GET   /me/review-history               — các lượt đã nộp
     history_detail  GET   /me/review-history/{id}          — từng câu, đáp án đúng, điểm từng ý + bằng chứng
     attempt_trace   GET   /admin/review-attempts/{id}/trace — vết RAG + prompt (admin)
 
-Sinh đề (A1, A4–A6 — chốt 09/11), cho TỪNG kỹ năng theo khung exam_builder.plan_exam:
+Sinh đề, cho TỪNG kỹ năng theo khung exam_builder.plan_exam:
     RAG lấy đoạn tri thức → dựng prompt thật → AI (mock: bốc câu gắn với đoạn RAG)
     → validator kiểm → sai thì sinh lại (≤ MAX_RETRIES) → vẫn sai / AI lỗi thì NGÂN HÀNG DỰ PHÒNG.
-    Mọi bước ghi vào attempt.trace (xem qua API debug admin — GĐ3).
+    Mọi bước ghi vào attempt.trace (xem qua API debug admin).
 CHỈ service này commit (một lần cho mỗi thao tác).
 """
 
@@ -53,13 +53,13 @@ from app.services import (
 
 logger = logging.getLogger(__name__)
 
-MAX_RETRIES = 2  # sinh lại tối đa 2 lần khi AI trả sai định dạng (A6)
+MAX_RETRIES = 2  # sinh lại tối đa 2 lần khi AI trả sai định dạng
 
 BLOCK_MESSAGES = {
     "not_enrolled": "Bạn chưa tham gia khóa học này. Hãy tham gia khóa học để ôn tập.",
     "abandoned": "Bạn đã bỏ khóa học này. Tham gia lại khóa học để ôn tập.",
     "no_question_bank": "Chưa có đề ôn tập cho khóa học này.",
-    # 19/11: đã đủ REVIEW_MAX_UNFINISHED bài làm dở (số thật điền lúc báo — xem block_message)
+    # đã đủ REVIEW_MAX_UNFINISHED bài làm dở (số thật điền lúc báo — xem block_message)
     "too_many_unfinished": "Bạn đang có {n} bài ôn tập làm dở. Hãy hoàn thành hoặc bỏ bớt một bài để bắt đầu bài mới.",
 }
 
@@ -84,7 +84,7 @@ class ReviewBlockedError(ReviewError):
 
 
 class AttemptNotFoundError(ReviewError):
-    """Không có lượt này HOẶC lượt của người khác — trả 404 như nhau để không lộ lượt có tồn tại (Q6)."""
+    """Không có lượt này HOẶC lượt của người khác — trả 404 như nhau để không lộ lượt có tồn tại."""
 
 
 class AttemptLockedError(ReviewError):
@@ -166,7 +166,7 @@ def review_info(db: Session, user: Users, course_id: int) -> dict:
     }
 
 
-# ─────────────── Ôn tập trên đồ thị lộ trình (20/11) ───────────────
+# ─────────────── Ôn tập trên đồ thị lộ trình ───────────────
 
 MAX_SKILLS_PER_REQUEST = 100  # một đồ thị lộ trình có vài chục node
 
@@ -209,7 +209,7 @@ def skill_reviews(db: Session, user: Users, skill_ids: list[int]) -> dict:
             return (1, course["course_title"])
         return (2, str(last["submitted_at"] or last["started_at"]))
 
-    due = review_due_service.due_info(db, user.user_id, wanted)  # 21/11 (Q12): "Đến hạn ôn" theo kỹ năng
+    due = review_due_service.due_info(db, user.user_id, wanted)  # "Đến hạn ôn" theo kỹ năng
     from app.services import skill_review_service  # import vòng: skill_review_service dùng review_service
 
     items = []
@@ -220,7 +220,7 @@ def skill_reviews(db: Session, user: Users, skill_ids: list[int]) -> dict:
                 "skill_id": skill_id,
                 "courses": found,
                 "due": due.get(skill_id),
-                "skill": skill_review_service.direct_review(db, user, skill_id),  # G2d: ôn thẳng theo kỹ năng
+                "skill": skill_review_service.direct_review(db, user, skill_id),  # ôn thẳng theo kỹ năng
             }
         )
     return {"items": items}
@@ -232,7 +232,7 @@ def skill_reviews(db: Session, user: Users, skill_ids: list[int]) -> dict:
 def recent_avoid(
     db: Session, user_id: int, course_id: int | None = None, *, skill_id: int | None = None
 ) -> tuple[list[ReviewQuestion], dict[int, int]]:
-    """G3e P2 (D29): (mọi phiên bản cùng họ với câu của REVIEW_AVOID_LAST_ATTEMPTS lượt nộp gần nhất, {question_id: mức
+    """(mọi phiên bản cùng họ với câu của REVIEW_AVOID_LAST_ATTEMPTS lượt nộp gần nhất, {question_id: mức
     phạt}). 7.5a: tránh cả phiên bản mới của câu đã làm (v1 → v2 chỉ khác vài chữ)."""
     recent = repo.recent_submitted_question_ids(db, user_id, course_id, skill_id=skill_id,
                                                 attempts=max(1, settings.REVIEW_AVOID_LAST_ATTEMPTS))  # fmt: skip
@@ -245,7 +245,7 @@ def recent_avoid(
 
 
 def attach_ideas(db: Session, candidates: list[dict], avoid: dict[int, int] | set[int]) -> dict[int, int]:
-    """Bước A (25/11): gắn "idea" cho câu AI soạn (một đề không lấy 2 câu cùng ý — pick_from_bank) và trả mức phạt P2 MỚI:
+    """Gắn "idea" cho câu AI soạn (một đề không lấy 2 câu cùng ý — pick_from_bank) và trả mức phạt MỚI:
     câu khác id nhưng cùng ý (cùng loại) với câu của lượt gần đây nhận mức phạt của lượt đó → lượt sau ưu tiên ý mới."""
     penalty = dict(avoid) if isinstance(avoid, dict) else dict.fromkeys(avoid, 1)
     ids = sorted({c["question_id"] for c in candidates} | set(penalty))
@@ -300,7 +300,7 @@ def _generate_with_fallback(ai: ReviewAI, request: GenerationRequest, rng: rando
 
 
 def _save_pending(db: Session, skill_id: int, questions: list[dict]) -> int:
-    """QT6-A (7.5c, 16/11): câu AI soạn MỚI chỉ vào ngân hàng ở trạng thái CHỜ DUYỆT (tắt) — admin duyệt mới được
+    """Câu AI soạn MỚI chỉ vào ngân hàng ở trạng thái CHỜ DUYỆT (tắt) — admin duyệt mới được
     ra đề. Đi qua review_bank_service.create_question (cùng kiểm tra + phiên bản như admin thêm câu).
     Câu nào lỗi kiểm tra → bỏ qua, ghi log; KHÔNG làm hỏng lượt làm bài của học viên. Trả số câu đã lưu."""
     saved = 0
@@ -338,21 +338,21 @@ def pick_questions(
     ai: ReviewAI,
     rng: random.Random,
     embedder: review_rag_service.Embedder | None,
-    avoid: dict[int, int] | set[int],  # G3e: {question_id: mức phạt}
+    avoid: dict[int, int] | set[int],  # {question_id: mức phạt}
     trace: dict,
     include_auto: bool = False,
 ) -> list[dict]:
     """Lấy câu cho TỪNG kỹ năng của plan (RAG → AI → validator → ngân hàng dự phòng), ghi vết vào trace.
-    Dùng chung cho ôn theo khóa và theo kỹ năng (G2c). Không đủ câu → NotEnoughQuestionsError."""
+    Dùng chung cho ôn theo khóa và theo kỹ năng. Không đủ câu → NotEnoughQuestionsError."""
     picked: list[dict] = []
     for skill_id, need in plan.items():
         chunks = review_rag_service.retrieve_chunks(db, skill_id, names[skill_id], embedder=embedder)
         prompt = build_generation_prompt(course_title=title, skill_name=names[skill_id], chunks=chunks, need=need)
         candidates = [_question_dict(q) for q in repo.bank_questions(db, skill_id, include_auto=include_auto)]
-        groups = repo.exclusion_groups(db, [c["question_id"] for c in candidates])  # 7.5b: nhóm loại trừ
+        groups = repo.exclusion_groups(db, [c["question_id"] for c in candidates])  # nhóm loại trừ
         for c in candidates:
             c["exclusion_group"] = groups.get(c["question_id"])
-        skill_avoid = attach_ideas(db, candidates, avoid) if include_auto else avoid  # Bước A: chỉ ôn theo kỹ năng
+        skill_avoid = attach_ideas(db, candidates, avoid) if include_auto else avoid  # chỉ ôn theo kỹ năng
         request = GenerationRequest(
             course_title=title,
             skill_id=skill_id,
@@ -368,7 +368,7 @@ def pick_questions(
         questions, info = _generate_with_fallback(ai, request, rng)
         new = [q for q in questions if not q.get("question_id")]
         if new:
-            # QT6-A: câu AI soạn mới → Chờ duyệt; đề của kỹ năng này bốc câu ĐÃ DUYỆT trong ngân hàng
+            # câu AI soạn mới → Chờ duyệt; đề của kỹ năng này bốc câu ĐÃ DUYỆT trong ngân hàng
             info["ai_new_pending"] = _save_pending(db, skill_id, new)
             questions = pick_from_bank(
                 request.candidates,
@@ -406,7 +406,7 @@ def save_new_attempt(
         attempt.answers.append(
             ReviewAnswer(
                 position=item["position"],
-                question_id=item["question_id"],  # 7.5c: mọi câu trong đề đều là câu đã duyệt có sẵn trong ngân hàng
+                question_id=item["question_id"],  # mọi câu trong đề đều là câu đã duyệt có sẵn trong ngân hàng
                 option_order=item.get("option_order"),
                 max_points=item["max_points"],
             )
@@ -451,9 +451,9 @@ def start_attempt(
     names = dict(skills)
     skill_ids = list(names)
     previous = repo.last_submitted_questions(db, user.user_id, course_id)
-    # 7.5a (16/11): tránh MỌI phiên bản cùng họ với câu lượt trước — admin sửa câu v1 thành v2 thì lượt sau
+    # Tránh MỌI phiên bản cùng họ với câu lượt trước — admin sửa câu v1 thành v2 thì lượt sau
     # cũng không ra v2 (chỉ khác vài chữ). fresh trừ phiên bản ĐANG BẬT của họ (v1 đã tắt, v2 đang bật).
-    # G3e P2 (D29): tránh câu của 3 lượt nộp gần nhất (không chỉ 1); phải lặp thì lặp câu cũ nhất trước.
+    # tránh câu của 3 lượt nộp gần nhất (không chỉ 1); phải lặp thì lặp câu cũ nhất trước.
     family, avoid = recent_avoid(db, user.user_id, course_id)
     available = repo.bank_counts(db, skill_ids)
     fresh = dict(available)
@@ -507,7 +507,7 @@ def _unfinished_view(db: Session, attempts: list[ReviewAttempt]) -> list[dict]:
 
 
 def abandon_attempt(db: Session, user: Users, attempt_id: int) -> None:
-    """Bỏ bài làm dở (19/11): XÓA hẳn lượt + câu trả lời — chưa chấm nên không có điểm, không vào lịch sử,
+    """Bỏ bài làm dở: XÓA hẳn lượt + câu trả lời — chưa chấm nên không có điểm, không vào lịch sử,
     không gọi AI. Chỉ bỏ được lượt đang làm của chính mình; lượt đã nộp → AttemptLockedError (409)."""
     attempt = _owned_attempt(db, user, attempt_id, lock=True)
     if attempt.status != "in_progress":
@@ -528,7 +528,7 @@ def target_names(db: Session, attempts: list[ReviewAttempt]) -> tuple[dict[int, 
 
 
 def target_fields(db: Session, attempt: ReviewAttempt, names=None) -> dict:
-    """Lượt thuộc khóa nào HOẶC kỹ năng nào (G2c/G2d, 22/11): lượt theo kỹ năng có course_id None, course_title ""."""
+    """Lượt thuộc khóa nào HOẶC kỹ năng nào: lượt theo kỹ năng có course_id None, course_title ""."""
     courses, skills = names or target_names(db, [attempt])
     return {
         "course_id": attempt.course_id,
@@ -620,7 +620,7 @@ def save_answers(db: Session, user: Users, attempt_id: int, request: SaveAnswers
     return attempt_view(db, attempt_id)
 
 
-# ─────────────── Nộp bài, chấm điểm (GĐ3) ───────────────
+# ─────────────── Nộp bài, chấm điểm ───────────────
 
 
 def submit_attempt(
@@ -631,11 +631,11 @@ def submit_attempt(
     ai: ReviewAI | None = None,
     schedule: Callable[[Callable[[], None]], None] | None = None,
 ) -> dict:
-    """Nộp bài. Chấm và lưu kết quả trong MỘT lần commit (B1, FR-43):
+    """Nộp bài. Chấm và lưu kết quả trong MỘT lần commit (FR-43):
         điểm từng câu + tổng → (đạt LẦN ĐẦU, đang học) khóa Hoàn thành + mọi kỹ năng của khóa "Đã biết".
     Lỗi giữa chừng → rollback toàn bộ, bài vẫn ở trạng thái đang làm (nộp lại được).
 
-    T1 (12/11/2026): các câu tự luận gửi AI SONG SONG, chờ tối đa REVIEW_GRADING_TIMEOUT giây.
+    các câu tự luận gửi AI SONG SONG, chờ tối đa REVIEW_GRADING_TIMEOUT giây.
       - Xong kịp → trả kết quả "graded" như cũ (router gửi email).
       - Chưa xong → lưu bài ở trạng thái "grading" (khóa câu trả lời, chưa có điểm) rồi trả về ngay;
         `schedule(job)` (router truyền BackgroundTasks.add_task) chạy `finish_grading` sau khi phản hồi:
@@ -685,7 +685,7 @@ def _finalize(
     try:
         total, grading = review_grader.grade_answers(attempt.answers, ai, ai_results)
         attempt.score = round(total, 2)
-        # So trên tổng chưa làm tròn 2 chữ số (Q7); round 6 chỉ để bỏ sai số cộng số thực (1.4000000000000001)
+        # So trên tổng chưa làm tròn 2 chữ số; round 6 chỉ để bỏ sai số cộng số thực (1.4000000000000001)
         attempt.passed = round(total, 6) >= settings.REVIEW_PASS_SCORE
         attempt.status = "graded"
         attempt.submitted_at = attempt.submitted_at or datetime.now(UTC)  # "grading": giữ giờ nộp thật
@@ -693,7 +693,7 @@ def _finalize(
         complete_if_first_pass(db, user.user_id, attempt)
         # JSON: gán dict MỚI để SQLAlchemy biết cột đã đổi
         attempt.trace = {**(attempt.trace or {}), "grading": grading}
-        _notify_result(db, user, attempt)  # chuông (11/11) — cùng commit, nộp lỗi thì không có thông báo
+        _notify_result(db, user, attempt)  # chuông — cùng commit, nộp lỗi thì không có thông báo
         db.commit()
     except Exception:
         db.rollback()
@@ -701,11 +701,11 @@ def _finalize(
 
 
 def complete_if_first_pass(db: Session, user_id: int, attempt: ReviewAttempt) -> bool:
-    """Đạt + khóa đang 'ongoing' → khóa Hoàn thành + mọi kỹ năng của khóa "Đã biết" (B1). Không commit.
-    Hoàn thành = đạt + khóa đang 'ongoing' (chốt với Khôi, điểm 3 — 12/11). Khóa đã Hoàn thành không bỏ được và
-    Khôi giữ nguyên 'completed' khi tham gia lại → không cần kiểm "lần đạt đầu"; bỏ khóa rồi tham gia lại (T9)
-    vẫn Hoàn thành được. Dùng chung cho nộp bài và admin chấm lại (review_flag_service, 17/11).
-    Lượt theo KỸ NĂNG (G2d, 22/11): đạt → CHỈ kỹ năng đó "Đã biết", không đụng khóa nào; is_first_pass luôn False
+    """Đạt + khóa đang 'ongoing' → khóa Hoàn thành + mọi kỹ năng của khóa "Đã biết". Không commit.
+    Hoàn thành = đạt + khóa đang 'ongoing'. Khóa đã Hoàn thành không bỏ được và
+    giữ nguyên 'completed' khi tham gia lại → không cần kiểm "lần đạt đầu"; bỏ khóa rồi tham gia lại
+    vẫn Hoàn thành được. Dùng chung cho nộp bài và admin chấm lại (review_flag_service).
+    Lượt theo KỸ NĂNG: đạt → CHỈ kỹ năng đó "Đã biết", không đụng khóa nào; is_first_pass luôn False
     (cột này = "lượt làm khóa Hoàn thành")."""
     if attempt.course_id is None:
         attempt.is_first_pass = False
@@ -715,7 +715,7 @@ def complete_if_first_pass(db: Session, user_id: int, attempt: ReviewAttempt) ->
     enrollment = course_gateway.get_enrollment_status(db, user_id, attempt.course_id)
     first_pass = bool(attempt.passed) and enrollment == course_gateway.IN_PROGRESS
     attempt.is_first_pass = first_pass
-    if first_pass:  # B1 + 6b: kể cả kỹ năng người dùng đã tự gỡ
+    if first_pass:  # kể cả kỹ năng người dùng đã tự gỡ
         course_gateway.mark_course_completed(db, user_id, attempt.course_id)
         skill_ids = [s for s, _ in repo.course_skills(db, attempt.course_id)]
         user_skill_service.mark_known(db, user_id, skill_ids, source="review")
@@ -730,7 +730,7 @@ def finish_grading(
     *,
     db: Session | None = None,
 ) -> None:
-    """Chấm nốt lượt "grading" ở NỀN (T1): chờ AI tới `deadline` (time.monotonic) → câu chưa xong chấm từ khóa
+    """Chấm nốt lượt "grading" ở NỀN: chờ AI tới `deadline` (time.monotonic) → câu chưa xong chấm từ khóa
     → lưu điểm + chuông → gửi email. Chạy sau khi đã trả phản hồi nên mở phiên DB RIÊNG (db=None).
     Lỗi chỉ ghi log — bài ở lại "grading" và được recover_stuck_grading cứu khi người dùng mở trang sau."""
     ai_results, _ = review_grader.collect(futures, deadline - time.monotonic())
@@ -779,7 +779,7 @@ def recover_stuck_grading(db: Session, user: Users) -> None:
 
 def _notify_result(db: Session, user: Users, attempt: ReviewAttempt, *, renew: bool = False) -> None:
     """Thông báo trên chuông: kết quả ôn tập; đạt lần đầu thì thêm \"khóa đã hoàn thành\".
-    renew=True (admin chấm lại, 17/11): cập nhật thông báo kết quả cũ của lượt này + đặt lại chưa đọc."""
+    renew=True (admin chấm lại): cập nhật thông báo kết quả cũ của lượt này + đặt lại chưa đọc."""
     title = target_title(db, attempt)
     verdict = "Đạt" if attempt.passed else "Chưa đạt"
     send = notification_service.renotify if renew else notification_service.notify
@@ -809,7 +809,7 @@ def result_view(db: Session, attempt_id: int) -> dict:
     db.expire_all()
     attempt = repo.get_attempt(db, attempt_id)
     if attempt.status == "grading":
-        # Đang chấm (T1): chưa có điểm → chưa trả đáp án / từng câu; frontend hiện "Đang chấm" và hỏi lại sau.
+        # Đang chấm: chưa có điểm → chưa trả đáp án / từng câu; frontend hiện "Đang chấm" và hỏi lại sau.
         return {
             "attempt_id": attempt.attempt_id,
             **target_fields(db, attempt),
@@ -825,12 +825,12 @@ def result_view(db: Session, attempt_id: int) -> dict:
             "questions": [],
         }
     names = repo.skill_names(db, [a.question.skill_id for a in attempt.answers])
-    # B11: thông tin chấm tự luận lưu trong trace (B6–B8). Lượt chấm trước B6 không có "essays" → giá trị mặc định.
+    # thông tin chấm tự luận lưu trong trace. Lượt chấm trước pipeline không có "essays" → giá trị mặc định.
     grading = (attempt.trace or {}).get("grading") or {}
     fallback = {f["position"] for f in grading.get("keyword_fallback", [])}
     essays = {e["position"]: e for e in grading.get("essays", [])}
     keyword_only = grading.get("ai") in ("mock", "unavailable")  # AI_MODE=mock thực chất là chấm từ khóa
-    # G3e P3 (D29): lượt CHƯA ĐẠT ẩn đáp án theo REVIEW_REVEAL_ON_FAIL (mcq_only: ẩn bài mẫu tự luận; none: ẩn cả đáp án
+    # lượt CHƯA ĐẠT ẩn đáp án theo REVIEW_REVEAL_ON_FAIL (mcq_only: ẩn bài mẫu tự luận; none: ẩn cả đáp án
     # trắc nghiệm). Ý barem + lý do chấm vẫn hiện để học viên biết mình thiếu gì. Lượt Đạt luôn hiện đủ.
     reveal = "all" if attempt.passed else settings.REVIEW_REVEAL_ON_FAIL
     questions = []
@@ -854,7 +854,7 @@ def result_view(db: Session, attempt_id: int) -> dict:
             "is_correct": None,
             "text_answer": None,
             "rubric": None,
-            "graded_by": None,  # B11 — chỉ câu tự luận có bài làm mới có
+            "graded_by": None,  # chỉ câu tự luận có bài làm mới có
             "needs_review": False,
             "reviewed": False,
             "feedback": None,
@@ -916,7 +916,7 @@ def result_view(db: Session, attempt_id: int) -> dict:
     }
 
 
-# ─────────────── Lịch sử (GĐ3) ───────────────
+# ─────────────── Lịch sử ───────────────
 
 
 def history_list(
@@ -966,7 +966,7 @@ def history_detail(db: Session, user: Users, attempt_id: int) -> dict:
 
 
 def attempt_trace(db: Session, attempt_id: int) -> dict:
-    """Vết RAG + prompt + chấm của một lượt (API debug admin — A4)."""
+    """Vết RAG + prompt + chấm của một lượt (API debug admin)."""
     attempt = repo.get_attempt(db, attempt_id)
     if attempt is None:
         raise AttemptNotFoundError

@@ -1,18 +1,17 @@
-// Khai báo toàn bộ route của app (module 01 · Tuấn · FĐ2, 07/11/2026).
+// Khai báo toàn bộ route của app.
 //
 // Cách đọc: <Route element={<Lớp bảo vệ />}> bọc các route con.
-//   PublicRoute    — chỉ cho khách (đã đăng nhập → học viên /me, admin /admin); "/" = trang chủ khách (08/11)
-//   OpenRoute      — ai cũng xem được: khách có header khách, đã đăng nhập có header học viên (19/11)
+//   PublicRoute    — chỉ cho khách (đã đăng nhập → học viên /me, admin /admin); "/" = trang chủ khách
+//   OpenRoute      — ai cũng xem được: khách có header khách, đã đăng nhập có header học viên
 //   ProtectedRoute — phải đăng nhập (khách → /login)
 //   AdminRoute     — phải là admin
-//   MentorRoute    — mentor hoặc admin (Tuấn · G3f 25/11: duyệt câu ôn tập AI soạn)
+//   MentorRoute    — mentor hoặc admin (duyệt câu ôn tập AI soạn)
 //   PageLayout     — thêm Header cho các trang bên trong
-// Nhóm khác thêm route của mình vào đúng nhóm bảo vệ (vd /courses, /tutor vào ProtectedRoute).
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import ComingSoon from '../features/common/components/ComingSoon.jsx';
 import PageLayout from '../features/layout/components/PageLayout.jsx';
-import OpenRoute from './OpenRoute.jsx'; // eslint-disable-line no-unused-vars -- dùng khi Khôi chuyển /courses (G1)
+import OpenRoute from './OpenRoute.jsx';
 import { MAIN_NAV } from '../features/layout/nav.js';
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage.jsx';
 import ForgotSentPage from '../features/auth/pages/ForgotSentPage.jsx';
@@ -42,13 +41,13 @@ import AdminSkillsPage from '../features/admin/pages/AdminSkillsPage.jsx';
 import AdminJobRoleCandidate from '../features/admin/pages/AdminJobRoleCandidate.jsx';
 import AdminFeedbackPage from '../features/admin/pages/AdminFeedbackPage.jsx';
 import AdminUserPathsPage from '../features/admin/pages/AdminUserPathsPage.jsx';
-import AdminReviewQuestionsPage from '../features/review-admin/pages/AdminReviewQuestionsPage.jsx'; // Tuấn · duyệt câu AI
-import AdminReviewFlagsPage from '../features/review-admin/pages/AdminReviewFlagsPage.jsx'; // Tuấn · bài cần xem lại
-import AdminSkillScopesPage from '../features/review-admin/pages/AdminSkillScopesPage.jsx'; // Tuấn · G3.0 phạm vi kỹ năng
-import AdminReviewReportsPage from '../features/review-admin/pages/AdminReviewReportsPage.jsx'; // Tuấn · G3f câu bị phản ánh
-import AdminReviewMentorsPage from '../features/review-admin/pages/AdminReviewMentorsPage.jsx'; // Tuấn · G3f mentor ôn tập
+import AdminReviewQuestionsPage from '../features/review-admin/pages/AdminReviewQuestionsPage.jsx'; // duyệt câu AI
+import AdminReviewFlagsPage from '../features/review-admin/pages/AdminReviewFlagsPage.jsx'; // bài cần xem lại
+import AdminSkillScopesPage from '../features/review-admin/pages/AdminSkillScopesPage.jsx'; // phạm vi kỹ năng
+import AdminReviewReportsPage from '../features/review-admin/pages/AdminReviewReportsPage.jsx'; // câu bị phản ánh
+import AdminReviewMentorsPage from '../features/review-admin/pages/AdminReviewMentorsPage.jsx'; // mentor ôn tập
 import AdminAISettingsPage from '../features/admin/pages/AdminAISettingsPage.jsx'; // Cấu hình Gemini AI Key cho Admin
-import MentorReviewPage from '../features/mentor-review/pages/MentorReviewPage.jsx'; // Tuấn · G3f mentor duyệt câu
+import MentorReviewPage from '../features/mentor-review/pages/MentorReviewPage.jsx'; // mentor duyệt câu
 import TutorPage from '../features/tutor/pages/TutorPage.jsx';
 import AdminRoute from './AdminRoute.jsx';
 import MentorRoute from './MentorRoute.jsx';
@@ -60,12 +59,12 @@ import MyLearningPathsPage from '../features/learning_path/pages/MyLearningPathP
 import LearningPathPreviewPage from '../features/learning_path/pages/LearningPathPreviewPage.jsx';
 import LearningPathDetailPage from '../features/learning_path/pages/LearningPathDetailPage.jsx';
 import SharedLearningPathPage from '../features/learning_path/pages/SharedLearningPathPage.jsx';
-// Lộ trình AI v2 (Hòa): learning_path2 thay cho learning_path (v1 giữ lại, không còn gắn route)
+// Lộ trình AI v2: learning_path2 thay cho learning_path (v1 giữ lại, không còn gắn route)
 import MyLearningPaths2Page from '../features/learning_path2/pages/MyLearningPaths2Page.jsx';
 import PathPreview2Page from '../features/learning_path2/pages/PathPreview2Page.jsx';
 import PathDetail2Page from '../features/learning_path2/pages/PathDetail2Page.jsx';
 function AdminHomePlaceholder() {
-  return <p className="muted">Trang quản trị (Khôi / Tâm / Hòa) — đang phát triển.</p>;
+  return <p className="muted">Trang quản trị — đang phát triển.</p>;
 }
 
 export default function AppRoutes() {
@@ -89,40 +88,32 @@ export default function AppRoutes() {
         <Route path="/shared/learning-paths/:shareCode" element={<SharedLearningPathPage />} />
       </Route>
 
-      {/* Ai cũng xem được (19/11, G1 — BA UC-06 khách xem khóa học). Khôi: khi CoursesPage xử lý được khách
-          (nút Lưu / Tham gia → navigate('/login', { state: { from } })), CHUYỂN dòng /courses ở nhóm học viên
-          bên dưới lên đây, rồi bỏ comment:
-      <Route element={<OpenRoute />}>
-        <Route path="/courses" element={<CoursesPage />} />
-      </Route>
-      */}
-
       {/* Học viên (đã đăng nhập) */}
       <Route element={<ProtectedRoute />}>
         <Route element={<PageLayout />}>
           <Route path="/me/edit" element={<EditProfilePage />} />
           <Route path="/me/password" element={<ChangePasswordPage />} />
-          {/* Cài đặt: Giao diện + Thông báo qua email (11/11) */}
+          {/* Cài đặt: Giao diện + Thông báo qua email */}
           <Route path="/me/appearance" element={<AppearancePage />} />
           <Route path="/me/email-notifications" element={<EmailNotificationsPage />} />
-          {/* 29/11: từ đây là phần học — admin vào thì về /admin. 4 trang tài khoản ở trên admin vẫn dùng. */}
+          {/* từ đây là phần học — admin vào thì về /admin. 4 trang tài khoản ở trên admin vẫn dùng. */}
           <Route element={<StudentRoute />}>
           <Route path="/me" element={<ProfilePage />} />
-          {/* Ôn tập — module 09 (Tuấn, GĐ4 09/11) */}
+          {/* Ôn tập — module 09 */}
           <Route path="/me/review-history" element={<ReviewHistoryPage />} />
           <Route path="/courses/:courseId/review" element={<ReviewStartPage />} />
-          <Route path="/skills/:skillId/review" element={<ReviewStartPage />} /> {/* G2: ôn theo kỹ năng */}
+          <Route path="/skills/:skillId/review" element={<ReviewStartPage />} /> {/* ôn theo kỹ năng */}
           <Route path={EXAM_ROUTE} element={<ReviewQuizPage />} /> {/* chế độ tập trung — utils/examRoute.js */}
           <Route path="/review/:attemptId/result" element={<ReviewResultPage />} />
-          {/* Khóa học — module Khôi */}
+          {/* Khóa học */}
           <Route path="/courses" element={<CoursesPage />} />
-          {/* Khóa học của tôi — module Tâm */}
+          {/* Khóa học của tôi */}
           <Route path="/me/courses" element={<MyCoursesPage />} />
-          {/* AI Tutor — Tâm */}
+          {/* AI Tutor */}
           <Route path="/tutor" element={<TutorPage />} />
-          {/* Liên hệ & Góp ý (Feedback) — Tâm */}
+          {/* Liên hệ & Góp ý (Feedback) */}
           <Route path="/contact" element={<ContactPage />} />
-          {/* Trang của nhóm khác / module 09 chưa làm → "Tạm thời chưa khả dụng" (08/11).
+          {/* Trang của nhóm khác / module 09 chưa làm → "Tạm thời chưa khả dụng".
               Nhóm làm xong: thêm <Route path="..." element={<TrangThat />} /> PHÍA TRÊN dòng này
               (React Router chọn route khớp cụ thể nhất, route thật sẽ được dùng). */}
           {/*<Route path="/me/learning-paths" element={<ComingSoon feature={item.text} backTo="/me"/>}*/}
@@ -144,7 +135,7 @@ export default function AppRoutes() {
         </Route>
       </Route>
 
-      {/* Mentor duyệt câu ôn tập AI soạn — module 09 (Tuấn, G3f 25/11) */}
+      {/* Mentor duyệt câu ôn tập AI soạn — module 09 */}
       <Route element={<MentorRoute />}>
         <Route element={<PageLayout />}>
           <Route path="/mentor/review" element={<MentorReviewPage />} />
@@ -160,11 +151,11 @@ export default function AppRoutes() {
           <Route path="/admin/base-paths" element={<AdminJobRoleCandidate />} />
           <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
           <Route path="/admin/user-paths" element={<AdminUserPathsPage />} />
-          <Route path="/admin/questions" element={<AdminReviewQuestionsPage />} />{/* Tuấn: duyệt câu AI (7.5c) */}
-          <Route path="/admin/review-flags" element={<AdminReviewFlagsPage />} />{/* Tuấn: bài cần xem lại (17/11) */}
-          <Route path="/admin/skill-scopes" element={<AdminSkillScopesPage />} />{/* Tuấn: phạm vi kỹ năng (G3.0) */}
-          <Route path="/admin/review-reports" element={<AdminReviewReportsPage />} />{/* Tuấn: câu bị phản ánh (G3f) */}
-          <Route path="/admin/review-mentors" element={<AdminReviewMentorsPage />} />{/* Tuấn: mentor ôn tập (G3f) */}
+          <Route path="/admin/questions" element={<AdminReviewQuestionsPage />} />{/* duyệt câu AI */}
+          <Route path="/admin/review-flags" element={<AdminReviewFlagsPage />} />{/* bài cần xem lại */}
+          <Route path="/admin/skill-scopes" element={<AdminSkillScopesPage />} />{/* phạm vi kỹ năng */}
+          <Route path="/admin/review-reports" element={<AdminReviewReportsPage />} />{/* câu bị phản ánh */}
+          <Route path="/admin/review-mentors" element={<AdminReviewMentorsPage />} />{/* mentor ôn tập */}
           <Route path="/admin/ai-settings" element={<AdminAISettingsPage />} />{/* Cấu hình Gemini API Key hệ thống */}
         </Route>
       </Route>

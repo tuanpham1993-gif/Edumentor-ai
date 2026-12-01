@@ -1,4 +1,4 @@
-"""Tạo tài khoản ADMIN (module 01 · Tuấn · GĐ8, 07/11/2026).
+"""Tạo tài khoản ADMIN.
 
 Đăng ký qua API luôn tạo student (FR-40) → admin chỉ tạo bằng script này, chạy trên máy server.
 

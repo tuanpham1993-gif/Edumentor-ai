@@ -1,7 +1,7 @@
-// Lịch sử ôn tập (module 09 · Tuấn · GĐ4, 09/11/2026) — màn demo ReviewHistory, route /me/review-history
+// Lịch sử ôn tập — màn demo ReviewHistory, route /me/review-history
 // (mục "Ôn tập" trên thanh điều hướng). Lọc theo khóa học HOẶC kỹ năng + kết quả (giữ trên URL:
 // ?course=312 | ?skill=1111, &result=passed), phân trang 10 dòng. Mỗi dòng: Xem chi tiết / Làm lại.
-// 29/11: ô lọc liệt kê cả kỹ năng đã ôn; chưa có bài thì hướng dẫn ôn theo kỹ năng từ Lộ trình.
+// ô lọc liệt kê cả kỹ năng đã ôn; chưa có bài thì hướng dẫn ôn theo kỹ năng từ Lộ trình.
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 

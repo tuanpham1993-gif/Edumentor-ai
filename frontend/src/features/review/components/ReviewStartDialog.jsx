@@ -1,5 +1,4 @@
-// Hộp xác nhận "Đề ôn tập đã sẵn sàng" + màn phủ "Đang mở bài..." (module 09 · Tuấn · 29/11/2026).
-// Docs: docs/Review-Che-Do-Tap-Trung.md mục 3.
+// Hộp xác nhận "Đề ôn tập đã sẵn sàng" + màn phủ "Đang mở bài...".
 //   - "Để sau", Esc, bấm ra ngoài: chỉ đóng hộp — KHÔNG tạo lượt làm.
 //   - Lượt làm chỉ được tạo khi bấm "Bắt đầu làm bài" (trang cha lo).
 // Portal ra <body>: <main> có hiệu ứng transform nên position: fixed bên trong sẽ lệch; z-index cao hơn chatbox.

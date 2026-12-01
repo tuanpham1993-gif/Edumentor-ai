@@ -1,4 +1,4 @@
-"""Test B1 — khối 1 tiền xử lý NLP tiếng Anh (module 09 · Tuấn · 14/11/2026).
+"""Test khối 1 tiền xử lý NLP tiếng Anh.
 
 Chạy:  python -m pytest tests/test_text_pipeline.py -v      (trong thư mục backend)
 Cần dữ liệu NLTK: punkt_tab, stopwords, wordnet, averaged_perceptron_tagger_eng (xem docstring text_pipeline.py).
@@ -67,7 +67,7 @@ def test_code_symbols_kept_punctuation_dropped():
         ("7 / 2 = 3.5", ["7", "/", "2", "=", "3.5"]),
         ("count != 0", ["count", "!=", "0"]),  # trước khi sửa: ["count", "=", "0"] — đảo nghĩa
         ("2 ** 3 = 8", ["2", "**", "3", "=", "8"]),
-        ("i <= 10", ["i", "<=", "10"]),  # "i" là stopword nhưng cạnh ký hiệu → tên biến, giữ (14/11)
+        ("i <= 10", ["i", "<=", "10"]),  # "i" là stopword nhưng cạnh ký hiệu → tên biến, giữ
         ("pi is 3.14.", ["pi", "is", "3.14"]),
     ],
 )
@@ -138,7 +138,7 @@ def test_python_keywords_kept(text, expected):
 
 
 def test_without_is_a_negation_and_once_is_kept():
-    """26/11 (đề 494): "without a broker" phải giữ phủ định; "at most once" không được rút còn "most"."""
+    """Đề 494: "without a broker" phải giữ phủ định; "at most once" không được rút còn "most"."""
     assert preprocess("without a broker") == ["without", "broker"]
     assert "without" in NEGATIONS
     assert preprocess("at most once") == ["most", "once"]
@@ -161,7 +161,7 @@ def test_without_is_a_negation_and_once_is_kept():
     ],
 )
 def test_third_person_verbs_reach_base_form(text, verb):
-    """26/11: gán từ loại sau khi bỏ stopwords → động từ "-s" bị coi là danh từ ("detects"), "uses" → "us"."""
+    """Gán từ loại sau khi bỏ stopwords → động từ "-s" bị coi là danh từ ("detects"), "uses" → "us"."""
     assert verb in preprocess(text)
 
 
@@ -186,11 +186,11 @@ def test_keyword_and_answer_share_the_verb_form():
 
 
 def test_analyses_is_a_known_limit():
-    """Giới hạn đã biết (26/11): "analyses" về "analysis" (danh từ số nhiều hợp lệ), không về "analyse"."""
+    """Giới hạn đã biết: "analyses" về "analysis" (danh từ số nhiều hợp lệ), không về "analyse"."""
     assert preprocess("A layer analyses data.") == ["layer", "analysis", "data"]
 
 
-# ─────────────── 27/11: số đi kèm đơn vị đo (Tuấn duyệt) ───────────────
+# ─────────────── số đi kèm đơn vị đo ───────────────
 
 
 @pytest.mark.parametrize(

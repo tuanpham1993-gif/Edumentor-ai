@@ -1,4 +1,4 @@
-"""Test "Bài cần xem lại" — admin xem và chấm lại câu tự luận bị gắn cờ (module 09 · Tuấn · 17/11/2026).
+"""Test "Bài cần xem lại" — admin xem và chấm lại câu tự luận bị gắn cờ.
 
 Chạy:  python -m pytest tests/test_review_flags.py -v      (trong thư mục backend)
 """
@@ -212,7 +212,7 @@ def test_renotify_updates_existing_notification(db_session, student_headers):
 
 
 def test_ai_stricter_flag_is_listed(client, bank_312, student_headers, admin_headers, db_session):
-    """20/11: cờ ai_stricter của khối 6 hiện ở trang Kết Quả - AI Chấm và lọc được."""
+    """Cờ ai_stricter của khối 6 hiện ở trang Kết Quả - AI Chấm và lọc được."""
     attempt_id = graded_attempt(client, student_headers, db_session, mcq_correct=0)
     position = essays(db_session, attempt_id)[0].position
     attempt = db_session.get(ReviewAttempt, attempt_id)

@@ -1,4 +1,4 @@
-// Ô mật khẩu có icon khóa + nút hiện / ẩn + cảnh báo Caps Lock (FĐ3; Caps Lock 07/11).
+// Ô mật khẩu có icon khóa + nút hiện / ẩn + cảnh báo Caps Lock.
 // Dùng lại ở Đăng nhập, Đăng ký, Đặt lại, Đổi mật khẩu.
 //   capsLockHint: true → hiện "⇪ Caps Lock đang bật" khi người dùng gõ lúc bật Caps Lock
 //                (nguyên nhân sai mật khẩu hay gặp nhất)

@@ -1,4 +1,4 @@
-"""Bộ kiểm cuối bộ chấm từ khóa (QT12 · 12/11): 5 bài MỚI, chưa dùng khi chỉnh barem / bộ chấm. Chuẩn = Gemini.
+"""Bộ kiểm cuối bộ chấm từ khóa: 5 bài MỚI, chưa dùng khi chỉnh barem / bộ chấm. Chuẩn = Gemini.
 Gọi Gemini THẬT (5 lượt, cần LLM_API_KEY). Chạy trong backend/:  python -X utf8 -m scripts.review_grader_holdout"""
 import json
 import sys

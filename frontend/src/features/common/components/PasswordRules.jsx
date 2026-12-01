@@ -1,4 +1,4 @@
-// Danh sách quy tắc mật khẩu, 3 trạng thái (FĐ4; nâng cấp 07/11):
+// Danh sách quy tắc mật khẩu, 3 trạng thái:
 //   ○ xám  — chưa gõ gì (không "mắng" người dùng khi vừa mở trang)
 //   ✓ xanh — quy tắc đã đạt (nảy nhẹ khi vừa đạt)
 //   ✗ đỏ   — đã gõ mà chưa đạt, hoặc đã bấm gửi (showErrors) khi còn trống
@@ -8,7 +8,7 @@
 //   confirm    : (tuỳ chọn) có truyền → thêm dòng "Hai mật khẩu trùng khớp"
 //   showErrors : true sau khi bấm gửi → dòng đang xám chuyển đỏ
 //   hint       : dòng gợi ý phía trên danh sách
-//   notSameAs  : (tuỳ chọn, FĐ5 đổi mật khẩu) có truyền → thêm dòng "Khác mật khẩu hiện tại"
+//   notSameAs  : (tuỳ chọn, trang đổi mật khẩu) có truyền → thêm dòng "Khác mật khẩu hiện tại"
 import { PASSWORD_RULES } from '../../../utils/validators.js';
 import styles from '../styles/PasswordRules.module.css';
 import StatusIcon from './StatusIcon.jsx';

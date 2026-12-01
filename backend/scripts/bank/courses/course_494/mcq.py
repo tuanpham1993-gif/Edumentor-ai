@@ -1,10 +1,10 @@
 # ruff: noqa: ISC004 — dữ liệu đề: chuỗi dài ngắt dòng trong danh sách là cố ý
 """Trắc nghiệm khóa 494 — (đoạn số, mức, đề, [ĐÚNG, sai, sai, sai], giải thích).
 Đáp án đúng viết ĐẦU TIÊN; build.py xoay nó vào vị trí 0..3 để đáp án rải đều. Đoạn số tính trong từng kỹ năng.
-Đợt 1 (26/11/2026): IOT, IOTM, MSG — module 1 + messaging của module 3.
-Đợt 2 (27/11): SENS, RO, NI — module 2 "Sensors & Interfaces".
-Đợt 3 (27/11): DA, DAT — module 4 "Data Analysis for IoT".
-27/11: DA-TN-14, DAT-TN-09, 11, 13 viết lại vì lộ đáp án tự luận (exclusion_group chưa được bộ ráp đề dùng)."""
+Đợt 1: IOT, IOTM, MSG — module 1 + messaging của module 3.
+Đợt 2: SENS, RO, NI — module 2 "Sensors & Interfaces".
+Đợt 3: DA, DAT — module 4 "Data Analysis for IoT".
+DA-TN-14, DAT-TN-09, 11, 13 viết lại vì lộ đáp án tự luận (exclusion_group chưa được bộ ráp đề dùng)."""
 
 MCQ = {
     "IOT": [
@@ -1116,7 +1116,7 @@ MCQ = {
 }
 
 
-# Bổ sung lên mục tiêu D25 (SKILL_TARGET: 12 nhận biết + 12 thông hiểu / kỹ năng) — Tuấn duyệt hướng B 27/11.
+# Bổ sung lên mục tiêu SKILL_TARGET: 12 nhận biết + 12 thông hiểu / kỹ năng.
 # Mã nối tiếp TN-15… ; build xoay vị trí đáp án của MCQ_EXTRA SAU mọi câu cũ → câu cũ giữ nguyên từng byte.
 MCQ_EXTRA = {
     "IOT": [

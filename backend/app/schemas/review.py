@@ -1,7 +1,7 @@
-"""Schema API ôn tập (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Schema API ôn tập.
 
 Nguyên tắc bảo mật: đề trả về cho người làm (AttemptOut) KHÔNG có correct_index, rubric, explanation
-— chỉ trả sau khi nộp (GĐ3, lịch sử bài làm).
+— chỉ trả sau khi nộp (lịch sử bài làm).
 """
 
 from datetime import datetime
@@ -22,7 +22,7 @@ class ReviewSkillOut(BaseModel):
 
 
 class ReviewStructureOut(BaseModel):
-    """Cấu trúc đề (chốt 09/11) — hiển thị ở màn Bắt đầu ôn tập."""
+    """Cấu trúc đề — hiển thị ở màn Bắt đầu ôn tập."""
 
     recognize: int
     understand: int
@@ -49,10 +49,10 @@ class AttemptSummaryOut(BaseModel):
 
 
 class UnfinishedAttemptOut(BaseModel):
-    """Bài làm dở ở khóa khác (19/11) — hiện khi đủ số bài dở tối đa để người học Tiếp tục / Bỏ bớt."""
+    """Bài làm dở ở khóa khác — hiện khi đủ số bài dở tối đa để người học Tiếp tục / Bỏ bớt."""
 
     attempt_id: int
-    course_id: int | None  # None = lượt ôn theo KỸ NĂNG (G2d, 22/11)
+    course_id: int | None  # None = lượt ôn theo KỸ NĂNG
     course_title: str  # "" với lượt theo kỹ năng
     skill_id: int | None = None  # lượt theo kỹ năng: kỹ năng đã ôn (node lộ trình)
     skill_name: str | None = None
@@ -90,7 +90,7 @@ class AttemptQuestionOut(BaseModel):
 
 class AttemptOut(BaseModel):
     attempt_id: int
-    course_id: int | None  # None = lượt ôn theo KỸ NĂNG (G2d, 22/11)
+    course_id: int | None  # None = lượt ôn theo KỸ NĂNG
     course_title: str  # "" với lượt theo kỹ năng
     skill_id: int | None = None  # lượt theo kỹ năng: kỹ năng đã ôn (node lộ trình)
     skill_name: str | None = None
@@ -123,7 +123,7 @@ class SaveAnswersRequest(BaseModel):
         return answers
 
 
-# ─────────────── Kết quả, lịch sử (GĐ3) ───────────────
+# ─────────────── Kết quả, lịch sử ───────────────
 
 
 class RubricResultOut(BaseModel):
@@ -132,7 +132,7 @@ class RubricResultOut(BaseModel):
     result: Literal["full", "partial", "none"]  # partial: chỉ còn ở bài chấm trước 15/11 (lịch sử)
     points: float
     evidence: str | None  # câu trích từ bài làm làm bằng chứng
-    reason: str | None = None  # B11: lý do AI chấm ý này (B7); None khi chấm từ khóa / bài chấm trước 15/11
+    reason: str | None = None  # lý do AI chấm ý này; None khi chấm từ khóa / bài chấm trước 15/11
 
 
 class ResultQuestionOut(BaseModel):
@@ -151,18 +151,18 @@ class ResultQuestionOut(BaseModel):
     is_correct: bool | None
     text_answer: str | None
     rubric: list[RubricResultOut] | None
-    # B11 (16/11) — chỉ câu tự luận có bài làm; None / False với trắc nghiệm, bài bỏ trống, lượt chấm trước B6
+    # chỉ câu tự luận có bài làm; None / False với trắc nghiệm, bài bỏ trống, lượt chấm theo cách cũ
     graded_by: Literal["ai", "keyword"] | None = None  # keyword: AI_MODE=mock hoặc Gemini lỗi → chấm từ khóa dự phòng
-    needs_review: bool = False  # D8/D10: điểm AI và từ khóa vẫn lệch sau khi chấm lại → điểm tính tạm, đang xem lại
-    reviewed: bool = False  # 17/11: giáo viên đã xem lại / chấm lại câu này (trang admin "Bài cần xem lại")
-    feedback: str | None = None  # nhận xét chung của AI (B7)
-    answer_hidden: bool = False  # G3e P3 (D29): lượt chưa Đạt → ẩn bài mẫu (và đáp án TN nếu cấu hình "none")
+    needs_review: bool = False  # điểm AI và từ khóa vẫn lệch sau khi chấm lại → điểm tính tạm, đang xem lại
+    reviewed: bool = False  # giáo viên đã xem lại / chấm lại câu này (trang admin "Bài cần xem lại")
+    feedback: str | None = None  # nhận xét chung của AI
+    answer_hidden: bool = False  # lượt chưa Đạt → ẩn bài mẫu (và đáp án TN nếu cấu hình "none")
 
 
 class AttemptResultOut(BaseModel):
     attempt_id: int
-    answers_hidden: bool = False  # G3e P3: có câu bị ẩn đáp án vì lượt chưa Đạt
-    course_id: int | None  # None = lượt ôn theo KỸ NĂNG (G2d, 22/11)
+    answers_hidden: bool = False  # có câu bị ẩn đáp án vì lượt chưa Đạt
+    course_id: int | None  # None = lượt ôn theo KỸ NĂNG
     course_title: str  # "" với lượt theo kỹ năng
     skill_id: int | None = None  # lượt theo kỹ năng: kỹ năng đã ôn (node lộ trình)
     skill_name: str | None = None
@@ -171,17 +171,17 @@ class AttemptResultOut(BaseModel):
     score: float | None
     passed: bool | None
     pass_score: float
-    mcq_score: float | None  # None khi status="grading" (đang chấm — T1)
+    mcq_score: float | None  # None khi status="grading" (đang chấm)
     essay_score: float | None
-    completed_course: bool  # lượt này làm khóa Hoàn thành + kỹ năng "Đã biết" (đạt lần đầu — B1)
-    skill_known: bool = False  # lượt theo kỹ năng ĐẠT → kỹ năng thành "Đã biết" (G2d)
+    completed_course: bool  # lượt này làm khóa Hoàn thành + kỹ năng "Đã biết" (đạt lần đầu)
+    skill_known: bool = False  # lượt theo kỹ năng ĐẠT → kỹ năng thành "Đã biết"
     started_at: datetime
     submitted_at: datetime | None
     questions: list[ResultQuestionOut]
 
 
 class HistoryItemOut(AttemptSummaryOut):
-    course_id: int | None  # None = lượt ôn theo KỸ NĂNG (G2d, 22/11)
+    course_id: int | None  # None = lượt ôn theo KỸ NĂNG
     course_title: str  # "" với lượt theo kỹ năng
     skill_id: int | None = None  # lượt theo kỹ năng: kỹ năng đã ôn (node lộ trình)
     skill_name: str | None = None
@@ -190,7 +190,7 @@ class HistoryItemOut(AttemptSummaryOut):
 
 
 class SkillReviewCourseOut(BaseModel):
-    """Một khóa ôn tập được cho kỹ năng (20/11 — huy hiệu ôn tập trên đồ thị lộ trình)."""
+    """Một khóa ôn tập được cho kỹ năng (huy hiệu ôn tập trên đồ thị lộ trình)."""
 
     course_id: int
     course_title: str
@@ -200,7 +200,7 @@ class SkillReviewCourseOut(BaseModel):
 
 
 class SkillDueOut(BaseModel):
-    """21/11 (Q12 guide.md) "Đến hạn ôn" — chỉ có với kỹ năng Đã biết đã từng ôn đạt."""
+    """Thông tin "Đến hạn ôn" — chỉ có với kỹ năng Đã biết đã từng ôn đạt."""
 
     due: bool  # True = đã tới hạn ôn lại → chấm cam trên huy hiệu
     due_at: datetime
@@ -212,7 +212,7 @@ class SkillDueOut(BaseModel):
 
 
 class GenerationOut(BaseModel):
-    """Việc AI soạn đề ở nền (G3d, 25/11) — màn "Đang soạn đề… bước x/4"."""
+    """Việc AI soạn đề ở nền — màn "Đang soạn đề… bước x/4"."""
 
     job_id: int
     skill_id: int  # kỹ năng giữ ngân hàng câu (có thể là tên trùng khác id của node)
@@ -231,10 +231,10 @@ class GenerationStartOut(BaseModel):
 
 
 class SkillReviewDirectOut(BaseModel):
-    """Ôn THẲNG theo kỹ năng (G2d, 22/11 — docs/guide.md mục 1): không cần tham gia khóa."""
+    """Ôn THẲNG theo kỹ năng: không cần tham gia khóa."""
 
     ready: bool  # đủ câu trong ngân hàng (kể cả của tên trùng) để ráp đề 15 câu
-    can_generate: bool = False  # G3d: chưa đủ câu nhưng AI soạn được khi bấm ôn
+    can_generate: bool = False  # chưa đủ câu nhưng AI soạn được khi bấm ôn
     in_progress_attempt_id: int | None
     last_attempt: AttemptSummaryOut | None
 
@@ -251,7 +251,7 @@ class SkillReviewsOut(BaseModel):
 
 
 class SkillReviewInfoOut(BaseModel):
-    """GET /skills/{id}/review (G2d) — thông tin ôn tập theo kỹ năng."""
+    """GET /skills/{id}/review — thông tin ôn tập theo kỹ năng."""
 
     skill_id: int
     skill: str
@@ -262,7 +262,7 @@ class SkillReviewInfoOut(BaseModel):
     in_progress_attempt_id: int | None
     unfinished_attempts: list[UnfinishedAttemptOut] = []
     attempts: list[AttemptSummaryOut]
-    will_generate: bool = False  # G3d: chưa đủ câu, bấm Bắt đầu → AI soạn đề ở nền
+    will_generate: bool = False  # chưa đủ câu, bấm Bắt đầu → AI soạn đề ở nền
     generation: GenerationOut | None = None  # việc soạn gần nhất của kỹ năng (đang chạy / lỗi gần đây)
 
 

@@ -1,4 +1,4 @@
-"""Model bảng `user_profiles` — thông tin cá nhân thêm của người dùng (module 01 · Tuấn · 12/11/2026).
+"""Model bảng `user_profiles` — thông tin cá nhân thêm của người dùng.
 
 Một dòng / người dùng (chưa nhập gì = chưa có dòng). Bảng RIÊNG, không thêm cột vào `users`:
 repo tạo bảng bằng create_all(), lệnh này KHÔNG thêm cột vào bảng đã có.
@@ -24,7 +24,7 @@ from sqlalchemy import (
 
 from app.core.database import Base
 
-GENDERS = ("male", "female")  # Nam / Nữ (chốt 12/11)
+GENDERS = ("male", "female")  # Nam / Nữ
 
 
 class UserProfile(Base):

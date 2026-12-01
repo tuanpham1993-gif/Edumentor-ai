@@ -1,4 +1,4 @@
-// Hàm định dạng dùng chung (FĐ2).
+// Hàm định dạng dùng chung.
 
 /** "Phạm Thanh Tuấn" → "PT" (chữ cái đầu của từ đầu và từ cuối) — avatar khi chưa có ảnh. */
 export function initials(fullName) {
@@ -21,7 +21,7 @@ export function formatDate(iso) {
   });
 }
 
-/** "2026-11-09T13:41:00Z" → "09/11/2026 20:41" (giờ Việt Nam) — ôn tập (09, GĐ4). */
+/** "2026-11-09T13:41:00Z" → "09/11/2026 20:41" (giờ Việt Nam) — ôn tập (09). */
 export function formatDateTime(iso) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
@@ -42,7 +42,7 @@ export function formatDateTime(iso) {
 }
 
 /** Thời gian tương đối kiểu Facebook: "Vừa xong", "5 phút trước", "3 giờ trước", "2 ngày trước";
- *  quá 7 ngày → ngày dd/mm/yyyy (chuông thông báo, 11/11). */
+ *  quá 7 ngày → ngày dd/mm/yyyy (chuông thông báo). */
 export function timeAgo(iso, now = Date.now()) {
   const time = new Date(iso).getTime();
   if (Number.isNaN(time)) return '';
@@ -57,7 +57,7 @@ export function timeAgo(iso, now = Date.now()) {
   return formatDate(iso);
 }
 
-/** "student" → "Học viên", "mentor" → "Mentor" (G3f 25/11), "admin" → "Quản trị viên". */
+/** "student" → "Học viên", "mentor" → "Mentor", "admin" → "Quản trị viên". */
 export function roleLabel(role) {
   if (role === 'admin') return 'Quản trị viên';
   return role === 'mentor' ? 'Mentor' : 'Học viên';

@@ -6,10 +6,10 @@
 Ráp đề bằng đúng mock_ai.pick_from_bank với cơ chế G3e (tránh câu của REVIEW_AVOID_LAST_ATTEMPTS lượt gần nhất; lượt
 gần nhất phạt N, cũ nhất phạt 1 — như review_repository.recent_submitted_question_ids) và nhóm loại trừ (7.5b).
 Báo cho từng kỹ năng:
-  - ngân hàng có đủ mục tiêu D25 (SKILL_TARGET) không → thiếu thì lượt làm lại sẽ gọi AI soạn bổ sung (topup);
+  - ngân hàng có đủ mục tiêu (SKILL_TARGET) không → thiếu thì lượt làm lại sẽ gọi AI soạn bổ sung (topup);
   - số đề có câu tự luận cùng nhóm với một câu khác trong đề (lộ đáp án, ràng buộc mềm phải lùi) — mong 0;
   - lượt 2 lặp bao nhiêu câu của lượt 1 và từ lượt 3 lặp TB bao nhiêu câu — CHỈ để tham khảo, không tính vào nhãn XEM:
-    Tuấn chấp nhận lặp khoảng 2–4 câu khi ngân hàng chỉ ~30 câu / kỹ năng (đổi nhãn 01/12).
+    Chấp nhận lặp khoảng 2–4 câu khi ngân hàng chỉ ~30 câu / kỹ năng.
 Nhãn: "OK " khi đủ mục tiêu D25, không đề nào lộ đáp án (trùng nhóm với câu tự luận), không đề thiếu câu;
 "XEM" khi một trong ba điều đó sai — dòng in thêm lý do.
 Chỉ tính câu soạn tay trong file đề (không có câu AI soạn).

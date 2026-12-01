@@ -1,10 +1,10 @@
-"""Khung + bộ kiểm câu hỏi AI soạn cho ôn THEO KỸ NĂNG (module 09 · Tuấn · G3b, 25/11/2026).
+"""Khung + bộ kiểm câu hỏi AI soạn cho ôn THEO KỸ NĂNG.
 
     GEMINI_QUESTION_SCHEMAS[kind]          gửi cho Gemini (responseSchema) — kind "mcq" | "essay"
     check_questions(data, kind, need, ...) kiểm LẠI phía server → (câu hợp lệ, lỗi). Lỗi (tiếng Anh) gửi lại cho AI khi soạn lại.
 Kiểm: khung (validator chung với ngân hàng soạn tay) · đúng mức của lần gọi · `passage` hợp lệ · `source_quote` có THẬT
 trong đoạn đó (chống bịa) · cấm "All / None of the above" · không trùng câu đã có / câu cùng lô (giống chữ ≥ 85%) ·
-tự luận: **L7** (P19, 25/11) — một ý barem có TẤT CẢ từ khóa chính nằm sẵn trong đề → học viên chép đề là được điểm → loại.
+tự luận: **L7** — một ý barem có TẤT CẢ từ khóa chính nằm sẵn trong đề → học viên chép đề là được điểm → loại.
 Kiểm theo NGHĨA (embedding), giải mù, bám nguồn sâu hơn → cổng G3c.
 """
 
@@ -101,7 +101,7 @@ def norm(text: str) -> str:
     return " ".join(re.sub(r"[^\w\s]", " ", (text or "").lower()).split())
 
 
-# 26/11 (3b): lời giải thích / bài mẫu nhắc tới "the text" — học viên KHÔNG thấy đoạn tài liệu → bỏ cụm dẫn nguồn
+# Lời giải thích / bài mẫu nhắc tới "the text" — học viên KHÔNG thấy đoạn tài liệu → bỏ cụm dẫn nguồn
 _SOURCE_REF = re.compile(
     r"according to the (?:text|passage|source|document|context),?\s*"
     r"|(?:the|this) (?:text|passage|source|document|context) "
@@ -132,7 +132,7 @@ def is_duplicate(content: str, others: list[str]) -> bool:
 
 
 def leaked_items(content: str, rubric: list[dict]) -> list[int]:
-    """L7: số thứ tự (1..) các ý barem mà MỌI từ khóa chính đều có sẵn trong đề (so cả cụm, theo ranh giới từ)."""
+    """Số thứ tự (1..) các ý barem mà MỌI từ khóa chính đều có sẵn trong đề (so cả cụm, theo ranh giới từ)."""
     text = f" {norm(content)} "
     leaked = []
     for i, item in enumerate(rubric, start=1):
@@ -213,7 +213,7 @@ def check_questions(
         seen.append(norm(q.content))
         left[q.level] -= 1
         item = _as_question(q, kind)
-        item["explanation"] = clean_explanation(item["explanation"])  # 26/11: không nhắc "the text" (3b)
+        item["explanation"] = clean_explanation(item["explanation"])  # không nhắc "the text"
         good.append(item)
     missing = {level: n for level, n in left.items() if n > 0}
     if missing:

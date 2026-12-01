@@ -1,4 +1,4 @@
-// Trạng thái đăng nhập dùng chung cho cả app (module 01 · Tuấn · FĐ2, 07/11/2026).
+// Trạng thái đăng nhập dùng chung cho cả app.
 //
 // React Context = "kho dữ liệu chung": component nào cũng đọc được (qua useAuth()),
 // không phải truyền user qua từng tầng component.
@@ -6,7 +6,7 @@
 //   status : 'loading'  → đang kiểm tra (mở app có token → đang gọi GET /me)
 //            'authenticated' → đã đăng nhập (user có dữ liệu)
 //            'guest'    → khách
-//            'error'    → có token nhưng KHÔNG tới được máy chủ (tắt / mất mạng / 5xx) — FĐ7 08/11
+//            'error'    → có token nhưng KHÔNG tới được máy chủ (tắt / mất mạng / 5xx)
 //                         giữ nguyên token, route hiện trang 503 + nút Thử lại (retry)
 //   user   : { user_id, full_name, email, role, avatar_url, created_at } | null
 //   login(email, password), logout(), refreshUser(), setUser(user), retry()
@@ -29,8 +29,8 @@ export function AuthProvider({ children }) {
 
   // Mở app (hoặc F5) mà còn token → hỏi backend "tôi là ai". client.js tự refresh nếu access hết hạn.
   //   - 401 / 403 (phiên không còn hợp lệ) → xóa token, về khách.
-  //   - Không tới được máy chủ / 5xx → GIỮ token, status 'error' (trang 503). Trước 08/11 chỗ này
-  //     xóa token luôn → backend tắt một lúc là người dùng bị đăng xuất oan.
+  //   - Không tới được máy chủ / 5xx → GIỮ token, status 'error' (trang 503) — không xóa token,
+  //     để backend tắt một lúc thì người dùng không bị đăng xuất oan.
   const checkSession = useCallback(async () => {
     if (!getAccessToken()) {
       setStatus('guest');

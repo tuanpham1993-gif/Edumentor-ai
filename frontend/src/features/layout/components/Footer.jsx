@@ -1,7 +1,7 @@
-// Footer cho trang cần đăng nhập (FĐ7, 08/11/2026). Bộ demo chưa có footer → bản đề xuất.
-// 4 cột theo ý Tuấn: Giới thiệu · Học tập · Liên hệ · Địa chỉ. Hàng dưới: bản quyền + lên đầu trang.
+// Footer cho trang cần đăng nhập. Bộ demo chưa có footer → bản đề xuất.
+// 4 cột: Giới thiệu · Học tập · Liên hệ · Địa chỉ. Hàng dưới: bản quyền + lên đầu trang.
 //
-// 16/11: điền liên hệ thật (Tuấn) + bản đồ nhỏ nhúng Google Maps ở cột Địa chỉ (không cần API key,
+// điền liên hệ thật + bản đồ nhỏ nhúng Google Maps ở cột Địa chỉ (không cần API key,
 // loading="lazy" → chỉ tải khi cuộn tới footer).
 import { Link } from 'react-router-dom';
 
@@ -46,7 +46,7 @@ function scrollToTop() {
 /** guest: dùng ở trang chủ cho khách → logo dẫn về '/' thay vì /me */
 export default function Footer({ guest = false }) {
   const { user } = useAuth();
-  const admin = isAdmin(user); // 29/11: admin không vào trang học viên → bỏ link phần học
+  const admin = isAdmin(user); // admin không vào trang học viên → bỏ link phần học
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>

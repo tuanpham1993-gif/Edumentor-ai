@@ -1,4 +1,4 @@
-"""Test email chào mừng khi đăng ký (module 01 · Tuấn · 12/11/2026). Không gửi thật (conftest chặn SMTP)."""
+"""Test email chào mừng khi đăng ký. Không gửi thật (conftest chặn SMTP)."""
 
 from app.core import email as email_module
 from app.routers.v1.endpoints import auth as auth_router

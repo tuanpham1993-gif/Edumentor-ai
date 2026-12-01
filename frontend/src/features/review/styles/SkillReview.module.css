@@ -1,4 +1,4 @@
-/* Huy hiệu ôn tập trên node đồ thị lộ trình + bảng nhỏ (module 09 · Tuấn · 20/11/2026 — theo mẫu review-on-graph). */
+/* Huy hiệu ôn tập trên node đồ thị lộ trình + bảng nhỏ (theo mẫu review-on-graph). */
 .wrap {
   position: relative;
   display: inline-flex;
@@ -100,7 +100,7 @@
 }
 .action { align-self: flex-end; }
 
-/* 29/11 — biểu tượng trong nhãn trạng thái (đứng yên = làm dở, rỗng = chưa ôn, xoay = đang chấm) */
+/* biểu tượng trong nhãn trạng thái (đứng yên = làm dở, rỗng = chưa ôn, xoay = đang chấm) */
 .stillDot,
 .hollowDot {
   width: 8px;
@@ -125,7 +125,7 @@
 @keyframes turn { to { transform: rotate(360deg); } }
 @keyframes blink { 40% { opacity: 0.2; } }
 
-/* 21/11 (Q12) — "Đến hạn ôn": chấm cam trên huy hiệu + dòng nhắc trong bảng nhỏ */
+/* "Đến hạn ôn": chấm cam trên huy hiệu + dòng nhắc trong bảng nhỏ */
 .badge {
   position: relative;
 }

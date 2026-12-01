@@ -1,7 +1,7 @@
-"""Cổng kiểm câu AI soạn — G3c (module 09 · Tuấn · 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.4, D8, P7).
+"""Cổng kiểm câu AI soạn.
 
-Chạy SAU check_questions (G3b: khung, câu trích, trùng chữ, L7). Câu hỏng cổng bị LOẠI và soạn lại (D3) — khác phase 05
-của thầy (chỉ gắn cờ) vì câu dùng ngay (D1).
+Chạy SAU check_questions (G3b: khung, câu trích, trùng chữ). Câu hỏng cổng bị LOẠI và soạn lại — khác phase 05
+của thầy (chỉ gắn cờ) vì câu dùng ngay.
 
     run_gate(questions, kind, ctx) → (câu đạt — có ai_check["gate"], [(câu hỏng, lý do tiếng Anh)])
 
@@ -14,7 +14,7 @@ Phép kiểm:
      (câu trắc nghiệm và tự luận cùng chủ đề là bình thường — hiệu chỉnh 25/11).
   4. Bài giả tự luận (bộ chấm từ khóa, 0 lượt gọi): bài mẫu ≥ REVIEW_GATE_MODEL_MIN; bài chép đề ≤ REVIEW_GATE_COPY_MAX;
      bài mẫu câu khác ≤ REVIEW_GATE_OTHER_MAX → không thì loại.
-  5. Trùng ý (25/11, Bước A — question_idea): câu trích phủ lên câu nguồn mà câu CÙNG LOẠI đã có (ngân hàng / vừa đạt)
+  5. Trùng ý (question_idea): câu trích phủ lên câu nguồn mà câu CÙNG LOẠI đã có (ngân hàng / vừa đạt)
      đã dùng → loại; lý do gửi lại cho AI "trích câu khác". Không cần embedder.
   + Bám nguồn: cosine(câu + đáp án, đoạn nguồn) — CHỈ GHI, không loại.
 Không có embedder → bỏ qua 3 và bám nguồn ("skipped"). Lỗi AI khi giải mù (503…) → AIUnavailableError đi ra ngoài.
@@ -29,7 +29,7 @@ from app.ai.review import keyword_grading, question_idea
 from app.ai.review.grading_schema import AIOutputError
 from app.core.config import settings
 
-GATE_VERSION = "gate-v2"  # v2 (25/11): + trùng ý (phép 5)
+GATE_VERSION = "gate-v2"  # v2: + trùng ý (phép 5)
 
 Solve = Callable[[str, list[dict]], object]  # (skill, items[{id, content, options}]) -> {"answers": [{id, index}]}
 Embed = Callable[[str], list[float] | None]
@@ -72,13 +72,13 @@ def _lengths(q: dict) -> tuple[int, int]:
 
 
 def length_ratio(q: dict) -> float:
-    """L1: độ dài (ký tự) đáp án đúng / lựa chọn sai dài nhất."""
+    """Độ dài (ký tự) đáp án đúng / lựa chọn sai dài nhất."""
     correct, longest_wrong = _lengths(q)
     return round(correct / max(longest_wrong, 1), 2)
 
 
 def length_hint(q: dict) -> bool:
-    """L1: đáp án đúng dài bất thường → đoán được (tỉ lệ VÀ chênh lệch tuyệt đối)."""
+    """Đáp án đúng dài bất thường → đoán được (tỉ lệ VÀ chênh lệch tuyệt đối)."""
     correct, longest_wrong = _lengths(q)
     return length_ratio(q) > settings.REVIEW_GATE_LENGTH_RATIO and correct - longest_wrong >= (
         settings.REVIEW_GATE_LENGTH_MIN_DIFF

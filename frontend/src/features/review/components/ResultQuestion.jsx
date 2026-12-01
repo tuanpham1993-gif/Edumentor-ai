@@ -1,7 +1,7 @@
-// Một câu trong trang Kết quả (module 09 · Tuấn · GĐ4) — màn demo ReviewDetail(-Explanation).
+// Một câu trong trang Kết quả — màn demo ReviewDetail(-Explanation).
 //   Trắc nghiệm: 4 lựa chọn, đánh dấu "Bạn chọn" / "Đáp án đúng", giải thích ẩn / hiện.
 //   Tự luận: bài làm, bảng chấm từng ý (Đạt / Chưa đạt + điểm + câu trích làm bằng chứng), đáp án mẫu.
-//   B11 (16/11): câu trích TÔ SÁNG ngay trong bài làm (đánh số theo ý), lý do từng ý, nhận xét chung,
+//   câu trích TÔ SÁNG ngay trong bài làm (đánh số theo ý), lý do từng ý, nhận xét chung,
 //   nhãn "Chấm bởi AI" / "Chấm tự động theo từ khóa", "Đang xem lại" (điểm tính tạm).
 import { GRADED_BY, LEVEL_TEXT, OPTION_LETTERS, RUBRIC_RESULT, formatScore, highlightSegments } from '../reviewFormat.js';
 import styles from '../styles/ResultQuestion.module.css';
@@ -136,7 +136,7 @@ export default function ResultQuestion({ question: q, showExplanation, onToggle 
         <p className="muted small" style={{ margin: 0 }}>
           🔒 {q.type === 'mcq' ? 'Đáp án và giải thích' : 'Bài mẫu'} sẽ hiện khi bạn đạt bài ôn tập.
         </p>
-      )}{/* G3e P3 (25/11, D29) */}
+      )}
       {q.explanation && (
         <div className={styles.explain}>
           <button type="button" className={styles.toggle} aria-expanded={showExplanation} onClick={onToggle}>

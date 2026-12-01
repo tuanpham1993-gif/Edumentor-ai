@@ -1,5 +1,5 @@
-// Phạm vi kỹ năng — /admin/skill-scopes (module 09 · Tuấn · G3.0, 24/11/2026).
-// Mỗi kỹ năng một nhãn: AI có được TỰ SOẠN câu ôn tập cho kỹ năng đó không (docs/guide.md Q8, sửa 22/11).
+// Phạm vi kỹ năng — /admin/skill-scopes.
+// Mỗi kỹ năng một nhãn: AI có được TỰ SOẠN câu ôn tập cho kỹ năng đó không.
 //   Mở       = câu có đáp án đúng rõ ràng VÀ nhóm / học viên nhận ra khi AI soạn sai (Docker, SQL, Excel, Scrum…)
 //   Không mở = kỹ năng mềm, chuyên ngành nhóm không kiểm chứng được (Workday, điều dưỡng…)
 //   Chưa rõ  = mặc định CHƯA mở — admin xem và bật nếu hợp

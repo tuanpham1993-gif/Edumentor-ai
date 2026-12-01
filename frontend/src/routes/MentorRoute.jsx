@@ -1,4 +1,4 @@
-// Trang MENTOR (G3f, 25/11 — Tuấn): khách → /login; không phải mentor / admin → về /me.
+// Trang MENTOR: khách → /login; không phải mentor / admin → về /me.
 // Backend vẫn chặn bằng require_mentor (403) — đây chỉ là lớp giao diện.
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 

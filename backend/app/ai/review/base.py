@@ -1,4 +1,4 @@
-"""Khuôn chung cho "AI" của module 09 (Tuấn · GĐ2, 09/11/2026).
+"""Khuôn chung cho "AI" của module 09.
 
 Mọi AI (mock, thật) nhận CÙNG một GenerationRequest và trả về danh sách câu hỏi dạng dict
 (định dạng ở ai/review/validator.py). review_service không cần biết đang dùng AI nào (AI_MODE).
@@ -31,8 +31,8 @@ class GenerationRequest:
     need:        số câu cần theo mức độ, vd {"recognize": 2, "understand": 1, "easy": 1}
     chunks:      đoạn tri thức RAG vừa truy xuất (ngữ cảnh cho AI)
     candidates:  câu đang có trong ngân hàng của kỹ năng (mock bốc từ đây; AI thật dùng để tránh trùng)
-    avoid_question_ids: câu của lượt trước — tránh lặp lại nếu còn câu khác (A1)
-    system_prompt / prompt: prompt đã dựng (lưu vết — A4)
+    avoid_question_ids: câu của lượt trước — tránh lặp lại nếu còn câu khác
+    system_prompt / prompt: prompt đã dựng (lưu vết)
     """
 
     course_title: str
@@ -44,12 +44,12 @@ class GenerationRequest:
     avoid_question_ids: set[int] = field(default_factory=set)
     system_prompt: str = ""
     prompt: str = ""
-    pending_count: int = 0  # câu AI đã soạn đang chờ duyệt (7.5c) — tính vào ngưỡng "đủ câu"
+    pending_count: int = 0  # câu AI đã soạn đang chờ duyệt — tính vào ngưỡng "đủ câu"
 
 
 @dataclass
 class EssayGrade:
-    """Kết quả chấm chi tiết MỘT câu (B7): items như grade_essay + nhận xét chung + phiên bản prompt + số lần gọi."""
+    """Kết quả chấm chi tiết MỘT câu: items như grade_essay + nhận xét chung + phiên bản prompt + số lần gọi."""
 
     items: list[dict]
     feedback: str | None = None
@@ -74,6 +74,6 @@ class ReviewAI(ABC):
         """
 
     def grade_essay_detailed(self, question: dict, answer: str | None) -> EssayGrade:
-        """Như grade_essay + feedback / prompt_version / attempts (B7). Mặc định bọc grade_essay — AI nào có thêm
+        """Như grade_essay + feedback / prompt_version / attempts. Mặc định bọc grade_essay — AI nào có thêm
         thông tin (Gemini) thì ghi đè. Pipeline khối 4 gọi hàm này."""
         return EssayGrade(items=self.grade_essay(question, answer))

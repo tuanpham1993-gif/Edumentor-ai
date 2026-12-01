@@ -1,5 +1,5 @@
-// Trang đăng ký (module 01 · Tuấn · FĐ3, 07/11/2026) — theo màn demo Register.
-//   - 4 ô: Họ và tên, Email, Mật khẩu, Xác nhận mật khẩu (Q3).
+// Trang đăng ký — theo màn demo Register.
+//   - 4 ô: Họ và tên, Email, Mật khẩu, Xác nhận mật khẩu.
 //   - Ô Mật khẩu: dòng gợi ý + 5 quy tắc 3 trạng thái (xám → xanh / đỏ) cập nhật khi gõ.
 //   - Ô Xác nhận: "✓ Mật khẩu xác nhận khớp" (xanh) / "✗ … không khớp" (đỏ) khi gõ.
 //   - Lỗi từ server: 409 (email đã có) → ô Email; 422 → đúng ô theo fieldErrors.
@@ -36,7 +36,7 @@ const SERVER_FIELD = {
 export default function RegisterPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  // Từ thẻ "bắt đầu nhanh" ở trang chủ → điền sẵn họ tên + email (08/11)
+  // Từ thẻ "bắt đầu nhanh" ở trang chủ → điền sẵn họ tên + email
   const [values, setValues] = useState(() => ({
     ...EMPTY,
     fullName: location.state?.fullName ?? '',

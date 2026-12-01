@@ -1,4 +1,4 @@
-"""Validate G1 dataset samples (Phase 2, section 2.9). Canonical copy of the validator.
+"""Validate G1 dataset samples. Canonical copy of the validator.
 
 Usage (from Edumentor-ai/backend):
     python -m app.utils.g1_dataset.validate <file.json | file.jsonl> [more files...]

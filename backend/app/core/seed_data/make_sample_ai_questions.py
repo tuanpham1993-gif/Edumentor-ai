@@ -1,4 +1,4 @@
-"""Tạo 6 câu MẪU "AI soạn — tự duyệt" cho kỹ năng Docker để test tay trang mentor (module 09 · Tuấn · G3f, 25/11/2026).
+"""Tạo 6 câu MẪU "AI soạn — tự duyệt" cho kỹ năng Docker để test tay trang mentor.
 
 Chưa có G3c (AI soạn câu thật) thì hàng chờ mentor trống → script này tạo câu giả lập. Câu mẫu gắn
 `ai_check = {"sample": "g3f"}` để xóa đúng câu mẫu. Có 1 câu CỐ Ý SAI (câu "mọi chỉ thị tạo layer") để mentor thử
@@ -114,7 +114,7 @@ SAMPLES = [
 
 
 def _docker(db) -> int | None:
-    """Id kỹ năng Docker có đoạn tài liệu (G3a đã viết cho #192)."""
+    """Id kỹ năng Docker có đoạn tài liệu (đã có đoạn cho #192)."""
     return db.scalar(
         select(Skills.skill_id)
         .join(KnowledgeChunk, KnowledgeChunk.skill_id == Skills.skill_id)
@@ -159,7 +159,7 @@ def main(argv=None) -> int:
             data = {k: v for k, v in sample.items() if k != "chunk"}
             data |= {"skill_id": skill_id, "chunk_id": chunks[min(sample["chunk"], len(chunks) - 1)]}
             question = bank.create_question(db, data, source="ai", review_status="auto_approved")
-            question.is_active = True  # auto_approved: dùng ngay (D1)
+            question.is_active = True  # auto_approved: dùng ngay
             db.get(ReviewQuestionMeta, question.question_id).ai_check = MARK
         db.commit()
         print(f"Đã tạo {len(SAMPLES)} câu mẫu AI soạn cho Docker #{skill_id} (câu 3 cố ý sai).")

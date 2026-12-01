@@ -1,4 +1,4 @@
-/* Form: .field, .input, .input.invalid, .field-error, autofill. (tách từ index.css, 08/11/2026) */
+/* Form: .field, .input, .input.invalid, .field-error, autofill. (tách từ index.css) */
 
 /* ---------- Form ---------- */
 .field {
@@ -39,7 +39,7 @@
   color: var(--text);
   font-size: 14px;
 }
-/* Trình duyệt tự điền (autofill) tô nền xanh xám → phủ lại đúng màu ô nhập của theme (08/11) */
+/* Trình duyệt tự điền (autofill) tô nền xanh xám → phủ lại đúng màu ô nhập của theme */
 .input input:-webkit-autofill,
 .input input:-webkit-autofill:hover,
 .input input:-webkit-autofill:focus {

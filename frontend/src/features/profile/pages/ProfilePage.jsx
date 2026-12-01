@@ -1,13 +1,13 @@
-// Trang Hồ sơ (module 01 · Tuấn · FĐ5, 07/11/2026) — theo màn demo Profile.
+// Trang Hồ sơ — theo màn demo Profile.
 //   - Thẻ đầu: ảnh / chữ viết tắt, họ tên, email, vai trò, ngày tham gia.
-//   - Nút: Chỉnh sửa hồ sơ (/me/edit). (12/11: bỏ nút Đổi mật khẩu — vào từ menu avatar "Cài đặt tài khoản".) (12/11: bỏ nút Đăng xuất — đã có trong
-//     menu avatar và cột trái Cài đặt.)
-//   - (12/11) Bỏ công tắc Tối / Sáng ở đầu trang — đã có trang "Giao diện" trong menu avatar.
-//   - 4 ô thống kê: GET /me/summary (7.2 · 12/11) — khóa đang học / đã hoàn thành (user_courses của Khôi),
-//     kỹ năng đã biết; "Lộ trình đang theo" = null (chờ lộ trình của Hòa dùng user_id) → hiện "—".
-//   - 3 khối dưới: Kỹ năng của tôi = dữ liệu thật (SkillsSummary, FĐ6); Ôn tập gần đây = dữ liệu thật
-//     module 09 (RecentReviews, 11/11); Khóa học của tôi (module khóa học) chưa có API → <PendingBlock>.
-//   - Icon trên 3 nút theo demo (11/11).
+//   - Nút: Chỉnh sửa hồ sơ (/me/edit). Đổi mật khẩu / Đăng xuất nằm trong menu avatar
+//     và cột trái Cài đặt.
+//   - Bỏ công tắc Tối / Sáng ở đầu trang — đã có trang "Giao diện" trong menu avatar.
+//   - 4 ô thống kê: GET /me/summary — khóa đang học / đã hoàn thành (user_courses),
+//     kỹ năng đã biết; "Lộ trình đang theo" = null (lộ trình chưa gắn user_id) → hiện "—".
+//   - 3 khối dưới: Kỹ năng của tôi = dữ liệu thật (SkillsSummary); Ôn tập gần đây = dữ liệu thật
+//     module 09 (RecentReviews); Khóa học của tôi (module khóa học) chưa có API → <PendingBlock>.
+//   - Icon trên 3 nút theo demo.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 

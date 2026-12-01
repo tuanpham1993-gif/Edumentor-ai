@@ -21,7 +21,7 @@ export default function StateSkillNode({ data }) {
     <div className={className} title={meta.hint}>
       <Handle type="target" position={Position.Left} isConnectable={false} className={styles.handle} />
       {data.isTarget && <span className={styles.targetFlag} aria-label="Mục tiêu">★ Mục tiêu</span>}
-      {/* Review badge (module 09, Tuấn): every skill that is not locked (REVIEWABLE_STATES); hides itself outside
+      {/* Review badge: every skill that is not locked (REVIEWABLE_STATES); hides itself outside
           <SkillReviewProvider> (e.g. on the preview page) or when there is nothing to review. */}
       {data.state === 'completed' && <span className={styles.doneTick} aria-label="Đã hoàn thành">✓</span>}
       {REVIEWABLE_STATES.has(data.state) && (

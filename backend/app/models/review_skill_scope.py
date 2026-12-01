@@ -1,11 +1,11 @@
-"""Model bảng `review_skill_scopes` — phạm vi ôn tập theo kỹ năng (module 09 · Tuấn · G3.0, 24/11/2026).
+"""Model bảng `review_skill_scopes` — phạm vi ôn tập theo kỹ năng.
 
-Mỗi kỹ năng một nhãn, quyết định AI có được TỰ SOẠN câu ôn tập cho kỹ năng đó không (docs/guide.md Q8 sửa 22/11):
+Mỗi kỹ năng một nhãn, quyết định AI có được TỰ SOẠN câu ôn tập cho kỹ năng đó không:
   - 'open'    Mở      — câu có đáp án đúng rõ ràng VÀ nhóm / học viên nhận ra khi AI soạn sai (Docker, SQL, Excel, Scrum…)
   - 'closed'  Không mở — kỹ năng mềm (đáp án chủ quan), chuyên ngành nhóm không kiểm chứng được (Workday, điều dưỡng…)
   - 'unsure'  Chưa rõ  — mặc định CHƯA mở; admin xem và bật nếu hợp
 Kỹ năng đã có ngân hàng câu soạn tay luôn ôn được, bất kể nhãn. Chưa có dòng = coi như 'unsure'.
-Bảng riêng của module 09 — KHÔNG thêm cột vào `skills` (bảng của Hòa / Khôi). Chạy lại phân loại không ghi đè nhãn admin.
+Bảng riêng của module 09 — KHÔNG thêm cột vào `skills`. Chạy lại phân loại không ghi đè nhãn admin.
 """
 
 from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Integer, String, func

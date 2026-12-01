@@ -1,4 +1,4 @@
-// Dải "Gợi ý cho bạn" ở đầu trang Khám phá kỹ năng (FĐ6, 08/11/2026 — Tuấn chọn phương án 3).
+// Dải "Gợi ý cho bạn" ở đầu trang Khám phá kỹ năng.
 // Dữ liệu: GET /api/me/skills/suggestions — kỹ năng CHƯA có trong hồ sơ, theo thứ tự:
 //   Học tiếp  (sau kỹ năng bạn đã có, vd có Python → Pandas)
 //   Liên quan (cùng nhóm với kỹ năng bạn đã có)

@@ -1,4 +1,4 @@
-// Quên mật khẩu (module 01 · Tuấn · FĐ4, 07/11/2026) — theo màn demo ForgotPassword.
+// Quên mật khẩu — theo màn demo ForgotPassword.
 // Gửi xong LUÔN sang "Đã gửi", dù email có tài khoản hay không — khớp backend (FR-47):
 // không để lộ email nào đã đăng ký.
 import { useState } from 'react';

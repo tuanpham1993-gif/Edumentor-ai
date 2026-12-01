@@ -1,6 +1,6 @@
-"""AI viết đoạn tri thức cho MỘT VÀI kỹ năng theo tên (module 09 · Tuấn · G3a, 24/11/2026) — dùng để đo / thử.
+"""AI viết đoạn tri thức cho MỘT VÀI kỹ năng theo tên — dùng để đo / thử.
 
-Bình thường đoạn được viết TỰ ĐỘNG khi học viên ôn kỹ năng thiếu câu (G3d) hoặc admin bấm "AI viết đoạn tài liệu".
+Bình thường đoạn được viết TỰ ĐỘNG khi học viên ôn kỹ năng thiếu câu hoặc admin bấm "AI viết đoạn tài liệu".
 Script này không viết hàng loạt cho cả 3.467 kỹ năng Mở (tốn lượt Gemini). Cần AI_MODE=real + LLM_API_KEY / LLM_MODEL.
 
     cd backend

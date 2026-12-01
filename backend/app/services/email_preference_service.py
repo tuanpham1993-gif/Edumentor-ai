@@ -1,10 +1,10 @@
-"""Tùy chọn nhận email (module 01 · Tuấn · 11/11/2026).
+"""Tùy chọn nhận email.
 
     get_preferences(db, user_id)          — 3 công tắc (chưa lưu lần nào → mặc định)
     update_preferences(db, user_id, ...)  — đổi một phần hoặc tất cả (service này commit)
     wants_email(db, user_id, key)         — module GỬI email hỏi trước khi gửi
 
-Module khác dùng (vd Khôi gửi email khóa gợi ý, nhắc ôn tập đến hạn, phản hồi góp ý):
+Module khác dùng (vd gửi email khóa gợi ý, nhắc ôn tập đến hạn, phản hồi góp ý):
     from app.services import email_preference_service
     if email_preference_service.wants_email(db, user_id, "course_suggestions"):
         send_email(...)

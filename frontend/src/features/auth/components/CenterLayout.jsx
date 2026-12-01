@@ -1,4 +1,4 @@
-// Khung trang căn giữa cho Quên mật khẩu / Đã gửi / Đặt lại / Hết hiệu lực (FĐ4, theo màn demo).
+// Khung trang căn giữa cho Quên mật khẩu / Đã gửi / Đặt lại / Hết hiệu lực (theo màn demo).
 // Header khách dùng chung (PublicHeader), 2 đèn trang trí luôn sáng, thẻ ở giữa.
 // Thẻ dùng AuthCard.module.css (chung với trang Đăng nhập) để giống hệt nhau.
 import { Link } from 'react-router-dom';
@@ -29,7 +29,7 @@ export default function CenterLayout({ children }) {
   return (
     <div className={styles.page}>
       <AuthScene variant="ambient" />
-      {/* Header khách dùng chung (08/11) — thay thanh trên riêng của trang này */}
+      {/* Header khách dùng chung — thay thanh trên riêng của trang này */}
       <PublicHeader />
 
       <DecorLamp side={{ left: '12%' }} delay={0} glowTop={70} />

@@ -1,4 +1,4 @@
-/* Khối "Kỹ năng của tôi" trên Hồ sơ — theo demo (_block_7j34e, _skills_7j34e), FĐ6 08/11/2026. */
+/* Khối "Kỹ năng của tôi" trên Hồ sơ — theo demo (_block_7j34e, _skills_7j34e). */
 .block {
   padding: 22px;
   display: flex;
@@ -30,7 +30,7 @@
 .list li:nth-child(n + 5) { animation-delay: 160ms; }
 .empty { margin: 0; font-size: 13.5px; color: var(--text-muted); }
 
-/* 29/11: cột "Điểm" — tiêu đề và các dòng dùng CHUNG 3 cột (tên · điểm · trạng thái) */
+/* cột "Điểm" — tiêu đề và các dòng dùng CHUNG 3 cột (tên · điểm · trạng thái) */
 .head,
 .list.scored li {
   display: grid;

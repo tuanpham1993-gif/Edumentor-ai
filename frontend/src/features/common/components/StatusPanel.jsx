@@ -1,4 +1,4 @@
-// Khối thông báo trạng thái dùng chung (module 01 · Tuấn · FĐ7, 08/11/2026).
+// Khối thông báo trạng thái dùng chung.
 // Dùng cho: trang 404, "Đang phát triển" (501), máy chủ không phục vụ (503).
 // Nhóm khác dùng lại được, vd: <StatusPanel icon={...} title="..." actions={...}>Nội dung</StatusPanel>
 //   icon     : 'tool' | 'server' | 'search'

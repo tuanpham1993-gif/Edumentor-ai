@@ -1,5 +1,4 @@
-"""Runner pipeline kiểu n8n — chuỗi khối, mỗi khối một việc, có nhánh, thử lại, nhật ký từng khối
-(module 09 · Tuấn · B6, 14/11/2026 — docs/Review-AI-Grading.md mục 2).
+"""Runner pipeline kiểu n8n — chuỗi khối, mỗi khối một việc, có nhánh, thử lại, nhật ký từng khối.
 
     Node(name, run, retries, on_error)   một khối; run(ctx) -> Step | None
     run_pipeline(nodes, ctx)             gọi lần lượt; ghi ctx.trace = [{node, status, ms, attempts, output, error}]

@@ -1,4 +1,4 @@
-// Thêm / sửa câu hỏi ôn tập — 7.6 P2 sửa có phiên bản, P3 thêm câu (module 09 · Tuấn · 16/11/2026).
+// Thêm / sửa câu hỏi ôn tập — sửa có phiên bản, thêm câu mới.
 //
 // Thêm (detail không có question_id — dùng blankQuestion): chọn loại TN / TL, mã điền sẵn mã gợi ý (để trống →
 // backend tự cấp như lúc Duyệt), gửi đủ trường → câu phiên bản 1, đã duyệt, bật ngay.
@@ -25,7 +25,7 @@ const LEVELS = {
     { value: 'advanced', text: 'Nâng cao' },
   ],
 };
-const RUBRIC_SIZE = { easy: [2, 3], advanced: [4, 5] }; // khớp validator backend (chốt 09/11)
+const RUBRIC_SIZE = { easy: [2, 3], advanced: [4, 5] }; // khớp validator backend
 
 // Câu trống cho form "Thêm câu hỏi" — barem mặc định 3 ý 4 + 3 + 3 (câu dễ cần 2–3 ý, tổng 10)
 export function blankQuestion(type, skillId, skillName) {

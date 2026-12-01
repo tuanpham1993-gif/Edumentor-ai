@@ -1,4 +1,4 @@
-// Đáp án (trắc nghiệm) / barem + đáp án mẫu (tự luận) của một câu — module 09 (Tuấn · 16/11/2026 · 7.6).
+// Đáp án (trắc nghiệm) / barem + đáp án mẫu (tự luận) của một câu.
 import { OPTION_LETTERS, formatScore } from '../../review/reviewFormat.js';
 import styles from '../styles/AdminReviewQuestions.module.css';
 

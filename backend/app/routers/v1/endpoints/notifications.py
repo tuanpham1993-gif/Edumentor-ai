@@ -1,4 +1,4 @@
-"""API thông báo — chuông trên header (module 01 · Tuấn · 11/11/2026). Prefix /api/me/notifications.
+"""API thông báo — chuông trên header. Prefix /api/me/notifications.
 
     GET   /api/me/notifications?unread_only=&page=&size=  — danh sách (tab Tất cả / Chưa đọc) + số chưa đọc
     GET   /api/me/notifications/unread-count               — số chưa đọc (frontend hỏi ~60 giây/lần)

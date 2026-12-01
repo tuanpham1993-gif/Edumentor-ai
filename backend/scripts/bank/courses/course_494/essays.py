@@ -2,7 +2,7 @@
 """Tự luận khóa 494 (đợt 1: IOT, IOTM, MSG · đợt 2: SENS, RO, NI · đợt 3: DA, DAT).
 Mỗi ý: (câu mô tả, điểm, main_keywords, sub_keywords).
 
-Câu mô tả theo MỨC TỐI THIỂU, hai mẫu cố định (Tuấn duyệt 26/11, khớp quy tắc 8 và 12 của prompt chấm):
+Câu mô tả theo MỨC TỐI THIỂU, hai mẫu cố định (khớp quy tắc 8 và 12 của prompt chấm):
   "<ý> (any one of: a, b, c)."       nêu MỘT chi tiết là đạt; danh sách KHÔNG dùng "and"
   "<chủ thể> (both needed: a; b)."   phải đủ; KHÔNG có câu tóm tắt ở đầu (Gemini coi nó là ý chính)
 Từ khóa chính = phần giải thích / cách xử lý; tên khái niệm làm chủ thể (sub) khi cần gắn đúng đối tượng.

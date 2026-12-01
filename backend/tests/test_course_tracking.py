@@ -1,6 +1,6 @@
 """Test module Lưu khóa học và Theo dõi trạng thái (`user_courses`).
 
-Bao phủ 8 endpoint + tích hợp kỹ năng hồ sơ (D05, S7) + cổng nối module 09 (`course_gateway.py`):
+Bao phủ 8 endpoint + tích hợp kỹ năng hồ sơ + cổng nối module 09 (`course_gateway.py`):
   - POST   /api/me/bookmarks
   - GET    /api/me/bookmarks
   - DELETE /api/me/bookmarks/{course_id}

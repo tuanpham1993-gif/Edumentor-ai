@@ -1,7 +1,7 @@
-// Đoạn tài liệu (đoạn tri thức RAG) của MỘT kỹ năng — khối trên trang Câu hỏi ôn tập (module 09 · Tuấn · G3a, 24/11/2026).
+// Đoạn tài liệu (đoạn tri thức RAG) của MỘT kỹ năng — khối trên trang Câu hỏi ôn tập.
 // AI soạn câu ôn tập bám vào các đoạn này (RAG). Admin xem / thêm / sửa / xóa; nút "AI viết đoạn tài liệu" cho AI viết các
-// đoạn còn thiếu (3 đoạn / kỹ năng) từ mô tả các khóa dạy kỹ năng — lưu NGAY (dùng trước, kiểm sau — D1). Kỹ năng phải
-// "Mở" ở trang Phạm vi kỹ năng. Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.1.
+// đoạn còn thiếu (3 đoạn / kỹ năng) từ mô tả các khóa dạy kỹ năng — lưu NGAY (dùng trước, kiểm sau). Kỹ năng phải
+// "Mở" ở trang Phạm vi kỹ năng.
 import { useCallback, useEffect, useState } from 'react';
 
 import * as reviewAdminApi from '../../../api/reviewAdmin.api.js';

@@ -1,5 +1,5 @@
 // Component Hero đầu trang Khóa học với 2 chiếc đèn treo nghệ thuật & Ô tìm kiếm
-// Tái tạo chuẩn visual từ prototype docs/EduMentor-UI-design/ui-design/html/Courses.html.
+// Tái tạo chuẩn visual từ prototype Courses.html.
 import { useEffect, useState } from 'react';
 
 import styles from '../styles/CoursesPage.module.css';

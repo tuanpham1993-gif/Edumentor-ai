@@ -1,4 +1,4 @@
-"""Test B4 — gom bài, tạo phiếu chấm, gộp gold.csv (module 09 · Tuấn · 14/11/2026). Không cần DB.
+"""Test gom bài, tạo phiếu chấm, gộp gold.csv. Không cần DB.
 
 Chạy:  python -m pytest tests/test_gold_sheets.py -v      (trong thư mục backend)
 """
@@ -122,7 +122,7 @@ def test_csv_roundtrip_keeps_vietnamese_and_excel_bom(tmp_path):
     assert gs.read_csv(path)[0]["answer_text"] == "vòng lặp — break"
 
 
-# ─────────────── 15/11: mã ẩn danh + một người chấm ───────────────
+# ─────────────── mã ẩn danh + một người chấm ───────────────
 
 
 def test_sheet_hides_answer_ids_behind_stable_anonymous_codes():
@@ -153,7 +153,7 @@ def test_unknown_sheet_id_is_an_error():
 
 
 def test_partial_label_is_rejected_after_15_11():
-    """15/11 (Hòa): chỉ Đạt / Không đạt — phiếu còn chọn partial thì báo lỗi, không lặng lẽ quy đổi."""
+    """Chỉ Đạt / Không đạt — phiếu còn chọn partial thì báo lỗi, không lặng lẽ quy đổi."""
     answers = [answer("R1")]
     sheet = gs.make_sheet(answers, SPLIT, "hoa")
     with pytest.raises(gs.GoldError, match="không dùng partial"):

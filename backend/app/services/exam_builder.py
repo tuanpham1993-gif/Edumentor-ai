@@ -1,11 +1,11 @@
-"""Khung đề ôn tập (A1, A2, A13 — chốt 09/11) (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Khung đề ôn tập.
 
 Hàm thuần (không DB) → test kỹ được:
     plan_exam(...)    quyết định MỖI KỸ NĂNG cần bao nhiêu câu ở MỖI MỨC ĐỘ
     order_exam(...)   xếp thứ tự câu trên đề + xáo thứ tự 4 lựa chọn
 
 Khung 15 câu: 6 TN Nhận biết + 6 TN Thông hiểu + 2 TL dễ + 1 TL nâng cao.
-  - Mọi kỹ năng của khóa phải có câu TN trong ngân hàng, thiếu → "Chưa có đề ôn tập" (sửa 11/11).
+  - Mọi kỹ năng của khóa phải có câu TN trong ngân hàng, thiếu → "Chưa có đề ôn tập".
   - Mỗi kỹ năng ≥ 1 câu TN (khóa > 12 kỹ năng → chọn 12, ưu tiên kỹ năng lượt trước CHƯA hỏi).
   - TN chia đều giữa các kỹ năng; 3 câu TL ưu tiên 3 kỹ năng khác nhau.
   - Ngẫu nhiên trong từng lựa chọn (rng truyền vào → test lặp lại được).
@@ -17,7 +17,7 @@ from collections import defaultdict
 STRUCTURE = {"recognize": 6, "understand": 6, "easy": 2, "advanced": 1}
 MCQ_LEVELS = ("recognize", "understand")
 TOTAL_QUESTIONS = sum(STRUCTURE.values())  # 15
-MAX_POINTS = {"recognize": 0.5, "understand": 0.5, "easy": 1.0, "advanced": 2.0}  # thang 10 (A11)
+MAX_POINTS = {"recognize": 0.5, "understand": 0.5, "easy": 1.0, "advanced": 2.0}  # thang 10
 
 
 class NotEnoughQuestionsError(Exception):
@@ -38,7 +38,7 @@ def plan_exam(
     """available[(skill_id, level)] = số câu đang có trong ngân hàng. Không đủ → NotEnoughQuestionsError.
 
     fresh[(skill_id, level)] = số câu CHƯA dùng ở lượt trước (mặc định = available). Khi phải chọn giữa
-    các kỹ năng, ưu tiên chỗ còn câu mới → lượt sau ít lặp câu (A1). Không đủ câu mới thì vẫn lặp.
+    các kỹ năng, ưu tiên chỗ còn câu mới → lượt sau ít lặp câu. Không đủ câu mới thì vẫn lặp.
     """
     cap = defaultdict(int, available)
     unused = defaultdict(int, available if fresh is None else fresh)

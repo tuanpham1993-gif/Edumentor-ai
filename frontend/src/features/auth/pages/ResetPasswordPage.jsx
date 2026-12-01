@@ -1,9 +1,9 @@
-// Đặt lại mật khẩu (module 01 · Tuấn · FĐ4, 07/11/2026) — theo màn demo ResetPassword.
+// Đặt lại mật khẩu — theo màn demo ResetPassword.
 // Mở từ link trong email: /reset-password?token=...  (khi dev, link in ở terminal backend)
 //   - Không có token trong URL → trang "Liên kết không còn hiệu lực".
 //   - Quy tắc mật khẩu 3 trạng thái (xám / xanh / đỏ) cập nhật khi gõ (PasswordRules).
 //   - 400 (token sai / hết hạn / đã dùng) → trang "Liên kết không còn hiệu lực".
-//   - Thành công → backend đã thu hồi mọi phiên (Q10) → xóa đăng nhập trên máy này → /login.
+//   - Thành công → backend đã thu hồi mọi phiên → xóa đăng nhập trên máy này → /login.
 import { useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 

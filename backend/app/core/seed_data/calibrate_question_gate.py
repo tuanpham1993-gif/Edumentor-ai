@@ -1,8 +1,8 @@
-"""Hiệu chỉnh cổng G3c trên câu SOẠN TAY đã duyệt (module 09 · Tuấn · 25/11/2026 — bước 5 phase 05 của thầy).
+"""Hiệu chỉnh cổng kiểm câu trên câu SOẠN TAY đã duyệt.
 
 Chạy các phép kiểm của cổng (KHÔNG loại câu nào, KHÔNG ghi DB) trên mọi câu đang bật, đã duyệt (khóa demo 312 / 743 /
 1855…) rồi xuất CSV + bảng tóm tắt để chốt ngưỡng trong config.py. Giải mù gom theo kỹ năng, tối đa 12 câu / lần gọi.
-Câu soạn tay bị giải mù ra đáp án khác → Tuấn xem lại (có thể ngân hàng sai thật). Cần AI_MODE=real + khóa Gemini.
+Câu soạn tay bị giải mù ra đáp án khác → cần xem lại (có thể ngân hàng sai thật). Cần AI_MODE=real + khóa Gemini.
 
     cd backend
     python -m app.core.seed_data.calibrate_question_gate --out data/cache/gate_calibration

@@ -1,4 +1,4 @@
-// Kiểm tra dữ liệu form PHÍA TRÌNH DUYỆT (FĐ3) — báo lỗi ngay, đỡ một lượt gọi server.
+// Kiểm tra dữ liệu form PHÍA TRÌNH DUYỆT — báo lỗi ngay, đỡ một lượt gọi server.
 // Quy tắc mật khẩu GIỐNG HỆT backend `core/security.py` → validate_password (FR-48).
 // Backend vẫn kiểm tra lại: đây chỉ giúp người dùng, không thay được kiểm tra ở server.
 

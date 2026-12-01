@@ -234,7 +234,7 @@
     min-height: 480px;
   }
 }
-/* 20/11 (Tuấn, Hòa nhờ) — chú thích màu node, nổi ở góc dưới phải đồ thị (Controls ở góc dưới trái) */
+/* chú thích màu node, nổi ở góc dưới phải đồ thị (Controls ở góc dưới trái) */
 .graphLegend {
   display: flex;
   flex-wrap: wrap;

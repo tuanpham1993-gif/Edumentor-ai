@@ -1,4 +1,4 @@
-/* Phân trang dùng chung (FĐ6, 08/11/2026). */
+/* Phân trang dùng chung. */
 .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
 .num,
 .step {

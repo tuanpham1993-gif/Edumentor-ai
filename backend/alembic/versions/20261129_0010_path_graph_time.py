@@ -1,16 +1,3 @@
-"""Thời lượng học trên đồ thị lộ trình — 2 cột mới của learning_path_graphs (tính năng của Hòa, commit f6996a5;
-migration Tuấn viết 29/11/2026 vì model đã thêm cột mà chưa có migration → database CÓ SẴN thiếu cột, trang lộ trình lỗi).
-
-- total_hours_requirement: tổng số giờ cần học (NULL = chưa tính được)
-- node_time_requirements:  {"<skill_id>": giờ} cho từng kỹ năng; lộ trình cũ = {} (chưa có số giờ)
-
-An toàn cho database ĐÃ có cột (database mới được create_all từ model rồi mới đóng dấu phiên bản): có rồi thì bỏ qua.
-
-Revision ID: 0010_path_graph_time
-Revises: 0009_learning_path_v2
-Create Date: 2026-11-29
-"""
-
 from collections.abc import Sequence
 
 import sqlalchemy as sa

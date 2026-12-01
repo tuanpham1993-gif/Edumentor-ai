@@ -1,4 +1,4 @@
-"""Tắt câu AI soạn TRÙNG Ý đã có trong ngân hàng (module 09 · Tuấn · Bước A, 25/11/2026 — docs mục 7.7).
+"""Tắt câu AI soạn TRÙNG Ý đã có trong ngân hàng.
 
 Cùng ý = cùng loại câu + câu trích phủ lên chung một câu nguồn (app/ai/review/question_idea.py). Mỗi nhóm giữ MỘT câu:
 câu mentor đã Đạt trước, rồi câu cũ nhất. Câu còn lại: is_active = False, disabled_reason = 'duplicate_idea' (câu vẫn

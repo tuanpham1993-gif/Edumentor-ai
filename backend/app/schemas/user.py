@@ -1,4 +1,4 @@
-"""Schema hồ sơ người dùng /api/me* (module 01 · Tuấn · GĐ2–GĐ3, 05–06/11/2026).
+"""Schema hồ sơ người dùng /api/me*.
 
 - UserMe               : dữ liệu TRẢ RA (response) — không bao giờ có hashed_password.
 - UpdateMeRequest      : body PATCH /api/me — chỉ sửa họ tên.
@@ -24,9 +24,9 @@ class UserMe(BaseModel):
     full_name: str
     email: str
     role: str
-    avatar_url: str | None = None  # None khi chưa có ảnh (GĐ7 mới làm upload)
+    avatar_url: str | None = None  # None khi chưa có ảnh 
     created_at: datetime
-    # Thông tin cá nhân thêm (12/11) — bảng user_profiles; chưa nhập → None
+    # Thông tin cá nhân thêm — bảng user_profiles; chưa nhập → None
     date_of_birth: date | None = None
     gender: Literal["male", "female"] | None = None
     hometown: str | None = None
@@ -36,7 +36,7 @@ class UserMe(BaseModel):
 
 
 class UpdateMeRequest(BaseModel):
-    """PATCH /me — sửa họ tên + thông tin cá nhân (12/11); email, vai trò chỉ đọc (FR-03).
+    """PATCH /me — sửa họ tên + thông tin cá nhân; email, vai trò chỉ đọc (FR-03).
 
     Không khai báo email / role → client gửi kèm cũng bị Pydantic bỏ qua.
     Các trường cá nhân: KHÔNG gửi = giữ nguyên; gửi null = xóa; gửi giá trị = cập nhật.
@@ -121,9 +121,9 @@ class MessageResponse(BaseModel):
 
 
 class MeSummary(BaseModel):
-    """4 ô thống kê trang Hồ sơ (7.2 · 12/11/2026). None = chưa có dữ liệu → frontend hiện "—"."""
+    """4 ô thống kê trang Hồ sơ. None = chưa có dữ liệu → frontend hiện "—"."""
 
-    courses_in_progress: int  # user_courses 'ongoing' (Khôi)
-    courses_completed: int  # user_courses 'completed' — chỉ do ôn tập đạt (module 09)
+    courses_in_progress: int  # user_courses 'ongoing'
+    courses_completed: int  # user_courses 'completed' — chỉ do ôn tập đạt
     known_skills: int  # user_skills 'known'
-    active_paths: int | None  # lộ trình 'ongoing' (Hòa) — None tới khi learning_paths dùng users.user_id
+    active_paths: int | None  # lộ trình 'ongoing' — None tới khi learning_paths dùng users.user_id

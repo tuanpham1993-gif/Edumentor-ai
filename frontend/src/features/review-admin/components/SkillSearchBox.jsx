@@ -1,4 +1,4 @@
-// Ô "Tìm kỹ năng" trên trang Ngân hàng câu hỏi (module 09 · Tuấn · G1, 21/11/2026 — docs/Review-Skill-Search.md).
+// Ô "Tìm kỹ năng" trên trang Ngân hàng câu hỏi.
 // Gõ tên kỹ năng (tiếng Anh / tiếng Việt, sai chính tả nhẹ) → GET /admin/review/skills/search → danh sách kỹ năng kèm
 // số câu đang bật / chờ duyệt và các tên trùng. Chọn một kỹ năng → onPick({ skill_id, skill }) — không cần chọn khóa.
 // confident = true (khớp nguyên văn / rất gần) → đánh dấu "khớp nhất"; không chắc thì chỉ liệt kê, người dùng tự chọn.

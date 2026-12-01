@@ -1,4 +1,4 @@
-"""Môi trường chạy Alembic (Tuấn · G2a, 22/11/2026).
+"""Môi trường chạy Alembic.
 
 - Địa chỉ DB: DATABASE_URL (app.core.config) — không ghi trong alembic.ini.
 - target_metadata = Base.metadata (nạp toàn bộ model qua `import app.models`) → `--autogenerate` so model với DB.

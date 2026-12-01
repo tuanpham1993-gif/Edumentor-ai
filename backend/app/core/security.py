@@ -1,8 +1,8 @@
-"""Bảo mật dùng chung: băm mật khẩu, quy tắc mật khẩu, JWT (module 01 · Tuấn · GĐ1, 05/11/2026).
+"""Bảo mật dùng chung: băm mật khẩu, quy tắc mật khẩu, JWT.
 
 - Phần 1 — Mật khẩu: hash_password, verify_password, validate_password.
 - Phần 2 — JWT access token: create_access_token, decode_access_token.
-- Phần 3 — Token ngẫu nhiên (GĐ5–GĐ6): generate_token, hash_token.
+- Phần 3 — Token ngẫu nhiên: generate_token, hash_token.
 
 Không phụ thuộc HTTP hay DB → dùng được ở mọi nơi (service, script, test).
 """
@@ -139,7 +139,7 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
-# ─────────────── Mã hóa dữ liệu cá nhân nhạy cảm (CCCD) — 12/11/2026 ───────────────
+# ─────────────── Mã hóa dữ liệu cá nhân nhạy cảm (CCCD) ───────────────
 # Khóa suy ra từ SECRET_KEY (không cần thêm biến .env). ⚠️ Đổi SECRET_KEY → không giải mã được CCCD cũ
 # (người dùng nhập lại) — chấp nhận ở đồ án; triển khai thật nên dùng khóa riêng PII_ENCRYPTION_KEY.
 

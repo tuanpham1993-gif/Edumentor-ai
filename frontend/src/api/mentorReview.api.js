@@ -1,4 +1,4 @@
-// API mentor duyệt câu ôn tập AI soạn — module 09 (Tuấn · G3f, 25/11/2026 — D19–D23).
+// API mentor duyệt câu ôn tập AI soạn — module 09.
 // Backend: backend/app/routers/v1/endpoints/mentor_review.py (chỉ mentor + admin; học viên 403).
 import client from './client.js';
 

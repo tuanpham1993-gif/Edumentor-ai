@@ -1,4 +1,4 @@
-// Ô nhập có nhãn, icon và thông báo dưới ô (FĐ3; bổ sung trạng thái 07/11).
+// Ô nhập có nhãn, icon và thông báo dưới ô.
 // Dùng class chung styles/forms.css: .field, .input, .input.invalid (viền đỏ), .field-error.
 //   error   : chuỗi lỗi → viền đỏ + dòng ✗ đỏ dưới ô
 //   invalid : true → chỉ viền đỏ, không có dòng chữ (vd ô Email khi đăng nhập sai)

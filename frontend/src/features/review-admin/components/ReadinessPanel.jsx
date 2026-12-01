@@ -1,4 +1,4 @@
-// Mức sẵn sàng ôn tập (7.4) — thẻ từng khóa + bảng từng kỹ năng của khóa đang chọn (module 09 · Tuấn · 16/11/2026).
+// Mức sẵn sàng ôn tập — thẻ từng khóa + bảng từng kỹ năng của khóa đang chọn.
 // "Đủ để ôn" do backend tính bằng đúng hàm ráp đề của học viên → thẻ này trùng với việc học viên có bấm Bắt đầu được không.
 import { READINESS_LEVELS } from '../reviewAdminFormat.js';
 import styles from '../styles/AdminReviewQuestions.module.css';

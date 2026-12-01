@@ -1,4 +1,4 @@
-"""Model bảng `email_preferences` — người dùng chọn nhận loại email nào (module 01 · Tuấn · 11/11/2026).
+"""Model bảng `email_preferences` — người dùng chọn nhận loại email nào.
 
 Một dòng / người dùng. CHƯA có dòng = dùng mặc định (DEFAULTS) — không cần tạo dòng lúc đăng ký.
 Bảng RIÊNG (không thêm cột vào `users`): repo tạo bảng bằng create_all(), lệnh này KHÔNG thêm cột
@@ -12,7 +12,7 @@ from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, func
 
 from app.core.database import Base
 
-# Mặc định theo màn thiết kế Tuấn gửi 11/11
+# Mặc định theo màn thiết kế
 DEFAULTS = {
     "review_reminder": True,  # Nhắc ôn tập đến hạn — tối đa 1 email / tuần
     "course_suggestions": False,  # Khóa học gợi ý mới cho lộ trình

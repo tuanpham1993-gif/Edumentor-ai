@@ -1,8 +1,8 @@
 # ruff: noqa: ISC004 — dữ liệu đề: chuỗi dài ngắt dòng trong danh sách là cố ý
 """Đoạn tri thức khóa 494 — (mã kỹ năng, tiêu đề, nội dung). Mã đoạn: <KỸ NĂNG>-K01, K02… theo thứ tự.
-Đợt 1 (26/11/2026): IOT, IOTM, MSG — module 1 + messaging của module 3.
-Đợt 2 (27/11): SENS, RO, NI — module 2 "Sensors & Interfaces".
-Đợt 3 (27/11): DA, DAT — module 4 "Data Analysis for IoT".
+Đợt 1: IOT, IOTM, MSG — module 1 + messaging của module 3.
+Đợt 2: SENS, RO, NI — module 2 "Sensors & Interfaces".
+Đợt 3: DA, DAT — module 4 "Data Analysis for IoT".
 Mỗi đoạn bám tên video trong đề cương công khai của khóa (IIT Bombay, Coursera)."""
 
 CHUNKS = [

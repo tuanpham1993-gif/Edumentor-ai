@@ -1,4 +1,4 @@
-"""G1Output -> NormalizedG1Output (Phase 3 normalization + G2 skill linking).
+"""G1Output -> NormalizedG1Output (normalization + G2 skill linking).
 
 Pure mapping. The lookups are passed in so this module needs no database or Qdrant:
     link_skills(names)        -> list[SkillLink]       one per name, same order

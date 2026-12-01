@@ -98,7 +98,7 @@
 
 /* ---------- Card grid ---------- */
 
-/* Tuấn 22/11 (Hòa yêu cầu): 5 thẻ / hàng, đổi số cột theo màn hình như row-cols-* của Bootstrap
+/* 5 thẻ / hàng, đổi số cột theo màn hình như row-cols-* của Bootstrap
    (≥1200: 5 · 992–1199: 4 · 768–991: 3 · 576–767: 2 · <576: 1). stretch → thẻ cùng hàng cao bằng nhau. */
 .gridLearningPaths {
     display: grid;

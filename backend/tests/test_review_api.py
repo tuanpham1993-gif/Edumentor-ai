@@ -1,4 +1,4 @@
-"""Test API ôn tập GĐ2: thông tin, bắt đầu / làm tiếp, xem đề, lưu câu trả lời (module 09 · Tuấn · 09/11/2026).
+"""Test API ôn tập: thông tin, bắt đầu / làm tiếp, xem đề, lưu câu trả lời.
 
 Dùng ngân hàng THẬT của khóa 312 (bản tiếng Việt, data/review/archive/course_312.json) nạp vào DB test.
 Chạy:  python -m pytest tests/test_review_api.py -v      (trong thư mục backend)
@@ -50,7 +50,7 @@ def bank_312(db_session, student_headers):
     db_session.flush()
     for skill_id in SKILL_IDS:
         db_session.add(CourseSkill(course_id=312, skill_id=skill_id))
-    # Khóa 999: 1 kỹ năng CÓ câu hỏi (dùng chung với 312) + 1 kỹ năng CHƯA có → vẫn "chưa có đề" (A1, sửa 11/11)
+    # Khóa 999: 1 kỹ năng CÓ câu hỏi (dùng chung với 312) + 1 kỹ năng CHƯA có → vẫn "chưa có đề"
     db_session.add(CourseSkill(course_id=999, skill_id=SKILL_IDS[0]))
     db_session.add(CourseSkill(course_id=999, skill_id=99001))
     seed_review.seed_bank(db_session, BANK)
@@ -106,7 +106,7 @@ def test_info_course_without_bank(client, bank_312, student_headers):
 
 @pytest.mark.parametrize(
     ("status", "code"),
-    # 'bookmarked' (bảng student_courses của Khôi): mới lưu khóa, chưa đăng ký → như chưa tham gia
+    # 'bookmarked' (bảng student_courses): mới lưu khóa, chưa đăng ký → như chưa tham gia
     [(None, "not_enrolled"), ("bookmarked", "not_enrolled"), ("abandoned", "abandoned")],
 )
 def test_info_and_start_blocked_by_enrollment(client, bank_312, student_headers, monkeypatch, status, code):
@@ -126,7 +126,7 @@ def test_completed_course_can_review_again(
     monkeypatch.setattr(course_gateway, "get_enrollment_status", lambda *_: "completed")
     assert (
         client.get(INFO_URL, headers=student_headers).json()["can_start"] is True
-    )  # B2
+    )
 
 
 def test_unknown_course_and_no_token(client, bank_312, student_headers):
@@ -224,7 +224,7 @@ def test_new_attempt_avoids_previous_questions(
         "graded",
         4,
         False,
-    )  # giả lập đã nộp (GĐ3)
+    )  # giả lập đã nộp
     db_session.commit()
     previous = {a.question_id for a in attempt.answers}
 
@@ -244,7 +244,7 @@ def test_new_attempt_avoids_previous_questions(
     assert len(overlap) <= 3
 
 
-# ─────────────── Sinh đề: sinh lại + ngân hàng dự phòng (A6) ───────────────
+# ─────────────── Sinh đề: sinh lại + ngân hàng dự phòng ───────────────
 
 
 class FakeAI(ReviewAI):
@@ -334,7 +334,7 @@ class NewQuestionAI(FakeAI):
 
 
 def test_new_ai_questions_saved_to_bank(client, bank_312, student_headers, db_session):
-    """7.5c (QT6-A, 16/11): câu AI soạn mới vào ngân hàng ở trạng thái CHỜ DUYỆT (tắt), KHÔNG vào đề."""
+    """Câu AI soạn mới vào ngân hàng ở trạng thái CHỜ DUYỆT (tắt), KHÔNG vào đề."""
     client.get(INFO_URL, headers=student_headers)
     before = db_session.query(ReviewQuestion).count()
 
@@ -353,7 +353,7 @@ def test_new_ai_questions_saved_to_bank(client, bank_312, student_headers, db_se
 
 
 def test_new_ai_questions_are_recorded_in_trace(client, bank_312, student_headers, db_session):
-    """7.5c: trace ghi số câu AI đã gửi chờ duyệt + đề lấy từ ngân hàng (fallback) cho từng kỹ năng."""
+    """Trace ghi số câu AI đã gửi chờ duyệt + đề lấy từ ngân hàng (fallback) cho từng kỹ năng."""
     client.get(INFO_URL, headers=student_headers)
     body = review_service.start_attempt(
         db_session, user_of(db_session), 312, rng=random.Random(2), ai=NewQuestionAI()
@@ -364,7 +364,7 @@ def test_new_ai_questions_are_recorded_in_trace(client, bank_312, student_header
 
 
 def test_pending_questions_count_towards_bank_target(client, bank_312, student_headers, db_session):
-    """7.5c: câu chờ duyệt tính vào ngưỡng 'đủ câu' → lượt sau AI được báo đã có câu chờ duyệt."""
+    """Câu chờ duyệt tính vào ngưỡng 'đủ câu' → lượt sau AI được báo đã có câu chờ duyệt."""
     from app.repositories import review_repository
 
     client.get(INFO_URL, headers=student_headers)
@@ -388,7 +388,7 @@ def test_pending_questions_count_towards_bank_target(client, bank_312, student_h
 
 
 def test_next_attempt_avoids_new_versions_of_previous_questions(client, bank_312, student_headers, db_session):
-    """7.5a (16/11): lượt 1 làm câu v1 → admin sửa thành v2 (câu đã có bài làm → phiên bản mới) → lượt 2 không ra v2."""
+    """Lượt 1 làm câu v1 → admin sửa thành v2 (câu đã có bài làm → phiên bản mới) → lượt 2 không ra v2."""
     from app.services import review_bank_service
 
     client.get(INFO_URL, headers=student_headers)
@@ -412,7 +412,7 @@ def test_next_attempt_avoids_new_versions_of_previous_questions(client, bank_312
 
 
 def test_family_questions_covers_all_versions_and_questions_without_meta(bank_312, db_session):
-    """7.5a: họ = family_id; câu nạp trước 13/11 chưa có meta là họ của chính nó."""
+    """Họ = family_id; câu nạp trước 13/11 chưa có meta là họ của chính nó."""
     from app.repositories import review_repository
     from app.services import review_bank_service
 
@@ -438,7 +438,7 @@ def test_family_questions_covers_all_versions_and_questions_without_meta(bank_31
 
 
 def test_real_ai_does_not_generate_when_active_plus_pending_reach_target(monkeypatch):
-    """7.5c: kỹ năng có 15 câu đang bật + 5 câu chờ duyệt (= ngưỡng 20) → Gemini KHÔNG soạn thêm, bốc ngân hàng."""
+    """Kỹ năng có 15 câu đang bật + 5 câu chờ duyệt (= ngưỡng 20) → Gemini KHÔNG soạn thêm, bốc ngân hàng."""
     import httpx
 
     from app.ai.review.base import GenerationRequest
@@ -469,7 +469,7 @@ def test_real_ai_does_not_generate_when_active_plus_pending_reach_target(monkeyp
 def test_invalid_ai_question_is_skipped_without_breaking_attempt(
     client, bank_312, student_headers, db_session, monkeypatch
 ):
-    """7.5c: một câu AI không lưu được (lỗi kiểm tra) chỉ bị bỏ qua; học viên vẫn bắt đầu làm bài với 15 câu."""
+    """Một câu AI không lưu được (lỗi kiểm tra) chỉ bị bỏ qua; học viên vẫn bắt đầu làm bài với 15 câu."""
     from app.services import review_bank_service
 
     real = review_bank_service.create_question

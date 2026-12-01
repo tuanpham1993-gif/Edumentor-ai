@@ -1,5 +1,5 @@
 /* Thẻ form của khu Tài khoản — dùng chung cho Đăng nhập / Đăng ký (AuthLayout) và
-   Quên / Đặt lại mật khẩu (CenterLayout). Tách khỏi AuthLayout.module.css 08/11/2026
+   Quên / Đặt lại mật khẩu (CenterLayout). Tách khỏi AuthLayout.module.css
    để CenterLayout không phải "mượn" CSS của layout khác. */
 .card {
   width: 100%;
@@ -25,7 +25,7 @@
   animation: rise var(--d-slow) var(--e-in) both;
 }
 
-/* Viền sáng chạy quanh thẻ (FĐ7 08/11, theo demo 3D). Dùng ::before → không thêm phần tử con,
+/* Viền sáng chạy quanh thẻ (theo demo 3D). Dùng ::before → không thêm phần tử con,
    không ảnh hưởng thứ tự nth-child ở trên. Trình duyệt chưa hỗ trợ @property → viền sáng đứng yên. */
 @property --glow-angle {
   syntax: '<angle>';

@@ -1,4 +1,4 @@
-// Mentor ôn tập — /admin/review-mentors (module 09 · Tuấn · G3f, 25/11/2026 — D22).
+// Mentor ôn tập — /admin/review-mentors.
 // Admin gán vai trò mentor cho tài khoản CÓ SẴN (theo email) / thu hồi về học viên. Không đổi được tài khoản admin.
 // Mentor duyệt câu AI soạn ở /mentor/review (Đạt / Phản ánh lỗi) và vẫn học như học viên.
 import { useCallback, useEffect, useState } from 'react';

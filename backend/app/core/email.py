@@ -37,7 +37,7 @@ def send_email(to: str, subject: str, body: str) -> None:
 
 
 def send_welcome_email(to: str, full_name: str) -> None:
-    """Email chào mừng khi đăng ký thành công (Tuấn · 12/11/2026). Router gửi SAU khi tài khoản đã lưu;
+    """Email chào mừng khi đăng ký thành công. Router gửi SAU khi tài khoản đã lưu;
     gửi lỗi chỉ ghi log, không làm hỏng việc đăng ký."""
     body = (
         f"Xin chào {full_name},\n\n"
@@ -77,8 +77,8 @@ def send_review_result_email(
     attempt_id: int,
     target: str = "khóa học",
 ) -> None:
-    """Email kết quả ôn tập (module 09 · GĐ3). Router gửi SAU khi kết quả đã lưu; lỗi gửi chỉ ghi log.
-    target: "khóa học" | "kỹ năng" (ôn theo kỹ năng — G2d, 22/11); course_title là tên khóa hoặc tên kỹ năng."""
+    """Email kết quả ôn tập. Router gửi SAU khi kết quả đã lưu; lỗi gửi chỉ ghi log.
+    target: "khóa học" | "kỹ năng" (ôn theo kỹ năng); course_title là tên khóa hoặc tên kỹ năng."""
     link = f"{settings.FRONTEND_URL}/review/{attempt_id}/result"
     verdict = "ĐẠT" if passed else "CHƯA ĐẠT"
     lines = [
@@ -97,7 +97,7 @@ def send_review_result_email(
 
 
 def send_review_due_email(to: str, full_name: str, skills: list[str]) -> None:
-    """Email nhắc "Đến hạn ôn" (module 09 · 21/11, Q12): gom mọi kỹ năng đến hạn, tối đa 1 email / tuần — chỉ gửi
+    """Email nhắc "Đến hạn ôn": gom mọi kỹ năng đến hạn, tối đa 1 email / tuần — chỉ gửi
     khi người dùng bật "Nhắc ôn tập" (email_preferences.review_reminder). Không chứa điểm hay nội dung bài làm."""
     link = f"{settings.FRONTEND_URL}/me/courses"
     lines = [

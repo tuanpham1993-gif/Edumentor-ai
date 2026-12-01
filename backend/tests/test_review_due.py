@@ -1,4 +1,4 @@
-"""Đến hạn ôn — Q12 guide.md (module 09 · Tuấn · 21/11/2026).
+"""Đến hạn ôn.
 
 Quy tắc: theo kỹ năng; chỉ kỹ năng Đã biết đã từng ôn đạt; khoảng nhắc 7 → 30 → 90 ngày theo số lần đạt liên tiếp,
 lần gần nhất chưa đạt → 7 ngày; quá hạn chỉ nhắc (không hạ Đã biết); chuông ≤ 1 lần / 24 giờ, email ≤ 1 lần / tuần
@@ -175,6 +175,6 @@ def test_notification_type_sync_skips_sqlite():
 
 
 def test_background_job_is_off_by_default():
-    # Mặc định tắt (21/11): máy dev cấu hình Gmail không tự gửi email nhắc; bật bằng .env
+    # Mặc định tắt: máy dev cấu hình Gmail không tự gửi email nhắc; bật bằng .env
     assert type(due.settings).model_fields["REVIEW_DUE_JOB_ENABLED"].default is False
     assert due.start_background(lambda: None) is False

@@ -1,4 +1,4 @@
-"""Chi tiết việc AI soạn câu: lý do câu bị loại theo từng vòng (Tuấn · 26/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.7).
+"""Chi tiết việc AI soạn câu: lý do câu bị loại theo từng vòng.
 
 - review_generation_jobs + detail (JSON): {"rounds": [{step, kind, need, passed, saved, calls, rejected: {nhóm: số câu},
   examples: [lý do mẫu]}], "chunks_added": n}. Trước đây lý do chỉ ghi log → soạn đề thất bại phải đoán nguyên nhân.

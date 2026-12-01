@@ -1,5 +1,5 @@
-"""Test B11 — API kết quả trả thêm lý do từng ý, nhận xét chung, chấm bởi AI / từ khóa, "đang xem lại"
-(module 09 · Tuấn · 16/11/2026). Không gọi Gemini (AI giả).
+"""Test API kết quả trả thêm lý do từng ý, nhận xét chung, chấm bởi AI / từ khóa, "đang xem lại".
+Không gọi Gemini (AI giả).
 
 Chạy:  python -m pytest tests/test_review_result_b11.py -v      (trong thư mục backend)
 """
@@ -90,7 +90,7 @@ def test_blank_essay_and_mcq_have_no_grading_label(client, bank_312, student_hea
 
 
 def test_needs_review_flag_reaches_the_result(client, bank_312, student_headers, db_session):
-    """Điểm AI lệch chấm từ khóa > 3 sau khi chấm lại (B8) → kết quả báo "đang xem lại"."""
+    """Điểm AI lệch chấm từ khóa > 3 sau khi chấm lại → kết quả báo "đang xem lại"."""
 
     class StingyAI(MockAI):
         name = "gemini"
@@ -108,7 +108,7 @@ def test_needs_review_flag_reaches_the_result(client, bank_312, student_headers,
 
 
 def test_old_attempt_without_pipeline_trace_still_renders(client, bank_312, student_headers, db_session):
-    """Lượt chấm trước B6 (trace không có essays / keyword_fallback) → giá trị mặc định, không lỗi."""
+    """Lượt chấm theo cách cũ (trace không có essays / keyword_fallback) → giá trị mặc định, không lỗi."""
     attempt_id = start(client, student_headers)["attempt_id"]
     essay = essays_of(db_session, attempt_id)[0]
     answer_with_model_answer(client, student_headers, db_session, attempt_id, essay)

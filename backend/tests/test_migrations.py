@@ -1,4 +1,4 @@
-"""G2a — Alembic tự chạy lúc khởi động (module 09 · Tuấn · 22/11/2026 — app/core/migrations.py).
+"""Alembic tự chạy lúc khởi động (app/core/migrations.py).
 
 Mỗi test dùng một file SQLite riêng. Chạy:  python -m pytest tests/test_migrations.py -v
 """
@@ -34,7 +34,7 @@ def test_fresh_database_is_created_and_stamped_head(engine):
 
 
 def test_existing_database_without_alembic_is_stamped_baseline_then_upgraded(engine):
-    # Máy cả nhóm ngày 21/11: 24 bảng (= bản mốc) do create_all tạo, CHƯA có bảng alembic_version
+    # Database cũ: 24 bảng (= bản mốc) do create_all tạo, CHƯA có bảng alembic_version
     with engine.begin() as conn:
         command.upgrade(migrations._config(conn), migrations.BASELINE)
         conn.execute(text("DROP TABLE alembic_version"))
@@ -94,7 +94,7 @@ def test_migrations_from_empty_match_models(engine):
     assert diff == []
 
 
-# ─────────────── G2b · D1–D7 ───────────────
+# ─────────────── Ôn theo kỹ năng (migration 0002) ───────────────
 
 
 def _seed(conn):

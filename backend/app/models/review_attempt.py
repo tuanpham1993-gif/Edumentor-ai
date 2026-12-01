@@ -1,15 +1,15 @@
-"""Model bảng `review_attempts` + `review_answers` — lượt làm bài ôn tập (module 09 · Tuấn · GĐ1, 10/11/2026).
+"""Model bảng `review_attempts` + `review_answers` — lượt làm bài ôn tập.
 
-ReviewAttempt — một lượt làm bài của MỘT người dùng cho MỘT khóa học HOẶC MỘT kỹ năng (G2b, 22/11 — docs/guide.md D1–D4):
+ReviewAttempt — một lượt làm bài của MỘT người dùng cho MỘT khóa học HOẶC MỘT kỹ năng:
   - course_id (ôn theo khóa) hoặc skill_id (ôn theo kỹ năng, mở từ node lộ trình) — đúng MỘT trong hai (CHECK).
   - path_id: lộ trình người học đang mở khi bấm ôn kỹ năng → làm xong quay lại đúng node; xóa lộ trình → NULL.
   - status: 'in_progress' (đang làm, được Tạm rời / làm tiếp) → 'grading' (đã nộp, đang chấm
     — chấm quá thời gian, T1) → 'graded' (có điểm).
   - Mỗi người dùng + khóa (hoặc + kỹ năng) có TỐI ĐA 1 lượt 'in_progress' (unique index có điều kiện bên dưới).
   - score: thang 10 (TN 12 × 0,5 + TL 1 + 1 + 2); passed = score ≥ REVIEW_PASS_SCORE.
-  - is_first_pass: lượt ĐẠT ĐẦU TIÊN của khóa → lượt này làm khóa Hoàn thành + kỹ năng "Đã biết"
-    (B1); các lượt đạt sau chỉ lưu lịch sử (B2).
-  - trace: vết RAG — các đoạn tri thức đã truy xuất + prompt đã dựng (A4), xem qua API debug admin.
+  - is_first_pass: lượt ĐẠT ĐẦU TIÊN của khóa → lượt này làm khóa Hoàn thành + kỹ năng "Đã biết";
+    các lượt đạt sau chỉ lưu lịch sử.
+  - trace: vết RAG — các đoạn tri thức đã truy xuất + prompt đã dựng, xem qua API debug admin.
 
 ReviewAnswer — một câu trong lượt (thứ tự 1..15):
   - option_order: thứ tự 4 lựa chọn ĐÃ XÁO khi hiển thị, vd [2, 0, 3, 1]
@@ -19,7 +19,6 @@ ReviewAnswer — một câu trong lượt (thứ tự 1..15):
   - max_points: điểm tối đa của câu (0,5 / 1 / 2); points: điểm đạt được sau khi chấm.
   - rubric_result: kết quả từng ý, vd [{"result": "full"|"partial"|"none", "points": 3,
     "evidence": "câu trích từ bài làm"}].
-Bảng `users` là của Tuấn (models/user.py); `courses` là của Hòa/Khôi (models/course.py).
 """
 
 from sqlalchemy import (
@@ -59,16 +58,16 @@ class ReviewAttempt(Base):
     course_id = Column(
         Integer,
         ForeignKey("courses.course_id", ondelete="CASCADE"),
-        nullable=True,  # NULL = lượt ôn theo kỹ năng (D3)
+        nullable=True,  # NULL = lượt ôn theo kỹ năng
         index=True,
     )
-    skill_id = Column(  # D1
+    skill_id = Column(
         Integer,
         ForeignKey("skills.skill_id", ondelete="CASCADE"),
         nullable=True,
-        index=True,  # D4
+        index=True,
     )
-    path_id = Column(  # D2 — learning_paths.record_id (bảng của Hòa)
+    path_id = Column(
         Integer,
         ForeignKey("learning_paths.record_id", ondelete="SET NULL"),
         nullable=True,
@@ -97,7 +96,7 @@ class ReviewAttempt(Base):
             "score IS NULL OR (score >= 0 AND score <= 10)",
             name="ck_review_attempts_score",
         ),
-        # D3: lượt thuộc ĐÚNG MỘT trong hai — khóa học hoặc kỹ năng.
+        # lượt thuộc ĐÚNG MỘT trong hai — khóa học hoặc kỹ năng.
         CheckConstraint(
             "(course_id IS NULL) <> (skill_id IS NULL)",
             name="ck_review_attempts_target",
@@ -111,7 +110,7 @@ class ReviewAttempt(Base):
             postgresql_where=text("status = 'in_progress'"),
             sqlite_where=text("status = 'in_progress'"),
         ),
-        # D4: tối đa 1 lượt đang làm cho mỗi (người dùng, kỹ năng).
+        # tối đa 1 lượt đang làm cho mỗi (người dùng, kỹ năng).
         Index(
             "uq_review_attempts_one_in_progress_skill",
             "user_id",

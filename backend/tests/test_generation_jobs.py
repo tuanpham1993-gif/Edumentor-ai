@@ -1,4 +1,4 @@
-"""G3d-1 — soạn đề ở nền, lưu câu tự duyệt, ôn theo khóa không lẫn câu AI tự duyệt, nhãn phạm vi ↔ JSON (Tuấn · 25/11/2026).
+"""Soạn đề ở nền, lưu câu tự duyệt, ôn theo khóa không lẫn câu AI tự duyệt, nhãn phạm vi ↔ JSON.
 
 AI giả (không gọi mạng), việc nền chạy ĐỒNG BỘ trong test. Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.5.
 Chạy:  python -m pytest tests/test_generation_jobs.py -v
@@ -43,11 +43,11 @@ def sync_jobs(gdb, monkeypatch):  # noqa: F811
         gen, "runner", lambda job_id: gen.run_job(job_id, lambda: _same_session(gdb), deps(state["ai"]))
     )
     monkeypatch.setattr(gen, "_sleep", lambda _s: None)
-    monkeypatch.setattr(gen, "TOPUP_ENABLED", False)  # test G3d-3 bật riêng
+    monkeypatch.setattr(gen, "TOPUP_ENABLED", False)  # test bổ sung bật riêng
     return state
 
 
-# ─────────────── lỗ hổng A: ôn theo khóa không lẫn câu AI tự duyệt (D2) ───────────────
+# ─────────────── lỗ hổng A: ôn theo khóa không lẫn câu AI tự duyệt ───────────────
 
 
 def _auto(db, qid, *, origin="on_demand", mentor=None, level="recognize"):
@@ -60,7 +60,7 @@ def _auto(db, qid, *, origin="on_demand", mentor=None, level="recognize"):
 
 def test_course_bank_excludes_auto_approved_skill_bank_includes(gdb):  # noqa: F811
     _auto(gdb, 501)
-    _auto(gdb, 502, origin="nightly")  # soạn sẵn, mentor chưa Đạt → chưa dùng (D26)
+    _auto(gdb, 502, origin="nightly")  # soạn sẵn, mentor chưa Đạt → chưa dùng
     _auto(gdb, 503, origin="nightly", mentor="passed")
     gdb.commit()
     course = repo.bank_counts(gdb, [SKILL])
@@ -89,7 +89,7 @@ def test_one_active_job_per_skill(gdb, monkeypatch):  # noqa: F811
     monkeypatch.setattr(gen, "deps_factory", lambda: deps(full_exam_ai()))
     monkeypatch.setattr(gen, "runner", started.append)  # không chạy → việc nằm ở 'queued'
     first = gen.request(gdb, SKILL, None)
-    second = gen.request(gdb, SKILL, None)  # người thứ 2 bấm cùng lúc → chờ chung (D9)
+    second = gen.request(gdb, SKILL, None)  # người thứ 2 bấm cùng lúc → chờ chung
     assert first.job_id == second.job_id and started == [first.job_id]
     assert gen.missing_for_exam(gdb, SKILL) == {"recognize": 5, "understand": 6, "easy": 2, "advanced": 1}
 
@@ -161,7 +161,7 @@ def test_api_ai_off_behaves_like_g2(client, gdb, monkeypatch, student_headers): 
     assert client.get(f"/api/skills/{SKILL}/generation", headers=student_headers).status_code == 404
 
 
-# ─────────────── P12: nhãn phạm vi ↔ JSON ───────────────
+# ─────────────── nhãn phạm vi ↔ JSON ───────────────
 
 
 def test_scopes_json_roundtrip(gdb, tmp_path):  # noqa: F811
@@ -183,7 +183,7 @@ def test_scopes_json_roundtrip(gdb, tmp_path):  # noqa: F811
     assert gdb.get(ReviewSkillScope, SKILL).label == "open"
 
 
-# ─────────────── G3d-3: bổ sung ~30 câu, làm lại, soạn sẵn ban đêm ───────────────
+# ─────────────── bổ sung ~30 câu, làm lại, soạn sẵn ban đêm ───────────────
 
 
 def more_mcqs(start: int, n_rec: int, n_und: int) -> dict:
@@ -194,7 +194,7 @@ def more_mcqs(start: int, n_rec: int, n_und: int) -> dict:
     qs = []
     for i in range(n_rec + n_und):
         level = "recognize" if i < n_rec else "understand"
-        q = mcq(level, 0, quote=fact(60 + start + i))  # câu nguồn riêng (cổng trùng ý — Bước A)
+        q = mcq(level, 0, quote=fact(60 + start + i))  # câu nguồn riêng (cổng trùng ý)
         q["content"] = f"Question {start + i}: what is true about Docker {topics[(start + i) % len(topics)]}?"
         qs.append(q)
     return {"questions": qs}
@@ -234,7 +234,7 @@ def test_retake_without_fresh_questions_triggers_topup(client, gdb, sync_jobs, s
 
 
 def test_retake_right_after_topup_ended_builds_exam(client, gdb, sync_jobs, student_headers):  # noqa: F811
-    """25/11: bổ sung vừa kết thúc mà vẫn thiếu → bấm lại không tạo việc mới (không lặp soạn mãi), ráp đề lặp một phần."""
+    """Bổ sung vừa kết thúc mà vẫn thiếu → bấm lại không tạo việc mới (không lặp soạn mãi), ráp đề lặp một phần."""
     test_retake_without_fresh_questions_triggers_topup(client, gdb, sync_jobs, student_headers)
     r = client.post(f"/api/skills/{SKILL}/review-attempts", headers=student_headers)
     assert r.status_code == 200 and len(r.json()["questions"]) == 15, r.text
@@ -243,7 +243,7 @@ def test_retake_right_after_topup_ended_builds_exam(client, gdb, sync_jobs, stud
 
 
 def test_poll_by_job_id_follows_exam_not_topup(client, gdb, sync_jobs, student_headers, monkeypatch):  # noqa: F811
-    """25/11: việc 'exam' xong tự tạo 'topup' — màn chờ hỏi theo job_id vẫn thấy 'exam' done (không chờ thêm)."""
+    """Việc 'exam' xong tự tạo 'topup' — màn chờ hỏi theo job_id vẫn thấy 'exam' done (không chờ thêm)."""
     monkeypatch.setattr(gen, "TOPUP_ENABLED", True)
     monkeypatch.setattr(gen, "runner", lambda job_id: None)  # việc nằm 'queued' — tự chạy từng việc bên dưới
     r = client.post(f"/api/skills/{SKILL}/review-attempts", headers=student_headers)
@@ -303,7 +303,7 @@ def test_nightly_questions_wait_for_mentor(gdb, sync_jobs):  # noqa: F811
     assert summary["done"] == 1 and summary["saved"] > 0
     metas = gdb.query(ReviewQuestionMeta).filter_by(origin="nightly").all()
     assert metas and all(m.mentor_status is None for m in metas)
-    assert gen.usable_counts(gdb, SKILL) == {"recognize": 1}  # chưa mentor Đạt → chưa vào đề (D26)
+    assert gen.usable_counts(gdb, SKILL) == {"recognize": 1}  # chưa mentor Đạt → chưa vào đề
     metas[0].mentor_status = "passed"
     gdb.commit()
     assert sum(gen.usable_counts(gdb, SKILL).values()) == 2
@@ -321,7 +321,7 @@ def test_seconds_until_next_run():
     assert _seconds_until(2, datetime(2026, 11, 25, 3, 0)) == 23 * 3600
 
 
-# ─────────────── Bước B (25/11): số câu theo số ý, hết ý thì AI viết thêm đoạn ───────────────
+# ─────────────── số câu theo số ý, hết ý thì AI viết thêm đoạn ───────────────
 
 
 def _small_chunks(db, mcq_facts=(1, 2, 3, 4), essay_facts=(201, 202)):
@@ -436,7 +436,7 @@ def test_extra_chunks_failure_keeps_old_chunks(gdb):  # noqa: F811
 
 
 def test_exam_short_writes_one_more_chunk_and_retries(gdb, sync_jobs):  # noqa: F811
-    """Bước B dự phòng (26/11): soạn đề vẫn thiếu sau các vòng → viết thêm 1 đoạn rồi soạn thêm 1 vòng."""
+    """Dự phòng: soạn đề vẫn thiếu sau các vòng → viết thêm 1 đoạn rồi soạn thêm 1 vòng."""
     from app.models import Courses, CourseSkill, KnowledgeChunk
 
     gdb.add(Courses(course_id=70, title="Docker Basics", num_enrolled=10, description="Docker images. " * 40))

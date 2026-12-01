@@ -1,4 +1,4 @@
-"""Tính vector embedding cho đoạn tri thức ôn tập — chạy TAY trên máy (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Tính vector embedding cho đoạn tri thức ôn tập — chạy TAY trên máy.
 
 Chạy (trong thư mục backend):
     python -m app.core.seed_data.build_embeddings          # chỉ các đoạn CHƯA có vector (sau khi seed thêm / sửa đoạn)
@@ -7,7 +7,7 @@ Chạy (trong thư mục backend):
 - Mô hình: settings.REVIEW_EMBEDDING_MODEL (đa ngôn ngữ — tài liệu viết tiếng Việt). Lần đầu tự tải
   về máy (~470 MB, lưu cache Hugging Face); những lần sau và lúc server chạy dùng bản đã tải.
 - Vector được chuẩn hóa (độ dài 1) → cosine = tích vô hướng. Lưu vào knowledge_chunks.embedding.
-- Vì sao tính sẵn: server chỉ đọc vector + tính cosine, không phải mã hóa lại tài liệu mỗi lần ra đề (A7).
+- Vì sao tính sẵn: server chỉ đọc vector + tính cosine, không phải mã hóa lại tài liệu mỗi lần ra đề.
 """
 
 import argparse

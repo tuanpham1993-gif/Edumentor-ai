@@ -1,4 +1,4 @@
-"""Test B5 — script đo độ chính xác chấm tự luận (module 09 · Tuấn · 14/11/2026). Không cần DB, không gọi Gemini.
+"""Test script đo độ chính xác chấm tự luận. Không cần DB, không gọi Gemini.
 
 Chạy:  python -m pytest tests/test_eval_grading.py -v      (trong thư mục backend)
 """
@@ -40,7 +40,7 @@ def test_label_prf_matches_demo2_formula():
     pairs = [p("R1", 1, "full", "full"), p("R1", 2, "full", "none"), p("R2", 1, "none", "full"),
              p("R2", 2, "none", "none")]  # fmt: skip
     prf = ev.label_prf(pairs)
-    assert set(prf) == {"full", "none"}  # 15/11: Đạt / Không đạt
+    assert set(prf) == {"full", "none"}  # Đạt / Không đạt
     assert (prf["full"]["tp"], prf["full"]["fp"], prf["full"]["fn"]) == (1, 1, 1)
     assert prf["full"]["precision"] == 0.5 and prf["full"]["recall"] == 0.5 and prf["full"]["f1"] == 0.5
     assert (prf["none"]["tp"], prf["none"]["fp"], prf["none"]["fn"]) == (1, 1, 1)
@@ -145,7 +145,7 @@ def test_report_text_marks_targets():
     assert "mae" in text and "✓" in text and "ma trận nhầm" in text
 
 
-# ─────────────── review B5 (14/11) ───────────────
+# ─────────────── review ───────────────
 
 
 def test_rounding_is_half_up_not_bankers():
@@ -183,7 +183,7 @@ def test_stability_matches_csv_string_and_int_item_numbers():
 
 
 def test_gemini_method_is_registered_and_records_model(monkeypatch):
-    """B7: cách chấm gemini đăng ký sẵn cho B9 / B10; test không gọi mạng — thay hàm chấm bằng hàm giả."""
+    """Cách chấm gemini đăng ký sẵn; test không gọi mạng — thay hàm chấm bằng hàm giả."""
     from app.core.config import settings
 
     monkeypatch.setattr(settings, "REVIEW_LLM_MODEL", "gemini-x")
@@ -194,7 +194,7 @@ def test_gemini_method_is_registered_and_records_model(monkeypatch):
 
 
 def test_model_b_methods_use_bank_chunks_of_the_same_skill(monkeypatch):
-    """B9: gemini-rag / pipeline-rag lấy đoạn tri thức từ file ngân hàng bằng CÙNG hàm xếp hạng với server."""
+    """gemini-rag / pipeline-rag lấy đoạn tri thức từ file ngân hàng bằng CÙNG hàm xếp hạng với server."""
     from app.services import review_rag_service as rag
 
     monkeypatch.setattr(rag, "embed_query", lambda text: None)  # không nạp mô hình trong test

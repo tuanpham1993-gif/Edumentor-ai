@@ -1,4 +1,4 @@
-/* Bố cục trang tài khoản: bên trái giới thiệu + đèn, bên phải form — chép từ màn demo (FĐ3). */
+/* Bố cục trang tài khoản: bên trái giới thiệu + đèn, bên phải form — chép từ màn demo. */
 .split {
   min-height: calc(100vh - 65px); /* trừ header khách */
   display: flex;
@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-/* Nền khớp trang chủ (08/11): MỘT nền liền + quầng sáng vàng lớn phía trên (giống hero trang chủ).
+/* Nền khớp trang chủ: MỘT nền liền + quầng sáng vàng lớn phía trên (giống hero trang chủ).
    Tắt đèn → quầng sáng tắt theo. */
 .split::before {
   content: '';

@@ -1,6 +1,6 @@
-"""Đến hạn ôn (module 09 · Tuấn · 21/11/2026 — Q12 trong docs/guide.md).
+"""Đến hạn ôn.
 
-Quy tắc (chốt 21/11):
+Quy tắc:
   - Tính THEO KỸ NĂNG. Đạt bài ôn của một khóa = đã ôn mọi kỹ năng của khóa đó.
   - Chỉ xét kỹ năng đang "Đã biết" VÀ đã từng ôn đạt ít nhất một lần (Đang học / tự khai chưa ôn → không xét).
   - Khoảng nhắc giãn dần theo số lần ĐẠT liên tiếp gần nhất: lần 1 → 7 ngày, lần 2 → 30, lần 3+ → 90
@@ -97,7 +97,7 @@ def _reminders(db: Session, user_id: int, due: dict[int, dict]) -> list[ReviewDu
 
 def _last(db: Session, user_id: int, column) -> datetime | None:
     # MAX bỏ qua NULL trên mọi CSDL. (ORDER BY … DESC LIMIT 1 trên PostgreSQL đưa NULL lên ĐẦU → trả None dù đã
-    # từng nhắc → mất giới hạn 24 giờ / 1 tuần; SQLite xếp NULL cuối nên test không bắt được — sửa 21/11.)
+    # từng nhắc → mất giới hạn 24 giờ / 1 tuần; SQLite xếp NULL cuối nên test không bắt được.)
     value = db.scalar(select(func.max(column)).where(ReviewDueReminder.user_id == user_id))
     return _aware(value) if value is not None else None
 

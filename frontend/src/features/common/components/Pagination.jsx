@@ -1,6 +1,6 @@
-// Phân trang dùng chung (FĐ6, 08/11/2026): « Trước  1 … 4 [5] 6 … 17  Sau »
+// Phân trang dùng chung: « Trước  1 … 4 [5] 6 … 17  Sau »
 // Dùng: <Pagination page={page} totalPages={17} onChange={setPage} />
-// Ẩn khi chỉ có 1 trang. Khôi có thể dùng lại cho danh mục khóa học.
+// Ẩn khi chỉ có 1 trang. Dùng lại được cho danh mục khóa học.
 import styles from '../styles/Pagination.module.css';
 
 /** Các số trang cần hiện: luôn có trang đầu, cuối, và 1 trang hai bên trang hiện tại. */

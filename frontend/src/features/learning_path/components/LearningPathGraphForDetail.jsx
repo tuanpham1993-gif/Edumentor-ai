@@ -17,7 +17,7 @@ import styles from '../styles/LearningPathDetail.module.css';
 const nodeTypes = { skill: SkillNode };
 const edgeTypes = { relationship: RelationshipEdge };
 
-// 20/11 (Tuấn, Hòa nhờ): chú thích màu node — nền = trạng thái học, viền = vai trò.
+// chú thích màu node — nền = trạng thái học, viền = vai trò.
 const LEGEND = [
   { label: 'Đã biết', className: styles.legendKnown },
   { label: 'Đang học', className: styles.legendLearning },
@@ -75,7 +75,7 @@ export default function LearningPathGraphForDetail({
         </div>
         );
     }
-    // Bước 5 review-on-graph (20/11): một lần gọi GET /me/review/skills cho mọi node → huy hiệu ôn tập trên node.
+    // Một lần gọi GET /me/review/skills cho mọi node → huy hiệu ôn tập trên node.
     return (
     <SkillReviewProvider skillIds={(learningPath?.nodes ?? []).map((n) => n.skill_id)}>
     <div className={styles.graphCanvasDetail}>

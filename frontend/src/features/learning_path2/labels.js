@@ -34,7 +34,7 @@ export const STATE_META = {
 
 // States the learner already has progress on: green border + status text on the node.
 export const PROGRESS_STATES = new Set(['known', 'learning', 'completed']);
-// Node có huy hiệu ôn tập: đã có tiến độ, hoặc đã đủ kỹ năng tiên quyết ("Học ngay", "Đã đủ nền" — Tuấn 29/11).
+// Node có huy hiệu ôn tập: đã có tiến độ, hoặc đã đủ kỹ năng tiên quyết ("Học ngay", "Đã đủ nền").
 // "Chưa mở" không có: đạt bài sẽ ghi "Đã biết" dù chưa học kỹ năng tiên quyết.
 export const REVIEWABLE_STATES = new Set([...PROGRESS_STATES, 'satisfied', 'eligible']);
 // States that count as "done" for prerequisites (edge style, eligibility on the detail page).

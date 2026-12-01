@@ -1,20 +1,9 @@
-"""Schema kết quả chấm tự luận — khối 4 (module 09 · Tuấn · B7, 15/11/2026).
-
-Theo cách bài Session02/demo3.py (Pydantic + Field(description=...) + Literal) nhưng gọi Gemini bằng
-`responseSchema` (structured output) thay cho thư viện instructor của OpenAI:
-    GEMINI_RESPONSE_SCHEMA  gửi cho Gemini → mô hình buộc phải trả đúng khung (giảm lỗi JSON).
-    GradingOutput           Pydantic kiểm LẠI phía server (không tin mô hình) → sai → AIOutputError → thử lại 1 lần.
-Thứ tự trường mỗi ý: item → evidence → reason → result (propertyOrdering): trích căn cứ, lý giải, RỒI mới kết luận.
-Không có trường điểm / độ tin cậy: điểm do CODE tính từ result (D6, D7).
-"""
 
 from typing import Literal
-
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-
 from app.ai.review.base import AIUnavailableError
 
-Result = Literal["full", "none"]  # 15/11 (Hòa): Đạt / Không đạt, bỏ partial
+Result = Literal["full", "none"] 
 REASON_MAX = 300
 FEEDBACK_MAX = 600
 
@@ -82,7 +71,7 @@ GEMINI_RESPONSE_SCHEMA = {
 
 
 def parse_grading(data, n_items: int) -> GradingOutput:
-    """Kiểm kết quả Gemini. Chấp nhận cả mảng trần (prompt cũ trước B7) → items, feedback = None.
+    """Kiểm kết quả Gemini. Chấp nhận cả mảng trần (prompt cũ) → items, feedback = None.
     Sai bất kỳ điều gì → AIOutputError (để thử lại)."""
     if isinstance(data, list):
         data = {"items": data}

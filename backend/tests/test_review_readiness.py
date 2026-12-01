@@ -1,4 +1,4 @@
-"""Test GĐ7 bước 7.4 — mức sẵn sàng ôn tập của khóa (module 09 · Tuấn · 16/11/2026).
+"""Test mức sẵn sàng ôn tập của khóa.
 
 Chạy:  python -m pytest tests/test_review_readiness.py -v      (trong thư mục backend)
 """

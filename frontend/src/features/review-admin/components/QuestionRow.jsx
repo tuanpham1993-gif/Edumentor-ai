@@ -1,5 +1,4 @@
-// Một dòng bảng câu hỏi + phần mở rộng (đáp án / barem, lịch sử phiên bản, khung duyệt câu AI, sửa câu — P2)
-// — module 09 (Tuấn · 16/11/2026 · 7.6).
+// Một dòng bảng câu hỏi + phần mở rộng (đáp án / barem, lịch sử phiên bản, khung duyệt câu AI, sửa câu).
 import { useState } from 'react';
 
 import * as reviewAdminApi from '../../../api/reviewAdmin.api.js';
@@ -83,7 +82,7 @@ export default function QuestionRow({ item, skills, onChanged }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const status = questionStatus(item);
-  const mentor = mentorChip(item); // G3f (25/11): câu AI tự duyệt → trạng thái mentor duyệt
+  const mentor = mentorChip(item); // câu AI tự duyệt → trạng thái mentor duyệt
   const canToggle = item.review_status === 'approved' || item.review_status === 'auto_approved';
 
   async function toggleOpen() {

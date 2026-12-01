@@ -1,7 +1,7 @@
 """Ghi chú tiếng Việt cho file duyệt (render_review.py): tóm tắt đoạn, dịch trắc nghiệm, ghi chú tự luận.
-Đợt 1 (26/11/2026): IOT, IOTM, MSG — module 1 + messaging của module 3.
-Đợt 2 (27/11): SENS, RO, NI — module 2 "Sensors & Interfaces".
-Đợt 3 (27/11): DA, DAT — module 4 "Data Analysis for IoT"."""
+Đợt 1: IOT, IOTM, MSG — module 1 + messaging của module 3.
+Đợt 2: SENS, RO, NI — module 2 "Sensors & Interfaces".
+Đợt 3: DA, DAT — module 4 "Data Analysis for IoT"."""
 
 VN_CHUNK = {
     "IOT-K01": "IoT là mạng các vật thể có cảm biến, phần mềm, kết nối mạng để thu và trao đổi dữ liệu; mỗi vật cần "

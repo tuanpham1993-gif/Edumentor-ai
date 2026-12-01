@@ -1,10 +1,10 @@
-// Đổi mật khẩu (module 01 · Tuấn · FĐ5, 07/11/2026) — theo màn demo ChangePassword.
+// Đổi mật khẩu — theo màn demo ChangePassword.
 //   - 3 ô: Mật khẩu hiện tại, Mật khẩu mới, Xác nhận. Bên phải: quy tắc 3 trạng thái
 //     + "Khác mật khẩu hiện tại" + "Hai mật khẩu trùng khớp".
 //   - 400 (mật khẩu hiện tại sai) → báo dưới ô "Mật khẩu hiện tại", xóa ô đó, đặt con trỏ.
-//   - Thành công → backend thu hồi MỌI phiên (Q10) → đăng xuất máy này → /login kèm thông báo.
+//   - Thành công → backend thu hồi MỌI phiên → đăng xuất máy này → /login kèm thông báo.
 //   - Mật khẩu mới trùng mật khẩu cũ: trình duyệt chặn trước; backend cũng chặn (400
-//     "Mật khẩu này đã được sử dụng.", 08/11) → hiện dưới ô "Mật khẩu mới".
+//     "Mật khẩu này đã được sử dụng.") → hiện dưới ô "Mật khẩu mới".
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 

@@ -1,4 +1,4 @@
-// Công tắc giao diện Tối / Sáng (module 01 · Tuấn · FĐ5, 07/11/2026) — FR-49.
+// Công tắc giao diện Tối / Sáng — FR-49.
 // Lưu lựa chọn ở localStorage (utils/theme.js); theme mới lan ra từ điểm bấm.
 //   compact: true → bản gọn trong menu Cài đặt tài khoản (không hiện chữ "Giao diện")
 import { setTheme, useTheme } from '../../../utils/theme.js';

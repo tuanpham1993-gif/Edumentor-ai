@@ -1,5 +1,5 @@
 // Khung trang cho người đã đăng nhập: Header + nội dung trang con (<Outlet />) + Footer.
-// (FĐ2; FĐ7 08/11: thêm Footer + nền chuyển động PageBackdrop; đổi trang → nội dung trượt lên lại)
+// (Footer + nền chuyển động PageBackdrop; đổi trang → nội dung trượt lên lại)
 import { Outlet, useLocation } from 'react-router-dom';
 
 import { isExamPath } from '../../../utils/examRoute.js';
@@ -9,7 +9,7 @@ import PageBackdrop from './PageBackdrop.jsx';
 
 export default function PageLayout() {
   const { pathname } = useLocation();
-  const exam = isExamPath(pathname); // 29/11: trang làm bài ôn tập → chế độ tập trung, không menu / chân trang
+  const exam = isExamPath(pathname); // trang làm bài ôn tập → chế độ tập trung, không menu / chân trang
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative' }}>

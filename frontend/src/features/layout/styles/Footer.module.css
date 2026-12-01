@@ -1,4 +1,4 @@
-/* Footer (FĐ7 08/11) — cùng tông Header: nền tối, đường kẻ mảnh, chữ phụ, điểm nhấn vàng. */
+/* Footer — cùng tông Header: nền tối, đường kẻ mảnh, chữ phụ, điểm nhấn vàng. */
 .footer {
   margin-top: auto; /* PageLayout là cột flex → footer luôn ở đáy kể cả trang ngắn */
   border-top: 1px solid var(--line);
@@ -22,7 +22,7 @@
   margin: 0 auto;
   padding: 40px 40px 28px;
   display: grid;
-  /* 29/11: chữ to hơn → chia lại cột, cột Liên hệ rộng hơn để email nằm trên một dòng */
+  /* chữ to hơn → chia lại cột, cột Liên hệ rộng hơn để email nằm trên một dòng */
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 32px;
 }
@@ -58,7 +58,7 @@
 }
 .address svg { margin-top: 3px; }
 .address > span { display: flex; flex-direction: column; }
-/* Bản đồ nhỏ nhúng (16/11) — viền + bo góc như thẻ; hơi tối đi ở theme tối cho đỡ chói */
+/* Bản đồ nhỏ nhúng — viền + bo góc như thẻ; hơi tối đi ở theme tối cho đỡ chói */
 .map {
   width: 100%;
   max-width: 260px;
@@ -98,5 +98,5 @@
   .bottom { padding: 14px 16px 22px; }
 }
 @media (max-width: 480px) {
-  .inner { grid-template-columns: minmax(0, 1fr); } /* 29/11: một cột để email không bị ngắt giữa chừng */
+  .inner { grid-template-columns: minmax(0, 1fr); } /* một cột để email không bị ngắt giữa chừng */
 }

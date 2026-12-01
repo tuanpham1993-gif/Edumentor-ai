@@ -1,5 +1,5 @@
 """Kiểm tra câu hỏi ôn tập — dùng CHUNG cho ngân hàng soạn tay (scripts/seed_review.py)
-và câu do AI sinh (services/review_service.py) (module 09 · Tuấn · GĐ2, 09/11/2026).
+và câu do AI sinh (services/review_service.py).
 
 Một câu hỏi là dict cùng định dạng file data/review/*.json:
     {"type": "mcq", "level": "recognize", "content": "...", "options": [4 chuỗi], "correct_index": 0..3}
@@ -10,7 +10,7 @@ Câu bốc từ ngân hàng có thêm "question_id".
 
 from app.models.review_question import ESSAY_LEVELS, MCQ_LEVELS
 
-RUBRIC_SIZE = {"easy": (2, 3), "advanced": (4, 5)}  # số ý barem theo loại câu (chốt 09/11)
+RUBRIC_SIZE = {"easy": (2, 3), "advanced": (4, 5)}  # số ý barem theo loại câu
 RUBRIC_TOTAL = 10
 TYPE_OF_LEVEL = {**dict.fromkeys(MCQ_LEVELS, "mcq"), **dict.fromkeys(ESSAY_LEVELS, "essay")}
 
@@ -110,9 +110,6 @@ def generated_errors(questions, need: dict[str, int]) -> list[str]:
         errors.append("Có câu hỏi bị trùng")
     return errors
 
-
-# Phần điểm của ý. 15/11 (Hòa, Tuấn chốt): mỗi ý chỉ ĐẠT (đủ điểm) hoặc KHÔNG ĐẠT (0) — bỏ mức ½ (partial).
-# Bài cũ trong lịch sử có thể còn "partial" (schemas/review.py vẫn nhận để hiển thị), nhưng không chấm ra nữa.
 GRADE_RESULTS = {"full": 1.0, "none": 0.0}
 
 

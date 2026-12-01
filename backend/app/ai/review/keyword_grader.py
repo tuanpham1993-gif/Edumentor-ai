@@ -1,26 +1,24 @@
-"""Chấm tự luận theo TỪ KHÓA — dùng cho MockAI và làm dự phòng khi AI thật lỗi
-(A10 — chốt 09/11, cách a; sửa theo checklist 10/11: L4, L7, L8, L10, L13; 12/11: phủ định, bỏ luật câu ≥ 3 từ)
-(module 09 · Tuấn).
+"""Chấm tự luận theo TỪ KHÓA — dùng cho MockAI và làm dự phòng khi AI thật lỗi.
 
 Mỗi ý barem có main_keywords (nội dung ý) và sub_keywords (chủ thể của ý):
   - full    (đủ điểm ý): có từ khóa chính NẰM CÙNG CÂU với một từ khóa phụ
                          (ý không có từ khóa phụ → chỉ cần có từ khóa chính)
   - partial (½ điểm ý):  có từ khóa chính nhưng câu đó không có chủ thể
-  - none    (0):         không có từ khóa chính (chỉ nhắc chủ thể cũng = 0 — L13, chốt 10/11)
+  - none    (0):         không có từ khóa chính (chỉ nhắc chủ thể cũng = 0)
 
-So khớp (L10, L4 — chốt 10/11):
+So khớp:
   - Chuẩn hóa: chữ thường, Unicode NFC (gõ kiểu nào cũng như nhau), gộp khoảng trắng, BỎ khoảng trắng quanh
     ký hiệu ("tong = 0" ≡ "tong=0", "n + 1" ≡ "n+1").
   - Câu có dấu → so CÓ DẤU (để "dùng" ≠ "dừng" ≠ "đúng", "yếu" ≠ "yêu cầu").
     Câu gõ HOÀN TOÀN không dấu → so bản bỏ dấu ("dieu kien" khớp "điều kiện").
   - Từ khóa chữ/số khớp NGUYÊN TỪ ("if" không khớp trong "elif", "for" không khớp "format");
     từ khóa bắt đầu / kết thúc bằng ký hiệu ("+=", "int(") khớp chuỗi con ở phía đó.
-  - Phủ định (12/11): từ khóa CHÍNH đứng ngay sau "chưa / không / chẳng" thì KHÔNG tính ("for khi chưa biết trước"
+  - Phủ định: từ khóa CHÍNH đứng ngay sau "chưa / không / chẳng" thì KHÔNG tính ("for khi chưa biết trước"
     không khớp "biết trước"). Từ khóa tự mang phủ định ("không thay đổi") vẫn khớp bình thường. Chủ thể không xét.
 
 Chống lách:
-  - Chép đề (L7): câu trong bài làm có ≥ COPY_RATIO cụm 3 từ liên tiếp nằm trong đề → bỏ qua câu đó.
-  - Liệt kê từ khóa (L8): câu ≥ LIST_MIN_WORDS từ, > LIST_DENSITY số từ là từ khóa VÀ chạm từ khóa chính của
+  - Chép đề: câu trong bài làm có ≥ COPY_RATIO cụm 3 từ liên tiếp nằm trong đề → bỏ qua câu đó.
+  - Liệt kê từ khóa: câu ≥ LIST_MIN_WORDS từ, > LIST_DENSITY số từ là từ khóa VÀ chạm từ khóa chính của
     ≥ LIST_MIN_ITEMS ý khác nhau (nhồi nhiều ý vào một chuỗi từ khóa) → không được "full".
   - Liệt kê trên CẢ BÀI: tính mật độ từ khóa trên mọi câu không chép đề; > ANSWER_LIST_DENSITY → cả bài tối đa
     "partial" (bắt kiểu chia chuỗi từ khóa thành nhiều câu ngắn, mỗi câu một ý — luật theo câu không bắt được).
@@ -29,11 +27,11 @@ Chống lách:
     các luật chống liệt kê / chép đề / mật độ cả bài ở trên đã đủ chặn bài nhồi từ khóa.)
 Bằng chứng (evidence) = câu gốc trong bài làm đã khớp.
 Hạn chế (ghi rõ khi bảo vệ): chỉ dò từ khóa, không hiểu nghĩa — giai đoạn 2 AI thật chấm theo ngữ nghĩa.
-  Ví dụ đã biết (chốt 11/11 — chấp nhận, KHÔNG thêm luật chặn): viết mỗi ý thành một câu cực ngắn kèm chữ đệm,
+  Ví dụ đã biết (chấp nhận, KHÔNG thêm luật chặn): viết mỗi ý thành một câu cực ngắn kèm chữ đệm,
   vd "cả hai and là. ít nhất một or là. đảo not là." vẫn được 10/10 (mật độ từ khóa < ANSWER_LIST_DENSITY nhờ chữ
-  đệm). Chặn thêm chỉ thành cuộc đua lách – chặn; AI thật (bước 5.1) chấm theo nghĩa sẽ xử lý.
+  đệm). Chặn thêm chỉ thành cuộc đua lách – chặn; AI thật chấm theo nghĩa sẽ xử lý.
 
-Tách vế (QT12 — chốt 12/11): "full" xét theo VẾ, không theo cả câu, để câu ghép đảo chủ thể không được trọn điểm
+Tách vế: "full" xét theo VẾ, không theo cả câu, để câu ghép đảo chủ thể không được trọn điểm
 (vd "break bỏ qua … còn continue thoát …", "while … biết trước số lần, for … không biết").
   - Ranh giới CỨNG (sang ý khác): `. ! ? ;` và từ đối lập "but", "whereas", "however", "nhưng", "còn".
     KHÔNG tách ở "and" / "và" (cùng một ý: "checks a condition and runs the block") và "while" (từ khóa Python).
@@ -50,9 +48,9 @@ from dataclasses import dataclass, field
 
 MIN_ANSWER_WORDS = 6
 COPY_NGRAM = 3  # độ dài cụm từ dùng để phát hiện chép đề
-COPY_RATIO = 0.7  # L7: ≥ 70% cụm 3 từ của câu nằm trong đề → câu chép đề
-LIST_MIN_WORDS = 5  # L8: chỉ xét liệt kê với câu từ 5 từ (câu ngắn đã có luật riêng)
-LIST_DENSITY = 0.75  # L8: > 75% số từ là từ khóa …
+COPY_RATIO = 0.7  # ≥ 70% cụm 3 từ của câu nằm trong đề → câu chép đề
+LIST_MIN_WORDS = 5  # chỉ xét liệt kê với câu từ 5 từ (câu ngắn đã có luật riêng)
+LIST_DENSITY = 0.75  # > 75% số từ là từ khóa …
 LIST_MIN_ITEMS = 2  # … và chạm ≥ 2 ý → coi là liệt kê.
 # (Đề xuất ban đầu 60%: đo trên đáp án mẫu, câu viết tốt đã đạt 67–83% → 60% phạt nhầm; bài liệt kê thật ≈ 93%.)
 ANSWER_LIST_DENSITY = 0.85  # Cả bài: > 85% số từ là từ khóa → tối đa "partial".
@@ -100,8 +98,8 @@ class Sentence:
     text: str = ""  # dạng so khớp: có dấu, hoặc bỏ dấu nếu câu gõ không dấu
     plain: bool = False  # câu gõ hoàn toàn không dấu
     tokens: list[str] = field(default_factory=list)  # từ (bỏ dấu) — đếm từ, so với đề
-    copied: bool = False  # L7
-    listing: bool = False  # L8
+    copied: bool = False
+    listing: bool = False
 
     @classmethod
     def build(cls, raw: str) -> "Sentence":
@@ -121,7 +119,7 @@ def _pattern(sentence: Sentence, keyword: str) -> re.Pattern | None:
     return re.compile(left + re.escape(kw) + right)
 
 
-# Phủ định ngay trước từ khóa (có dấu + không dấu) — 12/11
+# Phủ định ngay trước từ khóa (có dấu + không dấu)
 _NEGATION_BEFORE = re.compile(r"(?:^|[\s,(])(?:chưa|không|chẳng|ko|chua|khong|chang)\s+$")
 _NEGATIVE_KEYWORD = re.compile(r"(?:chưa|không|chẳng|ko|chua|khong|chang)(?!\w)")
 
@@ -165,7 +163,7 @@ def _starts(sentence: Sentence, keywords: list[str]) -> list[int]:
     return starts
 
 
-# ─────────────── Tách vế (QT12 · 12/11) ───────────────
+# ─────────────── Tách vế ───────────────
 # Cứng: ";" + từ đối lập (có dấu và không dấu; "con" không dấu quá phổ biến nên không dùng). Mềm: "," (trừ "6,5").
 _HARD_BOUNDARY = re.compile(r";|(?<!\w)(?:but|whereas|however|nhưng|nhung|còn)(?!\w)")
 _SOFT_BOUNDARY = re.compile(r"(?<!\d),|,(?!\d)")
@@ -243,7 +241,7 @@ def _all_keywords(rubric: list[dict]) -> list[str]:
 
 
 def _is_copied(sentence: Sentence, question_tokens: list[str]) -> bool:
-    """L7: câu gần như chép lại đề."""
+    """Câu gần như chép lại đề."""
     if not question_tokens or not sentence.tokens:
         return False
     if len(sentence.tokens) < COPY_NGRAM:
@@ -254,7 +252,7 @@ def _is_copied(sentence: Sentence, question_tokens: list[str]) -> bool:
 
 
 def prepare(answer: str | None, rubric: list[dict], question: str | None = None) -> list[Sentence]:
-    """Tách câu + đánh dấu câu chép đề (L7) và câu liệt kê từ khóa (L8)."""
+    """Tách câu + đánh dấu câu chép đề và câu liệt kê từ khóa."""
     question_tokens = _WORD.findall(normalize(question or ""))
     all_keywords = _all_keywords(rubric)
     sentences = [Sentence.build(raw) for raw in split_sentences(answer or "")]
@@ -295,7 +293,7 @@ def grade_item(
 def grade_essay(rubric: list[dict], answer: str | None, question: str | None = None) -> list[dict]:
     """Chấm cả câu: một kết quả cho mỗi ý barem, theo đúng thứ tự barem.
 
-    question: nội dung đề — để bỏ qua câu chép lại đề (L7). Không truyền thì không kiểm chép đề.
+    question: nội dung đề — để bỏ qua câu chép lại đề. Không truyền thì không kiểm chép đề.
     """
     sentences = prepare(answer, rubric, question)
     own = [s for s in sentences if not s.copied]

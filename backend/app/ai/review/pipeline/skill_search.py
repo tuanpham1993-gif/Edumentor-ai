@@ -1,13 +1,3 @@
-"""Pipeline tìm kỹ năng theo tên → skill_id (module 09 · Tuấn · G1, 21/11/2026 — docs/Review-Skill-Search.md).
-
-5.893 kỹ năng, nhiều tên trùng ("JavaScript" / "Javascript" / "JavaScript (Programming Language)"). Chỉ tìm bằng vector
-thì sai với từ ngắn ("java" → ZOWE 0,90 — thử 17/11) → HYBRID: khớp nguyên văn + BM25 (chữ) + vector (nghĩa), gộp
-bằng Reciprocal Rank Fusion, gom tên trùng, không tự chọn khi mơ hồ. Chạy trên runner kiểu n8n (trace từng khối):
-
-  0 input → 1 normalize → 2 exact → 3 keyword (BM25) → 4 vector → 5 fuse (RRF) → 6 group → 7 decide → 8 trace
-Chỉ ĐỌC tên kỹ năng (bảng skills của Hòa / Khôi), không sửa dữ liệu.
-"""
-
 import difflib
 import re
 import unicodedata

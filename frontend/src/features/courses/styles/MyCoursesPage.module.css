@@ -10,7 +10,7 @@
 /* Đèn treo nghệ thuật ấm cúng bên trái */
 .ambientLamp {
   position: fixed;
-  /* 29/11: đẩy đèn ra lề trái để dây không cắt tiêu đề (khung trang có transform nên "fixed" tính theo khung) */
+  /* đẩy đèn ra lề trái để dây không cắt tiêu đề (khung trang có transform nên "fixed" tính theo khung) */
   left: -84px;
   top: 72px;
   width: 120px;
@@ -395,7 +395,7 @@
 }
 
 .reviewBtn:hover {
-  /* Nút là thẻ link: không đặt color thì a:hover chung đổi chữ thành màu cam → chìm vào nền (29/11) */
+  /* Nút là thẻ link: không đặt color thì a:hover chung đổi chữ thành màu cam → chìm vào nền */
   color: var(--on-accent, #181614);
   background: var(--accent-hover, #fbbf24);
   transform: translateY(-1px);

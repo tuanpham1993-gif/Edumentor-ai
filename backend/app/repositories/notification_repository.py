@@ -1,4 +1,4 @@
-"""Repository bảng `notifications` (module 01 · Tuấn · 11/11/2026). Chỉ truy vấn — KHÔNG commit."""
+"""Repository bảng `notifications`. Chỉ truy vấn — KHÔNG commit."""
 
 from datetime import datetime
 

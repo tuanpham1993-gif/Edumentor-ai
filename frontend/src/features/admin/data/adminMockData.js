@@ -1,4 +1,4 @@
-// Dữ liệu mẫu hoàn chỉnh cho toàn bộ phân hệ Admin (Khôi / GĐ Frontend).
+// Dữ liệu mẫu hoàn chỉnh cho toàn bộ phân hệ Admin.
 // Chuẩn hóa 100% khớp các câu chữ, số liệu trong 8 ảnh thiết kế UI.
 
 export const INITIAL_COURSES = [

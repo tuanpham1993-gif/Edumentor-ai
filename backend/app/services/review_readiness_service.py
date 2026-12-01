@@ -1,4 +1,4 @@
-"""Mức sẵn sàng ôn tập của khóa — GĐ7 bước 7.4 (module 09 · Tuấn · 16/11/2026).
+"""Mức sẵn sàng ôn tập của khóa.
 
 Chỉ để admin XEM (thẻ trên cùng trang /admin/questions). Việc chặn học viên khi thiếu câu đã có sẵn ở luồng làm bài
 (`no_question_bank`) — ở đây DÙNG LẠI đúng `exam_builder.plan_exam` để "ôn được" trùng với điều kiện bắt đầu ôn,
@@ -104,7 +104,7 @@ def _skill(skill_id: int, name: str, counts: dict, pending: int, target: int) ->
         "essay": sum(by_level.values()) - mcq,
         "pending": pending,
         "target": target,
-        # kỹ năng KHÔNG có câu TN → cả khóa không ôn được (A1). Mức khác trống chỉ là thông tin.
+        # kỹ năng KHÔNG có câu TN → cả khóa không ôn được. Mức khác trống chỉ là thông tin.
         "missing": [LEVEL_LABELS[lv] for lv, n in by_level.items() if n == 0],
     }
 

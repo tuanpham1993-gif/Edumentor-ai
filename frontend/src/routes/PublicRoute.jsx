@@ -1,5 +1,5 @@
 // Trang dành cho KHÁCH (đăng nhập, đăng ký…): đã đăng nhập thì chuyển về trang nhà —
-// học viên /me, admin /admin (FĐ2; 19/11 thêm admin).
+// học viên /me, admin /admin.
 import { Navigate, Outlet } from 'react-router-dom';
 
 import FullPageLoading from '../features/common/components/FullPageLoading.jsx';

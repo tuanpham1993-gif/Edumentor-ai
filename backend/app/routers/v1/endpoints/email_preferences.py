@@ -1,4 +1,4 @@
-"""API tùy chọn nhận email (module 01 · Tuấn · 11/11/2026). Prefix /api/me/email-preferences.
+"""API tùy chọn nhận email. Prefix /api/me/email-preferences.
 
     GET   /api/me/email-preferences  — 3 công tắc (chưa lưu → mặc định)
     PATCH /api/me/email-preferences  — đổi một phần, vd {"course_suggestions": true}

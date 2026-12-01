@@ -1,4 +1,4 @@
-"""Repository bảng `users` (module 01 · Tuấn · GĐ2, 05/11/2026).
+"""Repository bảng `users`.
 
 Lớp REPOSITORY = "thủ kho": CHỈ truy vấn / thêm dữ liệu, không chứa quy tắc nghiệp vụ,
 và KHÔNG commit — service mới quyết định khi nào lưu hẳn.

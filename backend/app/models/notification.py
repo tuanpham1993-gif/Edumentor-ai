@@ -1,4 +1,4 @@
-"""Model bảng `notifications` — thông báo trong app (chuông trên header) (module 01 · Tuấn · 11/11/2026).
+"""Model bảng `notifications` — thông báo trong app (chuông trên header).
 
 Mỗi dòng = một thông báo gửi tới MỘT người dùng.
   - type: loại thông báo (TYPES) — frontend chọn icon / màu theo loại.
@@ -25,9 +25,9 @@ from sqlalchemy import (
 
 from app.core.database import Base
 
-# Chốt 11/11 (Tuấn). Module khác cần loại mới → thêm vào đây (CHECK tạo cùng bảng).
+# Module khác cần loại mới → thêm vào đây (CHECK tạo cùng bảng).
 TYPES = ("review_graded", "course_completed", "password_changed", "welcome", "review_due", "review_report")
-# review_due: 21/11 (Q12) · review_report: 25/11 (G3f D19–D23 — báo mentor: câu mentor phản ánh đã được admin xử lý)
+# review_due: nhắc đến hạn ôn · review_report: báo mentor câu mentor phản ánh đã được admin xử lý
 
 
 class Notification(Base):

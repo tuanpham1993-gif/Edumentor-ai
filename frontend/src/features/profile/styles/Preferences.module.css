@@ -1,4 +1,4 @@
-/* Trang Giao diện + Thông báo qua email — theo thiết kế Tuấn gửi 11/11. */
+/* Trang Giao diện + Thông báo qua email — theo thiết kế. */
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .head h2 { margin: 0; }
 .badge {

@@ -1,21 +1,21 @@
-"""Bài cần xem lại — admin xem và chấm lại câu tự luận đáng ngờ (module 09 · Tuấn · 17/11/2026).
+"""Bài cần xem lại — admin xem và chấm lại câu tự luận đáng ngờ.
 
-Human-in-the-loop theo bài "Kiến trúc RAG cho 6.000 kỹ năng" thầy gửi: pipeline đã gắn cờ (B8) nhưng chưa có chỗ
+Human-in-the-loop theo bài "Kiến trúc RAG cho 6.000 kỹ năng" thầy gửi: pipeline đã gắn cờ nhưng chưa có chỗ
 cho người xử lý. Cờ tính TỪ DỮ LIỆU ĐÃ CÓ (attempt.trace["grading"]["essays"] + điểm lượt) — không thêm cột, nên
 cả bài chấm trước hôm nay cũng hiện lên.
 
 Lý do đưa một câu tự luận (có bài làm) vào danh sách:
-    needs_review          điểm AI vẫn lệch chấm từ khóa sau khi chấm lại (khối 6, D10)
+    needs_review          điểm AI vẫn lệch chấm từ khóa sau khi chấm lại (khối 6)
     near_pass             điểm cả lượt sát ngưỡng đạt (|điểm − ngưỡng| ≤ NEAR_PASS_MARGIN) — một ý có thể đổi Đạt
     instruction_in_answer bài làm có câu ra lệnh cho AI (khối 2 Guard)
     evidence_missing      Verifier phải hạ ý "Đạt" vì AI không trích được câu có thật (khối 5)
     keyword_fallback      Gemini lỗi / quá giờ → chấm bằng từ khóa
-    ai_stricter           có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt (khối 6, 20/11 — đo B10: bắt thêm 2/6 bài sai)
+    ai_stricter           có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt (khối 6 — bắt thêm 2/6 bài sai)
 
 Admin chấm lại (resolve): chọn Đạt / Không đạt cho từng ý → tính lại điểm câu, điểm lượt, đạt hay không.
     - Đổi sang ĐẠT + khóa đang học → khóa Hoàn thành + kỹ năng "Đã biết" (như nộp bài) + chuông + email (mẫu cũ).
     - Điểm đổi nhưng không thành đạt → cập nhật chuông kết quả (không email).
-    - Đổi từ đạt sang CHƯA ĐẠT → khóa đã Hoàn thành giữ nguyên (Khôi: Hoàn thành không đảo ngược được).
+    - Đổi từ đạt sang CHƯA ĐẠT → khóa đã Hoàn thành giữ nguyên (Hoàn thành không đảo ngược được).
 Lịch sử chấm lại lưu ở essay["review"] trong trace (ai, lúc nào, nhãn trước / sau, ghi chú).
 """
 
@@ -39,7 +39,7 @@ REASON_TEXT = {
     "evidence_missing": "AI không trích được bằng chứng",
     "keyword_fallback": "Chấm bằng từ khóa (AI lỗi)",
     "ai_stricter": "AI chấm chặt hơn từ khóa",
-    "copied_model_answer": "Bài chép bài mẫu",  # G3e P4 (D29) — chỉ cờ, không đổi điểm
+    "copied_model_answer": "Bài chép bài mẫu",  # chỉ cờ, không đổi điểm
 }
 LABEL_POINTS = {"full": 1.0, "none": 0.0}
 
@@ -130,7 +130,7 @@ def list_flags(
     total = len(rows)
     rows = rows[(page - 1) * size : page * size]
     users = repo.user_names(db, [a.user_id for a, _, _ in rows])
-    titles = review_service.target_names(db, [a for a, _, _ in rows])  # khóa + kỹ năng (G2d)
+    titles = review_service.target_names(db, [a for a, _, _ in rows])  # khóa + kỹ năng
     reviewer_ids = [(_essays(a).get(ans.position, {}).get("review") or {}).get("by") for a, ans, _ in rows]
     reviewers = repo.user_names(db, [uid for uid in reviewer_ids if uid is not None])
     return {
@@ -282,7 +282,7 @@ def resolve(
 
 
 def _raw_points(answer) -> float:
-    """Điểm chưa làm tròn của một câu (giống lúc nộp bài: tổng so ngưỡng trên số chưa làm tròn — Q7)."""
+    """Điểm chưa làm tròn của một câu (giống lúc nộp bài: tổng so ngưỡng trên số chưa làm tròn)."""
     if answer.question.type == "essay" and answer.rubric_result:
         return sum(float(r.get("points", 0.0)) for r in answer.rubric_result) / 10 * float(answer.max_points)
     return float(answer.points or 0.0)

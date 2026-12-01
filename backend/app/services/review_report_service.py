@@ -1,16 +1,16 @@
-"""Mentor duyệt câu ôn tập AI soạn + admin xử lý phản ánh (module 09 · Tuấn · G3f, 25/11/2026).
+"""Mentor duyệt câu ôn tập AI soạn + admin xử lý phản ánh.
 
-Docs: docs/Review-AI-Tu-Soan-On-Tap.md D19–D23, mục 7.2. Học viên KHÔNG phản ánh (D19).
+Học viên KHÔNG phản ánh.
 
 Mentor (D21: chỉ câu AI soạn tự duyệt — `review_status='auto_approved'`; D23: chỉ xem + Đạt / Phản ánh lỗi):
     mentor_queue(db, status, skill_id, page, size)    hàng chờ: pending (chưa duyệt) | passed | reported
     mark_passed(db, mentor, question_id)              bấm Đạt
-    report(db, mentor, question_id, reason, note)      bấm Phản ánh lỗi → câu TẮT NGAY (D20), chờ admin
+    report(db, mentor, question_id, reason, note)      bấm Phản ánh lỗi → câu TẮT NGAY, chờ admin
 Admin:
     open_count / list_page                             trang "Mentor phản ánh" (gom theo câu)
     resolve(db, admin, question_id, action, note)      'keep_disabled' (giữ tắt) | 'dismiss' (bác → bật lại, coi như Đạt)
     close_on_edit(db, admin_id, question_id, new_q)    admin sửa câu → phản ánh tự đóng, câu bật lại, coi như Đạt
-    list_mentors / add_mentor(email) / remove_mentor   D22: admin gán / thu hồi vai trò mentor (không đụng admin)
+    list_mentors / add_mentor(email) / remove_mentor   admin gán / thu hồi vai trò mentor (không đụng admin)
 Admin xử lý xong → chuông 'review_report' báo mentor đã phản ánh.
 """
 
@@ -164,7 +164,7 @@ def mark_passed(db: Session, mentor: Users, question_id: int) -> dict:
 
 
 def report(db: Session, mentor: Users, question_id: int, reason: str, note: str | None) -> dict:
-    """D20: câu TẮT NGAY (disabled_reason='mentor_report'), chờ admin. Câu đã Đạt vẫn phản ánh được (thấy lỗi sau)."""
+    """Câu TẮT NGAY (disabled_reason='mentor_report'), chờ admin. Câu đã Đạt vẫn phản ánh được (thấy lỗi sau)."""
     question, meta = _ai_question(db, question_id)
     note = (note or "").strip()[:500] or None
     if reason == "bad_rubric" and question.type != "essay":
@@ -297,7 +297,7 @@ def resolve(db: Session, admin: Users, question_id: int, action: str, note: str 
 
 def close_on_edit(db: Session, admin_id: int, question_id: int, new_question: ReviewQuestion) -> int:
     """Admin sửa câu (tại chỗ hoặc phiên bản mới) → phản ánh đang mở của câu cũ 'resolved'; câu (bản mới) bật lại và
-    coi như Đạt vì đã có admin xem (D20). Không commit."""
+    coi như Đạt vì đã có admin xem. Không commit."""
     reports = _close(db, question_id, admin_id, "resolved", "Câu đã được sửa")
     if reports:
         old_meta = db.get(ReviewQuestionMeta, question_id)
@@ -311,7 +311,7 @@ def close_on_edit(db: Session, admin_id: int, question_id: int, new_question: Re
     return len(reports)
 
 
-# ─────────────── Admin: tài khoản mentor (D22) ───────────────
+# ─────────────── Admin: tài khoản mentor ───────────────
 
 
 def _mentor_view(u: Users) -> dict:

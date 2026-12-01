@@ -1,4 +1,4 @@
-"""Test tự động: đăng ký, đăng nhập, GET /me (module 01 · Tuấn · GĐ2, 05/11/2026).
+"""Test tự động: đăng ký, đăng nhập, GET /me.
 
 Chạy:  python -m pytest tests/test_auth.py -v      (trong thư mục backend)
 

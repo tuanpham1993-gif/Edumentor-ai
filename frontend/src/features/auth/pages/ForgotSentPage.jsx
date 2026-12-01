@@ -1,4 +1,4 @@
-// "Kiểm tra email của bạn" (module 01 · Tuấn · FĐ4) — theo màn demo ForgotSent.
+// "Kiểm tra email của bạn" — theo màn demo ForgotSent.
 // Có email (từ trang trước) → nút "Gửi lại yêu cầu" gửi lại ngay, chờ 30 giây giữa 2 lần.
 // Không có (vd mở thẳng URL) → nút dẫn về trang Quên mật khẩu.
 // Bỏ link "Mở thử liên kết trong email (demo)" của bản demo.

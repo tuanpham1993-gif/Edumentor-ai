@@ -1,4 +1,4 @@
-/* Bài cần xem lại — /admin/review-flags (module 09 · Tuấn · 17/11/2026). Dùng token chung (tokens.css). */
+/* Bài cần xem lại — /admin/review-flags. Dùng token chung (tokens.css). */
 .page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .title { margin: 0 0 4px; font-size: 22px; }
@@ -52,7 +52,7 @@
   .chips { justify-content: flex-start; }
 }
 
-/* Hộp xác nhận khi chấm lại làm đổi kết quả Đạt / Chưa đạt của lượt (17/11) */
+/* Hộp xác nhận khi chấm lại làm đổi kết quả Đạt / Chưa đạt của lượt */
 .confirm {
   display: flex;
   flex-direction: column;

@@ -1,4 +1,4 @@
-// API quản trị ngân hàng câu hỏi ôn tập — module 09 (Tuấn · 16/11/2026 · 7.6 trang /admin/questions).
+// API quản trị ngân hàng câu hỏi ôn tập — trang /admin/questions.
 // Backend: backend/app/routers/v1/endpoints/admin/review_admin.py (prefix /api/admin/review, chỉ admin).
 import client from './client.js';
 
@@ -39,7 +39,7 @@ export async function setQuestionActive(questionId, active) {
   return response.data;
 }
 
-// GET /admin/review/readiness (7.4) → { target_per_skill, structure, courses: [...], courses_without_questions }
+// GET /admin/review/readiness → { target_per_skill, structure, courses: [...], courses_without_questions }
 //   không course_id: mọi khóa đã có câu, CHỈ tóm tắt (skills rỗng) · course_id: 1 khóa kèm bảng từng kỹ năng
 export async function getReadiness(courseId) {
   const response = await client.get('/admin/review/readiness', { params: courseId ? { course_id: courseId } : {} });
@@ -72,7 +72,7 @@ export async function getSkillSuggestedCode(skillId, type) {
   return response.data.code;
 }
 
-// ─── Bài cần xem lại (17/11/2026) ───
+// ─── Bài cần xem lại ───
 // GET /admin/review/flags → { items, total, page, size, open_total, resolved_total, reason_counts }
 //   params: status ('open' | 'resolved' | 'all'), reason, course_id, page, size
 export async function listFlags(params = {}) {
@@ -90,7 +90,7 @@ export async function resolveFlag(attemptId, position, labels, note) {
   return response.data;
 }
 
-// ─── Tìm kỹ năng theo tên (G1, 21/11/2026 — docs/Review-Skill-Search.md) ───
+// ─── Tìm kỹ năng theo tên ───
 // GET /admin/review/skills/search?q=&limit= → { query, confident, results: [{ skill_id, skill, score, match, cosine,
 //   aliases: [{ skill_id, skill }], active_questions, pending_questions }] }
 export async function searchSkills(q, limit = 8) {
@@ -98,7 +98,7 @@ export async function searchSkills(q, limit = 8) {
   return response.data;
 }
 
-// ─── Phạm vi ôn tập theo kỹ năng (G3.0, 24/11/2026) ───
+// ─── Phạm vi ôn tập theo kỹ năng ───
 // GET /admin/review/skill-scopes → { items: [{ skill_id, skill, label, category, reason, source, model, prompt_version,
 //   updated_by_name, updated_at }], total, page, size, counts: { open, closed, unsure, unlabeled } }
 //   params: label ('open' | 'closed' | 'unsure' | 'unlabeled'), category, source ('ai' | 'admin'), q, skill_id, page, size
@@ -113,7 +113,7 @@ export async function updateSkillScope(skillId, body) {
   return response.data;
 }
 
-// ─── Kho đoạn tài liệu (G3a, 24/11/2026) ───
+// ─── Kho đoạn tài liệu ───
 // POST /admin/review/skills/{skill_id}/chunks — body { title?, content } (200–1.500 ký tự) → đoạn mới (nguồn "admin")
 export async function createSkillChunk(skillId, body) {
   const response = await client.post(`/admin/review/skills/${skillId}/chunks`, body);
@@ -138,7 +138,7 @@ export async function deleteChunk(chunkId) {
   await client.delete(`/admin/review/chunks/${chunkId}`);
 }
 
-// ─── Mentor phản ánh câu hỏi + tài khoản mentor (G3f, 25/11/2026 — D19–D23) ───
+// ─── Mentor phản ánh câu hỏi + tài khoản mentor ───
 // GET /admin/review/reports → { items: [{ question, people, reason_counts, latest_at, reports: [...] }], total, page,
 //   size, open_total }   params: status ('open' | 'handled' | 'all'), reason, skill_id, page, size
 export async function listReports(params = {}) {

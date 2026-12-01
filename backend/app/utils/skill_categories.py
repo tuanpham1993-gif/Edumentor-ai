@@ -1,14 +1,14 @@
-"""Phân loại kỹ năng theo DANH MỤC bằng từ khóa trong tên (module 01 · Tuấn · FĐ6, 08/11/2026).
+"""Phân loại kỹ năng theo DANH MỤC bằng từ khóa trong tên.
 
-Vì sao cần: bảng `skills` (của Hòa) KHÔNG có cột danh mục, bảng `courses` cũng không có chủ đề.
+Vì sao cần: bảng `skills` KHÔNG có cột danh mục, bảng `courses` cũng không có chủ đề.
 Thầy gợi ý trang "Khám phá kỹ năng" duyệt theo danh mục → tạm phân loại bằng quy tắc từ khóa.
 
 Cách hoạt động: duyệt CATEGORIES theo thứ tự, kỹ năng thuộc danh mục ĐẦU TIÊN có từ khóa khớp
 (thứ tự quan trọng: "Web Application Security" → An ninh mạng chứ không phải Web).
 Không khớp gì → "other" (Khác). Đo trên 5.893 kỹ năng thật: ~70% vào danh mục cụ thể.
 
-Hạn chế (đã báo Tuấn): là ƯỚC LƯỢNG theo tên, có thể xếp nhầm vài kỹ năng. Lâu dài nên đề xuất
-nhóm thêm cột `category` vào bảng `skills` (Hòa) và dùng file này làm dữ liệu ban đầu.
+Hạn chế: là ƯỚC LƯỢNG theo tên, có thể xếp nhầm vài kỹ năng. Lâu dài nên đề xuất
+nhóm thêm cột `category` vào bảng `skills` và dùng file này làm dữ liệu ban đầu.
 """
 
 import re

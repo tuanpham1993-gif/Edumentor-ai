@@ -1,4 +1,4 @@
-// Icon 3 trạng thái (07/11): 'ok' = tích xanh · 'error' = dấu ✗ đỏ · 'neutral' = vòng tròn xám.
+// Icon 3 trạng thái: 'ok' = tích xanh · 'error' = dấu ✗ đỏ · 'neutral' = vòng tròn xám.
 // Luôn đi kèm CHỮ (không chỉ dựa vào màu) — người mù màu vẫn phân biệt được.
 export default function StatusIcon({ state, size = 16 }) {
   if (state === 'ok') {

@@ -1,10 +1,10 @@
-"""Nghiệp vụ kỹ năng trong hồ sơ (module 01 · Tuấn · GĐ4, 08/11/2026).
+"""Nghiệp vụ kỹ năng trong hồ sơ.
 
 4.2 GET   /api/me/skills — xem (chỉ đọc, không commit)
-4.3 PATCH /api/me/skills — thêm / đổi / gỡ trong MỘT lần lưu (S1–S4, S6)
+4.3 PATCH /api/me/skills — thêm / đổi / gỡ trong MỘT lần lưu
 FĐ6 GET /api/me/skills/suggestions — gợi ý cho ô "Thêm kỹ năng" (học tiếp / liên quan / phổ biến)
 
-Quyết định của thầy (S6, 08/11): người dùng được thay đổi MỌI kỹ năng trong hồ sơ của mình,
+Quyết định của thầy: người dùng được thay đổi MỌI kỹ năng trong hồ sơ của mình,
 kể cả kỹ năng đạt qua bài ôn tập; admin không sửa dữ liệu người dùng (không có API admin nào ở đây).
 """
 
@@ -26,15 +26,15 @@ class SkillChangeError(Exception):
 
 
 class SkillNotInCatalogError(SkillChangeError):
-    """S4 — thêm kỹ năng không có trong danh mục hoặc đã bị ẩn (is_active=False) → 422."""
+    """Thêm kỹ năng không có trong danh mục hoặc đã bị ẩn (is_active=False) → 422."""
 
 
 class SkillAlreadyInProfileError(SkillChangeError):
-    """S2 — thêm kỹ năng đã có trong hồ sơ → 409."""
+    """Thêm kỹ năng đã có trong hồ sơ → 409."""
 
 
 class SkillNotInProfileError(SkillChangeError):
-    """S3 — đổi / gỡ kỹ năng không có trong hồ sơ → 404."""
+    """Đổi / gỡ kỹ năng không có trong hồ sơ → 404."""
 
 
 def list_skills(db: Session, user: Users, *, status: str | None = None) -> list[dict]:
@@ -62,17 +62,17 @@ def update_skills(db: Session, user: Users, request: UpdateSkillsRequest) -> lis
     add_ids = [c.skill_id for c in request.add]
     change_ids = [c.skill_id for c in request.update] + list(request.remove)
 
-    # S4: kỹ năng thêm mới phải có trong danh mục và đang bật
+    # kỹ năng thêm mới phải có trong danh mục và đang bật
     missing = set(add_ids) - user_skill_repository.active_skill_ids(db, add_ids)
     if missing:
         raise SkillNotInCatalogError(missing)
 
     existing = user_skill_repository.get_many(db, user.user_id, add_ids + change_ids)
-    # S2: không thêm trùng
+    # không thêm trùng
     duplicated = [i for i in add_ids if i in existing]
     if duplicated:
         raise SkillAlreadyInProfileError(duplicated)
-    # S3: chỉ đổi / gỡ kỹ năng đang có trong hồ sơ
+    # chỉ đổi / gỡ kỹ năng đang có trong hồ sơ
     absent = [i for i in change_ids if i not in existing]
     if absent:
         raise SkillNotInProfileError(absent)
@@ -89,7 +89,7 @@ def update_skills(db: Session, user: Users, request: UpdateSkillsRequest) -> lis
         row = existing[change.skill_id]
         if row.status != change.status:
             row.status = change.status
-            # Trạng thái giờ do chính người dùng chọn (S6) → nguồn là "manual"
+            # Trạng thái giờ do chính người dùng chọn → nguồn là "manual"
             row.source = "manual"
     for skill_id in request.remove:
         user_skill_repository.delete(db, existing[skill_id])
@@ -150,7 +150,7 @@ def suggest_skills(db: Session, user: Users, *, limit: int = 12) -> list[dict]:
     return list(picked.values())
 
 
-# ─────────────── Trang "Khám phá kỹ năng" theo danh mục (FĐ6 — gợi ý của thầy, 08/11) ───────────────
+# ─────────────── Trang "Khám phá kỹ năng" theo danh mục (gợi ý của thầy) ───────────────
 
 
 def _catalog(db: Session) -> list[dict]:
@@ -210,20 +210,20 @@ def browse_catalog(
     return {"total": total, "page": page, "size": size, "items": page_items}
 
 
-# ─────────────── Hàm cho module KHÁC gọi (08/11) — tự ghi kỹ năng theo khóa học / ôn tập ───────────────
-# KHÔNG commit: chạy trong transaction của module gọi (vd API "Tham gia khóa học" của Khôi) → module đó
+# ─────────────── Hàm cho module KHÁC gọi — tự ghi kỹ năng theo khóa học / ôn tập ───────────────
+# KHÔNG commit: chạy trong transaction của module gọi (vd API "Tham gia khóa học") → module đó
 # commit một lần cho cả việc đổi trạng thái khóa học lẫn kỹ năng (lỗi thì rollback cả hai).
 #
-# Quyết định (Tuấn, 08/11):
-#   D05 Tham gia khóa học  → kỹ năng của khóa thành "learning" (source="course"); đã "known" thì giữ nguyên
-#   S7  Bỏ khóa học        → gỡ kỹ năng "learning" có source="course" của khóa đó (trừ kỹ năng mà khóa đang
-#                            học KHÁC cũng dạy); học lại → tham gia lại → tự thêm lại
-#   S8  Hoàn thành khóa    → kỹ năng của khóa thành "known" (source="course")
-#   T13 Làm đạt ôn tập     → kỹ năng của khóa thành "known" (source="review", module 09)
+# Quyết định:
+#   Tham gia khóa học  → kỹ năng của khóa thành "learning" (source="course"); đã "known" thì giữ nguyên
+#   Bỏ khóa học        → gỡ kỹ năng "learning" có source="course" của khóa đó (trừ kỹ năng mà khóa đang
+#                        học KHÁC cũng dạy); học lại → tham gia lại → tự thêm lại
+#   Hoàn thành khóa    → kỹ năng của khóa thành "known" (source="course")
+#   Làm đạt ôn tập     → kỹ năng của khóa thành "known" (source="review")
 
 
 def add_learning_from_course(db: Session, user_id: int, skill_ids) -> None:
-    """D05 — tham gia khóa học. Kỹ năng đã có trong hồ sơ (dù known hay learning) giữ nguyên."""
+    """Tham gia khóa học. Kỹ năng đã có trong hồ sơ (dù known hay learning) giữ nguyên."""
     ids = list(dict.fromkeys(skill_ids))
     existing = user_skill_repository.get_many(db, user_id, ids)
     for skill_id in ids:
@@ -241,7 +241,7 @@ def add_learning_from_course(db: Session, user_id: int, skill_ids) -> None:
 def remove_learning_from_course(
     db: Session, user_id: int, skill_ids, *, keep_skill_ids=()
 ) -> None:
-    """S7 — bỏ khóa học. Chỉ gỡ kỹ năng vẫn đang "learning" do khóa học thêm vào (source="course").
+    """Bỏ khóa học. Chỉ gỡ kỹ năng vẫn đang "learning" do khóa học thêm vào (source="course").
 
     keep_skill_ids: kỹ năng của các khóa người dùng VẪN đang học → không gỡ.
     Không đụng kỹ năng người dùng tự thêm (manual) hoặc đã "known".
@@ -255,7 +255,7 @@ def remove_learning_from_course(
 
 
 def mark_known(db: Session, user_id: int, skill_ids, *, source: str) -> None:
-    """S8 (source="course") / T13 (source="review") — kỹ năng của khóa thành "known".
+    """Hoàn thành khóa (source="course") / đạt ôn tập (source="review") — kỹ năng của khóa thành "known".
 
     Chưa có → thêm "known"; đang "learning" → nâng lên "known". Ôn tập (review) là xác nhận mạnh nhất
     → luôn ghi source="review"; hoàn thành khóa không ghi đè kỹ năng đã xác nhận qua ôn tập.

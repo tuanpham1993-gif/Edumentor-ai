@@ -1,4 +1,4 @@
-// Trang AI CŨNG XEM ĐƯỢC (19/11/2026 — G1 kế hoạch luồng trang chủ; BA UC-06: khách xem khóa học).
+// Trang AI CŨNG XEM ĐƯỢC (BA UC-06: khách xem khóa học).
 //   Khách          → khung GuestLayout (header khách, footer khách).
 //   Đã đăng nhập   → khung PageLayout (header học viên) như các trang khác.
 // Khác PublicRoute: KHÔNG đẩy người đã đăng nhập đi chỗ khác. Khác ProtectedRoute: KHÔNG bắt đăng nhập.

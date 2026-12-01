@@ -1,7 +1,7 @@
-// Khối "Kỹ năng của tôi" trên trang Hồ sơ (FĐ6, 08/11/2026) — thay PendingBlock, theo demo Profile.
+// Khối "Kỹ năng của tôi" trên trang Hồ sơ — thay PendingBlock, theo demo Profile.
 // Hiện tối đa 6 dòng + link "Quản lý" → /me/skills.
 //   skills : kết quả GET /api/me/skills (null = đang tải) · error: tải lỗi
-// 29/11: thêm cột "Điểm" = lần nộp gần nhất của bài ôn theo kỹ năng (lấy từ lịch sử ôn tập, tối đa 50 bài gần
+// thêm cột "Điểm" = lần nộp gần nhất của bài ôn theo kỹ năng (lấy từ lịch sử ôn tập, tối đa 50 bài gần
 // nhất); hiện cả kỹ năng ôn chưa đạt chưa có trong hồ sơ. Quy tắc ở utils/skillScores.js.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';

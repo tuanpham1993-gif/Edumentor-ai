@@ -1,4 +1,4 @@
-"""Test thông tin cá nhân thêm trên PATCH /api/me (module 01 · Tuấn · 12/11/2026).
+"""Test thông tin cá nhân thêm trên PATCH /api/me.
 
 Ngày sinh, giới tính, quê quán, số điện thoại, CCCD (mã hóa, chỉ trả bản che).
 """

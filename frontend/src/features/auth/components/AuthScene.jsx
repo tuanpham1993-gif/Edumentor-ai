@@ -1,4 +1,4 @@
-// Cảnh 3D chuyển động ánh sáng cho trang Đăng nhập / Đăng ký / Quên mật khẩu (FĐ7, 08/11/2026).
+// Cảnh 3D chuyển động ánh sáng cho trang Đăng nhập / Đăng ký / Quên mật khẩu.
 // CSS + SVG thuần (không thư viện, không ảnh GIF): nhẹ, nét ở mọi kích thước màn hình.
 //
 //   variant="hero"    : bên trái trang Đăng nhập / Đăng ký — 3 ô kính nổi 3D (mũ tốt nghiệp,

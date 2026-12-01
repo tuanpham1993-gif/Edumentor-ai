@@ -1,4 +1,4 @@
-"""Tiền xử lý văn bản tiếng Anh — KHỐI 1 của pipeline chấm tự luận (module 09 · Tuấn · B1, 14/11/2026).
+"""Tiền xử lý văn bản tiếng Anh — KHỐI 1 của pipeline chấm tự luận.
 
 Theo bài NLP pipeline của thầy (BA-nhom/pipeline/Session01/nlp-pipeline.py):
     tách từ → chuẩn hóa → bỏ stopwords → gán từ loại (POS) → đưa về dạng gốc (lemmatize)
@@ -8,15 +8,15 @@ nhưng sửa cho bài toán CHẤM BÀI (đã thử trên NLTK 3.10, xem docs/Re
      "tuples cannot be changed" thành "tuple change": nghĩa bị đảo. NLTK còn tách
      "can't" → "ca" + "n't", "cannot" → "can" + "not" → đổi "n't" thành "not".
   2. Giữ vài từ đổi nghĩa câu ("only", "all", "both", "same", "but", "again") dù nằm trong stopwords.
-     Giữ TỪ KHÓA PYTHON (for, while, if, in, is, and, or...) — stopwords NLTK có chúng (sửa 14/11 khi làm B3).
+     Giữ TỪ KHÓA PYTHON (for, while, if, in, is, and, or...) — stopwords NLTK có chúng.
   3. Lemmatize THEO TỪ LOẠI (demo cố định pos='v' — "lists" là danh từ, không đưa về gốc được).
      Từ "-ing" / "-ed" bị gán nhầm danh từ / tính từ ("looping") → thử thêm dạng gốc động từ.
   4. Thuật ngữ lập trình WordNet không biết ("tuples") → tự bỏ đuôi số nhiều theo luật.
   5. Giữ ký hiệu lập trình ("[", "]", "(", ")", "=", "==", "//", "!="...) vì barem có ý "list dùng [ ]";
      ghép toán tử NLTK tách đôi ("!" "=" → "!="); giữ số thập phân ("3.5"); bỏ dấu câu (". , : ; ! ?").
-     Tên biến "a", "i" (trùng stopword) giữ lại khi đứng cạnh ký hiệu ("a = 7", "total + i") — sửa 14/11 khi duyệt B2.
+     Tên biến "a", "i" (trùng stopword) giữ lại khi đứng cạnh ký hiệu ("a = 7", "total + i").
 
-Dùng ở: chấm từ khóa tiếng Anh (B3), Verifier so câu trích (B8), phát hiện chép đề (B8).
+Dùng ở: chấm từ khóa tiếng Anh, Verifier so câu trích, phát hiện chép đề.
 Dữ liệu NLTK cần tải trước (một lần): punkt_tab, stopwords, wordnet, averaged_perceptron_tagger_eng
     python -m nltk.downloader punkt_tab stopwords wordnet averaged_perceptron_tagger_eng
 Không tải lúc chạy server; thiếu dữ liệu → lỗi rõ ràng khi GỌI hàm (không làm hỏng lúc import).
@@ -30,15 +30,15 @@ from functools import lru_cache
 from nltk import pos_tag
 from nltk.tokenize import word_tokenize
 
-# 26/11: thêm "without" — "without a broker" không được tính là ý "qua broker" (Tuấn review đề 494).
+# thêm "without" — "without a broker" không được tính là ý "qua broker".
 NEGATIONS = frozenset({"not", "no", "nor", "never", "none", "nothing", "neither", "nobody", "nowhere", "without"})
 # Từ khóa Python (for, while, if, in, is, and, or, ...) — stopwords của NLTK có nhiều từ này; bỏ đi thì
 # "while loop" chỉ còn "loop" → không phân biệt được for / while. Giữ nguyên, KHÔNG lemmatize ("is" giữ là "is").
 PYTHON_KEYWORDS = frozenset(k.lower() for k in keyword.kwlist)
 # Có trong stopwords của NLTK nhưng làm đổi nghĩa câu khi chấm → giữ lại.
-# 26/11: thêm "once" — "at most once" / "at least once" / "exactly once" (QoS MQTT) không bị rút còn "most" / "least".
+# thêm "once" — "at most once" / "at least once" / "exactly once" (QoS MQTT) không bị rút còn "most" / "least".
 MEANINGFUL = frozenset({"only", "all", "both", "same", "but", "more", "most", "before", "after", "again", "once"})
-# 26/11: dạng "-s" mà nhánh danh từ đưa về gốc vô nghĩa trong bài học ("uses" → "us" = nước Mỹ, "senses" → "sens")
+# dạng "-s" mà nhánh danh từ đưa về gốc vô nghĩa trong bài học ("uses" → "us" = nước Mỹ, "senses" → "sens")
 # → luôn coi là động từ khi bị gán là danh từ / tính từ. Giới hạn đã biết: "analyses" vẫn về "analysis" (danh từ số
 # nhiều hợp lệ) nên từ khóa "analyse" không khớp "X analyses data" — barem ghi thêm "analyses".
 VERB_S_FORMS = {"uses": "use", "senses": "sense"}
@@ -50,7 +50,7 @@ CODE_SYMBOLS = frozenset(
 # word_tokenize tách "!=" → "!" "=", "**" → "*" "*", "<=" → "<" "=" — ghép lại (bỏ "!" thì "!=" thành "=": sai nghĩa).
 _JOINABLE = frozenset({"!", "<", ">", "=", "+", "-", "*", "/", "%", "//", "**"})
 _NUMBER = re.compile(r"\d+\.\d+")  # số thập phân "3.5" (isalnum() trả False)
-# 27/11 — chuẩn hóa SỐ ĐI KÈM ĐƠN VỊ ĐO (Tuấn duyệt). Số đứng một mình / trong code giữ nguyên ("3.0" ≠ "3" trong Python).
+# chuẩn hóa SỐ ĐI KÈM ĐƠN VỊ ĐO. Số đứng một mình / trong code giữ nguyên ("3.0" ≠ "3" trong Python).
 # "1,000" / "4,096": giữ NGUYÊN một token, không đoán hàng nghìn hay thập phân kiểu Việt (barem ghi đúng dạng, vd 1000).
 _GROUPED_NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+")
 # Đơn vị (chữ thường — normalize đã hạ chữ). Đơn vị dài đứng trước trong phép "|" (ms trước m, min trước m).
@@ -144,7 +144,7 @@ def _canonical_number(num: str) -> str:
 
 
 def _normalize_quantities(text: str) -> str:
-    """27/11: "°C" → "degc"; "17kWh" → "17 kwh"; "17.0 kWh" → "17 kwh"; "0,1 °C" → "0.1 degc". CHỈ số đi kèm đơn vị."""
+    """Chuẩn hóa số + đơn vị: "°C" → "degc"; "17kWh" → "17 kwh"; "17.0 kWh" → "17 kwh"; "0,1 °C" → "0.1 degc". CHỈ số đi kèm đơn vị."""
     text = _DEGREE.sub(lambda m: f" deg{m.group(1)} " if m.group(1) else " deg ", text)
     text = _SPACES.sub(" ", text)
 
@@ -188,7 +188,7 @@ def lemmatize(tokens: list[str]) -> list[str]:
         if token in VERB_S_FORMS and pos in ("n", "a"):
             lemma = VERB_S_FORMS[token]
         elif lemma == token and pos in ("n", "a") and token.endswith("s"):
-            # 26/11: gán từ loại SAU khi bỏ stopwords nên "sensor detects motion" → "detects" bị coi là danh từ.
+            # gán từ loại SAU khi bỏ stopwords nên "sensor detects motion" → "detects" bị coi là danh từ.
             # Từ WordNet không có danh từ nhưng có động từ gốc → dùng động từ gốc ("detects" → "detect").
             lemma = _verb_of_s_form(token)
         if lemma == token and pos == "n":

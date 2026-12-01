@@ -1,4 +1,4 @@
-/* Câu hỏi ôn tập /admin/questions — module 09 (Tuấn · 7.6, 16/11/2026). Dùng biến màu chung → sáng / tối tự đúng. */
+/* Câu hỏi ôn tập /admin/questions. Dùng biến màu chung → sáng / tối tự đúng. */
 .page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .title { margin: 0 0 4px; font-size: 22px; }
@@ -10,7 +10,7 @@
 .zero { color: var(--danger-fg); font-weight: 600; }
 .full { flex-basis: 100%; }
 
-/* ── Mức sẵn sàng (7.4) ── */
+/* ── Mức sẵn sàng ── */
 .readiness { display: flex; flex-direction: column; gap: 12px; }
 .readyGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .readyCard {
@@ -157,7 +157,7 @@
 .codeField { display: flex; flex-direction: column; gap: 4px; min-width: 240px; }
 .buttons { display: flex; gap: 8px; }
 
-/* ── Sửa câu (P2) ── */
+/* ── Sửa câu ── */
 .editor { display: flex; flex-direction: column; gap: 14px; padding: 4px 2px; }
 .editorHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .editorGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -255,7 +255,7 @@
   .contentCell { min-width: 180px; }
 }
 
-/* G1 (21/11) — ô "Tìm kỹ năng" + danh sách kết quả */
+/* ô "Tìm kỹ năng" + danh sách kết quả */
 .skillSearch { position: relative; }
 .skillSearch :global(.input) { width: 100%; }
 .skillResults {

@@ -1,4 +1,4 @@
-"""Tự nạp đề ôn tập khi database mới (app/core/seed_data/review_autoseed.py · Tuấn · 21/11/2026).
+"""Tự nạp đề ôn tập khi database mới (app/core/seed_data/review_autoseed.py).
 
 Chạy:  python -m pytest tests/test_review_autoseed.py -v      (trong thư mục backend)
 """

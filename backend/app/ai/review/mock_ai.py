@@ -1,8 +1,8 @@
-"""AI giả cho giai đoạn 1 — AI_MODE=mock, 0 đồng (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""AI giả cho giai đoạn 1 — AI_MODE=mock, 0 đồng.
 
 Không gọi LLM. "Sinh đề" = bốc câu trong ngân hàng của kỹ năng, ƯU TIÊN câu gắn với các đoạn tri thức
 mà RAG vừa truy xuất (A4: RAG quyết định thật sự đề gồm những câu nào), tránh câu của lượt trước.
-pick_from_bank() cũng là "ngân hàng dự phòng" (A6) khi AI lỗi: bốc không cần ưu tiên đoạn RAG.
+pick_from_bank() cũng là "ngân hàng dự phòng" khi AI lỗi: bốc không cần ưu tiên đoạn RAG.
 """
 
 import logging
@@ -12,7 +12,7 @@ from app.ai.review import keyword_grading
 from app.ai.review.base import GenerationRequest, ReviewAI
 
 logger = logging.getLogger(__name__)
-ESSAY_FIRST = {"advanced": 0, "easy": 1}  # thứ tự BỐC câu (7.5b); mức khác bốc sau, giữ thứ tự trong `need`
+ESSAY_FIRST = {"advanced": 0, "easy": 1}  # thứ tự BỐC câu; mức khác bốc sau, giữ thứ tự trong `need`
 
 
 def pick_from_bank(
@@ -26,8 +26,8 @@ def pick_from_bank(
     """Bốc câu cho từng mức độ theo thứ tự ưu tiên:
     1) thuộc đoạn RAG + chưa có ở lượt trước → 2) chưa có ở lượt trước → 3) còn lại (đành lặp lại).
     Trong cùng một nhóm ưu tiên thì ngẫu nhiên. Thiếu câu → trả về ít hơn (validator sẽ báo).
-    G3e P2 (D29): avoid_question_ids có thể là {question_id: mức phạt} — phải lặp thì lặp câu phạt THẤP (lượt cũ) trước.
-    Bước A (25/11): câu có "idea" ([(chunk_id, số câu nguồn)] — question_idea) → một đề không lấy 2 câu CÙNG LOẠI chung
+    avoid_question_ids có thể là {question_id: mức phạt} — phải lặp thì lặp câu phạt THẤP (lượt cũ) trước.
+    câu có "idea" ([(chunk_id, số câu nguồn)] — question_idea) → một đề không lấy 2 câu CÙNG LOẠI chung
     câu nguồn; ràng buộc MỀM: không đủ câu khác ý thì mới lấy câu trùng ý.
     """
     prefer = prefer_chunk_ids or set()
@@ -36,7 +36,7 @@ def pick_from_bank(
     by_level: dict[str, list[dict]] = {}
     used: set[tuple] = set()
     groups: set[str] = set()
-    # 7.5b (27/11): bốc TỰ LUẬN trước (ít câu: 2 dễ + 1 nâng cao) rồi mới trắc nghiệm — câu trắc nghiệm cùng nhóm loại
+    # Bốc TỰ LUẬN trước (ít câu: 2 dễ + 1 nâng cao) rồi mới trắc nghiệm — câu trắc nghiệm cùng nhóm loại
     # trừ với câu tự luận đã chọn dễ né hơn (12 câu / ngân hàng lớn hơn). Kết quả vẫn trả theo thứ tự `need`.
     for level in sorted(need, key=lambda lv: ESSAY_FIRST.get(lv, len(ESSAY_FIRST))):
         count = need[level]

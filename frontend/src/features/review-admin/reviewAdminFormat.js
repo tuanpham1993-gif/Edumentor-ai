@@ -1,4 +1,4 @@
-// Nhãn + bộ lọc trang quản trị câu hỏi ôn tập — module 09 (Tuấn · 16/11/2026 · 7.6).
+// Nhãn + bộ lọc trang quản trị câu hỏi ôn tập.
 
 // Trạng thái hiển thị của một câu = review_status + is_active
 //   pending → Chờ duyệt (luôn tắt) · rejected → Từ chối (luôn tắt) · approved → Đang bật / Đã tắt
@@ -35,7 +35,7 @@ export const LEVEL_FILTERS = [
 
 export const SOURCE_TEXT = { bank: 'Ngân hàng', ai: 'AI soạn' };
 
-// G3f (25/11 — D19–D23): câu AI tự duyệt (auto_approved) → trạng thái mentor duyệt. Câu khác → null (không hiện).
+// câu AI tự duyệt (auto_approved) → trạng thái mentor duyệt. Câu khác → null (không hiện).
 export function mentorChip(item) {
   if (item.review_status !== 'auto_approved') return null;
   if (item.mentor_status === 'passed') return { text: 'Mentor đã duyệt', chip: 'chip-ok' };

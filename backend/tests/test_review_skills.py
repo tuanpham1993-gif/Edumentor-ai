@@ -1,4 +1,4 @@
-"""Ôn tập trên đồ thị lộ trình — GET /api/me/review/skills (module 09 · Tuấn · 20/11/2026).
+"""Ôn tập trên đồ thị lộ trình — GET /api/me/review/skills.
 
 Mỗi kỹ năng → các khóa người học đã tham gia có dạy kỹ năng đó và ôn tập được, kèm lần làm gần nhất.
 Dữ liệu mẫu (bank_312): khóa 312 có đủ đề; khóa 999 dùng chung kỹ năng SKILL_IDS[0] nhưng CHƯA có đề.

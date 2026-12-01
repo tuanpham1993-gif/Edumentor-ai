@@ -1,7 +1,7 @@
-"""Xem trước câu AI soạn cho vài kỹ năng (module 09 · Tuấn · G3b, 25/11/2026) — gọi Gemini thật, KHÔNG lưu DB.
+"""Xem trước câu AI soạn cho vài kỹ năng — gọi Gemini thật, KHÔNG lưu DB.
 
-Dùng để đọc chất lượng câu trước khi làm cổng kiểm tra (G3c) và soạn ở nền (G3d). Cần AI_MODE=real + khóa Gemini, kỹ năng
-phải Mở (G3.0) và có đoạn tài liệu (G3a).
+Dùng để đọc chất lượng câu trước khi làm cổng kiểm tra và soạn ở nền. Cần AI_MODE=real + khóa Gemini, kỹ năng
+phải Mở và có đoạn tài liệu.
 
     cd backend
     python -m app.core.seed_data.preview_generated_questions --skills "Docker,Power BI" --out data/cache/questions.md

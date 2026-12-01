@@ -1,4 +1,4 @@
-/* Nền chuyển động trang đã đăng nhập (FĐ7 08/11). Chỉ transform / opacity → mượt, nhẹ. */
+/* Nền chuyển động trang đã đăng nhập. Chỉ transform / opacity → mượt, nhẹ. */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -16,7 +16,7 @@
   height: 700px;
   margin-left: -550px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(245, 165, 36, 0.26), transparent); /* 08/11: sáng hơn trang chủ (0.2) */
+  background: radial-gradient(closest-side, rgba(245, 165, 36, 0.26), transparent); /* sáng hơn trang chủ (0.2) */
   animation: breathe 7s ease-in-out infinite;
 }
 

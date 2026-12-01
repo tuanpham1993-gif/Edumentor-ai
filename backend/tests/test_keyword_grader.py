@@ -1,4 +1,4 @@
-"""Test chấm tự luận bằng từ khóa — ai/review/keyword_grader.py (A10, cách a) (module 09 · Tuấn · GĐ3).
+"""Test chấm tự luận bằng từ khóa — ai/review/keyword_grader.py.
 Cập nhật 10/11 theo checklist sửa ngân hàng 312: L4, L7, L8, L10, L13, V1.
 
 Chạy:  python -m pytest tests/test_keyword_grader.py -v      (trong thư mục backend)
@@ -24,13 +24,13 @@ def rubric_of(code):
 
 
 def grade(code, answer):
-    """Chấm như hệ thống thật: có truyền đề (để bỏ câu chép đề — L7)."""
+    """Chấm như hệ thống thật: có truyền đề (để bỏ câu chép đề)."""
     q = question(code)
     return grade_essay(q["rubric"], answer, q["content"])
 
 
-LIST_TUPLE = rubric_of("312-PY-TL-02")  # ví dụ ở mục 5 tài liệu họp 09/11
-# V1 (chốt 10/11): bài làm mẫu gửi thầy — 7/10; từ 12/11 = 8/10 (tách vế QT12 + barem cú pháp 3a / 3b)
+LIST_TUPLE = rubric_of("312-PY-TL-02")  # ví dụ list / tuple
+# V1: bài làm mẫu — 8/10 (tách vế + barem cú pháp 3a / 3b)
 SAMPLE_ANSWER = "List thì sửa được còn tuple thì không sửa được. List dùng ngoặc vuông. Tuple thì dùng ngoặc tròn."
 ESSAYS = [q["code"] for q in BANK["questions"] if q["type"] == "essay"]
 
@@ -45,8 +45,8 @@ def test_normalize_removes_vietnamese_marks():
 
 
 def test_fold_keeps_marks_and_removes_spaces_around_symbols():
-    assert fold("Tong = TONG + i") == "tong=tong+i"  # L4
-    assert fold("Điều  kiện") == "điều kiện"  # giữ dấu (L10)
+    assert fold("Tong = TONG + i") == "tong=tong+i"
+    assert fold("Điều  kiện") == "điều kiện"  # giữ dấu
     assert fold(unicodedata.normalize("NFD", "kiểu")) == "kiểu"  # NFD → NFC
 
 
@@ -56,7 +56,7 @@ def test_split_sentences_keeps_decimals_and_method_calls():
 
 
 def test_meeting_example_scores_8_of_10():
-    """Bài làm mẫu gửi thầy — 12/11 đổi 7 → 8/10 (Tuấn chốt, Gemini cũng chấm 8): bài nêu đủ list/tuple sửa được
+    """Bài làm mẫu — 8/10 (Gemini cũng chấm 8): bài nêu đủ list/tuple sửa được
     hay không và đủ HAI loại ngoặc (hai câu riêng), chỉ thiếu ví dụ khi nào dùng tuple. Trước đây ý cú pháp chỉ được
     một nửa vì bộ chấm cũ đòi hai loại ngoặc nằm cùng một câu. Barem ý cú pháp tách thành 3a (list [ ]) + 3b (tuple ( ))."""
     results = grade("312-PY-TL-02", SAMPLE_ANSWER)
@@ -130,12 +130,12 @@ def test_every_bank_essay_scores_10_with_its_model_answer():
             assert total(results) == 10, (q["code"], [r["result"] for r in results])
 
 
-# ─────────────── Checklist 10/11 ───────────────
+# ─────────────── Checklist ───────────────
 
 
 @pytest.mark.parametrize("code", ESSAYS)
 def test_copying_the_question_scores_zero(code):
-    """L7: chép nguyên đề → 0 điểm ở mọi câu tự luận."""
+    """Chép nguyên đề → 0 điểm ở mọi câu tự luận."""
     assert total(grade(code, question(code)["content"])) == 0
 
 
@@ -160,13 +160,13 @@ def test_accent_collisions_and_subject_only_score_zero(code, answer):
 
 
 def test_unaccented_answer_still_matches():
-    """L10: câu gõ hoàn toàn không dấu vẫn so được với từ khóa có dấu."""
+    """Câu gõ hoàn toàn không dấu vẫn so được với từ khóa có dấu."""
     answer = "List thay doi duoc bang append. Tuple bat bien sau khi tao. List dung [ ] con tuple dung ( ). Vi du toa do (x, y) nen dung tuple."
     assert total(grade("312-PY-TL-02", answer)) == 10
 
 
 def test_symbol_spacing_does_not_matter():
-    """L4: tong=0 và tong = tong + i được tính như tong = 0 và tong += i."""
+    """tong=0 và tong = tong + i được tính như tong = 0 và tong += i."""
     answer = "Nhập n bằng n = int(input()). Đặt tong=0 trước vòng lặp. Dùng for i in range(1, n+1) để chạy. Mỗi vòng ta viết tong = tong + i."
     assert [r["result"] for r in grade("312-ITER-TL-03", answer)] == ["full"] * 4
 
@@ -179,12 +179,12 @@ def test_symbol_spacing_does_not_matter():
     ],
 )
 def test_long_keyword_listing_is_capped(code, answer):
-    """L8: chuỗi từ khóa nhồi nhiều ý trên một dòng → không ý nào được "full"."""
+    """Chuỗi từ khóa nhồi nhiều ý trên một dòng → không ý nào được "full"."""
     assert all(r["result"] != "full" for r in grade(code, answer))
 
 
 def test_short_real_sentence_is_not_a_listing():
-    """L8: câu thật ngắn, dày thuật ngữ nhưng chỉ một ý → vẫn được "full"."""
+    """Câu thật ngắn, dày thuật ngữ nhưng chỉ một ý → vẫn được "full"."""
     assert grade("312-PY-TL-02", "List thay đổi được bằng append. Tuple bất biến sau khi tạo.")[0]["result"] == "full"
 
 
@@ -201,7 +201,7 @@ def test_listing_split_into_short_sentences_is_capped(code, answer):
     assert all(r["result"] != "full" for r in grade(code, answer))
 
 
-# ─────────────── 12/11: sửa lỗi 1 (từ đồng nghĩa), 2 (phủ định), 4 (bỏ luật câu ≥ 3 từ) ───────────────
+# ─────────────── sửa lỗi 1 (từ đồng nghĩa), 2 (phủ định), 4 (bỏ luật câu ≥ 3 từ) ───────────────
 
 
 @pytest.mark.parametrize(
@@ -238,7 +238,7 @@ def test_none_is_not_empty_string():
     assert grade("312-VAR-TL-05", "None là chuỗi rỗng. Biến chưa được gán thì báo lỗi NameError.")[0]["result"] == "none"
 
 
-# ─────────────── QT12 (12/11): tách vế — cứng ở ; but/whereas/however/nhưng/còn, mềm ở dấu phẩy ───────────────
+# ─────────────── tách vế — cứng ở ; but/whereas/however/nhưng/còn, mềm ở dấu phẩy ───────────────
 
 
 @pytest.mark.parametrize(
@@ -264,7 +264,7 @@ def test_comma_list_and_neighbor_subject_still_full():
     assert total(grade("312-COND-TL-01", answer)) == 10
 
 
-EN_FOR_WHILE = [  # barem tiếng Anh (QT11: ngân hàng sẽ chuyển sang tiếng Anh)
+EN_FOR_WHILE = [  # barem tiếng Anh
     {"text": "for: when the number of loops is known", "max_points": 5,
      "main_keywords": ["number of loops", "known in advance", "each element"], "sub_keywords": ["for"]},
     {"text": "while: when the number of loops is not known", "max_points": 5,
@@ -273,7 +273,7 @@ EN_FOR_WHILE = [  # barem tiếng Anh (QT11: ngân hàng sẽ chuyển sang ti�
 
 
 def test_english_reversed_comma_answer_blocked_by_borrow_rule():
-    """Góp ý 12/11: "while … number of loops, for … don't know" KHÔNG được trọn điểm (luật chặn mượn vế)."""
+    """Ví dụ: "while … number of loops, for … don't know" KHÔNG được trọn điểm (luật chặn mượn vế)."""
     reversed_answer = "Use while when you know the number of loops, for when you don't know how many times to repeat."
     results = grade_essay(EN_FOR_WHILE, reversed_answer)
     assert all(r["result"] != "full" for r in results), [r["result"] for r in results]
@@ -295,7 +295,7 @@ def test_keywords_containing_commas_still_match():
 
 
 
-# ─────────────── 12/11: barem cú pháp tách 3a / 3b + từ khóa phụ dùng chung giữa các ý ───────────────
+# ─────────────── barem cú pháp tách 3a / 3b + từ khóa phụ dùng chung giữa các ý ───────────────
 
 
 @pytest.mark.parametrize(

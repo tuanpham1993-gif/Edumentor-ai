@@ -1,14 +1,13 @@
-"""Model bảng `knowledge_chunks` — đoạn tri thức cho RAG (module 09 · Tuấn · GĐ1, 10/11/2026).
+"""Model bảng `knowledge_chunks` — đoạn tri thức cho RAG.
 
-Mỗi dòng = một đoạn tài liệu ngắn về MỘT kỹ năng (nhóm tự soạn — A8).
+Mỗi dòng = một đoạn tài liệu ngắn về MỘT kỹ năng (nhóm tự soạn).
   - embedding: vector số thực của đoạn, tính sẵn OFFLINE bằng scripts/build_embeddings.py
-    (backend chỉ đọc vector và tính cosine — A7, không cài torch).
+    (backend chỉ đọc vector và tính cosine, không cài torch).
   - code: mã duy nhất do người soạn đặt (vd "312-ITER-K01") → scripts/seed_review.py chạy lại
     nhiều lần không bị trùng. Đoạn do AI/hệ thống tạo sau này có thể để trống.
-Bảng `skills` là của Hòa (models/skill.py), khóa chính `skill_id`.
 
-G3a (24/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.1): thêm nguồn gốc đoạn
-  - source: 'manual' (nhóm soạn, nạp từ JSON) | 'ai' (AI viết từ mô tả khóa — dùng ngay, D1) | 'admin' (admin thêm / sửa)
+thêm nguồn gốc đoạn
+  - source: 'manual' (nhóm soạn, nạp từ JSON) | 'ai' (AI viết từ mô tả khóa — dùng ngay) | 'admin' (admin thêm / sửa)
   - source_course_ids: các khóa đã dùng làm nguồn khi AI viết; model / prompt_version: để đo lại khi đổi prompt
 """
 
@@ -34,7 +33,6 @@ class KnowledgeChunk(Base):
     # Danh sách số thực, vd [0.012, -0.08, ...]. NULL = chưa chạy build_embeddings.
     embedding = Column(JSON(none_as_null=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    # G3a (24/11)
     source = Column(String(10), nullable=False, default="manual", server_default="manual")
     source_course_ids = Column(JSON(none_as_null=True), nullable=True)
     model = Column(String(100), nullable=True)

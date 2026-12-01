@@ -1,4 +1,4 @@
-// Bài cần xem lại — /admin/review-flags (module 09 · Tuấn · 17/11/2026).
+// Bài cần xem lại — /admin/review-flags.
 // Human-in-the-loop: câu tự luận bị pipeline gắn cờ (lệch chấm từ khóa, sát ngưỡng đạt, ra lệnh cho AI, thiếu bằng
 // chứng, AI lỗi) → admin chọn Đạt / Không đạt từng ý. Đổi sang Đạt → backend tự Hoàn thành khóa + chuông + email.
 import { useCallback, useEffect, useState } from 'react';

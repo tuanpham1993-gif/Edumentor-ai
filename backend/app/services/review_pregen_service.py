@@ -1,13 +1,12 @@
-"""Soạn sẵn câu ôn tập BAN ĐÊM cho kỹ năng ưu tiên (module 09 · Tuấn · G3d-3, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md
-D24, D26, mục 7.5).
+"""Soạn sẵn câu ôn tập BAN ĐÊM cho kỹ năng ưu tiên.
 
     pick_skills(db, limit)                 chọn kỹ năng cần soạn sẵn, ưu tiên trước
     run_nightly(session_factory, deps, …)  soạn LẦN LƯỢT từng kỹ năng (việc 'nightly'), câu lưu origin='nightly' →
-                                           chỉ vào đề khi mentor đã Đạt (D26)
+                                           chỉ vào đề khi mentor đã Đạt
     start_background(session_factory)      luồng nền chạy mỗi đêm lúc REVIEW_PREGEN_HOUR. MẶC ĐỊNH TẮT
                                            (REVIEW_PREGEN_ENABLED=true trong backend/.env để bật)
 
-Ưu tiên (D24): kỹ năng có trong lộ trình ĐANG HỌC (status 'ongoing') và đang Mở, còn thiếu so với ~30 câu (gồm kỹ năng
+Ưu tiên: kỹ năng có trong lộ trình ĐANG HỌC (status 'ongoing') và đang Mở, còn thiếu so với ~30 câu (gồm kỹ năng
 sắp hết câu chưa làm và kỹ năng bị mentor tắt câu — đều làm ngân hàng thiếu). Nhiều người học trước, rồi nhiều lượt
 ôn trước. Mỗi đêm tối đa REVIEW_PREGEN_PER_NIGHT kỹ năng (giữ trong hạn mức Gemini miễn phí).
 """
@@ -68,7 +67,7 @@ def pick_skills(db: Session, limit: int) -> list[dict]:
         if not knowledge_repository.chunks_for_skill(db, skill_id) and not knowledge_repository.course_sources(
             db, skill_id
         ):
-            continue  # không có nguồn (D7)
+            continue  # không có nguồn
         picked.append({"skill_id": skill_id, "learners": learners[skill_id], "attempts": attempts.get(skill_id, 0),
                        "missing": missing})  # fmt: skip
     return picked

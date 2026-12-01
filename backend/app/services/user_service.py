@@ -1,4 +1,4 @@
-"""Nghiệp vụ hồ sơ người dùng (module 01 · Tuấn · GĐ3 06/11; ảnh đại diện GĐ7 07/11).
+"""Nghiệp vụ hồ sơ người dùng (kể cả ảnh đại diện).
 
 Không cần repository ở đây: `user` đã được lấy từ DB trong get_current_user.
 Chỉ cần sửa thuộc tính rồi commit — SQLAlchemy tự theo dõi object bị sửa và
@@ -28,7 +28,7 @@ class WrongCurrentPasswordError(Exception):
 
 
 class SamePasswordError(Exception):
-    """Mật khẩu mới trùng mật khẩu hiện tại (08/11)."""
+    """Mật khẩu mới trùng mật khẩu hiện tại."""
 
 
 class CitizenIdTakenError(Exception):
@@ -39,12 +39,12 @@ PROFILE_FIELDS = ("date_of_birth", "gender", "hometown", "phone")
 
 
 def mask_citizen_id(number: str) -> str:
-    """Chỉ lộ 3 số đầu: "345678901234" → "345*********" (Tuấn chốt 12/11)."""
+    """Chỉ lộ 3 số đầu: "345678901234" → "345*********"."""
     return number[:3] + "*" * (len(number) - 3)
 
 
 def update_profile(db: Session, user: Users, *, full_name: str, details: dict | None = None) -> Users:
-    """Sửa họ tên (FR-03) + thông tin cá nhân (12/11). Email và vai trò không đổi được.
+    """Sửa họ tên (FR-03) + thông tin cá nhân. Email và vai trò không đổi được.
 
     details: CHỈ các trường người dùng gửi lên (khóa vắng = giữ nguyên; giá trị None = xóa).
       citizen_id: số đầy đủ → lưu bản MÃ HÓA + bản che + dấu vân tay (chặn trùng); None = xóa.
@@ -78,23 +78,23 @@ def change_password(
     mật khẩu mới trùng mật khẩu cũ → SamePasswordError.
 
     Lưu ý: access token cũ vẫn dùng được tới khi hết hạn (JWT không thu hồi được);
-    đổi mật khẩu thì thu hồi mọi refresh token của user (Q10, GĐ6).
+    đổi mật khẩu thì thu hồi mọi refresh token của user.
     """
     # Phải nhập đúng mật khẩu hiện tại — chặn người khác dùng máy đang đăng nhập để đổi.
     if not verify_password(current_password, user.hashed_password):
         raise WrongCurrentPasswordError  # nhập sai → không đổi gì cả
 
-    # Mật khẩu mới trùng mật khẩu đang dùng → không đổi (08/11).
+    # Mật khẩu mới trùng mật khẩu đang dùng → không đổi.
     # Đặt SAU bước kiểm mật khẩu hiện tại: người chưa biết mật khẩu không dò được qua lỗi này.
     if verify_password(new_password, user.hashed_password):
         raise SamePasswordError
 
     user.hashed_password = hash_password(new_password)  # vẫn chỉ lưu bản băm
-    # Q10: đổi mật khẩu → đăng xuất mọi nơi (kể cả phiên hiện tại khi access hết hạn)
+    # đổi mật khẩu → đăng xuất mọi nơi (kể cả phiên hiện tại khi access hết hạn)
     token_repository.revoke_all_refresh_tokens(
         db, user.user_id, datetime.now(timezone.utc)
     )
-    notification_service.notify(  # chuông: cảnh báo bảo mật (11/11)
+    notification_service.notify(  # chuông: cảnh báo bảo mật
         db, user.user_id, "password_changed", "Mật khẩu của bạn vừa được thay đổi",
         body="Nếu không phải bạn thực hiện, hãy đặt lại mật khẩu ngay.", link="/me/password",
     )
@@ -121,16 +121,16 @@ def update_avatar(db: Session, user: Users, *, data: bytes) -> Users:
 
 
 def summary(db: Session, user: Users) -> dict:
-    """GET /api/me/summary — 4 ô thống kê trang Hồ sơ (7.2 · 12/11/2026, Q9).
+    """GET /api/me/summary — 4 ô thống kê trang Hồ sơ.
 
-    - Khóa đang học / đã hoàn thành: bảng user_courses của Khôi, đi qua course_gateway (không đọc thẳng).
-    - Kỹ năng đã biết: user_skills 'known' (Tuấn).
-    - Lộ trình đang theo: None — learning_paths của Hòa còn dùng `student_id` tạm (id học viên mẫu, nhận từ
-      query, không phải users.user_id) → đếm theo user_id sẽ ra số sai. Khi Hòa đổi sang user_id: chỉ sửa dòng này.
+    - Khóa đang học / đã hoàn thành: bảng user_courses, đi qua course_gateway (không đọc thẳng).
+    - Kỹ năng đã biết: user_skills 'known'.
+    - Lộ trình đang theo: None — learning_paths còn dùng `student_id` tạm (id học viên mẫu, nhận từ
+      query, không phải users.user_id) → đếm theo user_id sẽ ra số sai. Khi lộ trình chuyển sang user_id: chỉ sửa dòng này.
     """
     return {
         "courses_in_progress": course_gateway.count_courses(db, user, course_gateway.IN_PROGRESS),
         "courses_completed": course_gateway.count_courses(db, user, course_gateway.COMPLETED),
         "known_skills": len(user_skill_repository.list_by_user(db, user.user_id, "known")),
-        "active_paths": None,  # TODO(Hòa): đếm learning_paths 'ongoing' theo user_id
+        "active_paths": None,  # chưa đếm được: learning_paths chưa gắn users.user_id
     }

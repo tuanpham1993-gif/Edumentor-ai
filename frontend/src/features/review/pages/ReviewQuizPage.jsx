@@ -1,4 +1,4 @@
-// Làm bài ôn tập (module 09 · Tuấn · GĐ4, 09/11/2026) — màn demo ReviewQuiz, route /review/:attemptId.
+// Làm bài ôn tập — màn demo ReviewQuiz, route /review/:attemptId.
 //   - 12 trắc nghiệm (4 lựa chọn đã xáo) + 3 tự luận; bảng số câu bên phải (đã trả lời / chưa / đang xem).
 //   - TỰ LƯU (FR-29): trắc nghiệm lưu ngay khi chọn; tự luận lưu sau 1 giây ngừng gõ; đổi câu / Tạm rời /
 //     Nộp bài → lưu nốt phần đang chờ. Lưu lỗi → giữ lại, thử lại ở lần lưu sau (có nút "Lưu lại").
@@ -51,7 +51,7 @@ export default function ReviewQuizPage() {
   const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  // 20/11: đếm ngược khi bị chặn nộp dồn dập (429). waitUntil = mốc ms được nộp lại; 0 = không chờ.
+  // đếm ngược khi bị chặn nộp dồn dập (429). waitUntil = mốc ms được nộp lại; 0 = không chờ.
   const [waitUntil, setWaitUntil] = useState(0);
   const [waitTotal, setWaitTotal] = useState(1);
   const [now, setNow] = useState(() => Date.now());
@@ -128,7 +128,7 @@ export default function ReviewQuizPage() {
     return request;
   }, [attemptId, navigate]);
 
-  // 29/11: ngoài toàn màn hình (Esc, F5, gõ địa chỉ…) → khóa bài cho tới khi vào lại; khóa thì lưu ngay.
+  // ngoài toàn màn hình (Esc, F5, gõ địa chỉ…) → khóa bài cho tới khi vào lại; khóa thì lưu ngay.
   const locked = needsFullscreenLock({
     supported: isFullscreenSupported(),
     state: fsState,
@@ -218,7 +218,7 @@ export default function ReviewQuizPage() {
         navigate(`/review/${attemptId}/result`, { replace: true });
         return;
       }
-      // 20/11: chặn nộp dồn dập (429) → đồng hồ đếm ngược theo header Retry-After thay cho câu "Lỗi 429: …".
+      // chặn nộp dồn dập (429) → đồng hồ đếm ngược theo header Retry-After thay cho câu "Lỗi 429: …".
       const retryAfter = Number(error?.response?.headers?.['retry-after']);
       if (status === 429 && retryAfter > 0) {
         setWaitUntil(Date.now() + retryAfter * 1000);
@@ -302,7 +302,7 @@ export default function ReviewQuizPage() {
       )}
 
       <div className={styles.topbar}>
-        {/* 29/11: chế độ tập trung ẩn menu → logo (không phải link, để không rời bài khi chưa lưu) */}
+        {/* chế độ tập trung ẩn menu → logo (không phải link, để không rời bài khi chưa lưu) */}
         <div className={styles.brandRow}>
           <BrandLogo />
           <p className={styles.course}>

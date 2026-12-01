@@ -1,4 +1,4 @@
-// Một chiếc đèn treo; chiếc đầu tiên có dây kéo (FĐ3, theo màn demo Main / Register).
+// Một chiếc đèn treo; chiếc đầu tiên có dây kéo (theo màn demo Main / Register).
 //   right    : khoảng cách tới mép phải (px)
 //   cord     : chiều dài dây treo (px) — 3 đèn dài ngắn khác nhau
 //   glowTop  : vị trí quầng sáng

@@ -1,22 +1,22 @@
-"""Chấm tự luận TIẾNG ANH theo từ khóa — dự phòng khi Gemini lỗi + đối chiếu (module 09 · Tuấn · B3, 14/11/2026).
+"""Chấm tự luận TIẾNG ANH theo từ khóa — dự phòng khi Gemini lỗi + đối chiếu.
 
 Cùng luật với bộ tiếng Việt (`keyword_grader.py`, A10 / L4–L13 / QT12), chỉ khác cách SO KHỚP:
 khớp trên DÃY TỪ ĐÃ LEMMATIZE của khối 1 (`text_pipeline.preprocess`) thay vì regex trên chuỗi ký tự, nên
 "loops / looping / looped" ≡ "loop", "tuples" ≡ "tuple", "cannot be changed" ≡ "not change".
 
 Mỗi ý barem: main_keywords (nội dung ý) + sub_keywords (chủ thể, có thể rỗng):
-  - full    : từ khóa chính + chủ thể cùng ĐOẠN (hoặc đoạn liền kề cùng vế — QT12) → đủ điểm ý
+  - full    : từ khóa chính + chủ thể cùng ĐOẠN (hoặc đoạn liền kề cùng vế) → đủ điểm ý
   - partial : có từ khóa chính nhưng thiếu chủ thể / chủ thể ở vế khác → ½ điểm
-  - none    : không có từ khóa chính (chỉ nhắc chủ thể = 0, L13)
+  - none    : không có từ khóa chính (chỉ nhắc chủ thể = 0)
 Một từ khóa có thể nhiều từ ("square bracket", "not change"): khớp khi các từ đứng LIỀN NHAU sau tiền xử lý.
 
 Phủ định: từ khóa CHÍNH có "not / no / never…" trong NEGATION_WINDOW từ đứng trước (cùng đoạn) → không tính
 ("tuples cannot be changed" không khớp "change" của ý "list thay đổi được"). Từ khóa tự mang phủ định
 ("not change") khớp bình thường.
 
-Tách vế (QT12): ranh giới CỨNG ";" và "but / whereas / however" (đổi ý); dấu phẩy là ranh giới MỀM (mượn chủ thể ở
+Tách vế: ranh giới CỨNG ";" và "but / whereas / however" (đổi ý); dấu phẩy là ranh giới MỀM (mượn chủ thể ở
 đoạn liền kề cùng vế, trừ khi đoạn chứa từ khóa chính đã có chủ thể của ý khác). KHÔNG tách ở "and".
-Chống lách (giống bộ tiếng Việt): bỏ câu chép đề (L7), câu liệt kê từ khóa không được full (L8), cả bài mật độ
+Chống lách (giống bộ tiếng Việt): bỏ câu chép đề, câu liệt kê từ khóa không được full, cả bài mật độ
 từ khóa > ANSWER_LIST_DENSITY hoặc < MIN_ANSWER_WORDS từ → tối đa partial.
 Bằng chứng (evidence) = câu gốc trong bài làm đã khớp.
 """
@@ -40,7 +40,7 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
 _HARD_BOUNDARY = re.compile(r";|(?<!\w)(?:but|whereas|however)(?!\w)", re.IGNORECASE)
 _SOFT_BOUNDARY = re.compile(r",")
 # Dấu phẩy giữa hai "từ" ≤ 2 ký tự là dấu phẩy của CODE ("a, b = b, a", "range(1, n + 1)", "1, 5, 9") — không tách vế,
-# nếu không mỗi mảnh được tiền xử lý riêng và tên biến "a" bị bỏ như stopword (sửa 14/11 khi duyệt B2).
+# nếu không mỗi mảnh được tiền xử lý riêng và tên biến "a" bị bỏ như stopword.
 _CODE_COMMA_BEFORE = re.compile(r"(?:^|\W)\w{1,2}\s*$")
 _CODE_COMMA_AFTER = re.compile(r"^\s*\w{1,2}(?:\W|$)")
 
@@ -50,7 +50,7 @@ _THOUSANDS_COMMA_AFTER = re.compile(r"^\d{3}(?!\d)")
 
 
 def _is_code_comma(raw: str, pos: int) -> bool:
-    """Dấu phẩy KHÔNG tách vế: dấu phẩy của code ("a, b = b, a") và — 27/11 — dấu phẩy trong số "1,000", "4,096"
+    """Dấu phẩy KHÔNG tách vế: dấu phẩy của code ("a, b = b, a") và dấu phẩy trong số "1,000", "4,096"
     (text_pipeline giữ nguyên một token; tách vế ở đây thì "1" và "000" thành hai số, từ khóa "1" khớp nhầm)."""
     if _THOUSANDS_COMMA_BEFORE.search(raw[:pos]) and _THOUSANDS_COMMA_AFTER.match(raw[pos + 1 :]):
         return True
@@ -184,7 +184,7 @@ def _full_in_sentence(s: Sentence, main: list[str], sub: list[str], other_sub: l
         if m in sub_segs:
             return True
         if m in other_segs:
-            continue  # đoạn này nói về chủ thể của ý khác → không mượn chủ thể bên cạnh (QT12)
+            continue  # đoạn này nói về chủ thể của ý khác → không mượn chủ thể bên cạnh
         if any(n in sub_segs and s.same_clause(m, n) for n in (m - 1, m + 1)):
             return True
     return False

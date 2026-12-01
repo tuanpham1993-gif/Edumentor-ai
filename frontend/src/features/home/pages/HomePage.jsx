@@ -1,4 +1,4 @@
-// Trang chủ cho KHÁCH (chưa đăng nhập) — FĐ7, 08/11/2026, theo mockup Tuấn gửi.
+// Trang chủ cho KHÁCH (chưa đăng nhập) — theo mockup.
 //   Header khách · Hero (giới thiệu + thẻ bắt đầu nhanh) · Cách hoạt động (3 bước) · Tính năng (6)
 //   · Lộ trình mẫu · Khóa học nổi bật · Tin nổi bật · Kêu gọi đăng ký · Footer (dùng chung)
 // Đã đăng nhập mà vào "/" → PublicRoute chuyển về /me. Header khách: features/layout/components/PublicHeader.

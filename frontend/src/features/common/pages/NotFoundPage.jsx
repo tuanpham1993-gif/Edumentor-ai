@@ -1,4 +1,4 @@
-// Trang 404 — URL không khớp route nào. (FĐ2; FĐ7 08/11: dùng StatusPanel)
+// Trang 404 — URL không khớp route nào. Dùng StatusPanel.
 import { Link } from 'react-router-dom';
 
 import StatusPanel from '../components/StatusPanel.jsx';

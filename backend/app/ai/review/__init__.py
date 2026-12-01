@@ -1,4 +1,4 @@
-"""Lớp AI của module 09 Ôn tập (Tuấn) — tách riêng khỏi ai/client.py, ai/validators.py (chatbot của Tâm).
+"""Lớp AI của module 09 Ôn tập — tách riêng khỏi ai/client.py, ai/validators.py (chatbot).
 
     base.py            khuôn chung ReviewAI + GenerationRequest
     mock_ai.py         AI giả (AI_MODE=mock): bốc câu ngân hàng gắn với đoạn RAG; chấm bằng từ khóa
@@ -13,8 +13,8 @@ from app.core.config import settings
 
 
 def get_review_ai() -> ReviewAI:
-    """AI_MODE=mock → MockAI. AI_MODE=real → RealAI (Gemini, 12/11) — thiếu LLM_API_KEY / LLM_MODEL thì báo
-    không dùng được, review_service tự rơi về dự phòng (ngân hàng + chấm từ khóa — A6)."""
+    """AI_MODE=mock → MockAI. AI_MODE=real → RealAI (Gemini) — thiếu LLM_API_KEY / LLM_MODEL thì báo
+    không dùng được, review_service tự rơi về dự phòng (ngân hàng + chấm từ khóa)."""
     if settings.AI_MODE == "mock":
         return MockAI()
     if settings.AI_MODE == "real":

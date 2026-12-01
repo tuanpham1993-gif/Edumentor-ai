@@ -1,11 +1,10 @@
-"""Test chung Ôn tập (09 · Tuấn) × Theo dõi khóa học (Khôi) — T1–T9 (12/11/2026).
+"""Test chung Ôn tập (09) × Theo dõi khóa học.
 
 Đi qua API THẬT của cả hai module (không monkeypatch course_gateway):
-    Khôi: POST /api/me/bookmarks · POST /api/courses/{id}/join · DELETE /api/me/courses/{id}
+    POST /api/me/bookmarks · POST /api/courses/{id}/join · DELETE /api/me/courses/{id}
           GET /api/me/courses/{id}/status
-    Tuấn: GET /api/courses/{id}/review · POST …/review-attempts · POST /api/review-attempts/{id}/submit
+    GET /api/courses/{id}/review · POST …/review-attempts · POST /api/review-attempts/{id}/submit
           GET /api/me/skills
-Danh sách T1–T9: BA-nhom/Gui-Khoi-On-tap-09-va-Khoa-hoc.md.
 
 Chạy:  python -m pytest tests/test_review_course_integration.py -v      (trong thư mục backend)
 """
@@ -85,7 +84,7 @@ def test_t4_pass_completes_course_and_skills_known(client, fresh, student_header
     result = take_review(client, student_headers, db_session)
 
     assert result["passed"] is True and result["completed_course"] is True
-    assert course_status(client, student_headers) == "completed"  # bảng user_courses của Khôi
+    assert course_status(client, student_headers) == "completed"  # bảng user_courses
     row = db_session.query(UserCourse).filter_by(course_id=COURSE).one()
     assert row.completed_at is not None
     assert my_skills(client, student_headers) == {s: "known" for s in SKILL_IDS}
@@ -97,7 +96,7 @@ def test_t5_review_completed_course_again_only_adds_history(client, fresh, stude
 
     again = take_review(client, student_headers, db_session)
 
-    assert again["passed"] is True and again["completed_course"] is False  # B2
+    assert again["passed"] is True and again["completed_course"] is False
     assert course_status(client, student_headers) == "completed"
     assert my_skills(client, student_headers) == {s: "known" for s in SKILL_IDS}
     assert client.get("/api/me/review-history", headers=student_headers).json()["total"] == 2
@@ -155,14 +154,14 @@ def test_t9_rejoin_then_pass_completes(client, fresh, student_headers, db_sessio
     assert course_status(client, student_headers) == "completed"
 
 
-# ─────────────── L1: bỏ khóa đúng lúc đang chấm (12/11) ───────────────
+# ─────────────── bỏ khóa đúng lúc đang chấm ───────────────
 
 
 def test_l1_abandon_during_grading_cancels_submit_then_resubmit_works(
     client, fresh, student_headers, db_session, monkeypatch
 ):
     """Lúc nộp, khóa còn 'ongoing' (đã kiểm) nhưng ngay trước khi chuyển Hoàn thành thì người học bỏ khóa.
-    Hàm của Khôi im lặng → cổng đọc lại thấy chưa 'completed' → hủy cả lần nộp (409), bài vẫn đang làm,
+    Hàm im lặng → cổng đọc lại thấy chưa 'completed' → hủy cả lần nộp (409), bài vẫn đang làm,
     không có kỹ năng "Đã biết". Nộp lại → chấm bình thường, KHÔNG Hoàn thành (khóa đã bỏ)."""
     from app.services import course_tracking_service
 
@@ -175,7 +174,7 @@ def test_l1_abandon_during_grading_cancels_submit_then_resubmit_works(
         row = db.query(UserCourse).filter_by(user_id=user_id, course_id=course_id).one()
         row.status = "abandoned"  # như request "Bỏ khóa" chen vào đúng lúc
         db.flush()
-        real_mark(db, user_id, course_id)  # hàm thật của Khôi: không 'ongoing' → im lặng
+        real_mark(db, user_id, course_id)  # hàm thật: không 'ongoing' → im lặng
 
     monkeypatch.setattr(course_tracking_service, "mark_course_completed_in_tx", abandon_just_before)
 

@@ -1,4 +1,4 @@
-"""Đo độ chính xác chấm tự luận so với bộ bài chuẩn (module 09 · Tuấn · B5, 14/11/2026).
+"""Đo độ chính xác chấm tự luận so với bộ bài chuẩn.
 
 Chỉ số theo docs/Review-AI-Grading.md mục 3. Precision / Recall / F1 từng nhãn tính như bài Session02/demo2.py
 (TP / FP / FN) — mỗi nhãn full / none coi là một lớp.
@@ -13,8 +13,8 @@ Chạy (trong thư mục backend):
     #    hai lần chạy CÙNG cách chấm → thêm độ ổn định (tỉ lệ ý ra cùng kết quả)
     python -m scripts.eval_grading compare --gold .../gold.csv --run .../A.csv --run .../B.csv
 
-Chống rò rỉ: chỉnh prompt chỉ trên --split dev; test chạy MỘT lần cho bản cuối (B10).
-Thêm cách chấm mới (Model A / B — B7, B9): đăng ký hàm vào METHODS, cùng chữ ký với `_keyword`.
+Chống rò rỉ: chỉnh prompt chỉ trên --split dev; test chạy MỘT lần cho bản cuối.
+Thêm cách chấm mới (Model A / B): đăng ký hàm vào METHODS, cùng chữ ký với `_keyword`.
 """
 
 import argparse
@@ -55,12 +55,12 @@ SEVERE_AI_MIN = 7  # … nhưng AI ≥ 7 (mục tiêu: 0 bài)
 
 
 def _keyword(question: dict, answer_text: str) -> list[str]:
-    """Bộ chấm từ khóa (B3) — tự chọn tiếng Anh / tiếng Việt. Trả nhãn từng ý theo thứ tự barem."""
+    """Bộ chấm từ khóa — tự chọn tiếng Anh / tiếng Việt. Trả nhãn từng ý theo thứ tự barem."""
     return [r["result"] for r in keyword_grading.grade_essay(question["rubric"], answer_text, question["content"])]
 
 
 def _gemini(question: dict, answer_text: str) -> list[str]:
-    """Model A (B7): Gemini chấm có cấu trúc, KHÔNG dự phòng từ khóa — lỗi thì ghi `error` để đo đúng tỉ lệ lỗi của
+    """Model A: Gemini chấm có cấu trúc, KHÔNG dự phòng từ khóa — lỗi thì ghi `error` để đo đúng tỉ lệ lỗi của
     LLM. Tốn lượt gọi API thật: mỗi bài một lần (sai khung thì thêm một lần)."""
     from app.ai.review.real_ai import RealAI
 
@@ -68,7 +68,7 @@ def _gemini(question: dict, answer_text: str) -> list[str]:
 
 
 def _gemini_rag(question: dict, answer_text: str) -> list[str]:
-    """Model B (B9): như Model A + đoạn tri thức của kỹ năng — CÙNG hàm xếp hạng với server (rank_for_grading)."""
+    """Model B: như Model A + đoạn tri thức của kỹ năng — CÙNG hàm xếp hạng với server (rank_for_grading)."""
     return _gemini({**question, "context_chunks": bank_context(question)}, answer_text)
 
 
@@ -116,7 +116,7 @@ METHODS: dict[str, tuple[Callable[[dict, str], list[str]], str, str]] = {
     "gemini-rag": (_gemini_rag, "REVIEW_LLM_MODEL", PROMPT_VERSION_EN + RAG_SUFFIX),  # Model B, chỉ khối 4
     "pipeline": (_pipeline, "REVIEW_LLM_MODEL", PROMPT_VERSION_EN),  # Model A, đủ 9 khối
     "pipeline-rag": (lambda q, t: _pipeline(q, t, rag=True), "REVIEW_LLM_MODEL", PROMPT_VERSION_EN + RAG_SUFFIX),
-    # 17/11: + ví dụ chấm mẫu (few-shot) — so với "gemini" / "pipeline" để biết ví dụ có giúp không
+    # + ví dụ chấm mẫu (few-shot) — so với "gemini" / "pipeline" để biết ví dụ có giúp không
     "gemini-fs": (
         lambda q, t: _gemini({**q, "few_shot": True}, t),
         "REVIEW_LLM_MODEL",
@@ -339,7 +339,7 @@ def _ci(point: float, samples: list[float]) -> dict:
 
 # ─────────────── in báo cáo ───────────────
 
-TARGETS = {  # mục 3 — mục tiêu ban đầu (cần kiểm chứng)
+TARGETS = {  # mục tiêu ban đầu (cần kiểm chứng)
     "mae": ("≤", 1.0), "rmse": ("≤", 1.5), "qwk": ("≥", 0.70), "item_agreement": ("≥", 0.80),
     "within_1": ("≥", 0.85), "severe_overgrade": ("≤", 0),
 }  # fmt: skip

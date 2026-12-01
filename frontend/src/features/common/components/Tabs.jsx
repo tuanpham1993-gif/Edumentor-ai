@@ -1,5 +1,5 @@
-// Thanh tab dạng "viên thuốc" có nền vàng trượt theo tab đang chọn (FĐ6, 08/11/2026) —
-// theo màn demo (_tabs_aoy8b). Dùng chung: Kỹ năng của tôi (Tuấn), Khóa học của tôi (Tâm)…
+// Thanh tab dạng "viên thuốc" có nền vàng trượt theo tab đang chọn —
+// theo màn demo (_tabs_aoy8b). Dùng chung: Kỹ năng của tôi, Khóa học của tôi…
 //
 //   <Tabs label="Lọc kỹ năng" value={tab} onChange={setTab}
 //         items={[{ value: 'all', text: 'Tất cả', count: 6 }, …]} />

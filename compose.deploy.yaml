@@ -44,9 +44,9 @@ services:
       - "--port"
       - "8080"
       - "--ctx-size"
-      - "6144"            # measured (prompt G1-v4): worst prompt 4,144 + LLM_MAX_TOKENS 1536 = 5,680 (realistic worst output 1,294)
+      - "6144"
       - "--parallel"
-      - "1"               # one slot gets the whole context (newer builds default to several slots)
+      - "1"
       - "--threads"
       - "4"
       - "--jinja"
@@ -69,15 +69,12 @@ services:
       start_period: 10s
 
   ingestion:
-    build: ./backend
-    image: edumentor/backend:dev
+    image: nguyenlenhathoa/edumentor-ai:backend-1.0
     container_name: edumentor_ingestion
     restart: "no"
-    # 01/12: KHÔNG tự chạy khi `docker compose up` — script này xóa sạch kho edumentor_skills rồi nạp lại
-    # (mất alias vai trò và trường kind). Chủ động nạp: docker compose --profile ingest run --rm ingestion
     profiles: ["ingest"]
-    env_file: 
-      .env
+    env_file:
+      - .env
     environment:
       DATABASE_URL: postgresql+psycopg://edumentor:edumentor123@postgres:5432/edumentor_db
       QDRANT_URL: http://qdrant:6333
@@ -94,25 +91,23 @@ services:
         condition: service_healthy
 
   backend:
-    build: ./backend
-    image: edumentor/backend:dev
+    image: nguyenlenhathoa/edumentor-ai:backend-1.0
     container_name: edumentor_backend
     restart: unless-stopped
-    env_file: 
-      .env # khóa Gemini, SMTP, SECRET_KEY… (không đưa vào image)
+    env_file:
+      - .env
     environment:
-      # Trong mạng Docker gọi nhau bằng TÊN dịch vụ + cổng TRONG container (ghi đè giá trị localhost của .env)
       DATABASE_URL: postgresql+psycopg://edumentor:edumentor123@postgres:5432/edumentor_db
       QDRANT_URL: http://qdrant:6333
       LLM_URL_ADAPTER: http://llama-adapter:8080
-      FRONTEND_URL: http://localhost:8088 # link trong email (đặt lại mật khẩu, kết quả ôn tập)
+      FRONTEND_URL: http://localhost:8088
       ALLOWED_ORIGINS: '["http://localhost:8088"]'
     ports:
       - "8001:8000"
     volumes:
-      - ./datajson:/app/datajson:ro # dữ liệu seed của Hòa (code đọc ../datajson)
-      - edumentor_uploads:/app/backend/uploads # ảnh đại diện — giữ khi build lại image
-      - edumentor_hf_cache:/cache/huggingface # mô hình embedding tải 1 lần
+      - ./datajson:/app/datajson:ro
+      - edumentor_uploads:/app/backend/uploads
+      - edumentor_hf_cache:/cache/huggingface
     depends_on:
       postgres:
         condition: service_healthy
@@ -124,8 +119,7 @@ services:
         condition: service_started
 
   frontend:
-    build: ./frontend
-    image: edumentor/frontend:dev
+    image: nguyenlenhathoa/edumentor-ai:frontend-1.0
     container_name: edumentor_frontend
     restart: unless-stopped
     ports:
@@ -139,4 +133,3 @@ volumes:
   edumentor_qdrant_data:
   edumentor_uploads:
   edumentor_hf_cache:
-#

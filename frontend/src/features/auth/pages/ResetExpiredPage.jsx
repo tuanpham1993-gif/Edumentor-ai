@@ -1,4 +1,4 @@
-// "Liên kết không còn hiệu lực" (module 01 · Tuấn · FĐ4) — theo màn demo ResetExpired.
+// "Liên kết không còn hiệu lực" — theo màn demo ResetExpired.
 // Tới đây khi: link không có token, token sai, đã hết hạn (30 phút) hoặc đã dùng.
 import { Link } from 'react-router-dom';
 

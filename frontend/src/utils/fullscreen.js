@@ -1,5 +1,4 @@
-// Toàn màn hình cho chế độ làm bài tập trung (module 09 · Tuấn · 29/11/2026).
-// Docs: docs/Review-Che-Do-Tap-Trung.md mục 5.
+// Toàn màn hình cho chế độ làm bài tập trung.
 //   - Bật cho CẢ TRANG (documentElement) để hộp thoại portal ra <body> vẫn hiện.
 //   - Trình duyệt chỉ cho bật ngay trong sự kiện bấm → gọi enterFullscreen() TRƯỚC khi chờ server.
 //   - Không hỗ trợ (thường là iPhone Safari) hoặc bị từ chối → bỏ qua, không báo lỗi.

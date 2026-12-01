@@ -1,4 +1,4 @@
-"""Tạo hàng loạt tài khoản HỌC VIÊN mẫu (dữ liệu demo · module 01 · 13/11/2026).
+"""Tạo hàng loạt tài khoản HỌC VIÊN mẫu (dữ liệu demo).
 
 Mặc định tạo 1.500 học viên (role = student), mỗi người một email riêng sinh theo họ tên:
     nguyenvanan.0001@example.com, tranthibinh.0002@example.com, ...
@@ -101,7 +101,7 @@ def generate_students(count: int) -> list[dict]:
 
 
 def apply_real_accounts(students: list[dict], real_email: str, count: int, password_format: str) -> list[dict]:
-    """N học viên ĐẦU dùng email thật dạng "địa chỉ cộng" + mật khẩu riêng (16/11, dùng khi demo / báo cáo).
+    """N học viên ĐẦU dùng email thật dạng "địa chỉ cộng" + mật khẩu riêng (dùng khi demo / báo cáo).
 
     Cột email của users là duy nhất → không thể 10 tài khoản cùng một email. Gmail (và đa số dịch vụ) giao thư gửi
     tới `ten+hv01@gmail.com` về hộp thư `ten@gmail.com` → 10 tài khoản khác nhau, thư về CHUNG một hộp thư thật.

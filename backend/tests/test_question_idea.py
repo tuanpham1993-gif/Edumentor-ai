@@ -1,4 +1,4 @@
-"""Bước A — chống trùng ý kiến thức theo câu trích (Tuấn · 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.7).
+"""Chống trùng ý kiến thức theo câu trích.
 
 Không gọi mạng. Chạy:  python -m pytest tests/test_question_idea.py -v
 """
@@ -105,7 +105,7 @@ def test_generate_sends_used_quotes_and_regenerates_same_idea(gdb):  # noqa: F81
     assert ai.calls[0]["used"] == [fact(1)] and any("same source sentence" in f for f in ai.calls[1]["feedback"])
 
 
-# ─────────────── ráp đề + P2 ───────────────
+# ─────────────── ráp đề + mức phạt ───────────────
 
 
 def _cand(qid, level, idea, kind="mcq"):

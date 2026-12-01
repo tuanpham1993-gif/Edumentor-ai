@@ -1,4 +1,4 @@
-"""Test GET + PATCH /api/me/skills (module 01 · Tuấn · GĐ4 bước 4.2–4.4, 08/11/2026).
+"""Test GET + PATCH /api/me/skills.
 
 Chạy:  python -m pytest tests/test_me_skills.py -v      (trong thư mục backend)
 
@@ -39,7 +39,7 @@ def register_and_login(client, email, full_name="Người Thử"):
 
 @pytest.fixture()
 def skills(db_session):
-    """3 kỹ năng trong danh mục (bảng skills của Hòa)."""
+    """3 kỹ năng trong danh mục (bảng skills)."""
     rows = [
         Skills(skill_id=1, skill="SQL", is_active=True),
         Skills(skill_id=2, skill="Python Programming", is_active=True),
@@ -84,7 +84,7 @@ def test_skills_returns_names_sorted_with_default_source(client, db_session, ski
         "skill_id": 2,
         "skill": "Python Programming",
         "status": "learning",
-        "source": "manual",  # S5: mặc định
+        "source": "manual",  # mặc định
         "updated_at": data[0]["updated_at"],
     }
     assert data[0]["updated_at"]  # DB tự điền
@@ -181,7 +181,7 @@ def test_patch_add_update_remove_in_one_save(client, db_session, skills):
 
 
 def test_patch_user_can_change_and_remove_review_skills(client, db_session, skills):
-    """S6 (thầy, 08/11): người dùng được đổi / gỡ cả kỹ năng đạt qua bài ôn tập."""
+    """Người dùng được đổi / gỡ cả kỹ năng đạt qua bài ôn tập."""
     headers, user_id = register_and_login(client, "a@gmail.com")
     give(db_session, user_id, 1, "known", source="review")
     give(db_session, user_id, 2, "known", source="review")
@@ -217,7 +217,7 @@ def test_patch_invalid_body_returns_422(client, skills, body):
 
 
 def test_patch_add_unknown_or_hidden_skill_returns_422(client, skills):
-    """S4: không có trong danh mục (999) hoặc đã ẩn (4) → 422."""
+    """Không có trong danh mục (999) hoặc đã ẩn (4) → 422."""
     headers, _ = register_and_login(client, "a@gmail.com")
     for skill_id in (999, 4):
         response = patch(
@@ -283,7 +283,7 @@ def test_patch_does_not_touch_other_users(client, db_session, skills):
     assert snapshot(client, headers_b) == {1: ("known", "manual")}
 
 
-# ─────────────── GET /api/me/skills/suggestions (FĐ6) ───────────────
+# ─────────────── GET /api/me/skills/suggestions ───────────────
 
 SUGGEST_URL = "/api/me/skills/suggestions"
 
@@ -350,7 +350,7 @@ def test_suggestions_respect_limit(client, catalog):
     )
 
 
-# ─────────────── Khám phá kỹ năng theo danh mục (FĐ6) ───────────────
+# ─────────────── Khám phá kỹ năng theo danh mục ───────────────
 
 CATALOG_URL = "/api/me/skills/catalog"
 
@@ -422,7 +422,7 @@ def test_catalog_filter_search_and_name_sort(client, catalog):
     )
 
 
-# ─────────────── Hàm cho module khác gọi: khóa học / ôn tập (08/11) ───────────────
+# ─────────────── Hàm cho module khác gọi: khóa học / ôn tập ───────────────
 
 
 def profile_of(db_session, user_id):
@@ -502,7 +502,7 @@ def test_mark_known_course_and_review(db_session, user_id):
     }
     svc.mark_known(
         db_session, user_id, [2], source="review"
-    )  # T13 đạt ôn tập → xác nhận
+    )  # đạt ôn tập → xác nhận
     svc.mark_known(db_session, user_id, [2], source="course")  # không ghi đè review
     db_session.commit()
     assert profile_of(db_session, user_id)[2] == ("known", "review")

@@ -1,6 +1,6 @@
-"""Phạm vi ôn tập theo kỹ năng — bảng review_skill_scopes (Tuấn · G3.0, 24/11/2026).
+"""Phạm vi ôn tập theo kỹ năng — bảng review_skill_scopes.
 
-Mỗi kỹ năng một nhãn open / closed / unsure: AI có được tự soạn câu ôn tập cho kỹ năng đó không (docs/guide.md Q8).
+Mỗi kỹ năng một nhãn open / closed / unsure: AI có được tự soạn câu ôn tập cho kỹ năng đó không.
 Chỉ TẠO BẢNG MỚI, không đụng bảng có sẵn. Tên FK để PostgreSQL tự đặt (<bảng>_<cột>_fkey) — giống create_all.
 
 Revision ID: 0003_skill_scopes

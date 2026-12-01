@@ -1,14 +1,11 @@
-// Danh sách mục điều hướng dùng chung cho Header và Footer (FĐ7, 08/11/2026).
-// Đường dẫn theo bộ màn demo (docs/EduMentor-UI-design). Trang nào chưa làm → routes/index.jsx
-// tạm trỏ tới "Tạm thời chưa khả dụng"; nhóm làm xong trang thì thay route, KHÔNG cần sửa file này.
-//   owner: ai phụ trách trang đó (để nhóm biết route nào của mình)
-//   match: (không bắt buộc) các đường dẫn KHÁC cũng thuộc mục này → mục được tô sáng, và được ưu tiên hơn
-//          mục có `to` là tiền tố (vd /courses/312/review thuộc "Ôn tập", không phải "Khóa học").
+// Danh sách mục điều hướng dùng chung cho Header và Footer.
+// Đường dẫn theo bộ màn demo. Trang nào chưa làm → routes/index.jsx
+
 export const MAIN_NAV = [
-  { to: '/courses', text: 'Khóa học', owner: 'Khôi' },
-  { to: '/me/courses', text: 'Khóa học của tôi', owner: 'Tâm' },
-  { to: '/me/my-learning-path', text: 'Lộ trình', owner: 'Hòa' }, // 20/11: đổi tên "My learning path", đưa lên sau Khóa học của tôi
-  { to: '/tutor', text: 'AI Tutor', owner: 'Tâm' },
+  { to: '/courses', text: 'Khóa học', owner: 'K' },
+  { to: '/me/courses', text: 'Khóa học của tôi', owner: 'T' },
+  { to: '/me/my-learning-path', text: 'Lộ trình', owner: 'H' }, // đổi tên "My learning path", đưa lên sau Khóa học của tôi
+  { to: '/tutor', text: 'AI Tutor', owner: 'T' },
   {
     to: '/me/review-history',
     text: 'Ôn tập',

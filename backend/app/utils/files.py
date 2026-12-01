@@ -1,6 +1,6 @@
-"""Lưu / xóa file ảnh đại diện (module 01 · Tuấn · GĐ7, 07/11/2026).
+"""Lưu / xóa file ảnh đại diện.
 
-Q8: PNG + JPEG, tối đa 5 MB, lưu backend/uploads/avatars/. Sau này chuyển lên đám mây
+PNG + JPEG, tối đa 5 MB, lưu backend/uploads/avatars/. Sau này chuyển lên đám mây
 thì chỉ viết lại save_avatar / delete_avatar (avatar_url chứa được URL đầy đủ).
 
 Không tin tên file hay content_type từ client: kiểm tra "chữ ký" byte đầu file,

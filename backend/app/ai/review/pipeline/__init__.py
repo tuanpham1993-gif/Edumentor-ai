@@ -1,4 +1,4 @@
-"""Pipeline chấm tự luận kiểu n8n (module 09 · Tuấn · B6, 14/11/2026).
+"""Pipeline chấm tự luận kiểu n8n.
 
 runner.py   Node / Step / run_pipeline — chuỗi khối, nhánh, thử lại, trace từng khối (không biết gì về chấm bài)
 essay.py    các khối chấm MỘT câu tự luận + ESSAY_NODES + grade_essay()

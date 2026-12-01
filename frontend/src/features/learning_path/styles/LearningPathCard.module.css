@@ -38,7 +38,7 @@
         0 12px 40px -10px rgba(245, 165, 36, 0.3);
 }
 
-/* "Lướt sóng" khi rê chuột (thử 22/11): dải sáng cam nhạt chạy chéo qua thẻ một lần */
+/* "Lướt sóng" khi rê chuột: dải sáng cam nhạt chạy chéo qua thẻ một lần */
 .cardLearningPath::before {
     content: "";
     position: absolute;
@@ -194,7 +194,7 @@
     justify-content: center;
 
     margin-top: auto; /* nút luôn ở đáy thẻ → các nút cùng hàng thẳng nhau */
-    /* màu cam, chữ, hover lấy từ class chung `btn btn-primary` (giống nút "Tạo lộ trình mới với AI") — 22/11 */
+    /* màu cam, chữ, hover lấy từ class chung `btn btn-primary` (giống nút "Tạo lộ trình mới với AI") */
 }
 
 .viewButtonLearningPath:active {

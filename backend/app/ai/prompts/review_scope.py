@@ -1,4 +1,4 @@
-"""Prompt phân loại PHẠM VI kỹ năng cho ôn tập (module 09 · Tuấn · G3.0, 24/11/2026 — docs/guide.md Q8 sửa 22/11).
+"""Prompt phân loại PHẠM VI kỹ năng cho ôn tập.
 
 Câu hỏi cần trả lời cho từng kỹ năng: "AI soạn câu ôn tập về kỹ năng này thì câu có ĐÁP ÁN ĐÚNG RÕ RÀNG không, và nhóm
 (cùng học viên) có NHẬN RA được khi AI soạn sai không?" → open / closed / unsure. Không chắc → unsure (mặc định chưa mở).
@@ -8,7 +8,7 @@ closed; Financial Modeling → unsure). Tên kỹ năng / tên khóa là DỮ LI
 
 import json
 
-SCOPE_PROMPT_VERSION = "scope-en-v2"  # v2 (24/11): siết — kỹ thuật ngoài CNTT, tên chung chung → unsure
+SCOPE_PROMPT_VERSION = "scope-en-v2"  # v2: siết — kỹ thuật ngoài CNTT, tên chung chung → unsure
 
 SCOPE_SYSTEM_PROMPT = """You classify skills for an e-learning review system. For each skill, decide whether an AI may
 AUTOMATICALLY write quiz questions about it, which learners answer immediately without a human expert checking them.

@@ -1,4 +1,4 @@
-"""Test tự động: PATCH /me, đổi mật khẩu (module 01 · Tuấn · GĐ3, 06/11/2026).
+"""Test tự động: PATCH /me, đổi mật khẩu.
 
 Chạy:  python -m pytest tests/test_me.py -v      (trong thư mục backend)
 

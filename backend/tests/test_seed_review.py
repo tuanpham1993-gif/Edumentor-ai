@@ -1,4 +1,4 @@
-"""Test ngân hàng câu hỏi khóa 312 + script scripts/seed_review.py (module 09 · Tuấn · GĐ1, 09/11/2026).
+"""Test ngân hàng câu hỏi khóa 312 + script scripts/seed_review.py.
 
 Chạy:  python -m pytest tests/test_seed_review.py -v      (trong thư mục backend)
 """
@@ -36,7 +36,7 @@ def question(bank, code):
     return next(q for q in bank["questions"] if q["code"] == code)
 
 
-# ─────────────── File ngân hàng khóa 312 (bước 1, chốt 09/11) ───────────────
+# ─────────────── File ngân hàng khóa 312 ───────────────
 
 
 def test_bank_file_is_valid():
@@ -48,7 +48,7 @@ def test_bank_structure_matches_decision():
     mcq = [q for q in questions if q["type"] == "mcq"]
     essay = [q for q in questions if q["type"] == "essay"]
 
-    # Ngân hàng bước 2 (11/11): 20 câu / kỹ năng → 100 câu = 70 TN + 30 TL (TL dễ : nâng cao = 6 : 4)
+    # Ngân hàng: 20 câu / kỹ năng → 100 câu = 70 TN + 30 TL (TL dễ : nâng cao = 6 : 4)
     assert len(questions) == 100 and len(mcq) == 70 and len(essay) == 30
     assert Counter(q["level"] for q in essay) == {"easy": 18, "advanced": 12}
     # Mỗi kỹ năng: 14 TN = 7 Nhận biết + 7 Thông hiểu; 6 TL; 3 đoạn tri thức
@@ -127,12 +127,12 @@ def test_seed_inserts_everything(db_session, course_312, bank):
         "groups_updated": 0,
     }
     q = db_session.query(ReviewQuestion).filter_by(code="312-PY-TL-02").one()
-    assert q.skill_id == 167 and q.source == "bank" and len(q.rubric) == 5  # 12/11: ý cú pháp tách 3a / 3b
+    assert q.skill_id == 167 and q.source == "bank" and len(q.rubric) == 5  # ý cú pháp tách 3a / 3b
     assert q.chunk_id == db_session.query(KnowledgeChunk).filter_by(code="312-PY-K03").one().chunk_id
 
 
 def test_seed_twice_reports_changes_without_overwriting(db_session, course_312, bank):
-    """QT4 (12/11): database là nơi lưu chính — chạy lại seed KHÔNG ghi đè; câu khác file chỉ được báo."""
+    """Database là nơi lưu chính — chạy lại seed KHÔNG ghi đè; câu khác file chỉ được báo."""
     script.seed_bank(db_session, bank)
     old = db_session.query(ReviewQuestion).filter_by(code="312-PY-TN-01").one().explanation
     question(bank, "312-PY-TN-01")["explanation"] = "Giải thích mới"

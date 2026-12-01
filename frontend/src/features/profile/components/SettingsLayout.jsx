@@ -1,6 +1,6 @@
-// Khung "Cài đặt tài khoản" (module 01 · Tuấn · FĐ5, 07/11/2026) — theo màn demo EditProfile / ChangePassword.
+// Khung "Cài đặt tài khoản" — theo màn demo EditProfile / ChangePassword.
 //   nút Back (icon, về Hồ sơ) · tiêu đề · menu trái (Thông tin cá nhân, Mật khẩu, Kỹ năng của tôi, Giao diện,
-//   Thông báo qua email, Đăng xuất — 11/11: công tắc giao diện nhỏ thay bằng trang Giao diện)
+//   Thông báo qua email, Đăng xuất)
 //   · khung phải = nội dung trang con (children).
 import { useCallback, useState } from 'react';
 import { NavLink } from 'react-router-dom';
@@ -15,8 +15,8 @@ const MENU = [
   { to: '/me/edit', text: 'Thông tin cá nhân' },
   { to: '/me/password', text: 'Mật khẩu' },
   { to: '/me/skills', text: 'Kỹ năng của tôi' },
-  { to: '/me/appearance', text: 'Giao diện' }, // 11/11
-  { to: '/me/email-notifications', text: 'Thông báo qua email' }, // 11/11
+  { to: '/me/appearance', text: 'Giao diện' },
+  { to: '/me/email-notifications', text: 'Thông báo qua email' },
 ];
 
 // back: nút Back trên cùng — mặc định về Hồ sơ; trang con sâu hơn truyền nơi khác
@@ -24,7 +24,7 @@ const MENU = [
 const DEFAULT_BACK = { to: '/me', label: 'Hồ sơ' };
 
 export default function SettingsLayout({ children, back = DEFAULT_BACK }) {
-  // 29/11: admin không vào trang học viên → không có "Kỹ năng của tôi", nút Back về trang quản trị
+  // admin không vào trang học viên → không có "Kỹ năng của tôi", nút Back về trang quản trị
   const admin = isAdmin(useAuth().user);
   const menu = admin ? MENU.filter((item) => item.to !== '/me/skills') : MENU;
   const target = admin ? { to: '/admin', label: 'Quản trị' } : back;

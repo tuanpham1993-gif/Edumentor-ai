@@ -18,7 +18,7 @@ Base = declarative_base()
 
 
 def create_tables() -> None:
-    """Tuấn 22/11 (G2a): tạo / nâng cấp bảng bằng Alembic (app/core/migrations.py). Alembic lỗi (vd đang ở nhánh
+    """Tạo / nâng cấp bảng bằng Alembic (app/core/migrations.py). Alembic lỗi (vd đang ở nhánh
     cũ chưa có file migration mới → "Can't locate revision") → ghi cảnh báo, rơi về create_all như trước, server vẫn chạy.
     """
     import app.models  # noqa: F401 — đăng ký mọi bảng
@@ -35,8 +35,8 @@ def create_tables() -> None:
 
 
 def sync_notification_types(bind=None) -> bool:
-    """Tuấn 21/11: bảng `notifications` đã tạo ở mọi máy với CHECK chỉ cho các loại cũ; create_all không sửa bảng
-    có sẵn và dự án chưa có Alembic (G2a). Khi TYPES có loại mới (vd "review_due") → tạo lại CHECK cho khớp.
+    """Bảng `notifications` đã tạo ở mọi máy với CHECK chỉ cho các loại cũ; create_all không sửa bảng
+    có sẵn và dự án chưa có Alembic. Khi TYPES có loại mới (vd "review_due") → tạo lại CHECK cho khớp.
     Chạy lại nhiều lần vẫn an toàn (đã khớp thì không làm gì). Chỉ PostgreSQL; SQLite (test) tạo bảng mới từ model.
     Trả True nếu đã sửa."""
     from app.models.notification import TYPES
@@ -72,7 +72,7 @@ def init_db() -> None:
         print(f"[WARNING] Seed data file not found, skipping seed: {e}")
     except Exception as e:
         print(f"[WARNING] Seed data failed: {e}")
-    # Tuấn 21/11: database mới (vd Docker lần đầu) → tự nạp đề ôn tập + embedding, thay 4 lệnh tay. Chỉ khi bảng
+    # database mới (vd Docker lần đầu) → tự nạp đề ôn tập + embedding, thay 4 lệnh tay. Chỉ khi bảng
     # review_questions trống; lỗi chỉ ghi log. Chạy SAU seed_data() vì cần khóa học + kỹ năng.
     try:
         from app.core.seed_data import review_autoseed
@@ -92,7 +92,7 @@ def init_db() -> None:
 def index_skills_to_qdrant() -> None:
     """ đánh chỉ mục tên kỹ năng vào Qdrant (lần đầu tạo collection) để gợi ý lộ trình tìm kỹ năng gần nghĩa.
     Import mô hình + Qdrant NGAY TRONG HÀM (không ở đầu file) và bọc try: máy không chạy Qdrant / chưa cài
-    sentence-transformers thì server vẫn khởi động, chỉ in cảnh báo (gộp nhánh 13/11)."""
+    sentence-transformers thì server vẫn khởi động, chỉ in cảnh báo."""
     try:
         import httpx
 

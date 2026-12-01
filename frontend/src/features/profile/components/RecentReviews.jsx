@@ -1,6 +1,6 @@
-// Khối "Ôn tập gần đây" trên trang Hồ sơ (module 01 · Tuấn · 11/11/2026) — thay PendingBlock, theo demo Profile.
+// Khối "Ôn tập gần đây" trên trang Hồ sơ — thay PendingBlock, theo demo Profile.
 // Dữ liệu thật từ module 09: GET /api/me/review-history?size=3 (3 lượt đã nộp mới nhất).
-// Mỗi dòng: tên khóa · ngày nộp · điểm /10 (demo ghi "85% · 17/20 câu" — đề đã chốt 15 câu, thang 10).
+// Mỗi dòng: tên khóa · ngày nộp · điểm /10 (demo ghi "85% · 17/20 câu" — đề 15 câu, thang 10).
 // Bấm một dòng → trang kết quả lượt đó; "Xem tất cả" → Lịch sử ôn tập.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';

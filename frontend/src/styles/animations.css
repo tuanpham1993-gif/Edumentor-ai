@@ -1,4 +1,4 @@
-/* Keyframes + class chuyển động DÙNG CHUNG (.page-in, .enter, .stagger, .shake…). (tách từ index.css, 08/11/2026) */
+/* Keyframes + class chuyển động DÙNG CHUNG (.page-in, .enter, .stagger, .shake…). (tách từ index.css) */
 
 /* ---------- Keyframes dùng chung ---------- */
 @keyframes enter-up {
@@ -42,7 +42,7 @@
 
 /* ---------- Class chuyển động dùng chung ---------- */
 .page-in {
-  /* 01/12: `backwards` thay `both` — `both` giữ transform sau khi chạy xong → <main> thành khối chứa của mọi hộp thoại
+  /* `backwards` thay `both` — `both` giữ transform sau khi chạy xong → <main> thành khối chứa của mọi hộp thoại
      position: fixed bên trong (hộp bị căn giữa theo cả trang dài, rơi xuống dưới màn hình). */
   animation: page-in var(--d-slow) var(--e-in) backwards;
 }

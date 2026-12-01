@@ -1,7 +1,7 @@
-// Menu avatar trên header (module 01 · Tuấn · 11/11/2026) — thay link avatar → /me.
+// Menu avatar trên header — thay link avatar → /me.
 //   - Máy tính: rê chuột vào avatar → sổ xuống; rời chuột → chờ 150ms mới đóng (không nhấp nháy).
 //   - Bấm / chạm avatar cũng mở / đóng (điện thoại không có hover). Enter mở, Esc đóng, Tab đi qua từng mục.
-//   - Mục (Tuấn chốt 11/11): Hồ sơ của tôi · Cài đặt tài khoản · Giao diện · Thông báo qua email · (admin) Quản trị
+//   - Mục: Hồ sơ của tôi · Cài đặt tài khoản · Giao diện · Thông báo qua email · (admin) Quản trị
 //     · Đăng xuất. (Kỹ năng của tôi / Lịch sử ôn tập đã bỏ khỏi menu — vẫn vào được từ Hồ sơ / menu Ôn tập.)
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -56,11 +56,11 @@ export default function UserMenu() {
 
   const onProfile = PROFILE_PATHS.includes(pathname);
   const items = [
-    ...(isAdmin(user) ? [] : [{ to: '/me', text: 'Hồ sơ của tôi', icon: 'profile' }]), // 29/11
-    { to: '/me/password', text: 'Cài đặt tài khoản', icon: 'settings' }, // 12/11: mở thẳng trang Đổi mật khẩu
+    ...(isAdmin(user) ? [] : [{ to: '/me', text: 'Hồ sơ của tôi', icon: 'profile' }]),
+    { to: '/me/password', text: 'Cài đặt tài khoản', icon: 'settings' }, // mở thẳng trang Đổi mật khẩu
     { to: '/me/appearance', text: 'Giao diện', icon: 'appearance' },
     { to: '/me/email-notifications', text: 'Thông báo qua email', icon: 'mail' },
-    ...(user?.role === 'mentor' ? [{ to: '/mentor/review', text: 'Duyệt câu hỏi', icon: 'admin' }] : []), // G3f 25/11
+    ...(user?.role === 'mentor' ? [{ to: '/mentor/review', text: 'Duyệt câu hỏi', icon: 'admin' }] : []),
     ...(user?.role === 'admin' ? [{ to: '/admin', text: 'Quản trị', icon: 'admin' }] : []),
   ];
 

@@ -1,7 +1,7 @@
-// Nội dung trang chủ cho khách (FĐ7, 08/11/2026) — tách khỏi giao diện để dễ sửa chữ.
+// Nội dung trang chủ cho khách — tách khỏi giao diện để dễ sửa chữ.
 //
 // ⚠ FEATURED_COURSES và NEWS là DỮ LIỆU MẪU: backend chưa có API khóa học / tin tức công khai.
-//    Khi module khóa học (Khôi) có GET /courses → thay FEATURED_COURSES bằng dữ liệu thật.
+//    Khi module khóa học có GET /courses → thay FEATURED_COURSES bằng dữ liệu thật.
 
 export const HERO_POINTS = [
   { icon: 'route', text: 'Lộ trình học cá nhân hóa' },

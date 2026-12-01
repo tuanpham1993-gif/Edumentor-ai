@@ -1,4 +1,4 @@
-"""Test ví dụ chấm mẫu (few-shot) trong prompt chấm tự luận (module 09 · Tuấn · 17/11/2026). Không gọi Gemini.
+"""Test ví dụ chấm mẫu (few-shot) trong prompt chấm tự luận. Không gọi Gemini.
 
 Chạy:  python -m pytest tests/test_review_grading_fewshot.py -v      (trong thư mục backend)
 """
@@ -67,7 +67,7 @@ def _phrases(text: str, n: int = 5) -> set[str]:
 
 
 def test_examples_only_come_from_dev_questions():
-    """Chống rò rỉ: ví dụ KHÔNG được chứa đề / barem / đáp án mẫu của câu TEST (B10 đo trên test một lần)."""
+    """Chống rò rỉ: ví dụ KHÔNG được chứa đề / barem / đáp án mẫu của câu TEST (bộ test chỉ đo một lần)."""
     split, bank = load_split(), bank_questions()
     examples = _phrases(FEWSHOT_EN)
     for code in split["test"]:

@@ -1,16 +1,16 @@
-"""AI soạn câu ôn tập cho MỘT kỹ năng (module 09 · Tuấn · G3b, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.3).
+"""AI soạn câu ôn tập cho MỘT kỹ năng.
 
     generate(db, skill_id, write=..., need=FULL_EXAM) → {"questions": [...], "rejected": [...], "calls": n, "missing": {...}}
 
-Chỉ SOẠN + KIỂM, **không lưu DB** (Tuấn chốt 25/11): câu chỉ vào ngân hàng (`auto_approved`) sau cổng G3c, trong luồng
-soạn ở nền G3d. Ôn theo khóa vẫn dùng đường cũ (review_service, D2).
+Chỉ SOẠN + KIỂM, **không lưu DB**: câu chỉ vào ngân hàng (`auto_approved`) sau cổng kiểm, trong luồng
+soạn ở nền. Ôn theo khóa vẫn dùng đường cũ (review_service).
 
-Luồng: kỹ năng phải MỞ (G3.0) và có đoạn tri thức (G3a, D7) → 2 lần gọi (trắc nghiệm, tự luận) → check_questions →
-cổng G3c (ai/review/question_gate.py: giải mù, L1, gần trùng theo nghĩa, bài giả tự luận) → câu hỏng / còn thiếu thì
-soạn lại CHỈ phần thiếu, kèm lý do, tối đa MAX_RETRIES lần; vẫn hỏng → bỏ (D3).
+Luồng: kỹ năng phải MỞ và có đoạn tri thức → 2 lần gọi (trắc nghiệm, tự luận) → check_questions →
+cổng kiểm (ai/review/question_gate.py: giải mù, gần trùng theo nghĩa, bài giả tự luận) → câu hỏng / còn thiếu thì
+soạn lại CHỈ phần thiếu, kèm lý do, tối đa MAX_RETRIES lần; vẫn hỏng → bỏ.
 Mỗi câu: `chunk_id` = đoạn AI ghi trong `passage` (không còn gắn mọi câu vào đoạn đầu) + `ai_check.gen` (phiên bản prompt,
 model, lần soạn, câu trích). `write(...)` truyền vào → test dùng AI giả, không gọi mạng. Lỗi AI (503…) → AIUnavailableError
-đi thẳng ra ngoài cho người gọi chờ / thử lại (P14).
+đi thẳng ra ngoài cho người gọi chờ / thử lại.
 """
 
 import logging
@@ -33,10 +33,10 @@ from app.services import skill_scope_service
 
 logger = logging.getLogger(__name__)
 
-FULL_EXAM = {"recognize": 6, "understand": 6, "easy": 2, "advanced": 1}  # khung đề 15 câu (G2c)
-SKILL_TARGET = {"recognize": 12, "understand": 12, "easy": 4, "advanced": 2}  # ~30 câu / kỹ năng (D25)
+FULL_EXAM = {"recognize": 6, "understand": 6, "easy": 2, "advanced": 1}  # khung đề 15 câu
+SKILL_TARGET = {"recognize": 12, "understand": 12, "easy": 4, "advanced": 2}  # ~30 câu / kỹ năng
 KINDS = {"mcq": ("recognize", "understand"), "essay": ("easy", "advanced")}
-MAX_RETRIES = 2  # D3: soạn lại tối đa 2 lần
+MAX_RETRIES = 2  # soạn lại tối đa 2 lần
 DUPLICATE_IDEA = "duplicate_idea"  # disabled_reason: câu tắt vì trùng ý (script dedupe_question_ideas)
 
 # write(skill, passages, kind, need, existing, feedback, used=[câu trích đã dùng cùng loại]) -> JSON thô {"questions": [...]}
@@ -64,14 +64,14 @@ def existing_questions(db: Session, skill_id: int) -> list[tuple[int, str, str]]
 
 
 def existing_ideas(db: Session, skill_id: int) -> list[question_idea.UsedIdea]:
-    """Bước A (25/11): ý đã dùng của kỹ năng — câu đang bật + câu tắt vì trùng ý. Câu tắt vì lỗi (mentor phản ánh…) trả
+    """Ý đã dùng của kỹ năng — câu đang bật + câu tắt vì trùng ý. Câu tắt vì lỗi (mentor phản ánh…) trả
     lại ý cho câu mới."""
     rows = review_repository.question_sources(db, skill_id=skill_id)
     return question_idea.from_rows(r for r in rows if r.is_active or r.disabled_reason == DUPLICATE_IDEA)
 
 
 def free_ideas(db: Session, skill_id: int) -> dict[str, int]:
-    """Bước B (25/11): số câu của các đoạn tài liệu CHƯA có câu hỏi cùng loại dùng tới → {"mcq": n, "essay": n}."""
+    """Số câu của các đoạn tài liệu CHƯA có câu hỏi cùng loại dùng tới → {"mcq": n, "essay": n}."""
     chunks = knowledge_repository.chunks_for_skill(db, skill_id)
     total = {(c.chunk_id, i) for c in chunks for i in range(len(question_idea.sentences(c.content)))}
     used = existing_ideas(db, skill_id)
@@ -79,7 +79,7 @@ def free_ideas(db: Session, skill_id: int) -> dict[str, int]:
 
 
 def cap_by_ideas(need: dict[str, int], free: dict[str, int]) -> dict[str, int]:
-    """Bước B: không soạn quá số ý còn trống của từng loại (mức đầu trong KINDS được ưu tiên)."""
+    """Không soạn quá số ý còn trống của từng loại (mức đầu trong KINDS được ưu tiên)."""
     out: dict[str, int] = {}
     for kind, levels in KINDS.items():
         left = free.get(kind, 0)
@@ -91,11 +91,11 @@ def cap_by_ideas(need: dict[str, int], free: dict[str, int]) -> dict[str, int]:
     return out
 
 
-IDEA_MARGIN = 2  # số ý trống dư tối thiểu khi soạn (26/11)
+IDEA_MARGIN = 2  # số ý trống dư tối thiểu khi soạn
 
 
 def ideas_short(need: dict[str, int], free: dict[str, int]) -> int:
-    """Bước B: số ý còn THIẾU (loại thiếu nhiều nhất) để soạn đủ `need`, có DƯ để AI còn chọn: cần n câu → muốn
+    """Số ý còn THIẾU (loại thiếu nhiều nhất) để soạn đủ `need`, có DƯ để AI còn chọn: cần n câu → muốn
     ≥ n + 2 ý trống (đo 26/11: Power BI còn đúng 1 ý cho 1 câu → AI soạn 4 lần đều hỏng; dư 2n thì lần soạn đề đầu
     tiên viết luôn 6 đoạn — HTML — nên chỉ dư cố định 2)."""
     shorts = []
@@ -125,7 +125,7 @@ def _generate_kind(
             break
         calls += 1
         seen = [content for _, content, _ in ctx.existing]
-        used = [u.quote for u in ctx.ideas if u.type == kind]  # Bước A: câu trích đã dùng → AI chọn câu nguồn khác
+        used = [u.quote for u in ctx.ideas if u.type == kind]  # câu trích đã dùng → AI chọn câu nguồn khác
         try:
             data = write(ctx.skill, passages, kind, left, seen, feedback, used=used)
         except AIOutputError as err:
@@ -139,7 +139,7 @@ def _generate_kind(
             q["chunk_id"] = chunk.chunk_id
             q["ai_check"] = {"gen": {"prompt_version": GEN_PROMPT_VERSION, "model": model or None,
                                      "attempt": attempt + 1, "source_quote": quote}}  # fmt: skip
-        # G3c: cổng kiểm — câu hỏng bị loại, lý do gửi lại cho AI khi soạn lại (D3)
+        # cổng kiểm — câu hỏng bị loại, lý do gửi lại cho AI khi soạn lại
         passed, failed = run_gate(good, kind, ctx)
         errors = [f'Question "{q["content"][:60]}": {reason}' for q, reason in failed] + errors
         for q in passed:

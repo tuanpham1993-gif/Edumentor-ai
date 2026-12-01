@@ -1,4 +1,4 @@
-// Một câu tự luận cần xem lại — admin xem bài làm, kết quả AI từng ý, rồi chọn Đạt / Không đạt (module 09 · Tuấn · 17/11/2026).
+// Một câu tự luận cần xem lại — admin xem bài làm, kết quả AI từng ý, rồi chọn Đạt / Không đạt.
 // Câu đã xem lại: chỉ đọc, hiện ai chấm lại, lúc nào, nhãn trước → sau, ghi chú.
 import { useMemo, useState } from 'react';
 
@@ -13,8 +13,8 @@ export const REASON_TEXT = {
   instruction_in_answer: 'Bài có câu ra lệnh cho AI',
   evidence_missing: 'AI không trích được bằng chứng',
   keyword_fallback: 'Chấm bằng từ khóa (AI lỗi)',
-  ai_stricter: 'AI chấm chặt hơn từ khóa', // 20/11: có ý AI Không đạt mà chấm từ khóa Đạt
-  copied_model_answer: 'Bài chép bài mẫu', // G3e P4 (25/11): chỉ cờ, không đổi điểm
+  ai_stricter: 'AI chấm chặt hơn từ khóa', // có ý AI Không đạt mà chấm từ khóa Đạt
+  copied_model_answer: 'Bài chép bài mẫu', // chỉ cờ, không đổi điểm
 };
 const LEVEL_TEXT = { easy: 'Tự luận dễ', advanced: 'Tự luận nâng cao' };
 const RESULT = {

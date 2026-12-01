@@ -1,6 +1,6 @@
-"""Prompt AI soạn câu ôn tập THEO KỸ NĂNG (module 09 · Tuấn · G3b, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.3).
+"""Prompt AI soạn câu ôn tập THEO KỸ NĂNG.
 
-Khác prompt ôn theo khóa (ai/prompts/review.py, giữ nguyên — D2):
+Khác prompt ôn theo khóa (ai/prompts/review.py, giữ nguyên):
   - 2 lần gọi: trắc nghiệm (recognize / understand) và tự luận (easy / advanced) — `kind` = "mcq" | "essay".
   - Mỗi câu ghi `passage` (số thứ tự đoạn) + `source_quote` (câu CHÉP NGUYÊN VĂN từ đoạn) → server gắn đúng chunk_id và
     kiểm câu bám tài liệu.
@@ -8,15 +8,15 @@ Khác prompt ôn theo khóa (ai/prompts/review.py, giữ nguyên — D2):
   - Gửi kèm đề bài đã có để tránh trùng; soạn lại thì gửi kèm lỗi lần trước.
 """
 
-# v2 (25/11, P18 — đo v1 trên Docker / Power BI): câu thông hiểu phải có lệnh / code / tình huống; không chép nguyên văn
+# v2 (đo v1 trên Docker / Power BI): câu thông hiểu phải có lệnh / code / tình huống; không chép nguyên văn
 # vào đáp án đúng; cấm câu đố vặt; từ khóa barem 1–3 từ và không có sẵn trong đề.
-# v3 (25/11, P19 — đo v2): tự luận dễ phải hỏi giải thích / vì sao / so sánh (không hỏi "dùng lệnh nào"); đề tự luận
-# không tả sẵn các ý barem; server loại câu có đủ từ khóa của một ý barem nằm trong đề (L7 — question_schema).
-# v4 (25/11, G3c): mỗi từ khóa chính phải có nguyên văn trong câu tương ứng của bài mẫu — cổng chấm bài mẫu bằng bộ chấm
+# v3 (đo v2): tự luận dễ phải hỏi giải thích / vì sao / so sánh (không hỏi "dùng lệnh nào"); đề tự luận
+# không tả sẵn các ý barem; server loại câu có đủ từ khóa của một ý barem nằm trong đề (question_schema).
+# v4: mỗi từ khóa chính phải có nguyên văn trong câu tương ứng của bài mẫu — cổng chấm bài mẫu bằng bộ chấm
 # từ khóa (≥ 7/10); v3 bị loại nhiều vì từ khóa không khớp bài mẫu.
-# v5 (25/11, Bước A — thử thật Kubernetes: 30 câu chỉ dùng 15 câu trích): gửi kèm câu trích ĐÃ DÙNG cùng loại; mỗi câu
+# v5 (thử thật Kubernetes: 30 câu chỉ dùng 15 câu trích): gửi kèm câu trích ĐÃ DÙNG cùng loại; mỗi câu
 # mới phải trích một câu nguồn khác, hai câu mới không trích chung một câu (server loại câu trùng ý — cổng phép 5).
-# v6 (26/11, 3b): lời giải thích / bài mẫu không nhắc "the text / passage" (học viên không thấy đoạn tài liệu).
+# v6: lời giải thích / bài mẫu không nhắc "the text / passage" (học viên không thấy đoạn tài liệu).
 GEN_PROMPT_VERSION = "gen-en-v6"
 EXISTING_MAX = 30  # số đề bài đã có gửi kèm (đủ để tránh trùng, không làm prompt quá dài)
 USED_MAX = 40  # số câu trích đã dùng gửi kèm

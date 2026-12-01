@@ -1,4 +1,4 @@
-/* Header cho khách: trang chủ, Đăng nhập, Đăng ký, Quên mật khẩu (FĐ7, 08/11). */
+/* Header cho khách: trang chủ, Đăng nhập, Đăng ký, Quên mật khẩu. */
 .header {
   position: sticky;
   top: 0;
@@ -24,7 +24,7 @@
 .brand:hover { color: var(--text); }
 .brand b { color: var(--accent); font-weight: 600; }
 .nav { margin-left: auto; display: flex; gap: 6px; font-size: 14px; }
-/* ---------- Hover "nhấc lên" (08/11, Tuấn) ----------
+/* ---------- Hover "nhấc lên" ----------
    Rê chuột / Tab tới: chữ nhấc lên 3px, nền viên thuốc vàng nhạt hiện ra, quầng sáng bên dưới,
    gạch chân vàng chạy ra từ giữa. Người dùng chọn "giảm chuyển động" → reduced-motion.css tắt chuyển động. */
 .navLink {

@@ -1,4 +1,4 @@
-// Ô điều khiển dùng chung cho trang Giao diện / Thông báo qua email (module 01 · Tuấn · 11/11/2026).
+// Ô điều khiển dùng chung cho trang Giao diện / Thông báo qua email.
 //   <PrefRow title desc>{điều khiển}</PrefRow>        — một dòng: tên + mô tả bên trái, điều khiển bên phải
 //   <Segmented label value options onChange />        — nhóm nút chọn một (vd Tối / Sáng / Theo hệ thống)
 //   <Switch label checked onChange disabled />        — công tắc bật / tắt

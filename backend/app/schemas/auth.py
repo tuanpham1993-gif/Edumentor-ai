@@ -1,4 +1,4 @@
-"""Schema tài khoản (module 01 · Tuấn): đăng ký, đăng nhập (GĐ2, 05/11); quên / đặt lại mật khẩu (GĐ5, 06/11); refresh, đăng xuất (GĐ6, 07/11).
+"""Schema tài khoản: đăng ký, đăng nhập; quên / đặt lại mật khẩu; refresh, đăng xuất.
 
 Lớp SCHEMA = "người gác cổng": khai báo dữ liệu vào phải trông như thế nào.
 Sai → FastAPI tự trả 422 kèm lý do, code phía sau KHÔNG chạy.
@@ -77,7 +77,7 @@ class TokenResponse(BaseModel):
 
 
 class ForgotPasswordRequest(BaseModel):
-    """Body của POST /api/auth/forgot-password (GĐ5)."""
+    """Body của POST /api/auth/forgot-password."""
 
     email: EmailStr
 
@@ -88,7 +88,7 @@ class ForgotPasswordRequest(BaseModel):
 
 
 class ResetPasswordRequest(BaseModel):
-    """Body của POST /api/auth/reset-password (GĐ5) — token lấy từ link trong email."""
+    """Body của POST /api/auth/reset-password — token lấy từ link trong email."""
 
     token: str = Field(min_length=1)
     new_password: str
@@ -108,7 +108,7 @@ class ResetPasswordRequest(BaseModel):
 
 
 class RefreshRequest(BaseModel):
-    """Body của POST /api/auth/refresh và /api/auth/logout (GĐ6)."""
+    """Body của POST /api/auth/refresh và /api/auth/logout."""
 
     refresh_token: str = Field(min_length=1)
 

@@ -1,4 +1,4 @@
-"""Test script tạo học viên mẫu app/core/seed_data/seed_students.py (13/11/2026).
+"""Test script tạo học viên mẫu app/core/seed_data/seed_students.py.
 
 Chạy:  python -m pytest tests/test_seed_students.py -v      (trong thư mục backend)
 """
@@ -56,7 +56,7 @@ def test_seed_rejects_weak_password(db_session):
     assert db_session.query(Users).count() == 0
 
 
-# ─────────────── 16/11: N tài khoản thật (địa chỉ cộng) + mật khẩu riêng ───────────────
+# ─────────────── N tài khoản thật (địa chỉ cộng) + mật khẩu riêng ───────────────
 # Dùng email GIẢ "demo@gmail.com" — email / mật khẩu thật chỉ truyền qua dòng lệnh, không vào repo.
 
 

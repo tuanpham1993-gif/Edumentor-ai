@@ -1,6 +1,3 @@
-"""Truy vấn kho đoạn tri thức (module 09 · Tuấn · G3a, 24/11/2026). Chỉ ĐỌC courses / course_skill / skills (bảng của
-Hòa / Khôi); GHI knowledge_chunks (bảng của module 09). Không commit — service commit."""
-
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 

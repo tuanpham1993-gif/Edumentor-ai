@@ -1,4 +1,4 @@
-"""AI learning path v2 (Phase 5-7): G1 output -> linked profile -> targets -> personalized graph -> save.
+"""AI learning path v2: G1 output -> linked profile -> targets -> personalized graph -> save.
 
 build_preview(...)   POST /api/learning-paths-generation/generate_ai_2 (after the LLM call)
 confirm(...)         POST /api/learning-paths-generation/confirm-2
@@ -12,7 +12,7 @@ Targets (final nodes):
 The whole prerequisite graph is kept; nothing is trimmed. Node states:
   completed  user_skills "known" + source "review" (passed review test)        -> "Hoàn thành"
   known      explicit G1 skill_profiles + user_skills "known"                   -> "Đã biết"
-  learning   user_skills "learning" ("Hồ sơ của tôi" -> Kỹ năng, module 01)     -> "Đang học"
+  learning   user_skills "learning" ("Hồ sơ của tôi" -> Kỹ năng)     -> "Đang học"
 Graph rules: app/utils/skill_graph/learning_graph.py.
 """
 from __future__ import annotations

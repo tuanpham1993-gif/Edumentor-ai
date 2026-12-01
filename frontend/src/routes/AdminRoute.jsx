@@ -1,4 +1,4 @@
-// Trang QUẢN TRỊ: khách → /login; đăng nhập nhưng không phải admin → về /me. (FĐ2)
+// Trang QUẢN TRỊ: khách → /login; đăng nhập nhưng không phải admin → về /me.
 // Backend vẫn chặn bằng require_admin (403) — đây chỉ là lớp giao diện.
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 

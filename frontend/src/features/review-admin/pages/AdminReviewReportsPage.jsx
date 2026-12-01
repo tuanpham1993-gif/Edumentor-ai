@@ -1,4 +1,4 @@
-// Câu bị phản ánh — /admin/review-reports (module 09 · Tuấn · G3f, 25/11/2026 — D19–D23).
+// Câu bị phản ánh — /admin/review-reports.
 // MENTOR phản ánh câu AI soạn (học viên không phản ánh) → câu TẮT NGAY, chờ admin. Trang gom theo câu hỏi. Admin:
 //   Sửa câu      → mở trang Câu hỏi ôn tập; lưu xong: phản ánh tự đóng, câu bật lại, coi như Đạt
 //   Giữ tắt      → mentor đúng, câu không dùng nữa

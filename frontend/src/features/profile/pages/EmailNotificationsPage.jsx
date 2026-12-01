@@ -1,8 +1,8 @@
-// Trang "Thông báo qua email" trong Cài đặt tài khoản (module 01 · Tuấn · 11/11/2026) — theo thiết kế Tuấn gửi.
+// Trang "Thông báo qua email" trong Cài đặt tài khoản — theo thiết kế.
 //   3 công tắc, bấm là LƯU NGAY lên máy chủ (GET/PATCH /api/me/email-preferences); lỗi → trả công tắc về như cũ.
 //   Email bảo mật (quên mật khẩu, mật khẩu vừa đổi) và email kết quả ôn tập luôn gửi — không có công tắc.
 // ⚠️ Mới là TÙY CHỌN: 3 loại email này CHƯA được gửi (chờ: nhắc ôn tập đến hạn — module 09 bước 5.6;
-//    khóa gợi ý — Khôi/Hòa; phản hồi góp ý — module góp ý). Nơi gửi phải hỏi email_preference_service.wants_email().
+//    khóa gợi ý — module khóa học / lộ trình; phản hồi góp ý — module góp ý). Nơi gửi phải hỏi email_preference_service.wants_email().
 import { useEffect, useState } from 'react';
 
 import * as meApi from '../../../api/me.api.js';

@@ -1,4 +1,4 @@
-// API /api/me* — hồ sơ người đang đăng nhập (module 01 · Tuấn · FĐ1, 07/11/2026).
+// API /api/me* — hồ sơ người đang đăng nhập.
 // client.js tự gắn access token và tự refresh khi hết hạn.
 import client from './client.js';
 
@@ -9,14 +9,14 @@ export async function getMe() {
 }
 
 // PATCH /me — chỉ sửa họ tên
-// details (12/11, không bắt buộc): { date_of_birth, gender, hometown, phone, citizen_id } — chỉ gửi trường đã đổi;
+// details (không bắt buộc): { date_of_birth, gender, hometown, phone, citizen_id } — chỉ gửi trường đã đổi;
 // giá trị null = xóa. citizen_id chỉ GHI; đọc lại có citizen_id_masked (vd "345*********").
 export async function updateMe({ fullName, details = {} }) {
   const response = await client.patch('/me', { full_name: fullName, ...details });
   return response.data;
 }
 
-// POST /me/change-password — thành công: backend thu hồi mọi refresh token (Q10)
+// POST /me/change-password — thành công: backend thu hồi mọi refresh token
 export async function changePassword({ currentPassword, newPassword, confirmNewPassword }) {
   const response = await client.post('/me/change-password', {
     current_password: currentPassword,
@@ -34,7 +34,7 @@ export async function uploadAvatar(file) {
   return response.data;
 }
 
-// GET /me/skills?status=known|learning (FĐ6, 08/11) — không truyền status → tất cả
+// GET /me/skills?status=known|learning — không truyền status → tất cả
 // → [{ skill_id, skill, status, source, updated_at }], sắp theo tên
 export async function getMySkills(status) {
   const response = await client.get('/me/skills', { params: status ? { status } : undefined });
@@ -50,14 +50,14 @@ export async function updateMySkills({ add = [], update = [], remove = [] }) {
   return response.data;
 }
 
-// GET /me/skills/suggestions — dải "Gợi ý cho bạn" trên trang Khám phá kỹ năng (08/11):
+// GET /me/skills/suggestions — dải "Gợi ý cho bạn" trên trang Khám phá kỹ năng:
 // kỹ năng CHƯA có trong hồ sơ → [{ skill_id, skill, reason: 'next'|'related'|'popular', via?, course_count? }]
 export async function getSkillSuggestions(limit = 8) {
   const response = await client.get('/me/skills/suggestions', { params: { limit } });
   return response.data;
 }
 
-// Trang "Khám phá kỹ năng" (FĐ6, 08/11 — gợi ý của thầy): danh mục + duyệt có phân trang
+// Trang "Khám phá kỹ năng" (gợi ý của thầy): danh mục + duyệt có phân trang
 // → [{ key, label, count }]
 export async function getSkillCategories() {
   const response = await client.get('/me/skills/catalog/categories');
@@ -71,9 +71,7 @@ export async function browseSkillCatalog(params) {
   return response.data;
 }
 
-// GET /me/summary (4 ô thống kê trên Hồ sơ): thêm khi backend 7.2 xong.
-
-// Tùy chọn nhận email (11/11) — { review_reminder, course_suggestions, feedback_replies }
+// Tùy chọn nhận email — { review_reminder, course_suggestions, feedback_replies }
 export async function getEmailPreferences() {
   const response = await client.get('/me/email-preferences');
   return response.data;
@@ -86,7 +84,7 @@ export async function updateEmailPreferences(changes) {
 }
 
 // GET /me/summary → { courses_in_progress, courses_completed, known_skills, active_paths }
-//   (7.2 · 12/11) active_paths = null tới khi lộ trình của Hòa dùng users.user_id → hiện "—"
+//   active_paths = null khi lộ trình chưa gắn users.user_id → hiện "—"
 export async function getSummary() {
   const response = await client.get('/me/summary');
   return response.data;

@@ -1,22 +1,22 @@
-"""Router ôn tập (module 09 · Tuấn · GĐ2, 09/11/2026). Gắn vào api.py KHÔNG prefix (đường dẫn đầy đủ ở đây).
+"""Router ôn tập. Gắn vào api.py KHÔNG prefix (đường dẫn đầy đủ ở đây).
 
 Mọi API cần đăng nhập (`get_current_user`); người dùng luôn lấy từ TOKEN.
-Lượt làm bài của người khác → 404 như lượt không tồn tại (Q6 — không lộ lượt có tồn tại).
+Lượt làm bài của người khác → 404 như lượt không tồn tại (không lộ lượt có tồn tại).
 
     GET   /api/courses/{course_id}/review            — thông tin ôn tập + lý do chưa thể ôn
     POST  /api/courses/{course_id}/review-attempts   — bắt đầu (có lượt dở → trả lại lượt đó)
     GET   /api/review-attempts/{attempt_id}          — đề + câu trả lời đã lưu (KHÔNG có đáp án)
     PATCH /api/review-attempts/{attempt_id}/answers  — lưu câu trả lời (Tạm rời / làm tiếp)
-    DELETE /api/review-attempts/{attempt_id}         — bỏ bài làm dở: xóa hẳn, không điểm, không lịch sử (19/11)
-    POST  /api/review-attempts/{attempt_id}/submit   — nộp bài: chấm + (đạt lần đầu) Hoàn thành khóa (GĐ3)
-    GET   /api/me/review/skills?skill_ids=1,2,3      — kỹ năng → khóa ôn tập được (huy hiệu trên đồ thị, 20/11)
-    GET   /api/me/review-history                     — lịch sử các lượt đã nộp, lọc + phân trang (GĐ3)
-    GET   /api/me/review-history/{attempt_id}        — chi tiết lượt đã nộp: đáp án đúng, điểm từng ý (GĐ3)
-    GET   /api/admin/review-attempts/{attempt_id}/trace — vết RAG + prompt (chỉ admin — A4) (GĐ3)
-    GET   /api/skills/{skill_id}/review              — ôn theo KỸ NĂNG: thông tin + lý do chưa thể ôn (G2d, 22/11)
-    POST  /api/skills/{skill_id}/review-attempts?path= — bắt đầu ôn theo kỹ năng (lượt dở → trả lại) (G2d);
-                                                       thiếu câu → 202 {generation} AI soạn ở nền (G3d, 25/11)
-    GET   /api/skills/{skill_id}/generation          — tiến độ việc AI soạn đề của kỹ năng (G3d)
+    DELETE /api/review-attempts/{attempt_id}         — bỏ bài làm dở: xóa hẳn, không điểm, không lịch sử
+    POST  /api/review-attempts/{attempt_id}/submit   — nộp bài: chấm + (đạt lần đầu) Hoàn thành khóa
+    GET   /api/me/review/skills?skill_ids=1,2,3      — kỹ năng → khóa ôn tập được (huy hiệu trên đồ thị)
+    GET   /api/me/review-history                     — lịch sử các lượt đã nộp, lọc + phân trang
+    GET   /api/me/review-history/{attempt_id}        — chi tiết lượt đã nộp: đáp án đúng, điểm từng ý
+    GET   /api/admin/review-attempts/{attempt_id}/trace — vết RAG + prompt (chỉ admin)
+    GET   /api/skills/{skill_id}/review              — ôn theo KỸ NĂNG: thông tin + lý do chưa thể ôn
+    POST  /api/skills/{skill_id}/review-attempts?path= — bắt đầu ôn theo kỹ năng (lượt dở → trả lại);
+                                                       thiếu câu → 202 {generation} AI soạn ở nền
+    GET   /api/skills/{skill_id}/generation          — tiến độ việc AI soạn đề của kỹ năng
       → làm bài / lưu / nộp / kết quả / lịch sử dùng chung các API /review-attempts/... ở trên.
 """
 
@@ -102,7 +102,7 @@ def start_review(
 @router.get(
     "/skills/{skill_id}/review",
     response_model=SkillReviewInfoOut,
-    summary="Ôn tập theo kỹ năng: thông tin + lý do chưa thể ôn (G2d)",
+    summary="Ôn tập theo kỹ năng: thông tin + lý do chưa thể ôn",
 )
 def read_skill_review_info(
     skill_id: int,
@@ -119,7 +119,7 @@ def read_skill_review_info(
     "/skills/{skill_id}/review-attempts",
     response_model=AttemptOut | GenerationStartOut,
     summary="Bắt đầu ôn theo kỹ năng (đang có lượt dở → trả lại, resumed=true). ?path= lộ trình đang mở. "
-    "Thiếu câu → 202 {generation}: AI đang soạn đề ở nền (G3d)",
+    "Thiếu câu → 202 {generation}: AI đang soạn đề ở nền",
 )
 def start_skill_review(
     skill_id: int,
@@ -211,7 +211,7 @@ def submit_review(
     current_user: Users = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    # 19/11: ôn tập không giới hạn số lần, nhưng 2 lần nộp phải cách nhau ≥ REVIEW_SUBMIT_COOLDOWN giây (chặn công cụ
+    # ôn tập không giới hạn số lần, nhưng 2 lần nộp phải cách nhau ≥ REVIEW_SUBMIT_COOLDOWN giây (chặn công cụ
     # nộp tự động tốn lượt Gemini). Chỉ ĐẾM lần nộp thành công — nộp lỗi (404, 409…) không chấm nên không tính.
     rl.check_review_submit(current_user.user_id)
     try:
@@ -221,13 +221,13 @@ def submit_review(
     except review_service.AttemptLockedError:
         raise HTTPException(status.HTTP_409_CONFLICT, "Bài này đã được nộp.") from None
     except course_gateway.EnrollmentChangedError:
-        # L1: khóa vừa đổi trạng thái (vd bỏ khóa) đúng lúc chấm → đã hủy lần nộp, bài vẫn đang làm
+        # khóa vừa đổi trạng thái (vd bỏ khóa) đúng lúc chấm → đã hủy lần nộp, bài vẫn đang làm
         raise HTTPException(
             status.HTTP_409_CONFLICT, "Trạng thái khóa học vừa thay đổi. Vui lòng nộp lại bài."
         ) from None
     rl.record_review_submit(current_user.user_id)
     if result["status"] == "grading":
-        # T1: AI chấm quá thời gian → 202 "Đang chấm"; chấm nốt ở nền, xong thì có chuông + email.
+        # AI chấm quá thời gian → 202 "Đang chấm"; chấm nốt ở nền, xong thì có chuông + email.
         response.status_code = status.HTTP_202_ACCEPTED
         return result
     # Email gửi SAU khi trả kết quả (kết quả đã lưu xong) — lỗi gửi không ảnh hưởng bài làm.
@@ -323,7 +323,7 @@ def read_review_trace(
 @router.get(
     "/skills/{skill_id}/generation",
     response_model=GenerationOut,
-    summary="Tiến độ việc AI soạn đề của kỹ năng (G3d) — 404 nếu chưa có việc nào",
+    summary="Tiến độ việc AI soạn đề của kỹ năng — 404 nếu chưa có việc nào",
 )
 def read_skill_generation(
     skill_id: int,
@@ -337,7 +337,7 @@ def read_skill_generation(
         info = skill_review_service.skill_readiness(db, skill_id)
     except skill_review_service.SkillNotFoundError:
         raise HTTPException(status.HTTP_404_NOT_FOUND, SKILL_NOT_FOUND) from None
-    if job_id is not None:  # 25/11: theo đúng việc đang chờ, không nhảy sang việc bổ sung tự tạo sau đó
+    if job_id is not None:  # theo đúng việc đang chờ, không nhảy sang việc bổ sung tự tạo sau đó
         job = review_generation_service.get_job(db, info.bank_skill_id, job_id)
     else:
         job = review_generation_service.latest_job(db, info.bank_skill_id)

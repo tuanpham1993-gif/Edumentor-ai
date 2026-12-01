@@ -1,15 +1,14 @@
-"""Model bảng `user_skills` — kỹ năng trong hồ sơ người dùng (module 01 · Tuấn · GĐ4, 08/11/2026).
+"""Model bảng `user_skills` — kỹ năng trong hồ sơ người dùng.
 
 Mỗi dòng = "người dùng X có kỹ năng Y ở trạng thái Z".
   - status: 'known' (đã biết) | 'learning' (đang học)                       — FR-04
-  - source: kỹ năng vào hồ sơ từ đâu (chốt S5, 08/11):
+  - source: kỹ năng vào hồ sơ từ đâu:
         'manual' — người dùng tự thêm qua PATCH /api/me/skills
         'course' — bấm tham gia khóa học → các kỹ năng của khóa thành 'learning' (module khóa học)
-        'review' — làm ĐẠT bài ôn tập → các kỹ năng của khóa thành 'known' (module 09)
+        'review' — làm ĐẠT bài ôn tập → các kỹ năng của khóa thành 'known'
 
 Khóa chính KÉP (user_id, skill_id): một người – một kỹ năng chỉ có ĐÚNG MỘT dòng,
 DB tự chặn trùng (không cần code kiểm tra).
-Bảng `skills` là của Hòa (models/skill.py), khóa chính `skill_id`.
 """
 
 from sqlalchemy import (

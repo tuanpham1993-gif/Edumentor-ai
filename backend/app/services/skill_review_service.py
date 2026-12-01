@@ -1,16 +1,16 @@
-"""Ôn tập theo KỸ NĂNG — mở từ node lộ trình (module 09 · Tuấn · G2c, 22/11/2026 — docs/guide.md mục 1, 3).
+"""Ôn tập theo KỸ NĂNG — mở từ node lộ trình.
 
     skill_readiness(db, skill_id)                    → kỹ năng nào trong nhóm tên trùng giữ ngân hàng câu, đủ đề chưa
-    skill_review_info   GET  /skills/{id}/review               — thông tin + lý do chưa thể ôn (G2d)
+    skill_review_info   GET  /skills/{id}/review               — thông tin + lý do chưa thể ôn
     start_skill_attempt POST /skills/{id}/review-attempts?path= — có lượt dở cùng kỹ năng → trả lại; không → ráp đề
     direct_review(db, user, skill_id)                → phần "ôn thẳng theo kỹ năng" của huy hiệu trên node lộ trình
 
 Đề 15 câu CÙNG MỘT kỹ năng, cùng khung với ôn theo khóa (exam_builder.plan_exam với 1 kỹ năng): 6 nhận biết +
 6 thông hiểu + 2 tự luận dễ + 1 nâng cao. Làm bài / lưu / nộp / chấm / kết quả dùng lại review_service.
 
-Tên trùng (G1): node lộ trình "JavaScript" (#4) nhưng ngân hàng câu gắn "Javascript" (#4919) → đề lấy câu của id
+Tên trùng: node lộ trình "JavaScript" (#4) nhưng ngân hàng câu gắn "Javascript" (#4919) → đề lấy câu của id
 NHIỀU câu nhất trong nhóm tên trùng (skill_search.normalize); lượt vẫn ghi skill_id của node (người học ôn kỹ năng nào).
-G3d-1 (25/11): ngân hàng gồm câu đã duyệt + câu AI tự duyệt (`include_auto`). Ráp đề CHỈ bốc câu có sẵn (không gọi
+ngân hàng gồm câu đã duyệt + câu AI tự duyệt (`include_auto`). Ráp đề CHỈ bốc câu có sẵn (không gọi
 đường sinh câu cũ của ôn theo khóa). Thiếu câu → kỹ năng soạn được (Mở + có nguồn + có AI thật) thì tạo việc soạn ở nền
 (review_generation_service) và báo GenerationPending (API trả 202 + tiến độ); không soạn được → "Chưa có đề" như G2.
 """
@@ -51,7 +51,7 @@ class SkillBankMissingError(ReviewError):
 
 
 class GenerationPending(ReviewError):
-    """Thiếu câu → đang soạn ở nền (G3d). job: review_generation_service.job_view."""
+    """Thiếu câu → đang soạn ở nền. job: review_generation_service.job_view."""
 
     def __init__(self, job: dict):
         super().__init__("Đang soạn đề")
@@ -59,7 +59,7 @@ class GenerationPending(ReviewError):
 
 
 class _BankOnly(MockAI):
-    """Ôn theo kỹ năng chỉ bốc câu CÓ SẴN — không gọi đường sinh câu cũ (lỗ hổng B, G3d-1)."""
+    """Ôn theo kỹ năng chỉ bốc câu CÓ SẴN — không gọi đường sinh câu cũ."""
 
     name = "bank"
 
@@ -69,7 +69,7 @@ def _missing_message(reason: str | None) -> str:
 
 
 def _topup_if_short(db: Session, user: Users, bank_id: int, fresh: dict) -> None:
-    """D25 (G3d-3): làm lại mà không đủ câu CHƯA làm ở lượt trước cho một đề → ngân hàng chưa tới ~30 câu và AI soạn được
+    """Làm lại mà không đủ câu CHƯA làm ở lượt trước cho một đề → ngân hàng chưa tới ~30 câu và AI soạn được
     thì tạo việc soạn bổ sung + GenerationPending ("Đề mới đang được soạn"); không thì ráp đề như cũ (lặp một phần)."""
     from app.services import question_gen_service
     from app.services import review_generation_service as gen
@@ -77,7 +77,7 @@ def _topup_if_short(db: Session, user: Users, bank_id: int, fresh: dict) -> None
     short = any(fresh.get((bank_id, lv), 0) < n for lv, n in question_gen_service.FULL_EXAM.items())
     if not short or not gen.missing_for(db, bank_id, "topup") or gen.cannot_generate(db, bank_id):
         return
-    # 25/11: việc bổ sung vừa kết thúc mà vẫn thiếu → ráp đề lặp một phần, không soạn lại liên tục
+    # việc bổ sung vừa kết thúc mà vẫn thiếu → ráp đề lặp một phần, không soạn lại liên tục
     if gen.active_job(db, bank_id) is None and gen.recent_topup_finished(db, bank_id):
         return
     raise GenerationPending(gen.job_view(gen.request(db, bank_id, user.user_id, kind="topup")))
@@ -104,7 +104,7 @@ class Readiness:
 
 
 def _group_ids(db: Session, skill_id: int, name: str) -> list[int]:
-    """Các id kỹ năng cùng tên chuẩn hóa (nhóm tên trùng của G1), luôn gồm chính skill_id."""
+    """Các id kỹ năng cùng tên chuẩn hóa (nhóm tên trùng), luôn gồm chính skill_id."""
     from app.services import skill_search_service
 
     index = skill_search_service.get_index(db)
@@ -117,7 +117,7 @@ def skill_readiness(db: Session, skill_id: int) -> Readiness:
     if name is None:
         raise SkillNotFoundError
     ids = _group_ids(db, skill_id, name)
-    counts = repo.bank_counts(db, ids, include_auto=True)  # G3d: + câu AI tự duyệt
+    counts = repo.bank_counts(db, ids, include_auto=True)  # + câu AI tự duyệt
     totals = {i: sum(n for (s, _), n in counts.items() if s == i) for i in ids}
     bank_id = max(ids, key=lambda i: (totals[i], i == skill_id, -i))  # nhiều câu nhất; bằng nhau → chính nó
     available = {k: n for k, n in counts.items() if k[0] == bank_id}
@@ -161,7 +161,7 @@ def skill_review_info(db: Session, user: Users, skill_id: int) -> dict:
         "pass_score": settings.REVIEW_PASS_SCORE,
         "can_start": block is None,
         "blocked": blocked,
-        "will_generate": in_progress is None and not info.ready and block is None,  # G3d: bấm Bắt đầu → AI soạn
+        "will_generate": in_progress is None and not info.ready and block is None,  # bấm Bắt đầu → AI soạn
         "generation": gen.job_view(job),
         "in_progress_attempt_id": in_progress.attempt_id if in_progress else None,
         "unfinished_attempts": core._unfinished_view(db, unfinished) if block == "too_many_unfinished" else [],
@@ -182,7 +182,7 @@ def direct_review(db: Session, user: Users, skill_id: int) -> dict | None:
 
     return {
         "ready": info.ready,
-        "can_generate": not info.ready and gen.cannot_generate(db, info.bank_skill_id) is None,  # G3d
+        "can_generate": not info.ready and gen.cannot_generate(db, info.bank_skill_id) is None,
         "in_progress_attempt_id": in_progress.attempt_id if in_progress else None,
         "last_attempt": core._summary(last) if last else None,
     }
@@ -214,7 +214,7 @@ def start_skill_attempt(
     ai = ai or _BankOnly()
     bank_id = info.bank_skill_id
     previous = repo.last_submitted_questions(db, user.user_id, skill_id=skill_id)
-    family, avoid = core.recent_avoid(db, user.user_id, skill_id=skill_id)  # 3 lượt gần nhất (D29), cả họ (7.5a)
+    family, avoid = core.recent_avoid(db, user.user_id, skill_id=skill_id)  # 3 lượt gần nhất, cả họ
     fresh = dict(info.available)
     for q in family:
         if q.is_active and (q.skill_id, q.level) in fresh:

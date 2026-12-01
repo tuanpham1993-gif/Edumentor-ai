@@ -1,19 +1,19 @@
-"""AI thật cho module 09 — Google Gemini (giai đoạn 2, AI_MODE=real) (Tuấn · 12/11/2026).
+"""AI thật cho module 09 — Google Gemini (giai đoạn 2, AI_MODE=real).
 
 Cùng khuôn ReviewAI với MockAI → review_service không cần biết đang dùng AI nào.
-  - grade_essay        : Gemini chấm TỪNG ý barem theo NGHĨA (không dò từ khóa) → full / none + câu trích (15/11: bỏ mức ½).
+  - grade_essay        : Gemini chấm TỪNG ý barem theo NGHĨA (không dò từ khóa) → full / none + câu trích.
                          Điểm của ý do CODE tính từ kết quả (đủ / ½ / 0) — không để AI tự cộng điểm.
   - generate_questions : ngân hàng của kỹ năng đã đủ REVIEW_BANK_TARGET_PER_SKILL câu → bốc từ ngân hàng như mock
-                         (không tốn lượt gọi, không làm loãng câu đã duyệt — ngân hàng bước 3, chốt 09/11);
+                         (không tốn lượt gọi, không làm loãng câu đã duyệt);
                          chưa đủ → Gemini soạn câu mới theo đúng prompt RAG đã dựng (validator kiểm lại ở service).
 Lỗi mạng / hết lượt / quá thời gian / trả sai định dạng → AIUnavailableError → service tự dùng dự phòng
 (ngân hàng câu hỏi khi sinh đề; chấm theo từ khóa khi chấm bài).
 
-B7 (15/11): chấm có cấu trúc — prompt theo ngôn ngữ (ai/prompts/review_grading.py: grade-en-v1 / grade-vi-v1),
+chấm có cấu trúc — prompt theo ngôn ngữ (ai/prompts/review_grading.py: grade-en-v1 / grade-vi-v1),
 `responseSchema` + kiểm lại bằng Pydantic (ai/review/grading_schema.py); thêm reason từng ý + feedback;
 kết quả sai khung (AIOutputError) → thử lại 1 lần (lỗi mạng / quá giờ thì KHÔNG thử lại — người học đang chờ).
 
-Gọi REST bằng httpx (đã có sẵn) — không thêm thư viện. Biến .env (12/11 — Tuấn và Tâm mỗi người một model):
+Gọi REST bằng httpx (đã có sẵn) — không thêm thư viện. Biến .env (chatbot và Ôn tập có thể dùng model riêng):
     REVIEW_LLM_MODEL    model của Ôn tập (gemini-3.5-flash-lite) — để trống thì dùng LLM_MODEL của chatbot
     REVIEW_LLM_API_KEY  khóa riêng cho Ôn tập (không bắt buộc) — để trống thì dùng LLM_API_KEY chung
 Dữ liệu gửi đi CHỈ gồm: đề, barem, bài làm (chấm) / đoạn tri thức (sinh đề). KHÔNG gửi tên, email, CCCD.
@@ -44,8 +44,8 @@ from app.core.config import settings
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 RESULT_POINTS = GRADE_RESULTS  # full = đủ điểm ý, none = 0
 
-GRADE_RETRIES = 1  # kết quả sai khung → gọi lại tối đa 1 lần (docs/Review-AI-Grading.md B7)
-# 17/11: Gemini quá tải (503) một lần là rơi về chấm từ khóa — chạy thật gặp ngay ở lượt 63.
+GRADE_RETRIES = 1  # kết quả sai khung → gọi lại tối đa 1 lần
+# Gemini quá tải (503) một lần là rơi về chấm từ khóa — chạy thật gặp ngay ở lượt 63.
 # Lỗi TẠM THỜI phía Google (5xx) / rớt kết nối → gọi lại sau 1 s rồi 2 s. KHÔNG gọi lại 429 (hết hạn mức,
 # gọi nữa chỉ phí lượt) và quá thời gian chờ (đã tiêu hết ngân sách chờ chấm).
 TRANSIENT_STATUS = {500, 502, 503, 504}
@@ -81,7 +81,7 @@ class RealAI(ReviewAI):
 
     def __init__(self, *, timeout: float | None = None, transport: httpx.BaseTransport | None = None):
         # Sinh đề: người học đang chờ ở nút "Bắt đầu" → chờ ngắn (REVIEW_GRADING_TIMEOUT), lỗi thì dùng ngân hàng.
-        # Chấm bài: chạy song song, quá 20 giây bài chuyển "Đang chấm" và chấm tiếp ở nền (T1) → cho Gemini chờ
+        # Chấm bài: chạy song song, quá 20 giây bài chuyển "Đang chấm" và chấm tiếp ở nền → cho Gemini chờ
         # tới REVIEW_GRADING_MAX_WAIT để vẫn chấm theo nghĩa; quá nữa mới rơi về chấm từ khóa.
         self.timeout = timeout if timeout is not None else float(settings.REVIEW_GRADING_TIMEOUT)
         self.grading_timeout = timeout if timeout is not None else float(settings.REVIEW_GRADING_MAX_WAIT)
@@ -137,7 +137,7 @@ class RealAI(ReviewAI):
         except (KeyError, IndexError, ValueError, TypeError):
             raise AIOutputError("Gemini trả về không phải JSON hợp lệ") from None
 
-    # ─────────────── phân loại phạm vi kỹ năng (G3.0, 24/11) ───────────────
+    # ─────────────── phân loại phạm vi kỹ năng ───────────────
 
     def classify_skills(self, items: list[dict], *, timeout: float = 120.0):
         """Một lô kỹ năng → JSON thô {"results": [...]} (skill_scope_service kiểm lại bằng parse_scope).
@@ -149,13 +149,13 @@ class RealAI(ReviewAI):
             SCOPE_SYSTEM_PROMPT, build_scope_prompt(items), temperature=0.0, timeout=timeout, schema=GEMINI_SCOPE_SCHEMA
         )
 
-    # ─────────────── viết đoạn tri thức (G3a, 24/11) ───────────────
+    # ─────────────── viết đoạn tri thức ───────────────
 
     def write_knowledge(
         self, skill: str, courses: list[dict], n: int, existing_titles: list[str], feedback: list[str], *, timeout=120.0
     ):
         """→ JSON thô {"passages": [...]} (knowledge_service kiểm lại bằng check_passages). temperature 0,3: viết tự nhiên
-        nhưng ít bịa; feedback = lỗi lần trước (viết lại có phản hồi — phase 02 của thầy)."""
+        nhưng ít bịa; feedback = lỗi lần trước (viết lại có phản hồi)."""
         from app.ai.prompts.review_knowledge import KNOWLEDGE_SYSTEM_PROMPT, build_knowledge_prompt
         from app.ai.review.knowledge_schema import GEMINI_KNOWLEDGE_SCHEMA
 
@@ -166,7 +166,7 @@ class RealAI(ReviewAI):
             KNOWLEDGE_SYSTEM_PROMPT, prompt, temperature=0.3, timeout=timeout, schema=GEMINI_KNOWLEDGE_SCHEMA
         )
 
-    # ─────────────── soạn câu ôn theo kỹ năng (G3b, 25/11) ───────────────
+    # ─────────────── soạn câu ôn theo kỹ năng ───────────────
 
     def write_questions(
         self,
@@ -181,17 +181,17 @@ class RealAI(ReviewAI):
         timeout: float = 120.0,
     ):
         """→ JSON thô {"questions": [...]} (question_gen_service kiểm lại bằng check_questions). kind: "mcq" | "essay".
-        temperature 0,5: câu đa dạng nhưng bám tài liệu; feedback = lỗi lần trước (soạn lại có phản hồi — phase 02)."""
+        temperature 0,5: câu đa dạng nhưng bám tài liệu; feedback = lỗi lần trước (soạn lại có phản hồi)."""
         from app.ai.prompts.review_generate import GEN_SYSTEM_PROMPT, build_question_prompt
         from app.ai.review.question_schema import GEMINI_QUESTION_SCHEMAS
 
-        prompt = build_question_prompt(skill, passages, need, existing, feedback, used)  # used: Bước A (gen-en-v5)
+        prompt = build_question_prompt(skill, passages, need, existing, feedback, used)  # used: câu trích đã dùng (gen-en-v5)
         return self._call(
             GEN_SYSTEM_PROMPT, prompt, temperature=0.5, timeout=timeout, schema=GEMINI_QUESTION_SCHEMAS[kind]
         )
 
     def solve_mcqs(self, skill: str, items: list[dict], *, timeout: float = 120.0):
-        """Cổng G3c — giải mù: → JSON thô {"answers": [{"id", "index"}]} (question_gate kiểm lại). temperature 0."""
+        """Cổng kiểm — giải mù: → JSON thô {"answers": [{"id", "index"}]} (question_gate kiểm lại). temperature 0."""
         from app.ai.prompts.review_solve import GEMINI_SOLVE_SCHEMA, SOLVE_SYSTEM_PROMPT, build_solve_prompt
 
         return self._call(
@@ -227,7 +227,7 @@ class RealAI(ReviewAI):
                     raise AIOutputError(f"{err} (sau {attempts} lần gọi)", attempts=attempts) from None
         results = []
         for graded, item in zip(out.items, rubric, strict=True):
-            # Câu trích giữ nguyên — khối 5 Verifier (pipeline/essay.py) kiểm có thật trong bài hay không (B8)
+            # Câu trích giữ nguyên — khối 5 Verifier (pipeline/essay.py) kiểm có thật trong bài hay không
             evidence = graded.evidence.strip() if isinstance(graded.evidence, str) and graded.evidence.strip() else None
             results.append(
                 {
@@ -244,7 +244,7 @@ class RealAI(ReviewAI):
     def generate_questions(self, request: GenerationRequest, rng: random.Random) -> list[dict]:
         if len(request.candidates) + request.pending_count >= settings.REVIEW_BANK_TARGET_PER_SKILL:
             # Ngân hàng đủ → không gọi AI (bước 3: chỉ sinh khi kỹ năng còn thiếu câu). Câu đang chờ duyệt cũng
-            # tính (7.5c) — nếu không, mỗi lượt làm bài lại bắt AI soạn thêm câu chờ duyệt trùng nhau.
+            # tính — nếu không, mỗi lượt làm bài lại bắt AI soạn thêm câu chờ duyệt trùng nhau.
             return pick_from_bank(
                 request.candidates,
                 request.need,

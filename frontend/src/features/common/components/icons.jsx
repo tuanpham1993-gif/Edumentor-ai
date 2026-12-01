@@ -1,4 +1,4 @@
-// Icon SVG dùng ở các trang tài khoản — lấy từ màn demo (FĐ3). Không dùng thư viện icon.
+// Icon SVG dùng ở các trang tài khoản — lấy từ màn demo. Không dùng thư viện icon.
 const base = {
   'aria-hidden': true,
   width: 18,
@@ -29,7 +29,7 @@ export function LockIcon() {
   );
 }
 
-// Bút chì — nút "Chỉnh sửa hồ sơ" (11/11, theo demo Profile)
+// Bút chì — nút "Chỉnh sửa hồ sơ" (theo demo Profile)
 export function PencilIcon() {
   return (
     <svg {...base} width={16} height={16}>
@@ -38,7 +38,7 @@ export function PencilIcon() {
   );
 }
 
-// Cửa + mũi tên ra — nút "Đăng xuất" (11/11, theo demo Profile)
+// Cửa + mũi tên ra — nút "Đăng xuất" (theo demo Profile)
 export function LogoutIcon() {
   return (
     <svg {...base} width={16} height={16}>

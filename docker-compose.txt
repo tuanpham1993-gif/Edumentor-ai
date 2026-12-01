@@ -1,0 +1,138 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: edumentor_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: edumentor
+      POSTGRES_PASSWORD: edumentor123
+      POSTGRES_DB: edumentor_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - edumentor_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edumentor -d edumentor_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: edumentor_ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  llama-adapter:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: edumentor_llm_adapter
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./backend/app/ai/models:/models:ro
+    command:
+      - "-m"
+      - "/models/qwen3-1.7b-q4_k_m.gguf"
+      - "--lora"
+      - "/models/edumentor-qwen3-skill-extraction_2-f16.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--ctx-size"
+      - "6144"
+      - "--parallel"
+      - "1"
+      - "--threads"
+      - "4"
+      - "--jinja"
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: edumentor_qdrant
+    restart: unless-stopped
+    ports:
+      - "6335:6333"
+      - "6336:6334"
+    volumes:
+      - edumentor_qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  ingestion:
+    build: ./backend
+    image: nguyenlenhathoa/edumentor-ai:backend-1.0
+    container_name: edumentor_ingestion
+    restart: "no"
+    profiles: ["ingest"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://edumentor:edumentor123@postgres:5432/edumentor_db
+      QDRANT_URL: http://qdrant:6333
+      DATA_DIR: /app/datajson
+      HF_HOME: /cache/huggingface
+    volumes:
+      - ./datajson:/app/datajson:ro
+      - edumentor_hf_cache:/cache/huggingface
+    command: ["python", "-m", "scripts.ingest_qdrant"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    image: nguyenlenhathoa/edumentor-ai:backend-1.0
+    container_name: edumentor_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://edumentor:edumentor123@postgres:5432/edumentor_db
+      QDRANT_URL: http://qdrant:6333
+      LLM_URL_ADAPTER: http://llama-adapter:8080
+      FRONTEND_URL: http://localhost:8088
+      ALLOWED_ORIGINS: '["http://localhost:8088"]'
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./datajson:/app/datajson:ro
+      - edumentor_uploads:/app/backend/uploads
+      - edumentor_hf_cache:/cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+      llama-adapter:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    image: nguyenlenhathoa/edumentor-ai:frontend-1.0
+    container_name: edumentor_frontend
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    depends_on:
+      - backend
+
+volumes:
+  edumentor_pgdata:
+  ollama_data:
+  edumentor_qdrant_data:
+  edumentor_uploads:
+  edumentor_hf_cache:

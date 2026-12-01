@@ -42,19 +42,19 @@ TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_eng
 
 @pytest.fixture(autouse=True)
 def _no_real_email_or_ai(monkeypatch):
-    """Test KHÔNG BAO GIỜ gửi email thật / gọi AI thật, kể cả khi .env đã cấu hình Gmail, AI_MODE=real (Tuấn 12/11).
+    """Test KHÔNG BAO GIỜ gửi email thật / gọi AI thật, kể cả khi .env đã cấu hình Gmail, AI_MODE=real.
 
     SMTP_HOST rỗng → core/email in thư ra terminal thay vì gửi (tránh Gmail bị khóa vì gửi hàng loạt khi chạy test).
     AI_MODE=mock → không tốn lượt Gemini; test nào cần chế độ khác tự monkeypatch lại.
     """
     monkeypatch.setattr(settings, "SMTP_HOST", "")
     monkeypatch.setattr(settings, "AI_MODE", "mock")
-    # 19/11: bộ đếm giới hạn tần suất (đăng nhập, quên mật khẩu…) dùng chung trong tiến trình → xóa trước mỗi test
+    # bộ đếm giới hạn tần suất (đăng nhập, quên mật khẩu…) dùng chung trong tiến trình → xóa trước mỗi test
     from app.core import rate_limit
 
     for limiter in rate_limit.ALL_LIMITERS:
         limiter.clear()
-    # 19/11: nhiều test nộp bài ôn tập liên tiếp → tắt "chờ 2 phút giữa 2 lần nộp"; test riêng bật lại
+    # nhiều test nộp bài ôn tập liên tiếp → tắt "chờ 2 phút giữa 2 lần nộp"; test riêng bật lại
     monkeypatch.setattr(settings, "REVIEW_SUBMIT_COOLDOWN", 0)
 
 
@@ -139,7 +139,7 @@ def sample_learning_path(db_session):
     }
 
 
-# ─────────────── Token đăng nhập dùng chung (module 01 · Tuấn · 09/11/2026) ───────────────
+# ─────────────── Token đăng nhập dùng chung ───────────────
 # Dùng cho mọi test cần gọi API có require_admin / get_current_user:
 #     def test_xxx(client, admin_headers):
 #         client.post("/api/skills", json={...}, headers=admin_headers)

@@ -1,4 +1,4 @@
-"""G3f — mentor duyệt câu ôn tập AI soạn, admin xử lý phản ánh, gán mentor (module 09 · Tuấn · 25/11/2026).
+"""Mentor duyệt câu ôn tập AI soạn, admin xử lý phản ánh, gán mentor.
 
 Docs: docs/Review-AI-Tu-Soan-On-Tap.md D19–D23. Chạy:  python -m pytest tests/test_mentor_review.py -v
 """
@@ -66,7 +66,7 @@ def _code(fn, *args):
 
 def test_queue_only_ai_questions_with_chunk(rdb):
     page = svc.mentor_queue(rdb["db"])
-    assert [i["question_id"] for i in page["items"]] == [1, 3]  # câu soạn tay (2) không vào hàng chờ (D21)
+    assert [i["question_id"] for i in page["items"]] == [1, 3]  # câu soạn tay (2) không vào hàng chờ
     assert page["counts"] == {"pending": 2, "passed": 0, "reported": 0}
     assert page["items"][0]["chunk"]["content"].startswith("RUN")
 
@@ -170,7 +170,7 @@ def test_list_groups_history(rdb):
     assert svc.list_page(db, reason="wrong_answer")["total"] == 0  # chỉ tính phản ánh đang mở
 
 
-# ─────────────── Tài khoản mentor (D22) ───────────────
+# ─────────────── Tài khoản mentor ───────────────
 
 
 def test_add_and_remove_mentor(rdb):

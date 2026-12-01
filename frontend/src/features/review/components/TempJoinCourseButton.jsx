@@ -1,9 +1,5 @@
-// ⚠️ TẠM THỜI (Tuấn · 12/11/2026) — nút "Tham gia khóa học" trên trang ôn tập, chờ Khôi làm trang khóa học.
-// Lý do (L6, docs/Review-Assessment.md): sau khi nối user_courses của Khôi, phải tham gia khóa mới ôn được,
-// nhưng frontend chưa có nút Tham gia ở đâu cả.
-// KHI KHÔI XONG: xóa file này + 2 dòng dùng nó trong ReviewStartPage.jsx (tìm "TempJoinCourseButton"),
-// thay bằng nút / API của Khôi (api/courseTracking.api.js).
-// Gọi API của Khôi: POST /api/courses/{courseId}/join — idempotent; thêm kỹ năng của khóa vào "Đang học".
+// Nút "Tham gia khóa học" trên trang ôn tập — phải tham gia khóa (user_courses) mới ôn được.
+// Gọi API: POST /api/courses/{courseId}/join — idempotent; thêm kỹ năng của khóa vào "Đang học".
 import { useState } from 'react';
 
 import client from '../../../api/client.js';

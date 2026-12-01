@@ -1,4 +1,4 @@
-/* Bắt đầu ôn tập — màn demo ReviewStart (module 09 · Tuấn · GĐ4, 09/11/2026). */
+/* Bắt đầu ôn tập — màn demo ReviewStart. */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -104,7 +104,7 @@
 }
 .blocked p { margin: 6px 0 0; }
 
-/* 19/11: đủ số bài làm dở → danh sách để Tiếp tục / Bỏ bớt; nút Bỏ bài hỏi lại tại chỗ */
+/* đủ số bài làm dở → danh sách để Tiếp tục / Bỏ bớt; nút Bỏ bài hỏi lại tại chỗ */
 .unfinished { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .unfinished li {
   display: flex;
@@ -127,7 +127,7 @@
   .stats { grid-template-columns: 1fr; }
 }
 
-/* 29/11: hộp xác nhận trước khi vào bài + màn phủ "Đang mở bài..." (trên chatbox: z-index 9999) */
+/* hộp xác nhận trước khi vào bài + màn phủ "Đang mở bài..." (trên chatbox: z-index 9999) */
 .scrim,
 .openingScreen {
   position: fixed;
@@ -152,7 +152,7 @@
 .dialog p { margin: 0; }
 .dialogActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
 
-/* G3d-2 (25/11): màn "AI đang soạn đề…" */
+/* màn "AI đang soạn đề…" */
 .generation {
   display: flex;
   flex-direction: column;

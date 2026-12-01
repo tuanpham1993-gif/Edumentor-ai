@@ -1,9 +1,9 @@
-"""Schema kỹ năng trong hồ sơ /api/me/skills (module 01 · Tuấn · GĐ4, 08/11/2026).
+"""Schema kỹ năng trong hồ sơ /api/me/skills.
 
 - SkillStatus  : chỉ 'known' (đã biết) hoặc 'learning' (đang học) — khớp CHECK của bảng user_skills.
-- UserSkillOut : một kỹ năng trả về cho frontend (kèm TÊN kỹ năng lấy từ bảng skills của Hòa).
-- SkillChange / UpdateSkillsRequest : body PATCH /api/me/skills (4.3) — 3 nhóm add / update / remove (S1).
-- SkillSuggestionOut : gợi ý kỹ năng cho ô "Thêm kỹ năng" (GET /api/me/skills/suggestions, FĐ6).
+- UserSkillOut : một kỹ năng trả về cho frontend (kèm TÊN kỹ năng lấy từ bảng skills).
+- SkillChange / UpdateSkillsRequest : body PATCH /api/me/skills — 3 nhóm add / update / remove.
+- SkillSuggestionOut : gợi ý kỹ năng cho ô "Thêm kỹ năng" (GET /api/me/skills/suggestions).
 """
 
 from datetime import datetime
@@ -20,7 +20,7 @@ class UserSkillOut(BaseModel):
     skill_id: int
     skill: str  # tên kỹ năng, vd "Python Programming"
     status: SkillStatus
-    source: SkillSource  # S5: kỹ năng vào hồ sơ từ đâu
+    source: SkillSource  # kỹ năng vào hồ sơ từ đâu
     updated_at: datetime
 
 
@@ -35,7 +35,7 @@ class SkillChange(BaseModel):
 
 
 class UpdateSkillsRequest(BaseModel):
-    """PATCH /api/me/skills — mọi thay đổi của MỘT lần bấm "Lưu" (FR-04, S1).
+    """PATCH /api/me/skills — mọi thay đổi của MỘT lần bấm "Lưu" (FR-04).
 
     {"add": [{"skill_id": 12, "status": "learning"}],
      "update": [{"skill_id": 5, "status": "known"}],

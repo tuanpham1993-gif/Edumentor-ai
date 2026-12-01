@@ -1,4 +1,4 @@
-"""Test T1 — AI chấm quá lâu → "Đang chấm", chấm nốt ở nền (module 09 · Tuấn · 12/11/2026).
+"""Test AI chấm quá lâu → "Đang chấm", chấm nốt ở nền.
 
     - Tự luận gửi AI SONG SONG (3 câu ≈ thời gian 1 câu).
     - Quá REVIEW_GRADING_TIMEOUT → POST submit trả 202, status "grading", chưa có điểm / đáp án.

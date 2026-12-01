@@ -1,4 +1,4 @@
-"""Prompt GIẢI MÙ câu trắc nghiệm AI soạn — cổng G3c (module 09 · Tuấn · 25/11/2026, phase 05 của thầy).
+"""Prompt GIẢI MÙ câu trắc nghiệm AI soạn — cổng kiểm câu.
 
 Gemini tự làm các câu mà KHÔNG được xem đáp án, giải thích hay đoạn tài liệu; thứ tự 4 lựa chọn đã được xáo ở server
 (tránh thiên vị vị trí) rồi quy ngược lại. Gom nhiều câu vào MỘT lần gọi (D8: ít lượt gọi).

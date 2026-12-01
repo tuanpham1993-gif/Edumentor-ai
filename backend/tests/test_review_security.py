@@ -1,4 +1,4 @@
-"""Rà bảo mật module 09 — mục 6.3 (module 09 · Tuấn · 18/11/2026).
+"""Rà bảo mật module Ôn tập.
 
 Bổ sung cho các test sở hữu / khóa bài đã có (test_review_api, test_review_submit, test_review_grading_timeout):
     1. Trước khi nộp, mọi phản hồi cho học viên KHÔNG chứa đáp án đúng / barem / đáp án mẫu / thứ tự xáo gốc
@@ -86,18 +86,18 @@ ADMIN_CALLS = [
     ("post", "/api/admin/review/questions/1/reject"),
     ("get", "/api/admin/review/skills/1/suggested-code?type=mcq"),
     ("get", "/api/admin/review/skills/1/chunks"),
-    ("post", "/api/admin/review/skills/1/chunks"),  # G3a (24/11)
+    ("post", "/api/admin/review/skills/1/chunks"),
     ("post", "/api/admin/review/skills/1/chunks/generate"),
     ("patch", "/api/admin/review/chunks/1"),
     ("delete", "/api/admin/review/chunks/1"),
-    ("get", "/api/admin/review/skills/search?q=java"),  # G1 (21/11)
-    ("get", "/api/admin/review/skill-scopes"),  # G3.0 (24/11)
+    ("get", "/api/admin/review/skills/search?q=java"),
+    ("get", "/api/admin/review/skill-scopes"),
     ("patch", "/api/admin/review/skill-scopes/1"),
     ("get", "/api/admin/review/readiness"),
-    ("get", "/api/admin/review/reports"),  # G3f (25/11 — mentor phản ánh)
+    ("get", "/api/admin/review/reports"),  # mentor phản ánh
     ("get", "/api/admin/review/reports/count"),
     ("post", "/api/admin/review/reports/1/resolve"),
-    ("get", "/api/admin/review/mentors"),  # G3f mentor (25/11)
+    ("get", "/api/admin/review/mentors"),  # mentor
     ("post", "/api/admin/review/mentors"),
     ("delete", "/api/admin/review/mentors/1"),
     ("get", "/api/admin/review/flags"),

@@ -64,7 +64,7 @@ def build(course) -> dict:
                     "explanation": "Model answer: " + answer,
                 }
             )
-    # Câu trắc nghiệm BỔ SUNG (MCQ_EXTRA, 27/11): mã nối tiếp, xoay vị trí đáp án tiếp từ `slot` — câu cũ không đổi
+    # Câu trắc nghiệm BỔ SUNG (MCQ_EXTRA): mã nối tiếp, xoay vị trí đáp án tiếp từ `slot` — câu cũ không đổi
     for skill in course.SKILLS:
         start = len(course.MCQ.get(skill, []))
         for i, (c, level, content, options, expl) in enumerate(getattr(course, "MCQ_EXTRA", {}).get(skill, []), 1):
@@ -86,7 +86,7 @@ def build(course) -> dict:
                 }
             )
     exclusion = getattr(course, "EXCLUSION", None)
-    if exclusion is not None:  # 7.5b: khóa có khai EXCLUSION → MỌI câu có trường (null = không nhóm, seed bỏ nhóm cũ)
+    if exclusion is not None:  # khóa có khai EXCLUSION → MỌI câu có trường (null = không nhóm, seed bỏ nhóm cũ)
         unknown = set(exclusion) - {q["code"] for q in questions}
         if unknown:
             raise ValueError(f"EXCLUSION có mã câu không tồn tại: {sorted(unknown)}")

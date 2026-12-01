@@ -7,7 +7,7 @@ from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.user import Users
 
-"""Dependency dùng chung: biết "ai đang gọi API" (module 01 · Tuấn · GĐ1, 05/11/2026).
+"""Dependency dùng chung: biết "ai đang gọi API".
 
 `Depends(x)` của FastAPI nghĩa là: trước khi chạy API, hãy chạy hàm x và đưa kết quả vào.
 Gom 4 bước (lấy token → giải mã → tìm user trong DB → trả user) vào MỘT hàm,
@@ -89,7 +89,7 @@ def require_admin(current_user: Users = Depends(get_current_user)) -> Users:
 
 
 def require_mentor(current_user: Users = Depends(get_current_user)) -> Users:
-    """Mentor hoặc admin (admin vào để kiểm tra) — trang mentor duyệt câu ôn tập (G3f, 25/11 · D19–D23)."""
+    """Mentor hoặc admin (admin vào để kiểm tra) — trang mentor duyệt câu ôn tập."""
     if current_user.role not in ("mentor", "admin"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

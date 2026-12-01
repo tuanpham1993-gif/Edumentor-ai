@@ -1,4 +1,4 @@
-"""7.5b — nhóm loại trừ (QT7): hai câu cùng exclusion_group không vào cùng một đề (27/11/2026, Tuấn duyệt).
+"""Nhóm loại trừ: hai câu cùng exclusion_group không vào cùng một đề.
 
 Bộ ráp đề né MỀM (thiếu câu khác nhóm thì vẫn ra đủ đề), bốc tự luận trước trắc nghiệm; seed đọc trường từ file đề
 và sửa tại chỗ (không sinh phiên bản 2); scripts/bank/build ghi trường khi khóa khai EXCLUSION.
@@ -48,7 +48,7 @@ def test_essay_is_picked_first_so_the_mcq_gives_way():
 
 
 def test_mcqs_of_one_group_may_share_an_exam():
-    """Quy tắc 27/11: chỉ câu TỰ LUẬN đã chọn chặn nhóm; trắc nghiệm cùng nhóm không lộ gì cho nhau → được cùng đề."""
+    """Chỉ câu TỰ LUẬN đã chọn chặn nhóm; trắc nghiệm cùng nhóm không lộ gì cho nhau → được cùng đề."""
     pool = [cand(1, "recognize", "g"), cand(2, "recognize", "g"), cand(9, "advanced")]
     picked = pick_from_bank(pool, {"recognize": 2, "advanced": 1}, random.Random(0))
     assert sorted(q["question_id"] for q in picked) == [1, 2, 9]

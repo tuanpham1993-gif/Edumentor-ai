@@ -1,9 +1,7 @@
-// Câu hỏi ôn tập — trang quản trị ngân hàng câu hỏi /admin/questions (module 09 · Tuấn · 7.6, 16/11/2026).
-// Demo chuẩn: Downloads/AdminReviewQuestions.html.
-//
-// Đợt này (P1): mức sẵn sàng từng khóa (7.4) · lọc khóa / kỹ năng / trạng thái / loại / mức + tìm · bảng câu hỏi
-// (bật / tắt, xem đáp án / barem, lịch sử phiên bản) · duyệt / từ chối câu AI soạn (7.5c: câu AI chỉ vào đề sau khi duyệt).
-// P2 (16/11): sửa câu ngay trong dòng — lưu phiên bản mới / sửa nhỏ (QuestionEditor). Đợt sau: thêm câu (P3), chấm thử (P4).
+// Câu hỏi ôn tập — trang quản trị ngân hàng câu hỏi /admin/questions.
+// Gồm: mức sẵn sàng từng khóa · lọc khóa / kỹ năng / trạng thái / loại / mức + tìm · bảng câu hỏi
+// (bật / tắt, xem đáp án / barem, lịch sử phiên bản) · duyệt / từ chối câu AI soạn (câu AI chỉ vào đề sau khi duyệt).
+// Sửa câu ngay trong dòng — lưu phiên bản mới / sửa nhỏ (QuestionEditor).
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
@@ -11,7 +9,7 @@ import * as reviewAdminApi from '../../../api/reviewAdmin.api.js';
 import { parseApiError } from '../../../utils/errors.js';
 import QuestionEditor, { blankQuestion } from '../components/QuestionEditor.jsx';
 import QuestionRow from '../components/QuestionRow.jsx';
-import ChunkManager from '../components/ChunkManager.jsx'; // G3a (24/11): đoạn tài liệu của kỹ năng đang lọc
+import ChunkManager from '../components/ChunkManager.jsx'; // đoạn tài liệu của kỹ năng đang lọc
 import ReadinessPanel from '../components/ReadinessPanel.jsx';
 import SkillSearchBox from '../components/SkillSearchBox.jsx';
 import { LEVEL_FILTERS, STATUS_FILTERS, TYPE_FILTERS } from '../reviewAdminFormat.js';
@@ -33,7 +31,7 @@ function toParams(filters, page) {
 }
 
 export default function AdminReviewQuestionsPage() {
-  // G3f (24/11): mở từ "Câu bị phản ánh" → ?skill=&skill_name=&q= lọc sẵn đúng câu
+  // mở từ "Câu bị phản ánh" → ?skill=&skill_name=&q= lọc sẵn đúng câu
   const [urlParams] = useSearchParams();
   const linkedSkill = urlParams.get('skill') || '';
   const linkedQ = urlParams.get('q') || '';
@@ -46,9 +44,9 @@ export default function AdminReviewQuestionsPage() {
   const [counts, setCounts] = useState({ active: null, pending: null });
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [newQuestion, setNewQuestion] = useState(null); // P3: câu trống đang soạn trong form "Thêm câu hỏi"
+  const [newQuestion, setNewQuestion] = useState(null); // câu trống đang soạn trong form "Thêm câu hỏi"
   const [reloadKey, setReloadKey] = useState(0); // tăng → tải lại bảng (sau khi thêm câu)
-  // G1 (21/11): kỹ năng chọn từ ô "Tìm kỹ năng" — lọc / thêm câu không cần chọn khóa trước
+  // kỹ năng chọn từ ô "Tìm kỹ năng" — lọc / thêm câu không cần chọn khóa trước
   const [pickedSkill, setPickedSkill] = useState(() =>
     linkedSkill ? { skill_id: Number(linkedSkill), skill: urlParams.get('skill_name') || `Kỹ năng #${linkedSkill}` } : null,
   );
@@ -59,7 +57,7 @@ export default function AdminReviewQuestionsPage() {
         reviewAdminApi.listQuestions({ is_active: true, size: 1 }),
         reviewAdminApi.listQuestions({ review_status: 'pending', size: 1 }),
         reviewAdminApi.listFlags({ status: 'open', size: 1 }).catch(() => null),
-        reviewAdminApi.countReports().catch(() => null), // G3f (24/11)
+        reviewAdminApi.countReports().catch(() => null),
       ]);
       setCounts({
         active: active.total,

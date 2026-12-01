@@ -1,16 +1,3 @@
-"""Lộ trình AI v2 — 4 bảng mới (tính năng của Hòa, nhánh Hoa-update; migration Tuấn viết khi gộp 27/11/2026).
-
-- certifications, technical_domains: danh sách chọn cho form "Tạo lộ trình" (learning_path2)
-- learner_profiles: ảnh chụp hồ sơ người học của mỗi lộ trình AI v2 (1–1 với learning_paths)
-- learning_path_graphs: đồ thị AI sinh ra khi người học xác nhận lộ trình (1–1 với learning_paths, learner_profiles)
-
-An toàn cho máy ĐÃ chạy server nhánh Hoa-update (create_all đã tạo bảng): bảng có rồi thì bỏ qua.
-
-Revision ID: 0009_learning_path_v2
-Revises: 0008_learning_path_share
-Create Date: 2026-11-27
-"""
-
 from collections.abc import Sequence
 
 import sqlalchemy as sa

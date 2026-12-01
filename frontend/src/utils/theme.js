@@ -1,4 +1,4 @@
-// Theme Sáng/Tối và tùy chọn giảm chuyển động — theo bản demo (docs/decisions.md D-FE-02).
+// Theme Sáng/Tối và tùy chọn giảm chuyển động — theo bản demo.
 // Chỉ lưu tùy chọn giao diện; không lưu token hay dữ liệu người dùng.
 import { useSyncExternalStore } from 'react';
 
@@ -6,9 +6,9 @@ const THEME_KEY = 'em-theme';
 const MOTION_KEY = 'em-motion';
 const FONT_KEY = 'em-font';
 const THEMES = ['dark', 'light'];
-const THEME_CHOICES = ['dark', 'light', 'system']; // 'system' = theo Windows / điện thoại (11/11)
+const THEME_CHOICES = ['dark', 'light', 'system']; // 'system' = theo Windows / điện thoại
 const MOTIONS = ['reduce', 'full'];
-const FONTS = ['sm', 'md', 'lg']; // cỡ chữ nội dung bài học / câu hỏi ôn tập (11/11)
+const FONTS = ['sm', 'md', 'lg']; // cỡ chữ nội dung bài học / câu hỏi ôn tập
 const DEFAULT_THEME = 'dark';
 
 const listeners = new Set();

@@ -1,4 +1,4 @@
-/* Trạng thái ô nhập và dòng thông báo dưới ô (FĐ3 bổ sung, 07/11). */
+/* Trạng thái ô nhập và dòng thông báo dưới ô. */
 .valid {
   border-color: var(--ok-border);
 }

@@ -1,4 +1,4 @@
-// Hộp thoại "Đăng xuất?" (module 01 · Tuấn · FĐ5, 07/11/2026).
+// Hộp thoại "Đăng xuất?".
 // Dùng ở menu avatar (header) và menu trái Cài đặt tài khoản.
 //   - Esc / bấm nền mờ / "Hủy" → đóng. Mở ra con trỏ đặt sẵn ở "Hủy" (an toàn hơn).
 //   - "Đăng xuất" → POST /auth/logout (thu hồi phiên trên server) → /login.
@@ -33,7 +33,7 @@ export default function LogoutDialog({ open, onClose }) {
     navigate('/login', { replace: true });
   }
 
-  // Portal ra <body> (12/11): mở từ menu avatar trong header — header có backdrop-filter nên
+  // Portal ra <body>: mở từ menu avatar trong header — header có backdrop-filter nên
   // position: fixed bên trong bị tính theo header (hộp bị kẹt / cắt ở mép trên). Ra <body> → luôn giữa màn hình.
   return createPortal(
     <div

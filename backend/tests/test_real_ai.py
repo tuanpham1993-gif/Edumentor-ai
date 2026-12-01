@@ -1,4 +1,4 @@
-"""Test RealAI (Gemini) — KHÔNG gọi mạng: dùng httpx.MockTransport giả lập Gemini (Tuấn · 12/11/2026)."""
+"""Test RealAI (Gemini) — KHÔNG gọi mạng: dùng httpx.MockTransport giả lập Gemini."""
 
 import json
 import random
@@ -72,7 +72,7 @@ def test_grade_by_meaning_and_points_computed_by_code():
 
 
 def test_evidence_is_kept_for_the_verifier():
-    """B8 (15/11): RealAI không tự bỏ câu trích nữa — khối 5 Verifier của pipeline kiểm (so sau chuẩn hóa)."""
+    """RealAI không tự bỏ câu trích nữa — khối 5 Verifier của pipeline kiểm (so sau chuẩn hóa)."""
     ai = RealAI(
         transport=fake_gemini(
             [
@@ -151,7 +151,7 @@ def no_wait(monkeypatch):
 
 
 def test_transient_errors_are_retried(no_wait):
-    """17/11: Gemini 503 / rớt kết nối một lần → gọi lại sau 1 s, 2 s rồi chấm bằng AI bình thường."""
+    """Gemini 503 / rớt kết nối một lần → gọi lại sau 1 s, 2 s rồi chấm bằng AI bình thường."""
     seen = []
     failures = [503, httpx.ConnectError("rớt mạng")]
     results = RealAI(transport=flaky_gemini(failures, seen)).grade_essay(QUESTION, ANSWER)
@@ -235,7 +235,7 @@ def test_get_review_ai_real_mode(monkeypatch):
 
 
 def test_review_model_overrides_chatbot_model():
-    """12/11: chatbot (Tâm) dùng LLM_MODEL, Ôn tập đặt REVIEW_LLM_MODEL riêng → gọi đúng model của Ôn tập."""
+    """Chatbot dùng LLM_MODEL, Ôn tập đặt REVIEW_LLM_MODEL riêng → gọi đúng model của Ôn tập."""
     seen = []
     settings.REVIEW_LLM_MODEL = "gemini-review"  # fixture gemini_settings tự trả lại sau test
     RealAI(

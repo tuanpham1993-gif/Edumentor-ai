@@ -1,4 +1,4 @@
-/* Thanh tab có nền trượt — chép từ màn demo (_tabs_aoy8b), FĐ6 08/11/2026. */
+/* Thanh tab có nền trượt — chép từ màn demo (_tabs_aoy8b). */
 .tabs { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
   position: absolute;

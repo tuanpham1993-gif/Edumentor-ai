@@ -1,9 +1,9 @@
-"""System prompt + dựng prompt sinh câu hỏi ôn tập (module 09 · Tuấn · GĐ2, 09/11/2026; tiếng Anh từ 14/11 — D1).
+"""System prompt + dựng prompt sinh câu hỏi ôn tập (tiếng Anh).
 
-Tách riêng khỏi ai/prompts/tutor.py (chatbot của Tâm). Ở giai đoạn 1 (mock) prompt vẫn được dựng THẬT
-và lưu vào trace của lượt làm bài (A4) — giai đoạn 2 gửi đúng prompt này cho LLM.
+Tách riêng khỏi ai/prompts/tutor.py (chatbot). Ở giai đoạn 1 (mock) prompt vẫn được dựng THẬT
+và lưu vào trace của lượt làm bài — giai đoạn 2 gửi đúng prompt này cho LLM.
 
-14/11 (B2): ngân hàng chuyển sang tiếng Anh → prompt tiếng Anh; thêm quy ước viết từ khóa để câu AI soạn chấm được
+ngân hàng chuyển sang tiếng Anh → prompt tiếng Anh; thêm quy ước viết từ khóa để câu AI soạn chấm được
 bằng bộ chấm từ khóa tiếng Anh (keyword_grader_en, dự phòng khi Gemini lỗi — xem docs/Review-AI-Grading.md B3).
 """
 

@@ -1,12 +1,12 @@
-"""Model bảng `review_generation_jobs` — việc AI soạn câu ôn theo kỹ năng chạy ở nền (module 09 · Tuấn · G3d, 25/11/2026).
+"""Model bảng `review_generation_jobs` — việc AI soạn câu ôn theo kỹ năng chạy ở nền.
 
 Docs: docs/Review-AI-Tu-Soan-On-Tap.md D9, D24, D25, mục 7.5.
   - Một dòng = một lần soạn cho MỘT kỹ năng (kỹ năng giữ ngân hàng câu — `skill_id`).
-  - kind: 'exam' (học viên bấm ôn mà thiếu câu → soạn đủ 1 đề) | 'topup' (bổ sung tới ~30 câu, G3d-3) |
-          'nightly' (soạn sẵn ban đêm, G3d-3).
+  - kind: 'exam' (học viên bấm ôn mà thiếu câu → soạn đủ 1 đề) | 'topup' (bổ sung tới ~30 câu) |
+          'nightly' (soạn sẵn ban đêm).
   - status: 'queued' → 'running' → 'done' | 'failed'. step 1..4 (đoạn tài liệu → trắc nghiệm → tự luận → lưu) cho màn
     "Đang soạn đề… bước x/4".
-  - D9: MỖI kỹ năng chỉ một việc đang chờ / chạy (index duy nhất có điều kiện) → nhiều người bấm cùng lúc chỉ soạn 1 lần.
+  - MỖI kỹ năng chỉ một việc đang chờ / chạy (index duy nhất có điều kiện) → nhiều người bấm cùng lúc chỉ soạn 1 lần.
 """
 
 from sqlalchemy import JSON, CheckConstraint, Column, DateTime, ForeignKey, Index, Integer, String, func, text
@@ -32,7 +32,7 @@ class ReviewGenerationJob(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     started_at = Column(DateTime(timezone=True), nullable=True)
     finished_at = Column(DateTime(timezone=True), nullable=True)
-    # 26/11 (migration 0007): lý do câu bị loại theo từng vòng — {"rounds": [...], "chunks_added": n}
+    # Lý do câu bị loại theo từng vòng — {"rounds": [...], "chunks_added": n}
     detail = Column(JSON, nullable=True)
 
     __table_args__ = (

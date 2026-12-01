@@ -1,4 +1,4 @@
-"""Chạy tay việc SOẠN SẴN ban đêm (module 09 · Tuấn · G3d-3, 25/11/2026 — D24, D26).
+"""Chạy tay việc SOẠN SẴN ban đêm.
 
 Bình thường luồng nền tự chạy mỗi đêm khi REVIEW_PREGEN_ENABLED=true. Lệnh này để xem / thử ngay:
 
@@ -6,7 +6,7 @@ Bình thường luồng nền tự chạy mỗi đêm khi REVIEW_PREGEN_ENABLED=
     python -m app.core.seed_data.run_pregen --dry-run          # chỉ liệt kê kỹ năng sẽ soạn (không gọi Gemini)
     python -m app.core.seed_data.run_pregen --limit 2          # soạn thật cho 2 kỹ năng (cần AI_MODE=real)
 
-Câu soạn sẵn lưu origin='nightly' → chỉ vào đề khi mentor đã bấm Đạt (D26).
+Câu soạn sẵn lưu origin='nightly' → chỉ vào đề khi mentor đã bấm Đạt.
 """
 
 import argparse
@@ -16,7 +16,7 @@ from app.core.database import SessionLocal
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Soạn sẵn câu ôn tập cho kỹ năng ưu tiên (G3d-3)")
+    parser = argparse.ArgumentParser(description="Soạn sẵn câu ôn tập cho kỹ năng ưu tiên")
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)

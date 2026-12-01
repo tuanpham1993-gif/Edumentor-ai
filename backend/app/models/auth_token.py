@@ -1,7 +1,7 @@
-"""Bảng token của module 01 (Tuấn): chỉ lưu BẢN BĂM SHA-256, không lưu token gốc.
+"""Bảng token của module 01: chỉ lưu BẢN BĂM SHA-256, không lưu token gốc.
 
-- PasswordResetToken (GĐ5, 06/11): link đặt lại mật khẩu, dùng 1 lần (used_at), hết hạn sau 30 phút.
-- RefreshToken (GĐ6, 07/11): làm mới access token, xoay vòng; revoked_at = đã thu hồi.
+- PasswordResetToken: link đặt lại mật khẩu, dùng 1 lần (used_at), hết hạn sau 30 phút.
+- RefreshToken: làm mới access token, xoay vòng; revoked_at = đã thu hồi.
 
 Xóa user → token tự xóa theo (ForeignKey ... ondelete="CASCADE").
 """

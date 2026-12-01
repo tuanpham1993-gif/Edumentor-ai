@@ -1,4 +1,4 @@
-"""Test GĐ3: nộp bài, chấm điểm, Hoàn thành khóa + kỹ năng, email, lịch sử, vết admin (module 09 · Tuấn).
+"""Test nộp bài, chấm điểm, Hoàn thành khóa + kỹ năng, email, lịch sử, vết admin.
 
 Chạy:  python -m pytest tests/test_review_submit.py -v      (trong thư mục backend)
 """
@@ -68,7 +68,7 @@ def test_all_correct_scores_10_and_completes_course(client, bank_312, student_he
     assert result["score"] == 10 and result["passed"] is True
     assert result["mcq_score"] == 6 and result["essay_score"] == 4
     assert result["completed_course"] is True and result["status"] == "graded"
-    # B1: mọi kỹ năng của khóa thành "Đã biết", nguồn review
+    # mọi kỹ năng của khóa thành "Đã biết", nguồn review
     user = user_of(db_session)
     skills = {s.skill_id: s for s in db_session.query(UserSkill).filter_by(user_id=user.user_id)}
     assert set(skills) == set(SKILL_IDS)
@@ -100,7 +100,7 @@ def test_pass_threshold_is_6(client, bank_312, student_headers, db_session, corr
 
 
 def test_meeting_example_essay_scores_8_of_10(client, bank_312, student_headers, db_session):
-    """Câu nâng cao list/tuple (2đ) với bài làm mẫu gửi thầy → 8/10 × 2 = 1,6đ (12/11: trước 7/10 = 1,4đ — tách vế QT12
+    """Câu nâng cao list/tuple (2đ) với bài làm mẫu → 8/10 × 2 = 1,6đ (tách vế
     + barem cú pháp 3a / 3b; xem test_keyword_grader.test_meeting_example_scores_8_of_10)."""
     attempt = None
     for _ in range(30):  # đề ngẫu nhiên — làm lại tới khi đề có câu list/tuple
@@ -125,7 +125,7 @@ def test_meeting_example_essay_scores_8_of_10(client, bank_312, student_headers,
     assert [r["result"] for r in q["rubric"]] == ["full", "full", "full", "full", "none"]
     assert q["rubric"][0]["evidence"] == "List thì sửa được còn tuple thì không sửa được."
     assert q["text_answer"] == LIST_TUPLE_ANSWER
-    # G3e P3 (25/11, D29): lượt chưa Đạt → ẩn bài mẫu tự luận (mặc định mcq_only); lượt Đạt mới hiện "Đáp án mẫu…"
+    # lượt chưa Đạt → ẩn bài mẫu tự luận (mặc định mcq_only); lượt Đạt mới hiện "Đáp án mẫu…"
     assert result["passed"] is False and q["explanation"] is None and q["answer_hidden"] is True
 
 
@@ -142,7 +142,7 @@ def test_result_reveals_answers_after_submit(client, bank_312, student_headers, 
     assert second["is_correct"] is False and second["selected_index"] != second["correct_index"]
 
 
-# ─────────────── Hoàn thành khóa: chỉ lần đạt ĐẦU TIÊN (B1, B2, 6b) ───────────────
+# ─────────────── Hoàn thành khóa: chỉ lần đạt ĐẦU TIÊN ───────────────
 
 
 def pass_once(client, headers, db_session):
@@ -165,7 +165,7 @@ def test_removed_skill_comes_back_on_first_pass(client, bank_312, student_header
 
 
 def test_second_pass_only_records_history(client, bank_312, student_headers, db_session):
-    """B2: đạt lần 2 (khóa đã Hoàn thành — user_courses thật của Khôi) → không Hoàn thành lại, không cập nhật kỹ năng."""
+    """Đạt lần 2 (khóa đã Hoàn thành — user_courses thật) → không Hoàn thành lại, không cập nhật kỹ năng."""
     first = pass_once(client, student_headers, db_session)
     assert (
         course_gateway.get_enrollment_status(db_session, user_of(db_session).user_id, 312) == course_gateway.COMPLETED
@@ -209,7 +209,7 @@ def test_failure_mid_transaction_saves_nothing(client, bank_312, student_headers
     assert submit(client, student_headers, attempt_id)["completed_course"] is True
 
 
-# ─────────────── Chấm tự luận khi AI lỗi (A6) ───────────────
+# ─────────────── Chấm tự luận khi AI lỗi ───────────────
 
 
 class DownGraderAI(MockAI):
@@ -236,7 +236,7 @@ def test_essay_falls_back_to_keyword_grading(client, bank_312, student_headers, 
     assert result["essay_score"] == 4  # vẫn chấm đúng bằng từ khóa
     grading = db_session.get(ReviewAttempt, attempt_id).trace["grading"]
     assert grading["ai"] == ai.name and len(grading["keyword_fallback"]) == 3
-    # B6: trace từng khối pipeline — khối 4 lỗi → nhánh dự phòng từ khóa
+    # trace từng khối pipeline — khối 4 lỗi → nhánh dự phòng từ khóa
     for essay in grading["essays"]:
         names = [n["node"] for n in essay["nodes"]]
         assert names == [
@@ -254,7 +254,7 @@ def test_essay_falls_back_to_keyword_grading(client, bank_312, student_headers, 
 
 
 def test_grading_trace_has_every_pipeline_node_per_essay(client, bank_312, student_headers, db_session):
-    """B6: mỗi câu tự luận có trace {node, status, ms, attempts, output, error}; bài trống dừng ở khối 0."""
+    """Mỗi câu tự luận có trace {node, status, ms, attempts, output, error}; bài trống dừng ở khối 0."""
     attempt_id = start(client, student_headers)["attempt_id"]
     essays = [a for a in answers_of(db_session, attempt_id) if a.question.type == "essay"]
     text = essays[0].question.explanation.removeprefix("Đáp án mẫu: ")
@@ -342,10 +342,10 @@ def test_info_lists_attempts_after_submit(client, bank_312, student_headers, db_
 
     assert info["in_progress_attempt_id"] is None
     assert info["attempts"][0]["attempt_id"] == result["attempt_id"]
-    assert info["attempts"][0]["passed"] is True and info["can_start"] is True  # vẫn ôn lại được (B2)
+    assert info["attempts"][0]["passed"] is True and info["can_start"] is True  # vẫn ôn lại được
 
 
-# ─────────────── Vết cho admin (A4) ───────────────
+# ─────────────── Vết cho admin ───────────────
 
 
 def test_trace_admin_only(client, bank_312, student_headers, admin_headers, db_session):
@@ -361,7 +361,7 @@ def test_trace_admin_only(client, bank_312, student_headers, admin_headers, db_s
     assert client.get("/api/admin/review-attempts/99999/trace", headers=admin_headers).status_code == 404
 
 
-# ─────────────── Chặn nộp dồn dập, tối đa bài làm dở, bỏ bài dở (19/11) ───────────────
+# ─────────────── Chặn nộp dồn dập, tối đa bài làm dở, bỏ bài dở ───────────────
 # Ôn tập KHÔNG giới hạn số lần; chỉ: 2 lần nộp cách nhau ≥ REVIEW_SUBMIT_COOLDOWN; tối đa REVIEW_MAX_UNFINISHED
 # bài làm dở (theo khóa); bỏ bài dở = xóa hẳn.
 

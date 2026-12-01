@@ -1,4 +1,4 @@
-"""Bảng `review_due_reminders` — nhắc "Đến hạn ôn" đã gửi (module 09 · Tuấn · 21/11/2026, Q12 guide.md).
+"""Bảng `review_due_reminders` — nhắc "Đến hạn ôn" đã gửi.
 
 Mỗi dòng = một lần MỘT kỹ năng của MỘT người dùng đến hạn ôn (due_at). Dùng để KHÔNG nhắc lặp:
   - notified_at: đã gom vào thông báo chuông (NULL = chưa).

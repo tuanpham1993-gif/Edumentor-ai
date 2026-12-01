@@ -1,4 +1,4 @@
-"""Pipeline chấm MỘT câu tự luận (module 09 · Tuấn · B6 14/11, B8 15/11/2026 — docs/Review-AI-Grading.md mục 2).
+"""Pipeline chấm MỘT câu tự luận.
 
     0_input ──(bài trống → 0 điểm, dừng)
       → 1_preprocess        tiền xử lý NLP (khối 1, text_pipeline) — số từ, dùng cho đối chiếu
@@ -8,11 +8,11 @@
       → 4_llm_grade ──(lỗi / quá giờ)──→ 4b_keyword_fallback ──→ 7_aggregate (bỏ qua 5, 6)
       → 5_verify            ý "full" phải có câu trích THẬT trong bài (so sau chuẩn hóa) — không có → none + cờ
       → 6_cross_check       so điểm AI với điểm chấm từ khóa: lệch > CROSS_CHECK_GAP → chấm lại 1 lần (về 4)
-                            → vẫn lệch → cờ needs_review (điểm vẫn tính tạm — D10)
-                            + ý AI Không đạt mà từ khóa Đạt → cờ ai_stricter (chỉ để xem lại, 20/11)
+                            → vẫn lệch → cờ needs_review (điểm vẫn tính tạm)
+                            + ý AI Không đạt mà từ khóa Đạt → cờ ai_stricter (chỉ để xem lại)
       → 7_aggregate → 8_trace
 
-Mỗi ý chỉ Đạt / Không đạt (15/11). Không đụng DB → khối 4 chạy được trong luồng song song (T1).
+Mỗi ý chỉ Đạt / Không đạt. Không đụng DB → khối 4 chạy được trong luồng song song.
 """
 
 import logging
@@ -33,7 +33,7 @@ logger = logging.getLogger(__name__)
 MAX_ANSWER_CHARS = 3000  # bài dài hơn: cắt trước khi gửi AI (giới hạn chi phí, chống nhồi bài) + cờ "too_long"
 CROSS_CHECK_GAP = 3.0  # điểm AI và điểm từ khóa (thang 10) lệch hơn mức này → chấm lại
 EVIDENCE_NGRAM_MATCH = 0.8  # câu trích khớp ≥ 80% cụm 3 từ trong bài → coi là có thật (AI hay sửa dấu câu)
-AI_STRICTER = "ai_stricter"  # cờ: có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt (khối 6, 20/11)
+AI_STRICTER = "ai_stricter"  # cờ: có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt (khối 6)
 
 _INJECTION = re.compile(
     r"ignore\s+(all\s+|the\s+|any\s+)?(previous|above|prior)\s+(instructions|rules)"
@@ -51,7 +51,7 @@ class AIResult(NamedTuple):
     results: list[dict] | None  # None = không dùng được → dự phòng từ khóa
     error: str | None
     ms: float | None  # thời gian gọi AI
-    attempts: int = 1  # số lần gọi AI (B7: sai khung → thử lại 1 lần)
+    attempts: int = 1  # số lần gọi AI (sai khung → thử lại 1 lần)
     feedback: str | None = None
     prompt_version: str | None = None
 
@@ -91,13 +91,13 @@ class EssayContext:
     ai: ReviewAI
     question: dict  # {content, rubric, explanation}
     text: str | None
-    precomputed: AIResult | None = None  # kết quả khối 4 đã chạy sẵn ở luồng song song (T1)
+    precomputed: AIResult | None = None  # kết quả khối 4 đã chạy sẵn ở luồng song song
     position: int | None = None
     results: list[dict] | None = None
     error: str | None = None  # lỗi AI khi phải dùng dự phòng từ khóa
-    feedback: str | None = None  # nhận xét chung của AI (B7) — KHÔNG ghi vào trace khối (có thể trích bài làm)
+    feedback: str | None = None  # nhận xét chung của AI — KHÔNG ghi vào trace khối (có thể trích bài làm)
     flags: list[str] = field(default_factory=list)  # too_long, instruction_in_answer, vietnamese, evidence_missing…
-    needs_review: bool = False  # D8: điểm AI và từ khóa vẫn lệch sau khi chấm lại
+    needs_review: bool = False  # điểm AI và từ khóa vẫn lệch sau khi chấm lại
     regraded: bool = False
     score_10: float = 0.0
     done: bool = False
@@ -141,12 +141,12 @@ def node_guard(ctx: EssayContext) -> Step:
     ):
         ctx.flag("vietnamese")  # vẫn chấm theo nghĩa (RATER_GUIDELINE quy tắc 2)
     if copied_model_answer(ctx.question.get("explanation"), text):
-        ctx.flag("copied_model_answer")  # G3e P4 (D29): chỉ gắn cờ cho giáo viên xem — KHÔNG đổi điểm
+        ctx.flag("copied_model_answer")  # chỉ gắn cờ cho giáo viên xem — KHÔNG đổi điểm
     return Step(output={"flags": list(ctx.flags)})
 
 
 def copied_model_answer(explanation: str | None, text: str) -> bool:
-    """G3e P4 (D29): bài làm chép bài mẫu — ≥ 80% cụm 3 từ của bài mẫu có trong bài (cùng cách so với Verifier).
+    """Bài làm chép bài mẫu — ≥ 80% cụm 3 từ của bài mẫu có trong bài (cùng cách so với Verifier).
     Bài mẫu quá ngắn (< 8 từ) thì không xét: câu trả lời đúng ngắn tự nhiên trùng bài mẫu."""
     model = re.sub(r"^\s*model answer\s*:\s*", "", explanation or "", flags=re.IGNORECASE)
     if len(model.split()) < 8:
@@ -155,7 +155,7 @@ def copied_model_answer(explanation: str | None, text: str) -> bool:
 
 
 def node_context(ctx: EssayContext) -> Step:
-    """[3] Ngữ cảnh chấm: đề + barem + đáp án mẫu (+ đoạn tri thức của kỹ năng khi REVIEW_GRADING_RAG — Model B, B9).
+    """[3] Ngữ cảnh chấm: đề + barem + đáp án mẫu (đoạn tri thức của kỹ năng khi REVIEW_GRADING_RAG — Model B).
     Đoạn tri thức được lấy ở luồng chính trước khi chấm song song (review_grader) — khối này ghi lại đã dùng gì."""
     q = ctx.question
     chunks = q.get("context_chunks") or []
@@ -199,7 +199,7 @@ def node_llm_grade(ctx: EssayContext) -> Step:
 
 
 def node_keyword_fallback(ctx: EssayContext) -> Step:
-    """[4b] Dự phòng: chấm bằng từ khóa (B3) khi AI lỗi / quá giờ — người học vẫn có điểm. Bỏ qua khối 5, 6."""
+    """[4b] Dự phòng: chấm bằng từ khóa khi AI lỗi / quá giờ — người học vẫn có điểm. Bỏ qua khối 5, 6."""
     logger.warning("Ôn tập: chấm tự luận câu %s bằng từ khóa (%s)", ctx.position, ctx.error)
     ctx.results = keyword_grading.grade_essay(ctx.question["rubric"], ctx.text, ctx.question.get("content"))
     return Step(goto="7_aggregate", output={"reason": ctx.error})
@@ -246,7 +246,7 @@ def node_verify(ctx: EssayContext) -> Step:
 
 def node_cross_check(ctx: EssayContext) -> Step:
     """[6] Đối chiếu với chấm từ khóa. Lệch > CROSS_CHECK_GAP điểm → chấm lại 1 lần (quay về khối 4);
-    vẫn lệch → needs_review (giữ điểm AI lần chấm lại, tính tạm — D10). Chấm từ khóa không hiểu nghĩa nên chỉ là
+    vẫn lệch → needs_review (giữ điểm AI lần chấm lại, tính tạm). Chấm từ khóa không hiểu nghĩa nên chỉ là
     tín hiệu "nên xem lại", không dùng để sửa điểm."""
     ai_score = sum(r["points"] for r in ctx.results)
     kw = keyword_grading.grade_essay(ctx.question["rubric"], ctx.text, ctx.question.get("content"))
@@ -256,8 +256,8 @@ def node_cross_check(ctx: EssayContext) -> Step:
     if gap > CROSS_CHECK_GAP and not ctx.regraded:
         ctx.regraded = True
         return Step(goto="4_llm_grade", output={**output, "action": "regrade"})
-    # 20/11 (cờ A): có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt → đưa giáo viên xem lại (KHÔNG đổi điểm).
-    # Đo trên B10: cờ cũ bắt 1/6 bài AI chấm sai; thêm cờ này bắt 3/6, gắn cờ 11/30 bài. Có lợi cho học viên:
+    # Cờ ai_stricter: có ý AI chấm Không đạt mà chấm từ khóa chấm Đạt → đưa giáo viên xem lại (KHÔNG đổi điểm).
+    # Đo trên bộ bài test: cờ cũ bắt 1/6 bài AI chấm sai; thêm cờ này bắt 3/6, gắn cờ 11/30 bài. Có lợi cho học viên:
     # AI chấm chặt (đánh trượt ý) thì có người xem lại.
     stricter = [
         i

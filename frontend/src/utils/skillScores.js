@@ -1,4 +1,4 @@
-// Cột "Điểm" của khối "Kỹ năng của tôi" trên Hồ sơ (module 01 · Tuấn · 29/11/2026).
+// Cột "Điểm" của khối "Kỹ năng của tôi" trên Hồ sơ.
 //   - Điểm = lần NỘP GẦN NHẤT của bài ôn THEO KỸ NĂNG (bài ôn theo khóa chia 15 câu cho nhiều kỹ năng → không tính).
 //   - Mức: dưới 4 Yếu · 4 đến dưới 7 Trung bình · từ 7 Mạnh.
 //   - Kỹ năng đã ôn nhưng chưa đạt, chưa có trong hồ sơ → vẫn HIỆN (không tự thêm vào hồ sơ).

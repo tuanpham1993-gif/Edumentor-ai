@@ -1,4 +1,4 @@
-"""Test B9 — Model B: chấm tự luận kèm đoạn tri thức của kỹ năng (REVIEW_GRADING_RAG) (module 09 · Tuấn · 15/11/2026).
+"""Test Model B: chấm tự luận kèm đoạn tri thức của kỹ năng (REVIEW_GRADING_RAG).
 
 Không gọi Gemini, không nạp mô hình embedding (embedder giả). Chạy:
     python -m pytest tests/test_review_grading_rag.py -v      (trong thư mục backend)
@@ -146,7 +146,7 @@ def test_mock_ai_ignores_chunks_and_still_grades():
     assert len(MockAI().grade_essay(q, "Lists can change. Tuples cannot change.")) == 2
 
 
-# ─────────────── B12 (16/11): nạp sẵn dữ liệu NLTK lúc khởi động ───────────────
+# ─────────────── nạp sẵn dữ liệu NLTK lúc khởi động ───────────────
 
 
 def test_warm_up_nlp_loads_nltk_and_never_raises(monkeypatch):

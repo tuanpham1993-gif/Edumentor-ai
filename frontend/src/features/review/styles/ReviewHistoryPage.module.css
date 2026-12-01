@@ -1,4 +1,4 @@
-/* Lịch sử ôn tập — màn demo ReviewHistory (module 09 · Tuấn · GĐ4, 09/11/2026). */
+/* Lịch sử ôn tập — màn demo ReviewHistory. */
 .panel { margin-top: 22px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
 
 .filters { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 14px; }

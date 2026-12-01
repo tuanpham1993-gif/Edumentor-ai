@@ -1,4 +1,4 @@
-// Hiện trạng thái kết nối backend (module 01 · Tuấn · FĐ0, 07/11/2026).
+// Hiện trạng thái kết nối backend.
 // Bài tập React đầu tiên: useState (biến trạng thái) + useEffect (gọi API sau khi hiện lên).
 // Gọi "/api/..." (đường dẫn tương đối) → đi qua proxy Vite sang backend :8000.
 import { useEffect, useState } from 'react';

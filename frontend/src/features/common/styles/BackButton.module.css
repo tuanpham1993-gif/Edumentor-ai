@@ -1,4 +1,4 @@
-/* Nút quay lại dạng icon tròn (FĐ6, 08/11/2026). Rê chuột: mũi tên nhích trái + hiện nhãn nhỏ bên cạnh. */
+/* Nút quay lại dạng icon tròn. Rê chuột: mũi tên nhích trái + hiện nhãn nhỏ bên cạnh. */
 .back {
   position: relative;
   align-self: flex-start;

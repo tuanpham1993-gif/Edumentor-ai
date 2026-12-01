@@ -1,4 +1,4 @@
-/* Một câu trong trang Kết quả — màn demo ReviewDetail(-Explanation) (module 09 · Tuấn · GĐ4). */
+/* Một câu trong trang Kết quả — màn demo ReviewDetail(-Explanation). */
 .card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .content { margin: 0; font-size: calc(16.5px * var(--reading-scale, 1)); line-height: 1.5; white-space: pre-wrap; }
@@ -45,7 +45,7 @@
 .points { white-space: nowrap; font-weight: 600; }
 .evidence { color: var(--text-soft); font-style: italic; }
 
-/* B11 (16/11): nhãn cách chấm, "Đang xem lại", tô sáng câu trích, nhận xét, lý do từng ý */
+/* nhãn cách chấm, "Đang xem lại", tô sáng câu trích, nhận xét, lý do từng ý */
 .badges { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .reviewNote {
   margin: 0;

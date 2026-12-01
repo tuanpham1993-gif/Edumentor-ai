@@ -1,4 +1,4 @@
-"""Test fixture dùng chung admin_headers / student_headers trong conftest.py (module 01 · Tuấn · 09/11/2026).
+"""Test fixture dùng chung admin_headers / student_headers trong conftest.py.
 
 Chạy:  python -m pytest tests/test_auth_fixtures.py -v      (trong thư mục backend)
 """

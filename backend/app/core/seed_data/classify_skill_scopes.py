@@ -1,4 +1,4 @@
-"""Gắn nhãn phạm vi ôn tập cho kỹ năng CHƯA có nhãn bằng Gemini (module 09 · Tuấn · G3.0, 24/11/2026).
+"""Gắn nhãn phạm vi ôn tập cho kỹ năng CHƯA có nhãn bằng Gemini.
 
 Chạy TAY, một lần (không chạy lúc khởi động server — tốn lượt Gemini). Ngắt giữa chừng → chạy lại làm tiếp phần còn thiếu.
 Nhãn admin đã sửa không bao giờ bị ghi đè. Cần AI_MODE=real + LLM_API_KEY / LLM_MODEL (hoặc REVIEW_LLM_*) trong .env.
@@ -20,7 +20,7 @@ from app.core.database import SessionLocal
 
 
 def _sample(db, n: int, out: Path) -> None:
-    """Xuất n kỹ năng ĐÃ có nhãn AI ra CSV (cột human_label để trống) — người gắn tay rồi so (mục 6 thiết kế G3.0)."""
+    """Xuất n kỹ năng ĐÃ có nhãn AI ra CSV (cột human_label để trống) — người gắn tay rồi so."""
     from app.models.review_skill_scope import ReviewSkillScope
     from app.models.skill import Skills
     from app.repositories import skill_scope_repository as repo

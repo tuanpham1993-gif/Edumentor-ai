@@ -1,4 +1,4 @@
-"""Test tự động: script tạo admin app/core/seed_data/create_admin.py (module 01 · Tuấn · GĐ8, 07/11/2026).
+"""Test tự động: script tạo admin app/core/seed_data/create_admin.py.
 
 Chạy:  python -m pytest tests/test_create_admin.py -v      (trong thư mục backend)
 
@@ -72,10 +72,10 @@ def test_weak_password_raises(db_session):
         script.create_admin(db_session, email=EMAIL, full_name="A", password="abc")
 
 
-# ─────────────── Lệnh main() — S1 → S4 ───────────────
+# ─────────────── Lệnh main() ───────────────
 
 
-def test_main_success_prints_and_returns_0(db_session, monkeypatch, capsys):  # S1
+def test_main_success_prints_and_returns_0(db_session, monkeypatch, capsys):
     code = run_main(monkeypatch, db_session, [PASSWORD, PASSWORD])
 
     assert code == 0
@@ -85,7 +85,7 @@ def test_main_success_prints_and_returns_0(db_session, monkeypatch, capsys):  # 
     assert db_session.query(Users).filter_by(email=EMAIL).one().role == "admin"
 
 
-def test_main_duplicate_email(db_session, monkeypatch, capsys):  # S2
+def test_main_duplicate_email(db_session, monkeypatch, capsys):
     run_main(monkeypatch, db_session, [PASSWORD, PASSWORD])
 
     code = run_main(monkeypatch, db_session, [PASSWORD, PASSWORD])
@@ -94,14 +94,14 @@ def test_main_duplicate_email(db_session, monkeypatch, capsys):  # S2
     assert "đã có tài khoản" in capsys.readouterr().out
 
 
-def test_main_weak_password(db_session, monkeypatch, capsys):  # S3
+def test_main_weak_password(db_session, monkeypatch, capsys):
     code = run_main(monkeypatch, db_session, ["abc", "abc"])
 
     assert code == 1
     assert "Dữ liệu không hợp lệ" in capsys.readouterr().out
 
 
-def test_main_confirm_mismatch(db_session, monkeypatch, capsys):  # S4
+def test_main_confirm_mismatch(db_session, monkeypatch, capsys):
     code = run_main(monkeypatch, db_session, [PASSWORD, "Khac@123"])
 
     assert code == 1

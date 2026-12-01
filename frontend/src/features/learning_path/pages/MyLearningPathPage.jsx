@@ -7,7 +7,7 @@ import { getMyLearningPaths } from '../../../api/learningPaths.api';
 
 import styles from '../styles/MyLearningPaths.module.css';
 
-const LIMIT = 15; // 22/11: 3 hàng × 5 thẻ mỗi trang (lưới 5 cột)
+const LIMIT = 15; // 3 hàng × 5 thẻ mỗi trang (lưới 5 cột)
 
 const FILTERS = [
   { value: 'all', label: 'Tất cả' },

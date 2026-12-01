@@ -1,8 +1,8 @@
-// Khám phá kỹ năng theo danh mục (module 01 · Tuấn · FĐ6, 08/11/2026 — gợi ý của thầy) — /me/skills/browse
+// Khám phá kỹ năng theo danh mục (gợi ý của thầy) — /me/skills/browse
 //   - Danh mục (chip, có số lượng) · tìm trong danh mục · sắp xếp Phổ biến / A–Z · phân trang 24 / trang.
 //   - Mỗi kỹ năng: số khóa học dạy nó; đã có trong hồ sơ → nhãn "Đã có"; chưa có → chọn Đã biết / Đang học.
 //   - Chọn nhiều kỹ năng (giữ khi đổi trang / danh mục) → "Thêm vào hồ sơ" = MỘT request PATCH /me/skills (add).
-//   - Dải "Gợi ý cho bạn" (học tiếp / liên quan / phổ biến) ở màn đầu — Tuấn chọn 08/11.
+//   - Dải "Gợi ý cho bạn" (học tiếp / liên quan / phổ biến) ở màn đầu.
 //   - Danh mục / trang / chữ tìm nằm trên URL (?category=ai&page=2) → nút Back của trình duyệt hoạt động.
 // Danh mục do backend phân loại theo từ khóa (app/utils/skill_categories.py) — là ước lượng.
 import { useCallback, useEffect, useRef, useState } from 'react';

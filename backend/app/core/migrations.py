@@ -1,4 +1,4 @@
-"""Tự cập nhật cấu trúc database lúc backend khởi động (Tuấn · G2a, 22/11/2026 — docs/guide.md Q7, cách A).
+"""Tự cập nhật cấu trúc database lúc backend khởi động.
 
 Cả nhóm và Docker KHÔNG phải gõ lệnh alembic. Mỗi lần khởi động xét trạng thái database:
 

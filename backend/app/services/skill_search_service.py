@@ -1,9 +1,9 @@
-"""Tìm kỹ năng theo tên → skill_id (module 09 · Tuấn · G1, 21/11/2026 — docs/Review-Skill-Search.md).
+"""Tìm kỹ năng theo tên → skill_id.
 
     search(db, "java", limit=5) -> {"query", "confident", "results": [{skill_id, skill, score, match, cosine,
                                      aliases, active_questions, pending_questions}], "trace"}
-Dùng chung: trang admin Ngân hàng câu hỏi (ô "Tìm kỹ năng"), sau này ôn tập theo kỹ năng (G2), AI lộ trình đổi tên kỹ
-năng → id. Chỉ ĐỌC bảng skills, không sửa dữ liệu của Hòa / Khôi.
+Dùng chung: trang admin Ngân hàng câu hỏi (ô "Tìm kỹ năng"), ôn tập theo kỹ năng, AI lộ trình đổi tên kỹ
+năng → id. Chỉ ĐỌC bảng skills, không sửa dữ liệu.
 
 Vector tên kỹ năng (khối 4) tính MỘT lần (~25 giây cho 5.893 tên) và lưu ra data/cache/skill_name_vectors.npz kèm
 tên mô hình + dấu vân tay danh sách kỹ năng; lệch (thêm / đổi tên kỹ năng, đổi mô hình) thì tính lại ở luồng nền.
@@ -89,7 +89,7 @@ def get_index(db: Session, *, force: bool = False) -> skill_search.SkillIndex:
 def question_counts(db: Session, skill_ids: list[int]) -> dict[int, tuple[int, int]]:
     """skill_id → (số câu đang bật, số câu chờ duyệt)."""
     active: dict[int, int] = {}
-    for (skill_id, _level), n in repo.bank_counts(db, skill_ids, include_auto=True).items():  # G3d: câu ôn kỹ năng
+    for (skill_id, _level), n in repo.bank_counts(db, skill_ids, include_auto=True).items():  # câu ôn kỹ năng
         active[skill_id] = active.get(skill_id, 0) + n
     pending = repo.pending_counts(db, skill_ids)
     return {s: (active.get(s, 0), pending.get(s, 0)) for s in set(skill_ids)}

@@ -1,6 +1,6 @@
-"""Mentor duyệt câu ôn tập AI soạn (Tuấn · G3f, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md D19–D23).
+"""Mentor duyệt câu ôn tập AI soạn.
 
-- users: CHECK vai trò thêm 'mentor' (D22 — admin gán vai trò cho tài khoản có sẵn).
+- users: CHECK vai trò thêm 'mentor' (admin gán vai trò cho tài khoản có sẵn).
 - Bảng mới review_question_reports: mentor phản ánh lỗi câu (mỗi câu tối đa MỘT phản ánh đang mở).
 - review_question_meta + disabled_reason ('mentor_report'), mentor_status ('passed' | 'reported'), mentor_by, mentor_at.
 - notifications: CHECK loại thông báo thêm 'review_report' (chuông báo mentor khi admin xử lý phản ánh).

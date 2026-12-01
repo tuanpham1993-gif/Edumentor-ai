@@ -1,10 +1,10 @@
-// Kỹ năng của tôi (module 01 · Tuấn · FĐ6, 08/11/2026) — màn demo S-10 Skills, route /me/skills.
+// Kỹ năng của tôi — màn demo S-10 Skills, route /me/skills.
 //   - Đổi Đã biết / Đang học, gỡ, khôi phục, hoàn tác tất cả. Thêm kỹ năng: nút sang trang
-//     "Khám phá kỹ năng" (/me/skills/browse) — 08/11 Tuấn bỏ ô tìm có danh sách sổ xuống.
+//     "Khám phá kỹ năng" (/me/skills/browse).
 //   - Mọi thay đổi nằm trong "bản nháp" (skillDraft.js); bấm "Lưu tất cả" → MỘT request
 //     PATCH /api/me/skills. Có lỗi → backend không lưu gì → bản nháp giữ nguyên để sửa.
 //   - Rời trang / đóng tab khi còn thay đổi chưa lưu → trình duyệt hỏi lại.
-//   - S6 (thầy, 08/11): người dùng sửa / gỡ được mọi kỹ năng, kể cả kỹ năng đạt qua ôn tập.
+//   - Người dùng sửa / gỡ được mọi kỹ năng, kể cả kỹ năng đạt qua ôn tập.
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -156,7 +156,7 @@ export default function SkillsPage() {
         </div>
       ) : (
         <>
-          {/* Thêm kỹ năng: sang trang Khám phá (duyệt theo danh mục) — Tuấn chọn giữ cách này, 08/11 */}
+          {/* Thêm kỹ năng: sang trang Khám phá (duyệt theo danh mục) */}
           <div className={`inner ${styles.addBox}`}>
             <div>
               <strong>Thêm kỹ năng vào hồ sơ</strong>

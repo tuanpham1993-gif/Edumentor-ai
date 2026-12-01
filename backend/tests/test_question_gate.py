@@ -1,4 +1,4 @@
-"""G3c — cổng kiểm câu AI soạn: giải mù, L1, gần trùng theo nghĩa, bài giả tự luận (Tuấn · 25/11/2026).
+"""Cổng kiểm câu AI soạn: giải mù, L1, gần trùng theo nghĩa, bài giả tự luận.
 
 Solver và embedder giả (không gọi mạng). Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.4.
 Chạy:  python -m pytest tests/test_question_gate.py -v
@@ -11,7 +11,7 @@ import pytest
 from app.ai.review.base import AIUnavailableError
 from app.ai.review.grading_schema import AIOutputError
 from app.ai.review.question_gate import GateContext, blind_solve, fake_scores, length_ratio, run_gate
-from tests.test_question_gen import FakeAI, essay, gdb, mcq  # noqa: F401 — dùng lại fixture + câu mẫu G3b
+from tests.test_question_gen import FakeAI, essay, gdb, mcq  # noqa: F401 — dùng lại fixture + câu mẫu
 
 
 def q_mcq(content="Which instruction sets the base image?", options=None, correct=0):

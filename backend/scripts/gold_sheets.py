@@ -1,4 +1,4 @@
-"""Bộ bài chuẩn (gold set) — thu bài, tạo phiếu chấm cho người chấm, gộp thành gold.csv (module 09 · Tuấn · B4, 14/11/2026).
+"""Bộ bài chuẩn (gold set) — thu bài, tạo phiếu chấm cho người chấm, gộp thành gold.csv.
 
 Quy trình (chi tiết: docs/ai-grading/DATA_COLLECTION.md), chạy trong thư mục backend:
 
@@ -12,10 +12,10 @@ Quy trình (chi tiết: docs/ai-grading/DATA_COLLECTION.md), chạy trong thư m
     python -m scripts.gold_sheets merge --answers data/ai-grading/private/answers.csv \
         --sheet data/ai-grading/private/rater_hoa.csv --sheet data/ai-grading/private/rater_tam.csv \
         --out data/ai-grading/private/gold.csv
-    # 4. Tuấn / thầy điền cột `final` trong disagreements.csv → chạy lại merge kèm --adjudicated disagreements.csv
+    # 4. Người phân xử điền cột `final` trong disagreements.csv → chạy lại merge kèm --adjudicated disagreements.csv
 
 Dữ liệu thật nằm trong data/ai-grading/private/ — thư mục này bị .gitignore, KHÔNG commit.
-Nhãn mỗi ý: full / none (điểm = max_points / 0 — bỏ mức ½ từ 15/11) — giống bộ chấm và AI (docs/ai-grading/RATER_GUIDELINE.md).
+Nhãn mỗi ý: full / none (điểm = max_points / 0 — bỏ mức ½ từ 15/11) — giống bộ chấm và AI.
 """
 
 import argparse
@@ -32,7 +32,7 @@ from sklearn.metrics import cohen_kappa_score
 
 BACKEND = Path(__file__).resolve().parents[1]
 SPLIT_FILE = BACKEND / "data" / "ai-grading" / "split.json"
-LABELS = ("full", "none")  # 15/11 (Hòa): Đạt / Không đạt
+LABELS = ("full", "none")  # Đạt / Không đạt
 SOURCES = ("real", "team", "ai")
 ANSWER_FIELDS = ["answer_id", "question_code", "split", "source", "answer_text"]
 SHEET_FIELDS = [
@@ -229,7 +229,7 @@ def merge(
     answers: list[dict], split: dict, sheet_a: list[dict], sheet_b: list[dict] | None = None, adjudicated=None
 ) -> dict:
     """Một hoặc hai phiếu → dòng gold (+ bất đồng + đồng thuận khi có hai người).
-    Một người chấm (15/11: chỉ Hòa): nhãn cuối = nhãn của người đó, không có thống kê đồng thuận.
+    Một người chấm: nhãn cuối = nhãn của người đó, không có thống kê đồng thuận.
     `adjudicated`: {(answer_id, item_no): nhãn} cho các ý hai người lệch."""
     errors = answer_errors(answers, split)
     by_id = {a["answer_id"]: a for a in answers}

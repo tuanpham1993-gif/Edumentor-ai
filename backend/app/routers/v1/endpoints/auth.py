@@ -1,9 +1,9 @@
-"""Router /api/auth/* (module 01 · Tuấn).
+"""Router /api/auth/*.
 
-- GĐ2 (05/11/2026): đăng ký, đăng nhập. (12/11: đăng ký xong gửi email chào mừng.)
-- GĐ5 (06/11/2026): quên mật khẩu, đặt lại mật khẩu.
-- GĐ6 (07/11/2026): làm mới access token (refresh), đăng xuất.
-- 19/11: giới hạn tần suất đăng nhập / đăng ký / quên & đặt lại mật khẩu (app/core/rate_limit.py) → 429.
+- đăng ký, đăng nhập. (đăng ký xong gửi email chào mừng.)
+- quên mật khẩu, đặt lại mật khẩu.
+- làm mới access token (refresh), đăng xuất.
+- giới hạn tần suất đăng nhập / đăng ký / quên & đặt lại mật khẩu (app/core/rate_limit.py) → 429.
 
 Lớp ROUTER = "lễ tân": nhận request (đã qua schema), gọi service, dịch kết quả/lỗi
 sang mã HTTP. Không viết truy vấn hay quy tắc nghiệp vụ ở đây.
@@ -59,7 +59,7 @@ def register(
             status_code=status.HTTP_409_CONFLICT,  # 409 = xung đột dữ liệu đã có
             detail="Email đã được sử dụng.",
         ) from None
-    # Email chào mừng (12/11): gửi SAU khi trả response (BackgroundTasks) → người dùng không phải chờ SMTP;
+    # Email chào mừng: gửi SAU khi trả response (BackgroundTasks) → người dùng không phải chờ SMTP;
     # gửi lỗi chỉ ghi log, tài khoản vẫn tạo xong.
     background_tasks.add_task(send_welcome_email, user.email, user.full_name)
     return user

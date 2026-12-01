@@ -1,6 +1,6 @@
-// Nơi lưu token trên trình duyệt (module 01 · Tuấn · FĐ1, 07/11/2026).
+// Nơi lưu token trên trình duyệt.
 //
-// FQ1 (đề xuất, chờ chốt): localStorage → đóng tab vẫn còn đăng nhập (refresh token sống 7 ngày).
+// localStorage → đóng tab vẫn còn đăng nhập (refresh token sống 7 ngày).
 // Muốn đổi sang sessionStorage / bộ nhớ: CHỈ sửa file này, phần còn lại không đổi.
 // Rủi ro đã biết: nếu trang dính lỗi XSS, script lạ đọc được token (ghi ở Q7 backend).
 // Mọi lần đọc / ghi đều bọc try/catch: trình duyệt có thể chặn localStorage (chế độ riêng tư).

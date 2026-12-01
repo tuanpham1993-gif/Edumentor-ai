@@ -4,7 +4,7 @@
     python -m scripts.bank.check 494 --file x.json
 
 Kiểm: khung + khớp DB (seed_review) · L1 đáp án đúng dài bất thường · bài mẫu tự luận chấm từ khóa ≥ ngưỡng · chép đề
-≤ ngưỡng · bài mẫu câu khác ≤ ngưỡng (barem chung chung) · đề lộ ý barem (L7) · từ khóa bị rút còn 1 chữ · bài thử
+≤ ngưỡng · bài mẫu câu khác ≤ ngưỡng (barem chung chung) · đề lộ ý barem · từ khóa bị rút còn 1 chữ · bài thử
 cố định (PROBES) · mẫu câu mô tả ý (any one of / both needed).
 """
 
@@ -24,9 +24,9 @@ def _strip_zero(num: str) -> str:
 
 
 def template_problems(code: str, i: int, text: str) -> list[str]:
-    """Mẫu câu mô tả ý (26/11): danh sách "any one of" không có "and" (quy tắc 12 của prompt chấm bắt "A and B" phải
+    """Mẫu câu mô tả ý: danh sách "any one of" không có "and" (quy tắc 12 của prompt chấm bắt "A and B" phải
     đủ); "both needed" phải có ≥ 2 phần ngăn bằng ";"; ngoài ngoặc KHÔNG có "A and B" — kể cả câu đã dùng mẫu: phần đứng
-    trước "(both needed: …)" chỉ là chủ thể, không phải câu tóm tắt (Gemini coi câu tóm tắt là ý chính, 26/11)."""
+    trước "(both needed: …)" chỉ là chủ thể, không phải câu tóm tắt (Gemini coi câu tóm tắt là ý chính)."""
     out = []
     m = ANY_ONE.search(text)
     if m and re.search(r"\band\b", m.group(1)):
@@ -40,7 +40,7 @@ def template_problems(code: str, i: int, text: str) -> list[str]:
 
 
 def exclusion_shortfalls(data: dict) -> list[str]:
-    """Nhóm loại trừ (7.5b, quy tắc 27/11: câu TỰ LUẬN đã chọn chặn mọi câu cùng nhóm). Vét cạn MỌI tổ hợp tự luận của
+    """Nhóm loại trừ (câu TỰ LUẬN đã chọn chặn mọi câu cùng nhóm). Vét cạn MỌI tổ hợp tự luận của
     một đề (2 dễ + 1 nâng cao, theo FULL_EXAM): mức trắc nghiệm nào còn ít câu không bị chặn hơn số cần → ràng buộc mềm
     sẽ phải lấy câu cùng nhóm (lộ đáp án). Rỗng = không tổ hợp nào lọt."""
     from itertools import combinations, product

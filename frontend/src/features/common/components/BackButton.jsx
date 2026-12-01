@@ -1,4 +1,4 @@
-// Nút quay lại dạng icon (FĐ6, 08/11/2026 — Tuấn: thay chữ "← Hồ sơ" bằng icon Back).
+// Nút quay lại dạng icon (thay chữ "← Hồ sơ" bằng icon Back).
 //   <BackButton to="/me" label="Hồ sơ" />
 // Chỉ hiện mũi tên; rê chuột / bàn phím hiện chữ "Quay lại Hồ sơ" (title + aria-label cho trình đọc màn hình).
 // Dùng <Link> tới trang cha (không phải history.back) → luôn về đúng chỗ, kể cả khi mở thẳng bằng URL.

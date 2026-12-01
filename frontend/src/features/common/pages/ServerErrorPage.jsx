@@ -1,4 +1,4 @@
-// Máy chủ tạm thời không phục vụ — 503 (module 01 · Tuấn · FĐ7, 08/11/2026).
+// Máy chủ tạm thời không phục vụ — 503.
 // Hiện khi mở app (đã có token) mà không tới được backend: backend tắt, đang khởi động
 // (seed ~9 giây), mất mạng, hoặc backend trả 5xx. KHÔNG xóa đăng nhập — bấm "Thử lại" là vào tiếp.
 //   onRetry: hàm thử lại (authStore.retry → gọi lại GET /me)

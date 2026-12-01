@@ -1,4 +1,4 @@
-/* Tắt hiệu ứng khi người dùng chọn giảm chuyển động — PHẢI nạp cuối cùng. (tách từ index.css, 08/11/2026) */
+/* Tắt hiệu ứng khi người dùng chọn giảm chuyển động — PHẢI nạp cuối cùng. (tách từ index.css) */
 
 /* ---------- Giảm chuyển động ---------- */
 /* Theo hệ điều hành, trừ khi người dùng chọn data-motion="full". */

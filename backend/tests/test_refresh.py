@@ -1,4 +1,4 @@
-"""Test tự động: làm mới token / đăng xuất (module 01 · Tuấn · GĐ6).
+"""Test tự động: làm mới token / đăng xuất.
 
 Chạy:  python -m pytest tests/test_refresh.py -v      (trong thư mục backend)
 
@@ -211,7 +211,7 @@ def test_change_password_revokes_refresh_tokens(client, tokens):
 
 
 def test_reset_password_revokes_refresh_tokens(client, tokens, monkeypatch):
-    """Đặt lại mật khẩu qua email → mọi refresh token cũ bị thu hồi (Q10)."""
+    """Đặt lại mật khẩu qua email → mọi refresh token cũ bị thu hồi."""
     _, refresh_token = tokens
     sent = []
     monkeypatch.setattr(

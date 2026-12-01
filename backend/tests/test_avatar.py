@@ -1,4 +1,4 @@
-"""Test tự động: đổi ảnh đại diện POST /api/me/avatar (module 01 · Tuấn · GĐ7, 07/11/2026).
+"""Test tự động: đổi ảnh đại diện POST /api/me/avatar.
 
 Chạy:  python -m pytest tests/test_avatar.py -v      (trong thư mục backend)
 

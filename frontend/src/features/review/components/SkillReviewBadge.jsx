@@ -1,11 +1,11 @@
-// Huy hiệu ôn tập trên node đồ thị lộ trình (module 09 · Tuấn · 20/11/2026 — proposals/review-on-graph, bước 2).
+// Huy hiệu ôn tập trên node đồ thị lộ trình.
 // Kỹ năng có khóa ôn tập được (đã tham gia, đủ đề) → icon vòng tròn mũi tên; bấm → bảng nhỏ "Ôn tập <kỹ năng>":
 // từng khóa, điểm lần trước / "Chưa ôn" / "Đang làm dở", nút Ôn tập (→ màn Bắt đầu) hoặc Tiếp tục (→ bài đang làm).
-// Không có khóa nào → không vẽ gì. Theo mẫu: chỉ gắn vào node Đã biết / Đang học (Hòa quyết ở SkillNode).
-// G2 (22/11): thêm dòng đầu "Ôn riêng kỹ năng này" (15 câu của chính kỹ năng, không cần tham gia khóa) khi kỹ năng
+// Không có khóa nào → không vẽ gì. Theo mẫu: chỉ gắn vào node Đã biết / Đang học (quyết định ở SkillNode).
+// thêm dòng đầu "Ôn riêng kỹ năng này" (15 câu của chính kỹ năng, không cần tham gia khóa) khi kỹ năng
 // đủ đề / có bài dở / đã từng ôn → /skills/:id/review?path=<lộ trình đang xem>. Huy hiệu hiện khi có khóa HOẶC có dòng này.
 //
-// 29/11: trạng thái thành nhãn màu (đang chấm có vòng xoay), chữ sáng hơn, nút xuống dòng dưới; "Tiếp tục" bật
+// trạng thái thành nhãn màu (đang chấm có vòng xoay), chữ sáng hơn, nút xuống dòng dưới; "Tiếp tục" bật
 // toàn màn hình ngay trong sự kiện bấm.
 //
 // Nằm trong node React Flow:
@@ -109,7 +109,7 @@ function ReviewRow({ title, item, note, to, onOpen }) {
   );
 }
 
-// 21/11 (Q12): dòng "đến hạn ôn" — lần ôn gần nhất của KỸ NĂNG (qua bất kỳ khóa nào) + hạn ôn lại.
+// dòng "đến hạn ôn" — lần ôn gần nhất của KỸ NĂNG (qua bất kỳ khóa nào) + hạn ôn lại.
 function dueText(due) {
   const last = `Ôn gần nhất ${due.last_passed ? 'đạt' : 'chưa đạt'} ${formatScore(due.last_score)}/10 · ${timeAgo(due.last_reviewed_at)}`;
   return due.due ? `${last} · đến hạn ôn` : `${last} · ôn lại từ ${formatDate(due.due_at)}`;
@@ -120,7 +120,7 @@ const PATH_ID = /\/details\/(\d+)/; // /me/my-learning-path/details/:recordId �
 export default function SkillReviewBadge({ skillId, skillName }) {
   const courses = useSkillReview(skillId);
   const direct = useSkillDirect(skillId);
-  // G3d (25/11): kỹ năng chưa đủ câu nhưng AI soạn được (can_generate) cũng hiện dòng ôn riêng
+  // kỹ năng chưa đủ câu nhưng AI soạn được (can_generate) cũng hiện dòng ôn riêng
   const showDirect = Boolean(
     direct && (direct.ready || direct.can_generate || direct.in_progress_attempt_id || direct.last_attempt),
   );

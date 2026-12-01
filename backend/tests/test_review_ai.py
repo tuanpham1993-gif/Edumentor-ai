@@ -1,4 +1,4 @@
-"""Test validator, mock AI, RAG, prompt của module 09 (Tuấn · GĐ2, 09/11/2026).
+"""Test validator, mock AI, RAG, prompt của module 09.
 
 Chạy:  python -m pytest tests/test_review_ai.py -v      (trong thư mục backend)
 """

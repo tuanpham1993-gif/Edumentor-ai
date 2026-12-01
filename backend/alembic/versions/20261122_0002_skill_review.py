@@ -1,4 +1,4 @@
-"""Ôn tập theo kỹ năng — D1–D7 (Tuấn · G2b, 22/11/2026 — docs/guide.md mục 7.2).
+"""Ôn tập theo kỹ năng.
 
 D1  review_attempts      + skill_id  NULL FK→skills (CASCADE)                lượt ôn theo kỹ năng
 D2  review_attempts      + path_id   NULL FK→learning_paths.record_id (SET NULL) quay lại đúng node lộ trình
@@ -35,15 +35,15 @@ STATUS_NEW = "review_status IN ('pending', 'approved', 'rejected', 'auto_approve
 
 def upgrade() -> None:
     with op.batch_alter_table("review_attempts") as t:
-        t.add_column(sa.Column("skill_id", sa.Integer(), nullable=True))  # D1
-        t.add_column(sa.Column("path_id", sa.Integer(), nullable=True))  # D2
+        t.add_column(sa.Column("skill_id", sa.Integer(), nullable=True))
+        t.add_column(sa.Column("path_id", sa.Integer(), nullable=True))
         t.create_foreign_key("review_attempts_skill_id_fkey", "skills", ["skill_id"], ["skill_id"], ondelete="CASCADE")
         t.create_foreign_key(
             "review_attempts_path_id_fkey", "learning_paths", ["path_id"], ["record_id"], ondelete="SET NULL"
         )
-        t.alter_column("course_id", existing_type=sa.Integer(), nullable=True)  # D3
+        t.alter_column("course_id", existing_type=sa.Integer(), nullable=True)
         t.create_check_constraint("ck_review_attempts_target", "(course_id IS NULL) <> (skill_id IS NULL)")
-        t.create_index("ix_review_attempts_skill_id", ["skill_id"])  # D4
+        t.create_index("ix_review_attempts_skill_id", ["skill_id"])
         t.create_index(
             "uq_review_attempts_one_in_progress_skill",
             ["user_id", "skill_id"],
@@ -52,7 +52,7 @@ def upgrade() -> None:
             sqlite_where=IN_PROGRESS_SKILL,
         )
 
-    op.create_index(  # D5
+    op.create_index(
         "ix_review_questions_skill_type_level_active",
         "review_questions",
         ["skill_id", "type", "level"],
@@ -61,8 +61,8 @@ def upgrade() -> None:
     )
 
     with op.batch_alter_table("review_question_meta") as t:
-        t.add_column(sa.Column("ai_check", sa.JSON(none_as_null=True), nullable=True))  # D6
-        t.alter_column(  # D7
+        t.add_column(sa.Column("ai_check", sa.JSON(none_as_null=True), nullable=True))
+        t.alter_column(
             "review_status",
             existing_type=sa.String(10),
             type_=sa.String(20),

@@ -25,7 +25,7 @@ Sửa bộ chấm từ khóa (`text_pipeline`, `keyword_grader_en`)? Chụp đi�
 `python -m scripts.bank.regrade_compare snapshot` (trước), sửa code, `snapshot` (sau),
 `python -m scripts.bank.regrade_compare compare <trước> <sau>`. **Không được có bài GIẢM điểm.**
 
-## Quy tắc barem tự luận (Tuấn chốt 26/11)
+## Quy tắc barem tự luận 
 
 - Từ khóa chính = **phần giải thích / cách xử lý**, không phải tên khái niệm. Chỉ liệt kê tên thì 0 điểm.
 - Tên khái niệm làm **chủ thể** (`sub_keywords`) khi cần gắn tính chất vào đúng đối tượng (QoS 0/1, lớp, CON/NON…).
@@ -51,18 +51,15 @@ Sửa bộ chấm từ khóa (`text_pipeline`, `keyword_grader_en`)? Chụp đi�
   nêu thiếu vẫn được từ khóa cho đạt (→ cờ `ai_stricter` cho giáo viên); câu ngắn gồm toàn từ của đề (vd "I
   recommend CoAP.") bị luật chép đề L7 bỏ dù đúng; "analyses" về "analysis". Giữ bài thử cho từng giới hạn (nhãn `"c"`).
 
-## Nhóm loại trừ và ngân hàng đủ mục tiêu D25 (27/11)
-
 - Mục tiêu mỗi kỹ năng (D25, `question_gen_service.SKILL_TARGET`): **12 nhận biết + 12 thông hiểu + 4 tự luận dễ + 2
   nâng cao = 30 câu**; mỗi lượt làm bài 12 trắc nghiệm + 3 tự luận. Ngân hàng thiếu mục tiêu → học viên làm lại là hệ
   thống gọi AI soạn bổ sung. Câu trắc nghiệm bổ sung đặt trong `MCQ_EXTRA` (mã nối tiếp, build xoay vị trí đáp án SAU
   câu cũ → câu cũ không đổi, không sinh phiên bản 2).
-- `EXCLUSION = {mã câu: nhóm}`: câu trắc nghiệm lộ đáp án một câu tự luận → chung nhóm với câu tự luận đó. Quy tắc
-  (Tuấn duyệt 27/11): **câu tự luận đã chọn chặn mọi câu cùng nhóm**; câu trắc nghiệm cùng nhóm với nhau vẫn được cùng
+- `EXCLUSION = {mã câu: nhóm}`: câu trắc nghiệm lộ đáp án một câu tự luận → chung nhóm với câu tự luận đó. Quy tắc : **câu tự luận đã chọn chặn mọi câu cùng nhóm**; câu trắc nghiệm cùng nhóm với nhau vẫn được cùng
   đề (không lộ gì cho nhau). Ràng buộc mềm: thiếu câu thì vẫn ra đủ đề.
 - `check` vét cạn MỌI tổ hợp tự luận của một đề: mức trắc nghiệm nào cũng phải còn đủ câu không bị chặn. Test tự động
   thêm giả lập 20 học viên × 3 lượt: 0 đề lộ đáp án.
-- `python -m scripts.bank.simulate_exams <id>`: giả lập 200 học viên × 5 lượt (G3e + nhóm). Đã chấp nhận (Tuấn 27/11):
+- `python -m scripts.bank.simulate_exams <id>`: giả lập 200 học viên × 5 lượt (G3e + nhóm). Đã chấp nhận:
   lượt 2 lặp 2–4 câu trắc nghiệm — cái giá của việc chặn lộ đáp án.
 
 ## Xóa lượt thử — `delete_test_attempt`
@@ -86,7 +83,7 @@ lượt là đủ; nộp liên tiếp phải cách nhau `REVIEW_SUBMIT_COOLDOWN`
 - ~~Chuẩn hóa số~~ — **xong 27/11**: số đi kèm đơn vị được chuẩn hóa ("17.0 kWh" → `17 kwh`, "0,1 °C" → `0.1 degc`,
   "17kWh" → `17 kwh`); số đứng một mình / trong code giữ nguyên ("3.0" ≠ "3"); "1,000" / "4,096" giữ một token (không
   đoán) → **barem ghi số hàng nghìn không dấu phẩy (1000) và số kết quả không có số 0 thừa (17, không 17.0)** — check báo.
-- **Đưa đề cũ 312, 743, 1855 về cùng dạng với 494** — **CHỜ LỆNH TUẤN** (ghi 27/11). Hai bước, thứ tự 312 → 743
+- **Đưa đề cũ 312, 743, 1855 về cùng dạng với 494** — Hai bước, thứ tự 312 → 743
   → 1855 (312 trước vì nằm trong bộ bài chuẩn đo AI):
   1. Chuyển **nguyên trạng**: tạo `courses/course_<id>/` sao cho `build` ra file JSON **giống hệt từng byte** file hiện
      có → server và bài làm cũ không bị ảnh hưởng.

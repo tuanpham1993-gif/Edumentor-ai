@@ -1,4 +1,4 @@
-"""Test B6 — runner pipeline kiểu n8n + pipeline chấm một câu tự luận (module 09 · Tuấn · 14/11/2026).
+"""Test runner pipeline kiểu n8n + pipeline chấm một câu tự luận.
 
 Không gọi Gemini (AI giả). Chạy:  python -m pytest tests/test_review_pipeline.py -v   (trong thư mục backend)
 """
@@ -224,7 +224,7 @@ def test_mock_ai_goes_through_llm_node():
     assert ctx.error is None and node(ctx, "4_llm_grade")["output"]["ai"] == "mock" and ctx.score_10 == 10
 
 
-# ─────────────── review B6 (14/11) ───────────────
+# ─────────────── review ───────────────
 
 
 def test_failed_node_keeps_its_output_in_trace():
@@ -278,7 +278,7 @@ def test_trace_never_contains_the_answer_text():
         assert "completely" not in json.dumps(grade_essay(ai, QUESTION, ANSWER).trace, ensure_ascii=False)
 
 
-# ─────────────── B8: Guard, Verifier, Đối chiếu (15/11) ───────────────
+# ─────────────── Guard, Verifier, Đối chiếu ───────────────
 
 from app.ai.review.pipeline import essay as essay_mod
 
@@ -348,7 +348,7 @@ def test_cross_check_big_gap_regrades_once_then_flags_needs_review():
     assert nodes(ctx).count("4_llm_grade") == 2 and node(ctx, "4_llm_grade", 1)["output"]["source"] == "regrade"
     assert node(ctx, "6_cross_check", 0)["output"]["action"] == "regrade"
     assert node(ctx, "6_cross_check", 1)["output"]["action"] == "needs_review"
-    assert ctx.score_10 == 0  # điểm AI vẫn được tính tạm (D10), không lấy điểm từ khóa
+    assert ctx.score_10 == 0  # điểm AI vẫn được tính tạm, không lấy điểm từ khóa
 
 
 def test_regrade_that_agrees_clears_the_gap():
@@ -382,8 +382,8 @@ def test_parallel_result_is_not_reused_for_regrade():
     assert ai.calls == 1 and ctx.regraded and not ctx.needs_review and ctx.score_10 == 10
 
 
-# ─────────────── Cờ ai_stricter (20/11) ───────────────
-# Đo trên B10: cờ cũ (lệch điểm > 3) bắt 1/6 bài AI chấm sai; thêm cờ "AI Không đạt mà từ khóa Đạt" bắt 3/6.
+# ─────────────── Cờ ai_stricter ───────────────
+# Đo trên bộ bài test: cờ cũ (lệch điểm > 3) bắt 1/6 bài AI chấm sai; thêm cờ "AI Không đạt mà từ khóa Đạt" bắt 3/6.
 
 QUESTION_4 = {
     "content": "Name four things about Python lists.",

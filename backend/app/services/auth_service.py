@@ -1,8 +1,8 @@
-"""Nghiệp vụ tài khoản (module 01 · Tuấn).
+"""Nghiệp vụ tài khoản.
 
-- GĐ2 (05/11/2026): đăng ký, đăng nhập.
-- GĐ5 (06/11/2026): quên mật khẩu, đặt lại mật khẩu (token một lần dùng, chỉ lưu bản băm).
-- GĐ6 (07/11/2026): refresh token có xoay vòng + phát hiện dùng lại, đăng xuất.
+- đăng ký, đăng nhập.
+- quên mật khẩu, đặt lại mật khẩu (token một lần dùng, chỉ lưu bản băm).
+- refresh token có xoay vòng + phát hiện dùng lại, đăng xuất.
 
 Lớp SERVICE = "quản lý": giữ quy tắc nghiệp vụ và là lớp DUY NHẤT gọi commit/rollback.
 Service KHÔNG biết HTTP: báo "chuyện gì xảy ra" bằng exception có tên rõ nghĩa
@@ -48,7 +48,7 @@ def register(db: Session, *, email: str, full_name: str, password: str) -> Users
             full_name=full_name,
             hashed_password=hash_password(password),  # chỉ lưu bản băm
         )
-        notification_service.notify(  # chuông: chào mừng (11/11)
+        notification_service.notify(  # chuông: chào mừng
             db, user.user_id, "welcome", "Chào mừng bạn đến với EduMentor AI",
             body="Thêm các kỹ năng bạn đã biết để nhận gợi ý lộ trình phù hợp.", link="/me/skills",
         )
@@ -160,7 +160,7 @@ def reset_password(db: Session, *, token: str, new_password: str) -> None:
         db, user.user_id, now
     )  # vô hiệu link khác
     token_repository.revoke_all_refresh_tokens(db, user.user_id, now)
-    notification_service.notify(  # chuông: cảnh báo bảo mật (11/11)
+    notification_service.notify(  # chuông: cảnh báo bảo mật
         db, user.user_id, "password_changed", "Mật khẩu của bạn vừa được đặt lại",
         body="Nếu không phải bạn thực hiện, hãy đổi mật khẩu ngay.", link="/me/password",
     )

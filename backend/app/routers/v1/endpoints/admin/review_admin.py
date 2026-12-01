@@ -1,35 +1,35 @@
-"""Router quản trị ngân hàng câu hỏi ôn tập (module 09 · Tuấn · GĐ7 bước 7.3, 13/11/2026).
+"""Router quản trị ngân hàng câu hỏi ôn tập.
 
-Gắn trong api.py với prefix "/admin/review" (không dùng /api/admin/questions của BA để khỏi đụng router admin của Khôi).
+Gắn trong api.py với prefix "/admin/review" (không dùng /api/admin/questions của BA để khỏi đụng router admin).
 Mọi API chỉ admin (`require_admin`: chưa đăng nhập 401, học viên 403).
 
     GET    /api/admin/review/questions                 — danh sách: lọc + tìm + phân trang
     GET    /api/admin/review/questions/{id}            — chi tiết + đáp án / barem + lịch sử phiên bản
     POST   /api/admin/review/questions                 — thêm câu (phiên bản 1, đã duyệt, bật)
-    PATCH  /api/admin/review/questions/{id}            — sửa: tại chỗ hoặc tạo phiên bản mới (QT2) / "Sửa nhỏ" (QT5)
+    PATCH  /api/admin/review/questions/{id}            — sửa: tại chỗ hoặc tạo phiên bản mới / "Sửa nhỏ"
     POST   /api/admin/review/questions/{id}/activate   — bật
     POST   /api/admin/review/questions/{id}/deactivate — tắt
     DELETE /api/admin/review/questions/{id}            — chưa ai làm → xóa thật; đã làm → chỉ tắt
-    POST   /api/admin/review/questions/{id}/approve    — duyệt câu AI soạn + bật (QT6); không gửi mã → tự cấp mã gợi ý
+    POST   /api/admin/review/questions/{id}/approve    — duyệt câu AI soạn + bật; không gửi mã → tự cấp mã gợi ý
     GET    /api/admin/review/questions/{id}/suggested-code — mã gợi ý điền sẵn khi duyệt (vd VAR-TN-15)
     POST   /api/admin/review/questions/{id}/reject     — từ chối câu AI soạn (ẩn, không xóa)
-    GET    /api/admin/review/skills/{skill_id}/suggested-code?type= — mã gợi ý cho câu sắp thêm (7.6 P3)
+    GET    /api/admin/review/skills/{skill_id}/suggested-code?type= — mã gợi ý cho câu sắp thêm
     GET    /api/admin/review/skills/{skill_id}/chunks  — đoạn tri thức của kỹ năng (ô chọn khi sửa câu, 7.6)
-    POST   /api/admin/review/skills/{skill_id}/chunks  — admin thêm đoạn tri thức (G3a, 24/11)
-    POST   /api/admin/review/skills/{skill_id}/chunks/generate — AI viết đoạn còn thiếu từ mô tả khóa, lưu ngay (G3a)
-    PATCH  /api/admin/review/chunks/{chunk_id}         — admin sửa đoạn (tính lại embedding) (G3a)
-    DELETE /api/admin/review/chunks/{chunk_id}         — xóa đoạn; đang là nguồn của câu hỏi → 409 (G3a)
-    GET    /api/admin/review/skills/search?q=&limit=    — tìm kỹ năng theo tên (G1, 21/11): exact + BM25 + vector, RRF
-    GET    /api/admin/review/skill-scopes               — phạm vi ôn tập theo kỹ năng: lọc label / category / source / q (G3.0)
-    PATCH  /api/admin/review/skill-scopes/{skill_id}    — admin đặt nhãn Mở / Không mở / Chưa rõ (G3.0, 24/11)
-    GET    /api/admin/review/reports                    — câu bị mentor phản ánh, gom theo câu (G3f, 25/11)
+    POST   /api/admin/review/skills/{skill_id}/chunks  — admin thêm đoạn tri thức
+    POST   /api/admin/review/skills/{skill_id}/chunks/generate — AI viết đoạn còn thiếu từ mô tả khóa, lưu ngay
+    PATCH  /api/admin/review/chunks/{chunk_id}         — admin sửa đoạn (tính lại embedding)
+    DELETE /api/admin/review/chunks/{chunk_id}         — xóa đoạn; đang là nguồn của câu hỏi → 409
+    GET    /api/admin/review/skills/search?q=&limit=    — tìm kỹ năng theo tên: exact + BM25 + vector, RRF
+    GET    /api/admin/review/skill-scopes               — phạm vi ôn tập theo kỹ năng: lọc label / category / source / q
+    PATCH  /api/admin/review/skill-scopes/{skill_id}    — admin đặt nhãn Mở / Không mở / Chưa rõ
+    GET    /api/admin/review/reports                    — câu bị mentor phản ánh, gom theo câu
     GET    /api/admin/review/reports/count              — số câu đang chờ xử lý (số đỏ trên menu)
     POST   /api/admin/review/reports/{question_id}/resolve — bác (dismiss) / giữ tắt (keep_disabled) → chuông báo mentor
-    GET    /api/admin/review/mentors                    — danh sách mentor (D22)
+    GET    /api/admin/review/mentors                    — danh sách mentor
     POST   /api/admin/review/mentors                    — gán mentor theo email (không đổi tài khoản admin)
     DELETE /api/admin/review/mentors/{user_id}          — thu hồi mentor (về học viên)
-    GET    /api/admin/review/readiness                 — mức sẵn sàng ôn tập từng khóa (7.4, 16/11); ?course_id= → 1 khóa
-    GET    /api/admin/review/flags                     — bài cần xem lại: câu tự luận bị gắn cờ (17/11)
+    GET    /api/admin/review/readiness                 — mức sẵn sàng ôn tập từng khóa; ?course_id= → 1 khóa
+    GET    /api/admin/review/flags                     — bài cần xem lại: câu tự luận bị gắn cờ
     POST   /api/admin/review/flags/{attempt_id}/{position}/resolve — admin chấm lại từng ý (Đạt / Không đạt)
 
 Lỗi: không thấy câu 404 · nội dung câu sai 422 (kèm danh sách lỗi) · mã trùng / sửa nhỏ sai / không bật được /
@@ -311,7 +311,7 @@ def list_skill_chunks(skill_id: int, _: Users = Depends(require_admin), db: Sess
     return [knowledge_service.chunk_dict(c) for c in knowledge_repository.chunks_for_skill(db, skill_id)]
 
 
-# ─────────────── Kho đoạn tri thức (G3a, 24/11/2026) ───────────────
+# ─────────────── Kho đoạn tri thức ───────────────
 
 _KNOWLEDGE_STATUS = {"not_found": 404, "not_open": 409, "no_source": 409, "in_use": 409, "invalid": 422,
                      "ai_failed": 503}  # fmt: skip
@@ -385,7 +385,7 @@ def skill_suggested_code(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Không tìm thấy kỹ năng.") from None
 
 
-# ─────────────── Bài cần xem lại (17/11/2026) ───────────────
+# ─────────────── Bài cần xem lại ───────────────
 
 
 @router.get("/flags", response_model=FlagPageOut, summary="[Admin] Câu tự luận cần xem lại")
@@ -422,7 +422,7 @@ def resolve_flag(
         raise HTTPException(status.HTTP_409_CONFLICT, str(err)) from None
     except flags.FlagInvalidError as err:
         raise HTTPException(422, str(err)) from None
-    if result["notify_email"]:  # đổi sang Đạt → email kết quả, dùng chung mẫu khi nộp bài (Tuấn chốt 17/11)
+    if result["notify_email"]:  # đổi sang Đạt → email kết quả, dùng chung mẫu khi nộp bài
         item = result["item"]
         title, target = review_service.email_target(item)
         background_tasks.add_task(
@@ -439,7 +439,7 @@ def resolve_flag(
     return result
 
 
-# ─────────────── Tìm kỹ năng theo tên (G1, 21/11/2026) ───────────────
+# ─────────────── Tìm kỹ năng theo tên ───────────────
 
 
 @router.get("/skills/search", response_model=SkillSearchOut, summary="[Admin] Tìm kỹ năng theo tên → skill_id")
@@ -452,7 +452,7 @@ def search_skills(
     return skill_search_service.search(db, q, limit)
 
 
-# ─────────────── Phạm vi ôn tập theo kỹ năng (G3.0, 24/11/2026) ───────────────
+# ─────────────── Phạm vi ôn tập theo kỹ năng ───────────────
 
 
 @router.get(
@@ -489,7 +489,7 @@ def update_skill_scope(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Không tìm thấy kỹ năng.") from None
 
 
-# ─────────────── Mentor phản ánh câu hỏi + tài khoản mentor (G3f, 25/11/2026 — D19–D23) ───────────────
+# ─────────────── Mentor phản ánh câu hỏi + tài khoản mentor ───────────────
 
 _REPORT_STATUS = {"not_found": 404, "not_ai": 409, "conflict": 409, "invalid": 422}
 

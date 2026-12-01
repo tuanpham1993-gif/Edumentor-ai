@@ -1,5 +1,5 @@
-"""Test B7 — chấm tự luận có cấu trúc: prompt grade-en-v1, responseSchema, Pydantic, thử lại khi sai khung
-(module 09 · Tuấn · 15/11/2026). KHÔNG gọi mạng: httpx.MockTransport giả lập Gemini.
+"""Test chấm tự luận có cấu trúc: prompt grade-en-v1, responseSchema, Pydantic, thử lại khi sai khung.
+KHÔNG gọi mạng: httpx.MockTransport giả lập Gemini.
 
 Chạy:  python -m pytest tests/test_review_grading_structured.py -v      (trong thư mục backend)
 """
@@ -109,7 +109,7 @@ def test_schema_matches_pydantic_and_reasons_before_result():
     assert item["propertyOrdering"] == ["item", "evidence", "reason", "result"]
     assert set(item["properties"]) == set(GradedItem.model_fields)
     assert item["properties"]["result"]["enum"] == list(typing.get_args(GradedItem.model_fields["result"].annotation))
-    assert "points" not in item["properties"] and "confidence" not in item["properties"]  # D6: code tính điểm
+    assert "points" not in item["properties"] and "confidence" not in item["properties"]  # code tính điểm
 
 
 # ─────────────── kết quả có cấu trúc ───────────────
@@ -123,7 +123,7 @@ def test_structured_output_gives_reason_feedback_and_points_by_code():
 
 
 def test_invented_evidence_is_caught_by_verifier():
-    """B8: RealAI giữ nguyên câu trích; khối 5 Verifier kiểm (so sau chuẩn hóa) và hạ ý "full" không có căn cứ."""
+    """RealAI giữ nguyên câu trích; khối 5 Verifier kiểm (so sau chuẩn hóa) và hạ ý "full" không có căn cứ."""
     bad = {**GOOD, "items": [{**GOOD["items"][0], "evidence": "break is a keyword"}, GOOD["items"][1]]}
     ctx = grade_essay(RealAI(transport=gemini(bad)), QUESTION, ANSWER)
     assert ctx.results[0]["result"] == "none" and ctx.results[1]["result"] == "full"
@@ -197,7 +197,7 @@ def test_pipeline_falls_back_to_keywords_when_shape_stays_wrong():
     assert "sau 2 lần gọi" in ctx.error and "4b_keyword_fallback" in [t["node"] for t in ctx.trace]
 
 
-# ─────────────── 15/11: Đạt / Không đạt (Hòa) ───────────────
+# ─────────────── Đạt / Không đạt ───────────────
 
 
 def test_schema_and_prompt_have_only_full_and_none():

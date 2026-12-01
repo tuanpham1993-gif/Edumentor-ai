@@ -1,4 +1,4 @@
-"""Thông báo trong app — chuông trên header (module 01 · Tuấn · 11/11/2026).
+"""Thông báo trong app — chuông trên header.
 
     notify(...)        — tạo thông báo. CHỈ FLUSH: gọi bên trong transaction của module khác,
                          module đó commit một lần (giống add_learning_from_course / mark_known).
@@ -8,7 +8,7 @@
 
 Giữ tối đa KEEP_MAX thông báo / người và không quá KEEP_DAYS ngày — dọn ngay khi tạo thông báo mới.
 
-Ví dụ module khác dùng (Khôi, Hòa, Tâm):
+Ví dụ module khác dùng:
     from app.services import notification_service
     notification_service.notify(db, user_id, "course_recommended", "Có khóa học mới phù hợp", link="/courses/12")
     db.commit()   # module của bạn commit
@@ -22,7 +22,7 @@ from sqlalchemy.orm import Session
 from app.models.notification import TYPES, Notification
 from app.repositories import notification_repository as repo
 
-KEEP_MAX = 100  # tối đa 100 thông báo mỗi người (chốt 11/11)
+KEEP_MAX = 100  # tối đa 100 thông báo mỗi người
 KEEP_DAYS = 90  # và không quá 90 ngày
 
 
@@ -73,7 +73,7 @@ def renotify(
     source_id: int,
 ) -> Notification:
     """Như notify, nhưng nếu đã có thông báo cùng (loại, source_id) thì CẬP NHẬT nó: nội dung mới, đặt lại
-    "chưa đọc", đưa lên đầu danh sách (17/11 — admin chấm lại bài ôn tập, điểm đổi). Chỉ flush."""
+    "chưa đọc", đưa lên đầu danh sách (admin chấm lại bài ôn tập, điểm đổi). Chỉ flush."""
     existing = repo.get_for_source(db, user_id, type_, source_id)
     if existing is None:
         return notify(db, user_id, type_, title, body=body, link=link, source_id=source_id)

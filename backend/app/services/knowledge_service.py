@@ -1,10 +1,10 @@
-"""Kho đoạn tri thức cho RAG khi AI soạn câu ôn tập (module 09 · Tuấn · G3a, 24/11/2026).
+"""Kho đoạn tri thức cho RAG khi AI soạn câu ôn tập.
 
     ensure_chunks(db, skill_id, write=...)  → kỹ năng chưa đủ TARGET_CHUNKS đoạn thì AI viết thêm từ mô tả khóa, lưu NGAY
-                                             (source='ai', dùng trước kiểm sau — D1), tính embedding. G3d gọi ở bước 1.
+                                             (source='ai', dùng trước kiểm sau), tính embedding. Việc soạn ở nền gọi ở bước 1.
     create_chunk / update_chunk / delete_chunk → admin thêm / sửa / xóa (source='admin'), tính lại embedding.
 
-Chỉ viết cho kỹ năng MỞ (G3.0) có mô tả khóa đủ dài (D7). Đoạn AI viết sai khung / lẫn quảng cáo → viết lại 1 lần kèm
+Chỉ viết cho kỹ năng MỞ có mô tả khóa đủ dài. Đoạn AI viết sai khung / lẫn quảng cáo → viết lại 1 lần kèm
 lỗi; vẫn chưa đủ → báo lỗi, KHÔNG lưu bừa. `write(...)` / `embed(...)` truyền vào → test dùng AI giả, không gọi mạng.
 Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.1.
 """

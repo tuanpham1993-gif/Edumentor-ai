@@ -1,4 +1,4 @@
-/* Header học viên — chép từ màn demo (_header_12adu), FĐ7 08/11. */
+/* Header học viên — chép từ màn demo (_header_12adu). */
 .header {
   position: sticky;
   top: 0;
@@ -58,7 +58,7 @@
   font-size: 14px;
 }
 
-/* ---------- Hover "nhấc lên" (08/11, Tuấn) ----------
+/* ---------- Hover "nhấc lên" ----------
    Rê chuột / Tab tới: chữ nhấc lên 3px, nền viên thuốc vàng nhạt hiện ra, quầng sáng bên dưới,
    gạch chân vàng chạy ra từ giữa. Người dùng chọn "giảm chuyển động" → reduced-motion.css tắt chuyển động. */
 .link {
@@ -106,7 +106,7 @@
 .active:hover::after { transform: scaleX(1); }
 
 
-/* Chuông + menu avatar (11/11) */
+/* Chuông + menu avatar */
 .account {
   flex-shrink: 0;
   display: flex;

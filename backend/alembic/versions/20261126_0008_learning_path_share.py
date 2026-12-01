@@ -1,5 +1,4 @@
-"""Chia sẻ lộ trình — các cột mới của learning_paths (tính năng của Khôi, nhánh Khoi/ShareNotePath; migration Tuấn viết
-khi gộp 26/11/2026).
+"""Chia sẻ lộ trình — các cột mới của learning_paths.
 
 - learning_paths + is_shared, share_code (duy nhất), shared_at, clone_count, cloned_from_id (→ learning_paths, SET NULL)
 - index ix_learning_paths_share_code (duy nhất), ix_learning_paths_student_id

@@ -1,4 +1,4 @@
-// API thông báo — chuông trên header (module 01 · Tuấn · 11/11/2026). client.js tự gắn token + tự refresh.
+// API thông báo — chuông trên header. client.js tự gắn token + tự refresh.
 // Backend: backend/app/routers/v1/endpoints/notifications.py
 import client from './client.js';
 

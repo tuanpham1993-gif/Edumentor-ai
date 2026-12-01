@@ -1,6 +1,6 @@
-"""G3e — chống học thuộc đáp án (Tuấn · 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md D29, mục 7.6).
+"""Chống học thuộc đáp án.
 
-P2 tránh câu của 3 lượt nộp gần nhất (lặp thì lặp câu cũ nhất) · P3 lượt chưa Đạt ẩn bài mẫu tự luận ·
+Tránh câu của 3 lượt nộp gần nhất (lặp thì lặp câu cũ nhất) · lượt chưa Đạt ẩn bài mẫu tự luận ·
 P4 bài chép bài mẫu → cờ "cần xem lại", không đổi điểm. Chạy:  python -m pytest tests/test_anti_memorization.py -v
 """
 
@@ -16,7 +16,7 @@ from app.repositories import review_repository as repo
 from app.services import review_service
 from tests.test_review_api import bank_312, start, user_of  # noqa: F401 — fixture khóa 312 (40 câu)
 
-# ─────────────── P2 ───────────────
+# ─────────────── tránh câu của các lượt gần nhất ───────────────
 
 
 def test_pick_from_bank_repeats_oldest_first():
@@ -56,7 +56,7 @@ def test_third_attempt_avoids_first_two(client, bank_312, student_headers, db_se
     assert len(avoid) >= 15
 
 
-# ─────────────── P3 ───────────────
+# ─────────────── lượt chưa Đạt ẩn đáp án ───────────────
 
 
 def _graded_attempt(client, headers, db, *, passed):
@@ -89,7 +89,7 @@ def test_result_hides_answers_until_passed(
     assert body["answers_hidden"] == (essay_hidden or mcq_hidden)
 
 
-# ─────────────── P4 ───────────────
+# ─────────────── cờ chép bài mẫu ───────────────
 
 MODEL = "Model answer: A container shares the host operating system kernel, so it does not boot a full guest system."
 

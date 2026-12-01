@@ -1,4 +1,4 @@
-"""Nhãn phạm vi kỹ năng (G3.0) ↔ file JSON (module 09 · Tuấn · P12, làm cùng G3d-1 25/11/2026).
+"""Nhãn phạm vi kỹ năng ↔ file JSON.
 
 Nhãn Mở / Không mở / Chưa rõ do AI gắn (5.893 kỹ năng, tốn ~60 lần gọi Gemini) chỉ nằm trên DB máy chạy lệnh phân loại →
 máy khác / Docker lần đầu = không kỹ năng nào Mở = G3 không soạn được đề. File `data/review/skill_scopes.json` đi theo

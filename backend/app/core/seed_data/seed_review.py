@@ -1,14 +1,14 @@
-"""Nạp ngân hàng câu hỏi + tài liệu tri thức ôn tập từ file JSON (module 09 · Tuấn · GĐ1, 09/11/2026).
+"""Nạp ngân hàng câu hỏi + tài liệu tri thức ôn tập từ file JSON.
 
 Chạy (trong thư mục backend):
     python -m app.core.seed_data.seed_review                                   # mặc định data/review/course_312_en.json
     python -m app.core.seed_data.seed_review --file data/review/course_37.json
     python -m app.core.seed_data.seed_review --apply-changes                   # áp thay đổi của file vào câu ĐÃ có
-    # Chuyển sang ngân hàng tiếng Anh (D1, 13/11) — nạp bản tiếng Anh + ngừng dùng bản tiếng Việt, cùng 1 giao dịch:
+    # Chuyển sang ngân hàng tiếng Anh — nạp bản tiếng Anh + ngừng dùng bản tiếng Việt, cùng 1 giao dịch:
     python -m app.core.seed_data.seed_review --file data/review/course_312_en.json --retire data/review/archive/course_312.json
 
 - KIỂM TRA TRƯỚC, GHI SAU: dữ liệu sai ở đâu → in TẤT CẢ lỗi, không ghi gì vào DB.
-- QT4 (chốt 12/11): DATABASE là nơi lưu chính (admin sửa trên trang quản trị). Seed mặc định CHỈ THÊM câu chưa có
+- DATABASE là nơi lưu chính (admin sửa trên trang quản trị). Seed mặc định CHỈ THÊM câu chưa có
   (tìm theo `code`); câu đã có mà nội dung khác file → chỉ BÁO, KHÔNG ghi đè (tránh xóa mất phần admin đã sửa).
   `--apply-changes`: áp thay đổi của file qua review_bank_service.update_question → câu đã có trong bài làm thì tạo
   PHIÊN BẢN MỚI (bài cũ giữ bản cũ — tránh lỗi 11/11 sửa đè đáp án làm lịch sử sai).
@@ -35,12 +35,12 @@ from app.models.knowledge_chunk import KnowledgeChunk
 from app.models.review_question import ReviewQuestion
 from app.services import review_bank_service
 
-# 21/11: file chuyển từ backend/scripts/ vào app/core/seed_data/ (Hòa đề nghị) → backend/ là parents[3]
+# file chuyển từ backend/scripts/ vào app/core/seed_data/ → backend/ là parents[3]
 BACKEND_DIR = Path(__file__).resolve().parents[3]
 EXCLUSION_GROUP_MAX = 50  # review_question_meta.exclusion_group String(50)
 DEFAULT_FILE = BACKEND_DIR / "data" / "review" / "course_312_en.json"
 # Bản tiếng Việt khóa 312 (ngừng nạp từ 14/11): lưu trữ cho lệnh --retire, test bộ chấm tiếng Việt và
-# scripts/review_grader_holdout.py — dọn 21/11/2026.
+# scripts/review_grader_holdout.py.
 VI_ARCHIVE_FILE = BACKEND_DIR / "data" / "review" / "archive" / "course_312.json"
 
 
@@ -115,7 +115,7 @@ def check_against_db(db: Session, data: dict) -> list[str]:
 def seed_bank(db: Session, data: dict, *, apply_changes: bool = False) -> dict:
     """Ghi vào DB (chỉ flush — main() commit). Gọi SAU khi validate_bank + check_against_db không lỗi.
 
-    Câu hỏi (QT4): chưa có → thêm (phiên bản 1); có rồi, giống file → bỏ qua; khác file → chỉ ghi mã vào
+    Câu hỏi: chưa có → thêm (phiên bản 1); có rồi, giống file → bỏ qua; khác file → chỉ ghi mã vào
     `questions_differ` (không đè) trừ khi apply_changes=True (sửa tại chỗ / tạo phiên bản mới nếu đã có bài làm).
     """
     skills = data["skills"]
@@ -165,7 +165,7 @@ def seed_bank(db: Session, data: dict, *, apply_changes: bool = False) -> dict:
             counts["questions_added"] += 1
             continue
         differs = sorted(f for f, v in wanted.items() if getattr(row, f) != v)
-        if "exclusion_group" in q:  # 7.5b (27/11): file CÓ khai trường này mới đụng tới (null = bỏ nhóm)
+        if "exclusion_group" in q:  # File CÓ khai trường này mới đụng tới (null = bỏ nhóm)
             meta = review_bank_service.ensure_meta(db, row)
             if meta.exclusion_group != q["exclusion_group"]:
                 if apply_changes:  # nhóm là trường sửa nhỏ → sửa tại chỗ, câu đã có bài làm KHÔNG sinh phiên bản 2
@@ -179,7 +179,7 @@ def seed_bank(db: Session, data: dict, *, apply_changes: bool = False) -> dict:
         if not differs:
             counts["questions_unchanged"] += 1
         elif not apply_changes:
-            counts["questions_differ"].append(q["code"])  # QT4: chỉ báo, không ghi đè
+            counts["questions_differ"].append(q["code"])  # chỉ báo, không ghi đè
         else:
             result = review_bank_service.update_question(
                 db, row, {f: wanted[f] for f in differs}, note=f"seed --apply-changes: {', '.join(differs)}"
@@ -190,7 +190,7 @@ def seed_bank(db: Session, data: dict, *, apply_changes: bool = False) -> dict:
 
 
 def retire_bank(db: Session, old: dict) -> dict:
-    """Ngừng dùng một ngân hàng cũ (vd bản tiếng Việt khi chuyển sang tiếng Anh — D1, 13/11):
+    """Ngừng dùng một ngân hàng cũ (vd bản tiếng Việt khi chuyển sang tiếng Anh):
     - câu hỏi có mã trong file cũ → TẮT (không xóa: bài làm cũ vẫn trỏ tới, lịch sử vẫn xem đúng);
     - đoạn tri thức có mã trong file cũ → XÓA (bảng không có cột bật / tắt; giữ lại thì RAG lấy lẫn hai ngôn ngữ).
       Câu hỏi đang trỏ tới đoạn đó → chunk_id = NULL trước (không phụ thuộc DB có bật ON DELETE SET NULL hay không).

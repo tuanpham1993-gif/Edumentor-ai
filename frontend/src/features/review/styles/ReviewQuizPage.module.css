@@ -1,5 +1,5 @@
-/* Làm bài ôn tập — màn demo ReviewQuiz (module 09 · Tuấn · GĐ4, 09/11/2026). */
-/* 29/11 (chế độ tập trung): cả khối làm bài căn giữa màn hình theo chiều dọc */
+/* Làm bài ôn tập — màn demo ReviewQuiz. */
+/* Chế độ tập trung: cả khối làm bài căn giữa màn hình theo chiều dọc */
 .screen {
   flex: 1;
   display: flex;
@@ -241,7 +241,7 @@
   .topActions { width: 100%; justify-content: space-between; }
 }
 
-/* 20/11 — đồng hồ đếm ngược khi bị chặn nộp dồn dập (429) */
+/* đồng hồ đếm ngược khi bị chặn nộp dồn dập (429) */
 .cooldown {
   display: grid;
   grid-template-columns: auto 1fr;

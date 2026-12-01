@@ -1,4 +1,4 @@
-"""Test giới hạn tần suất đăng nhập / đăng ký / quên & đặt lại mật khẩu (module 01 · Tuấn · 19/11/2026).
+"""Test giới hạn tần suất đăng nhập / đăng ký / quên & đặt lại mật khẩu.
 
 Chạy:  python -m pytest tests/test_rate_limit.py -v      (trong thư mục backend)
 """

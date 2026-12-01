@@ -1,8 +1,8 @@
-// Duyệt câu hỏi — /mentor/review (module 09 · Tuấn · G3f, 25/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md D19–D23).
-// Mentor xem câu AI soạn (đã dùng ngay cho học viên — D1): câu hỏi, đáp án, giải thích / barem, đoạn tài liệu AI dựa vào.
+// Duyệt câu hỏi — /mentor/review.
+// Mentor xem câu AI soạn (đã dùng ngay cho học viên): câu hỏi, đáp án, giải thích / barem, đoạn tài liệu AI dựa vào.
 //   Đạt           → câu được đánh dấu "Mentor đã duyệt"
-//   Phản ánh lỗi  → câu TẮT NGAY, chuyển admin xác nhận (D20); admin xử lý xong → chuông báo mentor
-// Mentor KHÔNG sửa / xóa / bật tắt câu (D23). Chỉ câu AI soạn (D21). Admin vào được để kiểm tra.
+//   Phản ánh lỗi  → câu TẮT NGAY, chuyển admin xác nhận; admin xử lý xong → chuông báo mentor
+// Mentor KHÔNG sửa / xóa / bật tắt câu. Chỉ câu AI soạn. Admin vào được để kiểm tra.
 import { useCallback, useEffect, useState } from 'react';
 
 import * as mentorApi from '../../../api/mentorReview.api.js';

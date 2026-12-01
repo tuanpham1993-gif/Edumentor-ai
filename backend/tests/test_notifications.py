@@ -1,4 +1,4 @@
-"""Test thông báo trong app — chuông trên header (module 01 · Tuấn · 11/11/2026).
+"""Test thông báo trong app — chuông trên header.
 
 Chạy:  python -m pytest tests/test_notifications.py -v      (trong thư mục backend)
 """

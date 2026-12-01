@@ -1,4 +1,4 @@
-# Model tài khoản của Tuấn
+# Model tài khoản
 from app.models.user import Users
 from app.models.auth_token import PasswordResetToken, RefreshToken
 from app.models.user_course import UserCourse
@@ -7,7 +7,7 @@ from app.models.user_profile import UserProfile
 from app.models.notification import Notification
 from app.models.email_preference import EmailPreference
 
-# Model khóa học, kỹ năng, lộ trình của Hòa
+# Model khóa học, kỹ năng, lộ trình
 from app.models.course import Courses
 from app.models.skill import Skills
 from app.models.course_skill import CourseSkill
@@ -25,7 +25,7 @@ from app.models.learner_profile import LearnerProfile
 from app.models.learning_path_graph import LearningPathGraph
 from app.models.profile_reference import Certification, TechnicalDomain
 
-# Model ôn tập của Tuấn
+# Model ôn tập
 from app.models.knowledge_chunk import KnowledgeChunk
 from app.models.review_question import ReviewQuestion
 from app.models.review_question_meta import ReviewQuestionMeta
@@ -35,11 +35,11 @@ from app.models.review_skill_scope import ReviewSkillScope
 from app.models.review_question_report import ReviewQuestionReport
 from app.models.review_generation_job import ReviewGenerationJob
 
-# Model chatbot Tutor của Tâm
+# Model chatbot Tutor
 from app.models.chat_session import ChatSession
 from app.models.chat_message import ChatMessage
 
-# Model Feedback của Tâm
+# Model Feedback
 from app.models.feedback import Feedback
 
 

@@ -1,4 +1,4 @@
-/* Cảnh 3D ánh sáng chuyển động (FĐ7, 08/11) — xem AuthScene.jsx.
+/* Cảnh 3D ánh sáng chuyển động — xem AuthScene.jsx.
    Chỉ dùng transform / opacity cho chuyển động → GPU vẽ, mượt, không làm giật trang. */
 .scene {
   position: absolute;

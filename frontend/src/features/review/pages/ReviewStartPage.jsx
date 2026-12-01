@@ -1,15 +1,15 @@
-// Bắt đầu ôn tập (module 09 · Tuấn · GĐ4, 09/11/2026) — màn demo ReviewStart, route /courses/:courseId/review.
-//   - Cấu trúc đề (chốt 09/11): 15 câu = 12 trắc nghiệm + 3 tự luận, đạt ≥ 6/10, làm lại không giới hạn.
+// Bắt đầu ôn tập — màn demo ReviewStart, route /courses/:courseId/review.
+//   - Cấu trúc đề: 15 câu = 12 trắc nghiệm + 3 tự luận, đạt ≥ 6/10, làm lại không giới hạn.
 //   - Có lượt đang làm dở → nút "Tiếp tục bài đang làm" (backend trả lại đúng lượt đó).
 //   - Chưa thể ôn (chưa tham gia / đã bỏ khóa / chưa có đề) → hiện lý do, ẩn nút Bắt đầu.
-//   - 20/11: vào từ huy hiệu trên đồ thị lộ trình → nút "← Quay lại lộ trình" (reviewReturn.js).
-//   - 19/11: đủ 5 bài làm dở (khóa khác) → danh sách bài dở với Tiếp tục / Bỏ bài; bài dở của khóa này có "Bỏ bài này".
-//   - G2 (22/11): route /skills/:skillId/review?path= — ôn theo KỸ NĂNG (mở từ huy hiệu node lộ trình): 15 câu của
+//   - vào từ huy hiệu trên đồ thị lộ trình → nút "← Quay lại lộ trình" (reviewReturn.js).
+//   - đủ 5 bài làm dở (khóa khác) → danh sách bài dở với Tiếp tục / Bỏ bài; bài dở của khóa này có "Bỏ bài này".
+//   - route /skills/:skillId/review?path= — ôn theo KỸ NĂNG (mở từ huy hiệu node lộ trình): 15 câu của
 //     cùng kỹ năng, không cần tham gia khóa; đạt → chỉ kỹ năng này "Đã biết".
-//   - G3d-2 (25/11): kỹ năng thiếu câu → bấm Bắt đầu, backend trả 202 → màn "AI đang soạn đề… bước x/4", hỏi tiến độ
-//     3 giây / lần; xong → hiện hộp xác nhận (29/11); lỗi → nút Thử lại (chỉ soạn phần còn thiếu). Không chuông (D28).
-//   - 29/11: bài MỚI luôn qua hộp "Đề ôn tập đã sẵn sàng"; lượt làm chỉ tạo khi bấm "Bắt đầu làm bài".
-//     Bài đang dở → "Tiếp tục làm bài" vào luôn. Docs: docs/Review-Che-Do-Tap-Trung.md.
+//   - kỹ năng thiếu câu → bấm Bắt đầu, backend trả 202 → màn "AI đang soạn đề… bước x/4", hỏi tiến độ
+//     3 giây / lần; xong → hiện hộp xác nhận; lỗi → nút Thử lại (chỉ soạn phần còn thiếu). Không chuông.
+//   - bài MỚI luôn qua hộp "Đề ôn tập đã sẵn sàng"; lượt làm chỉ tạo khi bấm "Bắt đầu làm bài".
+//     Bài đang dở → "Tiếp tục làm bài" vào luôn.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
@@ -21,7 +21,7 @@ import { formatDateTime } from '../../../utils/formatters.js';
 import AbandonAttemptButton from '../components/AbandonAttemptButton.jsx';
 import GenerationProgress from '../components/GenerationProgress.jsx';
 import ReviewStartDialog, { OpeningScreen } from '../components/ReviewStartDialog.jsx';
-import TempJoinCourseButton from '../components/TempJoinCourseButton.jsx'; // TẠM — xóa khi Khôi có trang khóa học
+import TempJoinCourseButton from '../components/TempJoinCourseButton.jsx';
 import { formatScore, targetTitle } from '../reviewFormat.js';
 import { attemptKey, courseKey, readReturn, saveReturn, skillKey } from '../reviewReturn.js';
 import styles from '../styles/ReviewStartPage.module.css';
@@ -31,7 +31,7 @@ const RUNNING = ['queued', 'running'];
 
 const BLOCK_TITLES = {
   no_question_bank: 'Bài ôn tập chưa sẵn sàng',
-  // G2: kỹ năng chưa đủ câu → AI soạn khi thiếu là bước sau (G3)
+  // kỹ năng chưa đủ câu → AI soạn khi thiếu là bước sau
   too_many_unfinished: 'Bạn đang có nhiều bài làm dở',
 };
 
@@ -45,14 +45,14 @@ function CheckIcon() {
 
 export default function ReviewStartPage() {
   const { courseId, skillId } = useParams();
-  const isSkill = Boolean(skillId); // G2: ôn theo kỹ năng
+  const isSkill = Boolean(skillId); // ôn theo kỹ năng
   const pathId = Number(useSearchParams()[0].get('path')) || null;
   const navigate = useNavigate();
   const [info, setInfo] = useState(null);
   const [loadError, setLoadError] = useState(null); // { status, message }
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
-  const [generation, setGeneration] = useState(null); // G3d: việc AI soạn đề đang theo dõi
+  const [generation, setGeneration] = useState(null); // việc AI soạn đề đang theo dõi
   const finished = useRef(false); // đã xử lý việc soạn xong (tránh hỏi 2 lần)
   const [confirming, setConfirming] = useState(false); // hộp "Đề ôn tập đã sẵn sàng"
   const [opening, setOpening] = useState(false); // màn phủ "Đang mở bài..."
@@ -63,7 +63,7 @@ export default function ReviewStartPage() {
     try {
       const data = await (isSkill ? reviewApi.getSkillReviewInfo(skillId) : reviewApi.getReviewInfo(courseId));
       setInfo(data);
-      // G3d: vào lại trang khi AI vẫn đang soạn → hiện tiến độ tiếp (việc đã lỗi từ trước thì không hiện lại)
+      // vào lại trang khi AI vẫn đang soạn → hiện tiến độ tiếp (việc đã lỗi từ trước thì không hiện lại)
       if (data.generation && RUNNING.includes(data.generation.status)) setGeneration(data.generation);
     } catch (error) {
       setLoadError(parseApiError(error));
@@ -84,7 +84,7 @@ export default function ReviewStartPage() {
     try {
       const result = await (isSkill ? reviewApi.startSkillReview(skillId, pathId) : reviewApi.startReview(courseId));
       if (result.generation) {
-        // G3d: thiếu câu → AI đang soạn ở nền
+        // thiếu câu → AI đang soạn ở nền
         finished.current = false;
         setGeneration(result.generation);
         setOpening(false);
@@ -92,7 +92,7 @@ export default function ReviewStartPage() {
         exitFullscreen();
         return;
       }
-      // 20/11: đến từ đồ thị lộ trình → chép địa chỉ lộ trình sang bài làm (màn Kết quả có nút quay lại)
+      // đến từ đồ thị lộ trình → chép địa chỉ lộ trình sang bài làm (màn Kết quả có nút quay lại)
       if (returnTo) saveReturn(attemptKey(result.attempt_id), returnTo);
       navigate(`/review/${result.attempt_id}`, { state: { attempt: result } }); // màn phủ giữ tới khi đổi trang
     } catch (error) {
@@ -108,7 +108,7 @@ export default function ReviewStartPage() {
     }
   }, [isSkill, skillId, pathId, courseId, returnTo, navigate, load]);
 
-  // 29/11: bấm Bắt đầu / Thử lại / soạn xong → hỏi lại thông tin MỚI rồi mới quyết định:
+  // bấm Bắt đầu / Thử lại / soạn xong → hỏi lại thông tin MỚI rồi mới quyết định:
   //   có bài dở → vào luôn · bị chặn → hiện lý do · còn thiếu câu → gọi API để AI soạn · đủ câu → hộp xác nhận.
   const prepare = useCallback(async () => {
     setStarting(true);
@@ -138,7 +138,7 @@ export default function ReviewStartPage() {
     createAttempt();
   }
 
-  // G3d: đang soạn → hỏi tiến độ; xong → hỏi người học (không tự mở đề)
+  // đang soạn → hỏi tiến độ; xong → hỏi người học (không tự mở đề)
   useEffect(() => {
     if (!generation) return undefined;
     if (generation.status === 'done') {
@@ -151,7 +151,7 @@ export default function ReviewStartPage() {
     if (!RUNNING.includes(generation.status)) return undefined;
     const timer = setTimeout(async () => {
       try {
-        setGeneration(await reviewApi.getSkillGeneration(skillId, generation.job_id)); // 25/11: đúng việc đang chờ
+        setGeneration(await reviewApi.getSkillGeneration(skillId, generation.job_id)); // đúng việc đang chờ
       } catch {
         setGeneration((g) => ({ ...g })); // lỗi mạng tạm thời → hỏi lại lần sau
       }

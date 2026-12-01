@@ -1,4 +1,4 @@
-// Trang "Giao diện" trong Cài đặt tài khoản (module 01 · Tuấn · 11/11/2026) — theo thiết kế Tuấn gửi.
+// Trang "Giao diện" trong Cài đặt tài khoản — theo thiết kế.
 //   - Chế độ màu: Tối / Sáng / Theo hệ thống (theo Windows / điện thoại, tự đổi khi hệ thống đổi).
 //   - Cỡ chữ: Nhỏ / Vừa / Lớn — chỉ áp cho NỘI DUNG bài học và câu hỏi ôn tập (biến CSS --reading-scale).
 //   - Giảm chuyển động: tắt hiệu ứng (đồ thị, đèn, chuyển trang…) — styles/reduced-motion.css.

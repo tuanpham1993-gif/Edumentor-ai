@@ -1,4 +1,4 @@
-// Trang CẦN ĐĂNG NHẬP: khách → chuyển /login, nhớ trang định vào để quay lại sau. (FĐ2)
+// Trang CẦN ĐĂNG NHẬP: khách → chuyển /login, nhớ trang định vào để quay lại sau.
 // Đây chỉ là lớp tiện cho người dùng — backend vẫn kiểm tra token ở mọi API (NFR-05).
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 

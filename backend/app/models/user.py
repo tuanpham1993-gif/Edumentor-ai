@@ -1,4 +1,4 @@
-"""Model bảng `users` — tài khoản người dùng (module 01 · Tuấn · GĐ1, 05/11/2026).
+"""Model bảng `users` — tài khoản người dùng.
 
 Lớp MODEL: mô tả bảng bằng Python; khi server khởi động, `create_all()` đọc model
 (phải được import trong `models/__init__.py`) và tự tạo bảng trong PostgreSQL.
@@ -44,12 +44,12 @@ class Users(Base):  # Kế thừa Base → SQLAlchemy biết đây là một b�
 
     # Ràng buộc ở tầng DB: role chỉ được là 'student', 'mentor' hoặc 'admin' (FR-40).
     # Dù code có lỗi, DB vẫn không cho lưu role lạ như 'superuser'.
-    # 'mentor' (25/11 — docs/Review-AI-Tu-Soan-On-Tap.md D19–D23): duyệt câu ôn tập AI soạn; vẫn học như học viên.
+    # 'mentor': duyệt câu ôn tập AI soạn; vẫn học như học viên.
     __table_args__ = (
         CheckConstraint("role IN ('student', 'mentor', 'admin')", name="ck_users_role"),
     )
 
-    # Thông tin cá nhân thêm (12/11) — bảng user_profiles, tải kèm khi đọc user (selectin: 1 truy vấn nhỏ)
+    # Thông tin cá nhân thêm — bảng user_profiles, tải kèm khi đọc user (selectin: 1 truy vấn nhỏ)
     profile = relationship(
         "UserProfile", uselist=False, lazy="selectin", cascade="all, delete-orphan", passive_deletes=True
     )

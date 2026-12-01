@@ -1,11 +1,11 @@
-"""Tự nạp đề ôn tập khi KHỞI TẠO database lần đầu (module 09 · Tuấn · 21/11/2026 — Hòa đề nghị).
+"""Tự nạp đề ôn tập khi KHỞI TẠO database lần đầu 
 
 Làm thay 4 lệnh tay khi chạy Docker lần đầu:
     python -m app.core.seed_data.seed_review --file data/review/course_312_en.json   (… và mọi course_*_en.json)
     python -m app.core.seed_data.build_embeddings
 Chỉ chạy khi bảng review_questions TRỐNG — đã có đề thì bỏ qua (không đè phần admin đã sửa / xóa). File đề mới thêm
 sau này vào database đã có đề → vẫn nạp bằng lệnh tay (backend/data/review/README.md).
-Gọi từ init_db() SAU seed_data() của Hòa (cần khóa học + kỹ năng đã có). Lỗi bất kỳ chỉ ghi log, không làm dừng
+Gọi từ init_db() SAU seed_data() (cần khóa học + kỹ năng đã có). Lỗi bất kỳ chỉ ghi log, không làm dừng
 backend. Embedding tính ở luồng nền (mô hình dùng chung với review_rag_service) → khởi động không chậm.
 """
 
@@ -106,7 +106,7 @@ def run(session_factory) -> dict:
 
 
 def _seed_scopes(session_factory) -> None:
-    """P12 (G3d-1, 25/11): bảng nhãn phạm vi kỹ năng trống → nạp data/review/skill_scopes.json. Lỗi chỉ ghi log."""
+    """Bảng nhãn phạm vi kỹ năng trống → nạp data/review/skill_scopes.json. Lỗi chỉ ghi log."""
     from app.core.seed_data.skill_scopes_json import seed_scopes_if_empty
 
     try:

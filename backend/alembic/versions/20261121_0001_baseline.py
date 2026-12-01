@@ -1,6 +1,6 @@
-"""Bản mốc: 24 bảng đúng như create_all tạo ở mọi máy ngày 21/11/2026 (Tuấn · G2a).
+"""Bản mốc: 24 bảng đúng như create_all tạo ở mọi máy ngày 21/11/2026.
 
-Sinh bằng `alembic revision --autogenerate` trên database trống; database thật (máy Tuấn) so với model: 0 khác biệt.
+Sinh bằng `alembic revision --autogenerate` trên database trống; database thật so với model: 0 khác biệt.
 - Database đã có bảng nhưng chưa có Alembic → app/core/migrations.py tự `stamp` bản này (không chạy upgrade()).
 - Database trống → create_all + `stamp head`. upgrade() ở đây chỉ dùng khi tự chạy `alembic upgrade head` trên DB trống.
 

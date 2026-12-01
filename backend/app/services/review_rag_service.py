@@ -1,4 +1,4 @@
-"""RAG — tìm đoạn tri thức liên quan nhất cho một kỹ năng (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""RAG — tìm đoạn tri thức liên quan nhất cho một kỹ năng.
 
     retrieve_chunks(db, skill_id, query) → các đoạn của kỹ năng, xếp theo cosine(vector câu hỏi, vector đoạn)
 
@@ -24,7 +24,7 @@ from app.repositories import review_repository
 logger = logging.getLogger(__name__)
 
 TOP_K = 3  # số đoạn đưa vào ngữ cảnh cho mỗi kỹ năng
-GRADING_TOP_K = 2  # B9: số đoạn kèm theo khi CHẤM một câu tự luận (Model B)
+GRADING_TOP_K = 2  # số đoạn kèm theo khi CHẤM một câu tự luận (Model B)
 
 Embedder = Callable[[str], list[float] | None]
 
@@ -37,7 +37,7 @@ def cosine(a: list[float], b: list[float]) -> float:
     return dot / norm if norm else 0.0
 
 
-# Luồng nạp nền + request đầu tiên có thể gọi CÙNG LÚC → khóa + kiểm tra lại bên trong khóa → chỉ nạp MỘT lần (12/11)
+# Luồng nạp nền + request đầu tiên có thể gọi CÙNG LÚC → khóa + kiểm tra lại bên trong khóa → chỉ nạp MỘT lần
 _MODEL_LOCK = threading.Lock()
 _model_state: dict = {}  # {"model": SentenceTransformer | None} sau khi đã thử nạp
 
@@ -54,7 +54,7 @@ def _load_model():
 
 def load_or_download_model():
     """Như _load_model, nhưng máy MỚI chưa có mô hình (_try_load chỉ đọc file đã tải: local_files_only) thì TẢI về
-    một lần vào HF_HOME rồi dùng luôn cho RAG (Tuấn 21/11 — Docker lần đầu không có ai chạy build_embeddings tay).
+    một lần vào HF_HOME rồi dùng luôn cho RAG (Docker lần đầu không có ai chạy build_embeddings tay).
     Chỉ gọi từ luồng nền tự nạp đề, KHÔNG gọi trong request (request không bao giờ chờ tải mô hình). Lỗi → None."""
     model = _load_model()
     if model is not None:
@@ -84,7 +84,7 @@ def _try_load():
 
 
 def warm_up_nlp() -> bool:
-    """Nạp sẵn dữ liệu NLTK của khối 1 tiền xử lý / chấm từ khóa (B12, 16/11): NLTK chỉ đọc dữ liệu từ đĩa ở lần gọi
+    """Nạp sẵn dữ liệu NLTK của khối 1 tiền xử lý / chấm từ khóa: NLTK chỉ đọc dữ liệu từ đĩa ở lần gọi
     ĐẦU TIÊN → lần nộp bài đầu sau khi khởi động chậm thêm ~8 s (đo trên Docker). Lỗi chỉ ghi log, không chặn."""
     try:
         from app.ai.review.text_pipeline import preprocess
@@ -97,7 +97,7 @@ def warm_up_nlp() -> bool:
 
 
 def warm_up_in_background() -> None:
-    """Nạp sẵn mô hình embedding ở LUỒNG NỀN lúc bật server (12/11).
+    """Nạp sẵn mô hình embedding ở LUỒNG NỀN lúc bật server.
 
     Trước đây mô hình chỉ nạp ở request ôn tập ĐẦU TIÊN → request đó có lúc > 60 giây (đo 11/11).
     Chạy nền nên server vẫn khởi động ngay; request tới trước khi nạp xong thì chờ phần còn lại
@@ -157,7 +157,7 @@ def retrieve_chunks(
     return results[:top_k]
 
 
-# ─────────────── B9 (15/11): RAG khi CHẤM tự luận (Model B) ───────────────
+# ─────────────── RAG khi CHẤM tự luận (Model B) ───────────────
 
 
 def grading_query(question: dict) -> str:

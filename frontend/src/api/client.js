@@ -1,4 +1,4 @@
-// axios dùng chung cho MỌI lời gọi API (module 01 · Tuấn · FĐ1, 07/11/2026).
+// axios dùng chung cho MỌI lời gọi API.
 //
 // 1. Tự gắn header "Authorization: Bearer <access_token>" vào mọi request.
 // 2. Gặp 401 (access token hết hạn sau 30 phút) → tự gọi POST /auth/refresh → lưu cặp token mới
@@ -7,14 +7,14 @@
 //    (Backend xoay vòng refresh token: gửi cùng một token 2 lần → bị coi là đánh cắp
 //     → thu hồi MỌI phiên. Refresh 2 lần song song sẽ tự đăng xuất người dùng.)
 // 4. Refresh bị TỪ CHỐI (hết 7 ngày, đã đăng xuất, đổi mật khẩu… → 4xx) → xóa token → báo "hết phiên".
-//    Refresh không tới được máy chủ (mất mạng / 5xx) → GIỮ token, chỉ báo lỗi (FĐ7 08/11).
+//    Refresh không tới được máy chủ (mất mạng / 5xx) → GIỮ token, chỉ báo lỗi.
 //
 // Các nhóm khác dùng lại file này: import client from './client.js'.
 import axios from 'axios';
 
 import { clearTokens, getAccessToken, getRefreshToken, setTokens } from './tokenStorage.js';
 
-// "/api" (tương đối) → đi qua proxy Vite sang backend :8000 (FĐ0).
+// "/api" (tương đối) → đi qua proxy Vite sang backend :8000.
 const client = axios.create({ baseURL: '/api' });
 
 // API không cần (hoặc không được) tự refresh khi 401: chính chúng là đăng nhập / làm mới.
@@ -27,7 +27,7 @@ const SKIP_REFRESH = [
   '/auth/reset-password',
 ];
 
-// authStore (FĐ2) đăng ký hàm xử lý "hết phiên" (xóa user trong state, chuyển /login).
+// authStore đăng ký hàm xử lý "hết phiên" (xóa user trong state, chuyển /login).
 // Mặc định khi chưa đăng ký: chuyển thẳng tới trang đăng nhập.
 let onSessionExpired = () => {
   if (typeof window !== 'undefined') window.location.assign('/login?expired=1');

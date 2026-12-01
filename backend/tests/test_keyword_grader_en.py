@@ -1,4 +1,4 @@
-"""Test B3 — bộ chấm từ khóa tiếng Anh + bộ chọn theo ngôn ngữ (module 09 · Tuấn · 14/11/2026).
+"""Test bộ chấm từ khóa tiếng Anh + bộ chọn theo ngôn ngữ.
 
 Chạy:  python -m pytest tests/test_keyword_grader_en.py -v      (trong thư mục backend)
 Câu mẫu: so sánh list và tuple (ví dụ trong docs/Review-AI-Grading.md).
@@ -61,7 +61,7 @@ def test_negation_blocks_main_keyword():
 
 
 def test_swapped_clauses_are_not_full():
-    """Đảo chủ thể qua "but" (QT12): không ý nào được trọn điểm."""
+    """Đảo chủ thể qua "but": không ý nào được trọn điểm."""
     answer = "A list cannot be changed after creation but a tuple can be changed whenever you want."
     out = results(answer)
     assert out[0] != "full" and out[1] != "full"
@@ -145,7 +145,7 @@ def test_vietnamese_bank_still_scores_10_through_dispatcher():
     assert sum(r["points"] for r in out) == 10
 
 
-FOR_WHILE = [  # góp ý 12/11 (QT12) — giống test_keyword_grader.EN_FOR_WHILE
+FOR_WHILE = [  # giống test_keyword_grader.EN_FOR_WHILE
     {"text": "for: when the number of loops is known", "max_points": 5,
      "main_keywords": ["number of loops", "known in advance", "each element"], "sub_keywords": ["for"]},
     {"text": "while: when the number of loops is not known", "max_points": 5,
@@ -154,7 +154,7 @@ FOR_WHILE = [  # góp ý 12/11 (QT12) — giống test_keyword_grader.EN_FOR_WHI
 
 
 def test_reversed_comma_answer_blocked_by_borrow_rule():
-    """Luật chặn mượn vế (QT12): "while … number of loops, for … don't know" KHÔNG được trọn điểm."""
+    """Luật chặn mượn vế: "while … number of loops, for … don't know" KHÔNG được trọn điểm."""
     answer = "Use while when you know the number of loops, for when you don't know how many times to repeat."
     assert "full" not in results(answer, FOR_WHILE, "")
 
@@ -164,7 +164,7 @@ def test_correct_comma_answer_gets_full():
     assert results(answer, FOR_WHILE, "") == ["full", "full"]
 
 
-# ─────────────── ngân hàng tiếng Anh (B2) ───────────────
+# ─────────────── ngân hàng tiếng Anh ───────────────
 
 EN_BANK = json.loads((Path(__file__).parents[1] / "data/review/course_312_en.json").read_text(encoding="utf-8"))
 EN_ESSAYS = [q for q in EN_BANK["questions"] if q["type"] == "essay"]
@@ -184,7 +184,7 @@ def test_copying_an_english_question_scores_zero(q):
 
 
 def test_wrong_swap_result_gets_no_credit():
-    """Duyệt B2 (14/11): "a = 7" từng thành "= 7" (bỏ "a" như stopword) → bài sai "b = 7 and a = 3" vẫn được ½ ý."""
+    """Lỗi cũ: "a = 7" từng thành "= 7" (bỏ "a" như stopword) → bài sai "b = 7 and a = 3" vẫn được ½ ý."""
     q = next(q for q in EN_ESSAYS if q["code"] == "VAR-TL-06")
     out = keyword_grader_en.grade_essay(q["rubric"], "After the swap the values are b = 7 and a = 3.", q["content"])
     assert out[3]["result"] == "none"
@@ -199,7 +199,7 @@ def test_english_bank_routes_to_english_grader():
     assert not any(keyword_grading.is_vietnamese(q["rubric"], q["content"]) for q in EN_ESSAYS)
 
 
-# ─────────────── 15/11: Đạt / Không đạt (Hòa) ───────────────
+# ─────────────── Đạt / Không đạt ───────────────
 
 
 def test_dispatcher_turns_partial_into_none_with_zero_points():
@@ -217,7 +217,7 @@ MQTT_RUBRIC = [
 
 
 def test_without_blocks_main_keyword():
-    """26/11: "without a broker" KHÔNG được tính là ý "qua broker"."""
+    """Ví dụ: "without a broker" KHÔNG được tính là ý "qua broker"."""
     answer = "Clients send messages directly to each other without a broker in this design."
     assert keyword_grader_en.grade_essay(MQTT_RUBRIC, answer)[0]["result"] == "none"
     answer = "Every client sends its messages to a broker that forwards them to subscribers."
@@ -225,7 +225,7 @@ def test_without_blocks_main_keyword():
 
 
 def test_at_most_once_needs_once():
-    """26/11: "at most once" khớp nguyên cụm, không còn khớp mọi chữ "most"."""
+    """Ví dụ: "at most once" khớp nguyên cụm, không còn khớp mọi chữ "most"."""
     assert keyword_grader_en.grade_essay(MQTT_RUBRIC, "QoS 0 delivers a message at most once, it may be lost.")[1][
         "result"
     ] == "full"
@@ -241,7 +241,7 @@ NUMBER_RUBRIC = [
 
 
 def test_number_with_unit_matches_plain_keyword():
-    """27/11: "17.0 kWh" khớp từ khóa "17"; "1,000" là một số, không khớp nhầm từ khóa "1"."""
+    """Ví dụ: "17.0 kWh" khớp từ khóa "17"; "1,000" là một số, không khớp nhầm từ khóa "1"."""
     out = keyword_grader_en.grade_essay(NUMBER_RUBRIC, "The predicted energy use is 17.0 kWh for that day.")
     assert out[0]["result"] == "full"
     out = keyword_grader_en.grade_essay(NUMBER_RUBRIC, "The logger stored 1,000 readings during the whole test.")

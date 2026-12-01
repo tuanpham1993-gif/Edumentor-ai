@@ -1,8 +1,8 @@
-"""B12 — kiểm thử toàn luồng ôn tập trên Docker (module 09 · Tuấn · 16/11/2026).
+"""Kiểm thử toàn luồng ôn tập trên Docker.
 
 Đóng vai học viên, gọi ĐÚNG các API trình duyệt gọi: đăng ký → đăng nhập → tham gia khóa 312 → bắt đầu ôn tập →
 làm bài (3 câu tự luận: 1 đúng = đáp án mẫu, 1 sai / lạc đề, 1 bỏ trống) → nộp (đo thời gian, mục tiêu ≤ 20 s
-hoặc "Đang chấm") → đọc kết quả (graded_by, lý do, câu trích có thật trong bài, nhận xét — B11).
+hoặc "Đang chấm") → đọc kết quả (graded_by, lý do, câu trích có thật trong bài, nhận xét).
 
 Chạy (backend Docker đang chạy, AI_MODE=real, có khóa Gemini; trong thư mục backend):
     python scripts/b12_e2e_review.py                              # mặc định http://localhost:8001/api

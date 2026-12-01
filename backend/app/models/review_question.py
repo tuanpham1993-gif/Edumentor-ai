@@ -1,14 +1,14 @@
-"""Model bảng `review_questions` — ngân hàng câu hỏi ôn tập (module 09 · Tuấn · GĐ1, 10/11/2026).
+"""Model bảng `review_questions` — ngân hàng câu hỏi ôn tập.
 
-Mỗi dòng = một câu hỏi về MỘT kỹ năng. Hai loại (chốt 09/11):
+Mỗi dòng = một câu hỏi về MỘT kỹ năng. Hai loại:
   - type='mcq'   (trắc nghiệm, 0,5đ): level 'recognize' (Nhận biết) | 'understand' (Thông hiểu)
                  options = 4 lựa chọn (JSON), correct_index = 0..3 (vị trí đáp án đúng TRƯỚC khi xáo)
   - type='essay' (tự luận):          level 'easy' (dễ, barem 2–3 ý, 1đ) | 'advanced' (nâng cao, 4–5 ý, 2đ)
                  rubric = danh sách ý, mỗi ý:
                  {"text": "...", "max_points": 3, "main_keywords": [...], "sub_keywords": [...]}
-                 (tổng max_points = 10; chấm mock theo từ khóa — A10)
+                 (tổng max_points = 10; chấm mock theo từ khóa)
   - source: 'bank' (soạn tay, đã duyệt) | 'ai' (AI sinh, qua validator — giai đoạn 2)
-  - is_active=false: tắt câu sai thay vì xóa → lịch sử bài cũ vẫn xem được (Q10).
+  - is_active=false: tắt câu sai thay vì xóa → lịch sử bài cũ vẫn xem được.
   - code: mã duy nhất do người soạn đặt (vd "312-ITER-TN-01") → seed chạy lại không trùng.
 Số ý / tổng điểm barem do validator kiểm tra (JSON khó ràng buộc ở tầng DB).
 """
@@ -84,7 +84,7 @@ class ReviewQuestion(Base):
             name="ck_review_questions_shape",
         ),
         CheckConstraint("source IN ('bank', 'ai')", name="ck_review_questions_source"),
-        # D5: đếm "kỹ năng đã đủ câu chưa" mỗi lần nhấn node lộ trình — chỉ câu đang bật.
+        # đếm "kỹ năng đã đủ câu chưa" mỗi lần nhấn node lộ trình — chỉ câu đang bật.
         Index(
             "ix_review_questions_skill_type_level_active",
             "skill_id",

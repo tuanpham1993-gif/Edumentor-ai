@@ -1,17 +1,17 @@
-"""Ngân hàng câu hỏi ôn tập — thêm / sửa (phiên bản) / tắt / xóa (module 09 · Tuấn · GĐ7 bước 7.2, 13/11/2026).
+"""Ngân hàng câu hỏi ôn tập — thêm / sửa (phiên bản) / tắt / xóa.
 
-Dùng chung cho trang quản trị (7.3) và script seed (QT4). Các hàm ở đây CHỈ flush — người gọi commit
+Dùng chung cho trang quản trị và script seed. Các hàm ở đây CHỈ flush — người gọi commit
 (API quản trị commit một lần cho mỗi thao tác; seed commit cuối).
 
-Quy tắc (chốt 12/11, docs/Review-Assessment.md GĐ7):
-  - QT2 / QT8 — "sao chép khi sửa": câu ĐÃ có trong bài làm mà đổi nội dung → tạo DÒNG MỚI (phiên bản + 1, cùng họ),
+Quy tắc:
+  - "sao chép khi sửa": câu ĐÃ có trong bài làm mà đổi nội dung → tạo DÒNG MỚI (phiên bản + 1, cùng họ),
     dòng cũ tắt + đổi mã thành "<mã>~v<n>"; mã gốc chuyển sang dòng mới. Bài cũ vẫn trỏ dòng cũ → kết quả, lịch sử
     hiện đúng câu lúc làm. Câu CHƯA ai làm, hoặc câu AI đang chờ duyệt → sửa tại chỗ.
-  - QT5 — "Sửa nhỏ" (không tạo phiên bản, kể cả câu đã dùng): CHỈ giải thích, đoạn tri thức, nhóm loại trừ, lỗi chính
+  - "Sửa nhỏ" (không tạo phiên bản, kể cả câu đã dùng): CHỈ giải thích, đoạn tri thức, nhóm loại trừ, lỗi chính
     tả của đề (đề mới giống đề cũ ≥ CONTENT_TYPO_RATIO). Đáp án, lựa chọn, barem, từ khóa, điểm ý, kỹ năng, mức độ →
     bắt buộc phiên bản.
   - Xóa: chưa ai làm → xóa thật; đã làm → chỉ tắt (api-endpoints T20).
-  - QT6: câu chờ duyệt / bị từ chối luôn tắt (không vào đề); không bật được bằng công tắc — phải duyệt.
+  - câu chờ duyệt / bị từ chối luôn tắt (không vào đề); không bật được bằng công tắc — phải duyệt.
 """
 
 from dataclasses import dataclass
@@ -96,7 +96,7 @@ def create_question(
     review_status: str = "approved",
     user_id: int | None = None,
 ) -> ReviewQuestion:
-    """Thêm câu mới (phiên bản 1). Câu AI soạn: review_status='pending' → tắt cho tới khi duyệt (QT6)."""
+    """Thêm câu mới (phiên bản 1). Câu AI soạn: review_status='pending' → tắt cho tới khi duyệt."""
     _validate(data)
     question = ReviewQuestion(
         code=data.get("code"),
@@ -230,9 +230,9 @@ def set_active(db: Session, question: ReviewQuestion, active: bool) -> ReviewQue
     """Công tắc bật / tắt. Bật: chỉ câu đã duyệt và là phiên bản mới nhất của họ."""
     if active:
         meta = ensure_meta(db, question)
-        if meta.review_status not in ("approved", "auto_approved"):  # auto_approved: câu AI tự duyệt (G2b / G3)
+        if meta.review_status not in ("approved", "auto_approved"):  # auto_approved: câu AI tự duyệt
             raise ActivationNotAllowedError("Câu chưa được duyệt — hãy duyệt trước khi bật")
-        meta.disabled_reason = None  # G3f: admin bật tay → bỏ dấu "tắt do mentor phản ánh"
+        meta.disabled_reason = None  # admin bật tay → bỏ dấu "tắt do mentor phản ánh"
         if not is_latest(db, question):
             raise ActivationNotAllowedError("Câu đã có phiên bản mới hơn — hãy bật phiên bản mới nhất")
     question.is_active = active
@@ -280,7 +280,7 @@ def versions(db: Session, question: ReviewQuestion) -> list[dict]:
 
 
 def mark_reviewed(meta: ReviewQuestionMeta, status: str, user_id: int | None) -> None:
-    """Ghi trạng thái duyệt (dùng ở bước duyệt câu AI — 7.3)."""
+    """Ghi trạng thái duyệt (dùng ở bước duyệt câu AI)."""
     meta.review_status = status
     meta.reviewed_by = user_id
     meta.reviewed_at = datetime.now(UTC)

@@ -1,4 +1,4 @@
-"""G3a — kho đoạn tri thức: AI viết đoạn từ mô tả khóa + admin thêm / sửa / xóa (module 09 · Tuấn · 24/11/2026).
+"""Kho đoạn tri thức: AI viết đoạn từ mô tả khóa + admin thêm / sửa / xóa.
 
 AI giả + embedder giả (không gọi mạng, không nạp mô hình). Chạy:  python -m pytest tests/test_knowledge.py -v
 """

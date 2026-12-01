@@ -1,4 +1,4 @@
-"""Ngân hàng đề soạn tay (scripts/bank/courses/course_<id>) — kiểm hồi quy tự động (27/11/2026, Tuấn duyệt).
+"""Ngân hàng đề soạn tay (scripts/bank/courses/course_<id>) — kiểm hồi quy tự động.
 
 1. File đề đang dùng (data/review/course_<id>_en.json) khớp với nguồn → không ai sửa tay JSON mà quên nguồn.
 2. Mọi bài thử PROBES (trừ nhãn "c" = giới hạn đã biết) đạt điều kiện → sửa bộ chấm từ khóa (text_pipeline,

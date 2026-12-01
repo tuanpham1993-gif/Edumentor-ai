@@ -1,4 +1,4 @@
-// Khung trang cho KHÁCH ở các trang công khai không phải trang chủ (19/11/2026 — G1 kế hoạch luồng trang chủ).
+// Khung trang cho KHÁCH ở các trang công khai không phải trang chủ.
 // Header khách (menu neo về trang chủ + nút Đăng nhập) + nội dung (<Outlet />) + Footer bản khách.
 // Dùng qua OpenRoute: khách thấy khung này, người đã đăng nhập thấy PageLayout như mọi trang khác.
 import { Outlet, useLocation } from 'react-router-dom';

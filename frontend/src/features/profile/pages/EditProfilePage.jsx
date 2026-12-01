@@ -1,9 +1,9 @@
-// Sửa hồ sơ (module 01 · Tuấn · FĐ5, 07/11/2026) — theo màn demo EditProfile.
+// Sửa hồ sơ — theo màn demo EditProfile.
 //   - Ảnh đại diện: bấm vào ảnh → chọn file → tải lên NGAY (POST /me/avatar).
-//       Kiểm tra trước trên trình duyệt: PNG / JPEG, ≤ 5 MB (Q8). Server vẫn kiểm lại (413 / 415).
-//   - Họ và tên + thông tin cá nhân (12/11): ngày sinh, giới tính, số điện thoại → PATCH /me (chỉ gửi trường đã đổi).
+//       Kiểm tra trước trên trình duyệt: PNG / JPEG, ≤ 5 MB. Server vẫn kiểm lại (413 / 415).
+//   - Họ và tên + thông tin cá nhân: ngày sinh, giới tính, số điện thoại → PATCH /me (chỉ gửi trường đã đổi).
 //     Email chỉ để xem.
-//   - 19/11 (Tuấn): mỗi trường một dòng "nhãn: ô nhập", xếp một cột dọc; bỏ ô Quê quán, Số CCCD (giao diện —
+//   - mỗi trường một dòng "nhãn: ô nhập", xếp một cột dọc; bỏ ô Quê quán, Số CCCD (giao diện —
 //     dữ liệu cũ trong DB giữ nguyên), bỏ Vai trò / Ngày tham gia (đã có trên thẻ đầu trang Hồ sơ).
 //     Giới tính đã lưu → chỉ hiện lựa chọn đó + nút "Đổi"; bấm Đổi mới hiện cả Nam / Nữ.
 //   - Lưu xong cập nhật user trong authStore → Header & trang Hồ sơ đổi theo ngay.
@@ -48,7 +48,7 @@ export default function EditProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [notice, setNotice] = useState(null); // { ok: bool, text }
 
-  // Thông tin cá nhân (12/11). Giá trị '' = chưa nhập.
+  // Thông tin cá nhân. Giá trị '' = chưa nhập.
   const initial = {
     date_of_birth: user.date_of_birth ?? '',
     gender: user.gender ?? '',

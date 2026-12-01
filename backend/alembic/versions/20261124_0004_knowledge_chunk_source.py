@@ -1,11 +1,7 @@
-"""Kho đoạn tri thức — nguồn gốc đoạn (Tuấn · G3a, 24/11/2026 — docs/Review-AI-Tu-Soan-On-Tap.md mục 7.1).
+"""Kho đoạn tri thức — nguồn gốc đoạn.
 
-knowledge_chunks (bảng của module 09) thêm: source manual / ai / admin (+ CHECK), source_course_ids, model,
+knowledge_chunks thêm: source manual / ai / admin (+ CHECK), source_course_ids, model,
 prompt_version, updated_by (FK users SET NULL), updated_at. Đoạn có sẵn (nhóm soạn) tự nhận source = 'manual'.
-
-Revision ID: 0004_knowledge_source
-Revises: 0003_skill_scopes
-Create Date: 2026-11-24
 """
 
 from collections.abc import Sequence

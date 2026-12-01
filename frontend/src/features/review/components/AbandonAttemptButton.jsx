@@ -1,4 +1,4 @@
-// Nút "Bỏ bài" cho bài ôn tập làm dở (module 09 · Tuấn · 19/11/2026).
+// Nút "Bỏ bài" cho bài ôn tập làm dở.
 // Bấm lần 1 → hỏi lại ngay tại chỗ (không dùng hộp thoại trình duyệt); xác nhận → DELETE /review-attempts/{id}.
 // Bài bị xóa hẳn: không điểm, không vào lịch sử. Xong gọi onDone() để trang tải lại.
 import { useState } from 'react';

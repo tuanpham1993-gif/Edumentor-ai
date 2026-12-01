@@ -1,4 +1,4 @@
-"""Schema trang mentor duyệt câu ôn tập AI soạn (module 09 · Tuấn · G3f, 25/11/2026 — D19–D23)."""
+"""Schema trang mentor duyệt câu ôn tập AI soạn."""
 
 from datetime import datetime
 from typing import Literal

@@ -1,4 +1,4 @@
-// Lấy trạng thái đăng nhập ở bất kỳ component nào (module 01 · Tuấn · FĐ2).
+// Lấy trạng thái đăng nhập ở bất kỳ component nào.
 //   const { user, status, login, logout } = useAuth();
 import { useContext } from 'react';
 import { AuthContext } from '../store/authStore.js';

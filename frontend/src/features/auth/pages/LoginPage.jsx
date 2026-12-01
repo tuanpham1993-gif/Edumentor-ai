@@ -1,11 +1,11 @@
-// Trang đăng nhập (module 01 · Tuấn · FĐ3, 07/11/2026) — theo màn demo Main / Main-LampOff.
+// Trang đăng nhập — theo màn demo Main / Main-LampOff.
 //   - Mở trang đèn tắt; kéo dây để hiện form (AuthLayout).
 //   - Sai (401) → DƯỚI Ô MẬT KHẨU: "Email hoặc mật khẩu không đúng. Vui lòng nhập lại."
 //       · Câu CHUNG cho mọi lý do (bảo mật): không để lộ email nào đã có tài khoản.
 //       · Viền đỏ 2 ô, xóa trắng ô mật khẩu + đặt sẵn con trỏ để gõ lại, rung form.
 //       · Sai từ 2 lần → tô sáng "Quên mật khẩu?".
 //   - Cảnh báo "Caps Lock đang bật" khi gõ mật khẩu.
-//   - Đúng → quay lại trang định vào; không có thì học viên về /me, admin về /admin (19/11). Bỏ dòng "Tài khoản demo" của bản demo.
+//   - Đúng → quay lại trang định vào; không có thì học viên về /me, admin về /admin. Bỏ dòng "Tài khoản demo" của bản demo.
 import { useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -39,7 +39,7 @@ export default function LoginPage() {
   // Thông báo khi được chuyển tới đây
   let notice = null;
   if (state.registered) {
-    // 12/11: backend gửi email chào mừng tới địa chỉ vừa đăng ký
+    // backend gửi email chào mừng tới địa chỉ vừa đăng ký
     notice = {
       ok: true,
       text: `Đăng ký thành công! Chúng tôi đã gửi email chào mừng tới ${state.email ?? 'email của bạn'}. Đăng nhập để bắt đầu.`,
@@ -68,7 +68,7 @@ export default function LoginPage() {
     setSubmitting(true);
     try {
       const user = await login(email.trim(), password);
-      // Có trang định vào → quay lại đó; không thì học viên về /me, admin về trang quản trị (19/11)
+      // Có trang định vào → quay lại đó; không thì học viên về /me, admin về trang quản trị
       navigate(state.from || homePathFor(user), { replace: true });
     } catch (err) {
       const { status, message } = parseApiError(err);

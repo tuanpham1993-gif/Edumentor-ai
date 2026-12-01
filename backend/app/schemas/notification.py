@@ -1,4 +1,4 @@
-"""Schema API thông báo (module 01 · Tuấn · 11/11/2026)."""
+"""Schema API thông báo."""
 
 from datetime import datetime
 

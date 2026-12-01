@@ -1,7 +1,7 @@
-"""Khóa 494 — Introduction to Internet of Things. Đợt 1 (26/11/2026): IoT, Model and Components, Messaging Protocols.
-Đợt 2 (27/11/2026): Sensors, Sensor Readout, Readout Non-Idealities (module 2 "Sensors & Interfaces" của khóa).
-Đợt 3 (27/11/2026): Data analysis for IoT, Data Analysis Techniques (module 4 "Data Analysis for IoT").
-Soạn: Claude · duyệt: Tuấn. Dựng: python -m scripts.bank.build 494"""
+"""Khóa 494 — Introduction to Internet of Things. Đợt 1: IoT, Model and Components, Messaging Protocols.
+Đợt 2: Sensors, Sensor Readout, Readout Non-Idealities (module 2 "Sensors & Interfaces" của khóa).
+Đợt 3: Data analysis for IoT, Data Analysis Techniques (module 4 "Data Analysis for IoT").
+Dựng: python -m scripts.bank.build 494"""
 
 from scripts.bank.courses.course_494.chunks import CHUNKS
 from scripts.bank.courses.course_494.essays import ESSAY, GEMINI_PROBES, PROBES
@@ -21,8 +21,8 @@ SKILL_NAMES = {
     "DA": "Data analysis for IoT",
     "DAT": "Data Analysis Techniques",
 }
-# 7.5b (27/11): câu cùng nhóm không vào cùng một đề. Trắc nghiệm minh họa cùng cách làm với câu tự luận tính toán.
-# Cặp lộ đáp án trắc nghiệm ↔ tự luận đợt 1 (lượt bổ sung 1, 27/11); đợt 2 (lượt 2, 27/11); đợt 3 (lượt 3, 28/11).
+# Câu cùng nhóm không vào cùng một đề. Trắc nghiệm minh họa cùng cách làm với câu tự luận tính toán.
+# Cặp lộ đáp án trắc nghiệm ↔ tự luận đợt 1 (lượt bổ sung 1); đợt 2 (lượt 2); đợt 3 (lượt 3).
 EXCLUSION = {
     # IOT
     "IOT-TN-01": "iot-identity", "IOT-TL-01": "iot-identity",
@@ -91,7 +91,7 @@ EXCLUSION = {
     "DAT-TL-06": "dat-forecast",
 }  # fmt: skip
 NOTE = (
-    "English bank (drafted by Claude, reviewed by Tuấn). Batch 1 (26/11/2026): IoT, Model and Components of IoT, "
+    "English bank (drafted by Claude, reviewed). Batch 1 (26/11/2026): IoT, Model and Components of IoT, "
     "Messaging Protocols. Batch 2 (27/11/2026): Sensors, Sensor Readout, Readout Non-Idealities (course module 2 "
     "'Sensors & Interfaces'). Each skill: 20 questions (14 MCQ = 7 recognize + 7 understand, 6 essays = 4 easy + 2 "
     "advanced) + 3 knowledge chunks. Batch 3 (27/11/2026): Data analysis for IoT, Data Analysis Techniques (course module "

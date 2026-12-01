@@ -1,7 +1,7 @@
-// Khung trang Đăng nhập / Đăng ký (FĐ3, theo màn demo Main-LampOff / Register).
+// Khung trang Đăng nhập / Đăng ký (theo màn demo Main-LampOff / Register).
 //
-// Mở trang: 3 đèn SÁNG sẵn, form hiện (đổi 01/12; trước đây phải kéo dây mới sáng). Kéo dây ở đèn đầu tiên → tắt cả 3 đèn,
-// form ẩn và bị khóa; kéo lần nữa → sáng lại. Cảnh 3D ánh sáng (AuthScene, FĐ7 08/11) sáng / tối theo đèn. Thẻ `children` là nội dung bên trong thẻ form (do từng trang truyền vào).
+// Mở trang: 3 đèn SÁNG sẵn, form hiện. Kéo dây ở đèn đầu tiên → tắt cả 3 đèn,
+// form ẩn và bị khóa; kéo lần nữa → sáng lại. Cảnh 3D ánh sáng (AuthScene) sáng / tối theo đèn. Thẻ `children` là nội dung bên trong thẻ form (do từng trang truyền vào).
 //
 // Trạng thái đèn được NHỚ trong sessionStorage (theo tab): kéo 1 lần ở Đăng nhập thì sang
 // Đăng ký / Quên mật khẩu đèn vẫn sáng. Tab mới hoặc mở lại trình duyệt → đèn tắt như demo.
@@ -21,7 +21,7 @@ const LAMP_KEY = 'em-lamp-on';
 
 function readLampOn() {
   try {
-    // 01/12: mở trang là đèn SÁNG sẵn (không cần kéo dây); chỉ tắt khi người dùng tự kéo tắt trong tab này.
+    // mở trang là đèn SÁNG sẵn (không cần kéo dây); chỉ tắt khi người dùng tự kéo tắt trong tab này.
     return sessionStorage.getItem(LAMP_KEY) !== '0';
   } catch {
     return true; // trình duyệt chặn storage → mặc định đèn sáng
@@ -42,7 +42,7 @@ const FEATURES = [
   'Ôn tập 15 câu để ghi nhận kỹ năng',
 ];
 
-// Câu chào bên trái theo trang (11/11: trang Đăng ký dùng câu riêng như màn demo Register)
+// Câu chào bên trái theo trang (trang Đăng ký dùng câu riêng như màn demo Register)
 const HERO = {
   login: {
     title: ['Học đúng hướng,', 'tiến bộ mỗi ngày.'],
@@ -80,11 +80,11 @@ export default function AuthLayout({ children, cardClassName = '', onCardAnimati
 
   return (
     <>
-      {/* Header khách (logo + Trang chủ / Tính năng / Lộ trình / Khóa học) — 08/11 */}
+      {/* Header khách (logo + Trang chủ / Tính năng / Lộ trình / Khóa học) */}
       <PublicHeader />
       <div className={`${styles.split} ${lampOn ? '' : styles.splitOff}`}>
       <aside className={`${styles.hero} ${lampOn ? '' : styles.dark}`}>
-        {/* Cảnh 3D ánh sáng (FĐ7): sáng khi bật đèn, tối mờ khi tắt */}
+        {/* Cảnh 3D ánh sáng: sáng khi bật đèn, tối mờ khi tắt */}
         <AuthScene variant="hero" on={lampOn} />
         <Lamp on={lampOn} right={300} cord={120} glowTop={-30} delay={0} onPull={toggleLamp} />
         <div className={styles.hideOnPhone}>

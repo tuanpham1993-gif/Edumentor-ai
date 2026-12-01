@@ -1,4 +1,4 @@
-"""Test khung đề ôn tập services/exam_builder.py (module 09 · Tuấn · GĐ2, 09/11/2026).
+"""Test khung đề ôn tập services/exam_builder.py.
 
 Chạy:  python -m pytest tests/test_exam_builder.py -v      (trong thư mục backend)
 """
@@ -96,7 +96,7 @@ def test_not_enough_questions(missing):
 
 
 def test_skill_without_mcq_blocks_the_whole_course():
-    """A1 (sửa 11/11): 1 kỹ năng của khóa chưa có câu TN → chưa ra đề, dù các kỹ năng khác thừa câu.
+    """1 kỹ năng của khóa chưa có câu TN → chưa ra đề, dù các kỹ năng khác thừa câu.
 
     Trước khi sửa: kỹ năng thiếu câu bị BỎ QUA → khóa nhiều kỹ năng ra đề toàn câu của 1 kỹ năng,
     đạt thì Hoàn thành + "Đã biết" cả kỹ năng chưa hỏi (ngân hàng 312 lên 100 câu → 197 khóa bị ảnh hưởng).

@@ -1,6 +1,6 @@
-// Thẻ "bắt đầu nhanh" ở hero trang chủ (FĐ7, 08/11/2026) — 2 tab Đăng ký / Đăng nhập.
+// Thẻ "bắt đầu nhanh" ở hero trang chủ — 2 tab Đăng ký / Đăng nhập.
 // Chỉ nhận họ tên + email rồi CHUYỂN sang trang Đăng ký / Đăng nhập đầy đủ (điền sẵn).
-// Lý do không đặt ô mật khẩu ở đây: quy tắc 3 trạng thái, xác nhận mật khẩu (Q3), cảnh báo
+// Lý do không đặt ô mật khẩu ở đây: quy tắc 3 trạng thái, xác nhận mật khẩu, cảnh báo
 // Caps Lock… đã có ở trang chính — không chép logic hai nơi.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';

@@ -1,4 +1,4 @@
-"""Test tự động: quên / đặt lại mật khẩu (module 01 · Tuấn · GĐ5, 06/11/2026).
+"""Test tự động: quên / đặt lại mật khẩu.
 
 Chạy:  python -m pytest tests/test_password_reset.py -v      (trong thư mục backend)
 

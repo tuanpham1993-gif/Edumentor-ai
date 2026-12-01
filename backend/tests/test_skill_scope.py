@@ -1,4 +1,4 @@
-"""G3.0 — phạm vi ôn tập theo kỹ năng: AI gắn nhãn open / closed / unsure (module 09 · Tuấn · 24/11/2026).
+"""Phạm vi ôn tập theo kỹ năng: AI gắn nhãn open / closed / unsure.
 
 AI giả (không gọi mạng). Chạy:  python -m pytest tests/test_skill_scope.py -v      (trong thư mục backend)
 """

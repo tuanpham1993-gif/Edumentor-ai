@@ -5,7 +5,7 @@
     python -m scripts.bank.probe_gemini 494 --max-calls 60
 
 Gọi RealAI.grade_essay_detailed như server (prompt + model theo cấu hình .env / biến môi trường; key KHÔNG nhận qua
-tham số). Chuẩn đạt (Tuấn chốt 26/11): ý "any one of" lệch ≤ 1 điểm giữa Gemini và từ khóa; ý "both needed" ở bản A
+tham số). Chuẩn đạt: ý "any one of" lệch ≤ 1 điểm giữa Gemini và từ khóa; ý "both needed" ở bản A
 (nêu thiếu) thì Gemini phải chấm không đạt.
 Kết quả: data/bank_runs/probe_gemini_<id>_<giờ>.json — ghi phiên bản prompt + model để đối chiếu về sau.
 """

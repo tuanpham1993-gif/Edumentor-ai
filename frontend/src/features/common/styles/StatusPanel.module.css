@@ -1,4 +1,4 @@
-/* Khối thông báo trạng thái dùng chung: 404, 501 (đang phát triển), 503 (máy chủ). FĐ7 */
+/* Khối thông báo trạng thái dùng chung: 404, 501 (đang phát triển), 503 (máy chủ). */
 .panel {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   max-width: 460px; margin: 0 auto; padding: 12px 0; text-align: center;
@@ -14,7 +14,7 @@
 .panel p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 .code { font-size: 12px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-/* Dòng mã nổi bật (trang 404): cùng màu tiêu đề, cỡ lớn — Tuấn chỉnh 11/11 */
+/* Dòng mã nổi bật (trang 404): cùng màu tiêu đề, cỡ lớn */
 .codeLarge { font-size: 32px; font-weight: 700; color: var(--text); }
 
 /* Dùng cả trang (không có Header): căn giữa màn hình */

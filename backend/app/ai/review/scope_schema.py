@@ -1,4 +1,4 @@
-"""Khung trả về khi AI phân loại phạm vi kỹ năng (module 09 · Tuấn · G3.0, 24/11/2026).
+"""Khung trả về khi AI phân loại phạm vi kỹ năng.
 
 GEMINI_SCOPE_SCHEMA  gửi cho Gemini (responseSchema) → mô hình buộc trả đúng khung
 parse_scope(...)      kiểm LẠI phía server (không tin mô hình): chỉ nhận skill_id đã gửi, nhãn / nhóm hợp lệ

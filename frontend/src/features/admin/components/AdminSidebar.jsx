@@ -9,11 +9,11 @@ const ADMIN_NAV_LINKS = [
   { to: '/admin/base-paths', label: 'Job roles & skill candidates' },
   { to: '/admin/feedback', label: 'Phản hồi' },
   { to: '/admin/user-paths', label: 'Lộ trình người dùng' },
-  { to: '/admin/questions', label: 'Câu hỏi ôn tập' }, // Tuấn · module 09 (16/11, Tuấn duyệt thêm)
-  { to: '/admin/review-flags', label: 'Kết Quả - AI Chấm' }, // Tuấn · module 09 (17/11, Tuấn duyệt thêm)
-  { to: '/admin/skill-scopes', label: 'Phạm vi kỹ năng' }, // Tuấn · module 09 G3.0 (24/11)
-  { to: '/admin/review-reports', label: 'Câu bị phản ánh' }, // Tuấn · module 09 G3f (25/11 — mentor phản ánh)
-  { to: '/admin/review-mentors', label: 'Mentor ôn tập' }, // Tuấn · module 09 G3f (25/11)
+  { to: '/admin/questions', label: 'Câu hỏi ôn tập' },
+  { to: '/admin/review-flags', label: 'Kết Quả - AI Chấm' },
+  { to: '/admin/skill-scopes', label: 'Phạm vi kỹ năng' },
+  { to: '/admin/review-reports', label: 'Câu bị phản ánh' }, // mentor phản ánh
+  { to: '/admin/review-mentors', label: 'Mentor ôn tập' },
   { to: '/admin/ai-settings', label: 'Cấu hình AI Key' },
 ];
 

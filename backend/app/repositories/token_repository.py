@@ -1,4 +1,4 @@
-"""Repository token: reset mật khẩu (GĐ5) và refresh token (GĐ6). Chỉ truy vấn, không commit."""
+"""Repository token: reset mật khẩu và refresh token. Chỉ truy vấn, không commit."""
 
 from datetime import datetime
 

@@ -1,4 +1,4 @@
-"""Schema API tùy chọn nhận email (module 01 · Tuấn · 11/11/2026)."""
+"""Schema API tùy chọn nhận email."""
 
 from pydantic import BaseModel, ConfigDict
 

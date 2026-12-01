@@ -1,5 +1,5 @@
 // Helper sinh Monogram (chữ viết tắt nghệ thuật) và bảng màu Cover cho thẻ khóa học.
-// Khớp với thiết kế mẫu tại docs/EduMentor-UI-design/ui-design/html/Courses.html.
+// Khớp với thiết kế mẫu Courses.html.
 
 const PALETTES = [
   // Terracotta / Coral (ML, AI)

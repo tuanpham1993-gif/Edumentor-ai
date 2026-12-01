@@ -1,4 +1,4 @@
-"""Giới hạn tần suất cho đăng nhập / đăng ký / quên & đặt lại mật khẩu (module 01 · Tuấn · 19/11/2026).
+"""Giới hạn tần suất cho đăng nhập / đăng ký / quên & đặt lại mật khẩu.
 
 Lỗ hổng tìm thấy khi rà 16/11: không giới hạn số lần thử → dò mật khẩu, spam email đặt lại, tạo tài khoản hàng loạt.
 
@@ -77,7 +77,7 @@ register_by_ip = RateLimiter(limit=5, window=60 * MINUTE)
 forgot_by_email = RateLimiter(limit=3, window=15 * MINUTE)  # chống spam email đặt lại cho một người
 forgot_by_ip = RateLimiter(limit=10, window=60 * MINUTE)
 reset_by_ip = RateLimiter(limit=10, window=15 * MINUTE)
-# 19/11 (module 09): ôn tập KHÔNG giới hạn số lần; chỉ bắt 2 lần nộp của một người cách nhau ≥ REVIEW_SUBMIT_COOLDOWN
+# ôn tập KHÔNG giới hạn số lần; chỉ bắt 2 lần nộp của một người cách nhau ≥ REVIEW_SUBMIT_COOLDOWN
 # giây — chặn công cụ nộp tự động làm cạn lượt Gemini (mỗi lần nộp chấm 3 câu tự luận). Người thật làm 15 câu mất
 # vài phút nên không chạm tới.
 review_submit_by_user = RateLimiter(limit=1, window=settings.REVIEW_SUBMIT_COOLDOWN)

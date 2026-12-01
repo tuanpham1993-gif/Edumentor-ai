@@ -3,7 +3,7 @@
     python -m scripts.bank.delete_test_attempt 86              CHẠY THỬ: chỉ in những gì sẽ xóa
     python -m scripts.bank.delete_test_attempt 86 --apply      sao lưu → xóa (một transaction) → kiểm lại còn 0 dòng
 
-Rào chắn (Tuấn duyệt 27/11):
+Rào chắn:
   1. Mặc định chỉ chạy thử; phải có --apply mới xóa.
   2. Chỉ tài khoản thử, phải thỏa CẢ HAI: user ID có trong scripts/bank/test_users.local.json (file cục bộ, .gitignore —
      mẫu test_users.example.json) VÀ email đúng mẫu tài khoản thử (@example.com hoặc bí danh "+hv<số>@"). Không in email.

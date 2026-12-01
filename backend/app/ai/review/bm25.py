@@ -1,4 +1,4 @@
-"""BM25 nhỏ cho tên kỹ năng ngắn (module 09 · Tuấn · G1, 21/11/2026 — docs/Review-Skill-Search.md mục 4).
+"""BM25 nhỏ cho tên kỹ năng ngắn.
 
 Tìm theo CHỮ: bắt được các ca tìm theo nghĩa (vector) bỏ lỡ với từ rất ngắn ("java", "if"). Không thêm thư viện.
     index = BM25([["java"], ["java", "ee"], ["javascript"]])

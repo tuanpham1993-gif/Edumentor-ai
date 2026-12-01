@@ -1,4 +1,4 @@
-"""Prompt AI viết ĐOẠN TRI THỨC cho RAG khi soạn câu ôn tập theo kỹ năng (module 09 · Tuấn · G3a, 24/11/2026).
+"""Prompt AI viết ĐOẠN TRI THỨC cho RAG khi soạn câu ôn tập theo kỹ năng.
 
 Docs: docs/Review-AI-Tu-Soan-On-Tap.md mục 7.1 (dựa trên phase 04 trong tài liệu review của thầy, prompt `kn-en-v1`).
 Mô tả khóa học mang giọng quảng cáo, ít kiến thức chi tiết → mô tả chỉ cho biết PHẠM VI kỹ năng được dạy; đoạn viết bằng

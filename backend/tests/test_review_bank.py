@@ -1,4 +1,4 @@
-"""Test GĐ7 bước 7.2 — ngân hàng câu hỏi: phiên bản, sửa nhỏ, bật / tắt, xóa, seed QT4 (module 09 · Tuấn · 13/11/2026).
+"""Test ngân hàng câu hỏi: phiên bản, sửa nhỏ, bật / tắt, xóa, seed không ghi đè.
 
 Chạy:  python -m pytest tests/test_review_bank.py -v      (trong thư mục backend)
 """
@@ -66,7 +66,7 @@ def test_pending_ai_question_is_inactive(db_session, seeded):
     q = bank_service.create_question(db_session, data, source="ai", review_status="pending")
     assert q.is_active is False and q.code is None
     with pytest.raises(bank_service.ActivationNotAllowedError):
-        bank_service.set_active(db_session, q, True)  # QT6: phải duyệt, không bật bằng công tắc
+        bank_service.set_active(db_session, q, True)  # phải duyệt, không bật bằng công tắc
 
 
 def test_invalid_question_is_rejected(db_session, seeded):
@@ -135,7 +135,7 @@ def test_invalid_edit_changes_nothing(db_session, seeded):
     assert len(q.options) == 4
 
 
-# ─────────────── sửa nhỏ (QT5) ───────────────
+# ─────────────── sửa nhỏ ───────────────
 
 
 def test_minor_edit_on_used_question_stays_in_place(db_session, seeded):
@@ -207,7 +207,7 @@ def test_legacy_question_without_meta_gets_meta(db_session, seeded):
     assert (meta.family_id, meta.version, meta.review_status) == (q.question_id, 1, "approved")
 
 
-# ─────────────── seed QT4 ───────────────
+# ─────────────── seed không ghi đè ───────────────
 
 
 def test_seed_twice_changes_nothing(db_session, seeded, bank):
@@ -217,7 +217,7 @@ def test_seed_twice_changes_nothing(db_session, seeded, bank):
 
 
 def test_seed_does_not_overwrite_admin_edits(db_session, seeded, bank):
-    """QT4: admin đã sửa trên trang → file JSON khác DB → seed chỉ báo, không đè."""
+    """Admin đã sửa trên trang → file JSON khác DB → seed chỉ báo, không đè."""
     q = by_code(db_session, "312-PY-TN-01")
     bank_service.update_question(db_session, q, {"explanation": "Admin sửa trên trang."})
 

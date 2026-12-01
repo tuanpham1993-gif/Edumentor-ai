@@ -1,4 +1,4 @@
-// Đổi lỗi từ backend FastAPI thành dữ liệu dễ hiển thị (module 01 · Tuấn · FĐ1, 07/11/2026).
+// Đổi lỗi từ backend FastAPI thành dữ liệu dễ hiển thị.
 //
 // Backend trả lỗi 2 dạng:
 //   - 400 / 401 / 403 / 404 / 409 / 413 / 415: {"detail": "Email đã được sử dụng."}

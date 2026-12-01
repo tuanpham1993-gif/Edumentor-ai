@@ -1,4 +1,4 @@
-"""Test GĐ7 bước 7.3 — API quản trị ngân hàng câu hỏi ôn tập (module 09 · Tuấn · 13/11/2026).
+"""Test API quản trị ngân hàng câu hỏi ôn tập.
 
 Chạy:  python -m pytest tests/test_review_admin.py -v      (trong thư mục backend)
 Quy tắc phiên bản / sửa nhỏ / xóa đã test kỹ ở test_review_bank.py — ở đây kiểm API: quyền, mã HTTP, dữ liệu trả về.
@@ -410,7 +410,7 @@ def test_approve_gives_code_and_activates(client, pending, admin_headers):
 
 @pytest.mark.parametrize("body", [None, {}, {"code": ""}, {"code": "   "}])
 def test_approve_without_code_assigns_suggested(client, pending, admin_headers, body):
-    """Nhóm chốt 14/11: bấm Duyệt là xong — không nhập mã thì hệ thống tự cấp mã gợi ý (PY đã có TN-01..14)."""
+    """Bấm Duyệt là xong — không nhập mã thì hệ thống tự cấp mã gợi ý (PY đã có TN-01..14)."""
     response = client.post(f"{URL}/{pending.question_id}/approve", json=body, headers=admin_headers)
     assert response.status_code == 200, response.text
     body_out = response.json()
@@ -425,7 +425,7 @@ def test_approve_fallback_code_when_skill_has_no_codes(client, pending, admin_he
 
 
 def test_suggested_code_follows_skill_codes(client, pending, admin_headers, db_session):
-    """Kỹ năng PY đã có 312-PY-TN-01..14 → gợi ý "PY-TN-15" (bỏ tiền tố khóa — QT9); duyệt xong → câu sau "PY-TN-16"."""
+    """Kỹ năng PY đã có 312-PY-TN-01..14 → gợi ý "PY-TN-15" (bỏ tiền tố khóa); duyệt xong → câu sau "PY-TN-16"."""
     url = f"{URL}/{pending.question_id}/suggested-code"
     assert client.get(url, headers=admin_headers).json() == {"code": "PY-TN-15"}
     client.post(f"{URL}/{pending.question_id}/approve", json={"code": "PY-TN-15"}, headers=admin_headers)
@@ -479,7 +479,7 @@ def test_reject_hides_question(client, pending, admin_headers):
     assert [i["question_id"] for i in rejected["items"]] == [pending.question_id]
 
 
-# ─────────────── đoạn tri thức của kỹ năng (7.6 P2, 16/11) ───────────────
+# ─────────────── đoạn tri thức của kỹ năng ───────────────
 
 
 def test_skill_chunks(client, seeded, admin_headers, student_headers, db_session):
@@ -488,13 +488,13 @@ def test_skill_chunks(client, seeded, admin_headers, student_headers, db_session
     assert client.get(url, headers=student_headers).status_code == 403
     chunks = client.get(url, headers=admin_headers).json()
     assert len(chunks) == 3 and q.chunk_id in [c["chunk_id"] for c in chunks]
-    # G3a (24/11): trả thêm nội dung + nguồn gốc cho khối "Đoạn tài liệu"; vector KHÔNG trả (chỉ has_embedding)
+    # trả thêm nội dung + nguồn gốc cho khối "Đoạn tài liệu"; vector KHÔNG trả (chỉ has_embedding)
     assert {"chunk_id", "code", "title", "content", "source", "has_embedding"} <= set(chunks[0])
     assert "embedding" not in chunks[0]
     assert client.get("/api/admin/review/skills/999999/chunks", headers=admin_headers).status_code == 404
 
 
-# ─────────────── thêm câu: mã gợi ý + tự cấp mã (7.6 P3, 16/11) ───────────────
+# ─────────────── thêm câu: mã gợi ý + tự cấp mã ───────────────
 
 
 def test_create_without_code_gets_suggested_code(client, seeded, admin_headers, student_headers, db_session):
@@ -502,7 +502,7 @@ def test_create_without_code_gets_suggested_code(client, seeded, admin_headers, 
     url = f"/api/admin/review/skills/{q.skill_id}/suggested-code"
     assert client.get(url, params={"type": "mcq"}, headers=student_headers).status_code == 403
     suggested = client.get(url, params={"type": "mcq"}, headers=admin_headers).json()["code"]
-    assert suggested == "PY-TN-15"  # 14 câu TN có mã 312-PY-TN-01..14 → bỏ tiền tố khóa (QT9)
+    assert suggested == "PY-TN-15"  # 14 câu TN có mã 312-PY-TN-01..14 → bỏ tiền tố khóa
     assert client.get(url, params={"type": "essay"}, headers=admin_headers).json()["code"] == "PY-TL-07"
 
     created = client.post(URL, json=mcq_body(db_session), headers=admin_headers)
