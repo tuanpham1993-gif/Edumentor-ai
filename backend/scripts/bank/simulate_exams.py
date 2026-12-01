@@ -8,7 +8,10 @@ gần nhất phạt N, cũ nhất phạt 1 — như review_repository.recent_sub
 Báo cho từng kỹ năng:
   - ngân hàng có đủ mục tiêu D25 (SKILL_TARGET) không → thiếu thì lượt làm lại sẽ gọi AI soạn bổ sung (topup);
   - số đề có câu tự luận cùng nhóm với một câu khác trong đề (lộ đáp án, ràng buộc mềm phải lùi) — mong 0;
-  - lượt 2 có lặp câu của lượt 1 không — mong 0; từ lượt 3 lặp một phần là đúng thiết kế.
+  - lượt 2 lặp bao nhiêu câu của lượt 1 và từ lượt 3 lặp TB bao nhiêu câu — CHỈ để tham khảo, không tính vào nhãn XEM:
+    Tuấn chấp nhận lặp khoảng 2–4 câu khi ngân hàng chỉ ~30 câu / kỹ năng (đổi nhãn 01/12).
+Nhãn: "OK " khi đủ mục tiêu D25, không đề nào lộ đáp án (trùng nhóm với câu tự luận), không đề thiếu câu;
+"XEM" khi một trong ba điều đó sai — dòng in thêm lý do.
 Chỉ tính câu soạn tay trong file đề (không có câu AI soạn).
 """
 
@@ -74,13 +77,22 @@ def main() -> int:
     bad = 0
     for skill in args.skills or list(bank["skills"]):
         r = simulate(bank, skill, args.attempts, args.students, settings.REVIEW_AVOID_LAST_ATTEMPTS)
-        ok = not r["short_of_target"] and r["clashes"] == 0 and r["repeat_2nd"] == 0 and r["incomplete"] == 0
+        reasons = []
+        if r["short_of_target"]:
+            reasons.append("ngân hàng thiếu mục tiêu D25")
+        if r["clashes"]:
+            reasons.append("đề lộ đáp án (trùng nhóm với câu tự luận)")
+        if r["incomplete"]:
+            reasons.append("đề thiếu câu")
+        ok = not reasons
         bad += not ok
         print(
             f"{'OK ' if ok else 'XEM'} {skill:5} ngân hàng {r['bank']} | thiếu mục tiêu D25 {r['short_of_target'] or '-'}"
             f" | đề trùng nhóm {r['clashes']}/{r['exams']} | lượt 2 lặp {r['repeat_2nd']} câu"
             f" | từ lượt 3 lặp TB {r['repeats_later_avg']} câu/đề | đề thiếu câu {r['incomplete']}"
         )
+        if reasons:
+            print(f"    → cần xem: {'; '.join(reasons)}")
     return 1 if bad else 0
 
 
