@@ -1,0 +1,89 @@
+.toolbarLearningPath {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+
+  width: 100%;
+  padding: 16px 20px;
+
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-xl);
+}
+
+.toolbarTitleLearningPath {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.toolbarTitleLearningPath h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.placeholderHint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.selectedChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--accent-soft-border);
+  background: var(--accent-soft-bg);
+  color: var(--accent-soft-fg);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.toolbarActionsLearningPath {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbarActionsLearningPath button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .toolbarLearningPath {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbarActionsLearningPath {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbarActionsLearningPath {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .toolbarActionsLearningPath button {
+    width: 100%;
+  }
+}

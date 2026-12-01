@@ -1,0 +1,232 @@
+
+.cardLearningPath {
+    position: relative; /* cho dải sáng "lướt sóng" */
+    overflow: hidden;
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px 16px 16px;
+
+    background: var(--card);
+    color: var(--text);
+
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-xl);
+
+    transition:
+        border-color var(--d-base) var(--e-std),
+        transform var(--d-base) var(--e-std),
+        box-shadow var(--d-base) var(--e-std);
+
+    /* hiện dần lần lượt (--i = thứ tự thẻ, tối đa 10 bậc). backwards: chỉ tác động lúc chạy → xong trả transform
+       cho hiệu ứng nâng lên khi rê chuột */
+    animation: cardInLearningPath 420ms var(--ease-out, ease-out) backwards;
+    animation-delay: calc(min(var(--i, 0), 10) * 60ms);
+}
+
+.cardLearningPath:hover,
+.cardLearningPath:focus-within {
+    border-color: rgba(245, 165, 36, 0.45);
+    transform: translateY(-15px) scale(1.05);
+    box-shadow:
+        0 22px 44px rgba(var(--shadow-rgb), 0.45),
+        0 0 0 1px rgba(245, 165, 36, 0.12),
+        0 12px 40px -10px rgba(245, 165, 36, 0.3);
+}
+
+/* "Lướt sóng" khi rê chuột: dải sáng cam nhạt chạy chéo qua thẻ một lần */
+.cardLearningPath::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 210, 122, 0.06) 42%,
+        rgba(255, 210, 122, 0.22) 50%,
+        rgba(255, 210, 122, 0.06) 58%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+}
+
+.cardLearningPath:hover::before,
+.cardLearningPath:focus-within::before {
+    animation: waveLearningPath 900ms var(--ease-out, ease-out);
+}
+
+@keyframes waveLearningPath {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(120%); }
+}
+
+@keyframes cardInLearningPath {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* ---------- Header ---------- */
+
+.cardHeaderLearningPath {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.titleLearningPath {
+    min-width: 0;
+    margin: 0;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    /* tối đa 3 dòng, dài hơn → "…" (rê chuột xem đủ qua title); giữ chỗ 3 dòng để các dòng dưới thẳng hàng */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.4em * 3);
+}
+
+/* ---------- Status ---------- */
+
+.statusLearningPath {
+    flex-shrink: 0;
+
+    padding: 4px 10px;
+
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ongoing {
+    background: var(--info-bg);
+    color: var(--info-fg);
+    border-color: var(--info-border);
+}
+
+.notStarted {
+    background: var(--chip-bg);
+    color: var(--text-muted);
+    border-color: var(--outline);
+}
+
+.completed {
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    border-color: var(--ok-border);
+}
+
+.abandoned {
+    background: var(--danger-bg);
+    color: var(--danger-fg);
+    border-color: var(--danger-border);
+}
+
+/* ---------- Goal information ---------- */
+
+.goalInfoLearningPath {
+    margin: -4px 0 0;
+
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------- Progress ---------- */
+
+.progressInfoLearningPath {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progressTrackLearningPath {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: var(--track);
+    border-radius: var(--r-pill);
+}
+
+.progressFillLearningPath {
+    height: 100%;
+    background: var(--accent);
+    border-radius: var(--r-pill);
+    transition: width var(--d-emph) var(--ease-out);
+}
+
+.cardFooterLearningPath {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ---------- Button ---------- */
+
+.viewButtonLearningPath {
+    width: 100%;
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: auto; /* nút luôn ở đáy thẻ → các nút cùng hàng thẳng nhau */
+    /* màu cam, chữ, hover lấy từ class chung `btn btn-primary` (giống nút "Tạo lộ trình mới với AI") */
+}
+
+.viewButtonLearningPath:active {
+    transform: scale(0.98);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 575px) {
+    .titleLearningPath {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cardLearningPath,
+    .progressFillLearningPath,
+    .viewButtonLearningPath {
+        transition: none;
+    }
+
+    .cardLearningPath {
+        animation: none;
+    }
+
+    .cardLearningPath:hover::before,
+    .cardLearningPath:focus-within::before {
+        animation: none;
+    }
+
+    .cardLearningPath:hover,
+    .cardLearningPath:focus-within {
+        transform: none;
+    }
+}

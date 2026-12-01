@@ -1,0 +1,102 @@
+/* Footer — cùng tông Header: nền tối, đường kẻ mảnh, chữ phụ, điểm nhấn vàng. */
+.footer {
+  margin-top: auto; /* PageLayout là cột flex → footer luôn ở đáy kể cả trang ngắn */
+  border-top: 1px solid var(--line);
+  background: var(--bg-deep);
+  position: relative;
+}
+/* Vệt sáng vàng mảnh trên mép footer */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 28px;
+  display: grid;
+  /* chữ to hơn → chia lại cột, cột Liên hệ rộng hơn để email nằm trên một dòng */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.about { display: flex; flex-direction: column; gap: 14px; }
+.about p { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.7; color: var(--text-soft); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 30px; }
+.brand:hover { color: var(--text); }
+.brand svg { width: 44px; height: 44px; flex: none; }
+.brand b { color: var(--accent); font-weight: 600; }
+
+.column { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; }
+.column h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.column a { color: var(--text); width: fit-content; transition: color var(--d-fast), transform var(--d-fast); }
+.column a:hover { color: var(--accent); transform: translateX(2px); }
+
+/* Liên hệ / Địa chỉ */
+.withIcon { display: inline-flex; align-items: center; gap: 8px; word-break: break-word; }
+.withIcon svg, .address svg { flex: none; color: var(--accent); }
+.note { font-size: 14px; color: var(--text); }
+.column a.cta { color: var(--accent); font-weight: 600; margin-top: 2px; }
+.column a.cta:hover { color: var(--accent-hover); }
+.address {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-style: normal; line-height: 1.6; color: var(--text);
+}
+.address svg { margin-top: 3px; }
+.address > span { display: flex; flex-direction: column; }
+/* Bản đồ nhỏ nhúng — viền + bo góc như thẻ; hơi tối đi ở theme tối cho đỡ chói */
+.map {
+  width: 100%;
+  max-width: 260px;
+  height: 140px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md, 10px);
+  background: var(--card-inner);
+}
+:global(:root:not([data-theme='light'])) .map { filter: brightness(0.85) contrast(1.05); } /* tối = mặc định */
+
+.bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 40px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.top {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font-size: 14px;
+  cursor: pointer;
+}
+.top:hover { color: var(--accent); }
+
+@media (max-width: 860px) {
+  .inner { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 32px 16px 20px; gap: 24px 16px; }
+  .about { grid-column: 1 / -1; }
+  .bottom { padding: 14px 16px 22px; }
+}
+@media (max-width: 480px) {
+  .inner { grid-template-columns: minmax(0, 1fr); } /* một cột để email không bị ngắt giữa chừng */
+}

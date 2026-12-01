@@ -1,0 +1,6491 @@
+[
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 560,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Predictive Analytics",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 5464,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Multi-Cloud",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 546,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Explainable AI (XAI)",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 5704,
+    "from_skill_name": "Docker",
+    "to_skill_name": "Helm management in Kubernetes",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 199,
+    "to_skill_id": 2139,
+    "from_skill_name": "Java",
+    "to_skill_name": "Spring Boot",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5029,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Database Optimization",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 1634,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Linux Kernel",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 363,
+    "to_skill_id": 2420,
+    "from_skill_name": "React",
+    "to_skill_name": "Progressive Web Development",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 658,
+    "to_skill_id": 5029,
+    "from_skill_name": "Database Administration",
+    "to_skill_name": "Database Optimization",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 3526,
+    "from_skill_name": "AWS",
+    "to_skill_name": "Architecting on AWS",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1218,
+    "to_skill_id": 541,
+    "from_skill_name": "Statistics",
+    "to_skill_name": "Bayesian Statistics",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1241,
+    "to_skill_id": 253,
+    "from_skill_name": "Data Modeling",
+    "to_skill_name": "Data Architecture",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1350,
+    "to_skill_id": 610,
+    "from_skill_name": "Scikit-Learn",
+    "to_skill_name": "hyperparameter tuning",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1459,
+    "to_skill_id": 1171,
+    "from_skill_name": "Agile Methodology",
+    "to_skill_name": "Scrum Master",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1620,
+    "to_skill_id": 1560,
+    "from_skill_name": "Network Configuration",
+    "to_skill_name": "Software-Defined Networking",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 367,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Scalable Architecture",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 2646,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Real-Time Operating System (RTOS)",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 2358,
+    "to_skill_id": 740,
+    "from_skill_name": "Image Processing",
+    "to_skill_name": "Object Detection",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 2685,
+    "to_skill_id": 5083,
+    "from_skill_name": "Game Programming",
+    "to_skill_name": "Virtual Reality (VR) and Augmented Reality (AR)",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 2910,
+    "to_skill_id": 4482,
+    "from_skill_name": "Firewall",
+    "to_skill_name": "zero-trust architectures",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 3162,
+    "to_skill_id": 262,
+    "from_skill_name": "NLP",
+    "to_skill_name": "Large Language Models",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 3490,
+    "to_skill_id": 821,
+    "from_skill_name": "User Experience (UX) Design",
+    "to_skill_name": "UI/UX Design Systems",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 3819,
+    "to_skill_id": 2975,
+    "from_skill_name": "Git (Version Control System)",
+    "to_skill_name": "GitHub Actions",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 3969,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Cyber Threat Hunting",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 5005,
+    "to_skill_id": 1512,
+    "from_skill_name": "Security Information And Event Management (SIEM)",
+    "to_skill_name": "Security Automation",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 5055,
+    "to_skill_id": 2922,
+    "from_skill_name": "Tableau",
+    "to_skill_name": "Data Storytelling",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 5065,
+    "to_skill_id": 3544,
+    "from_skill_name": "IoT Architectures",
+    "to_skill_name": "Industrial Internet of Things (IIoT)",
+    "relation_type": "extension"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 2,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Jquery",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 363,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "React",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 977,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Salesforce Lightning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 1141,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Node.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 1889,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "JavaScript ES6",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 1974,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Decentralized Applications",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 2420,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Progressive Web Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 2870,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Frontend Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 3572,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "•\tWrite unit testing using Jest",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 4064,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Firebase",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 4121,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Cross-Site Scripting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 4582,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Typescript",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5356,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Asynchronous Javascript",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5894,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Vue.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5897,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Svelte",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5899,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Astro",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5909,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Sanity CMS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5911,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "D3.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5912,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "HTML5 Canvas",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5914,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Vitest",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5915,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Cypress",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5916,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Playwright",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5918,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Chrome Extension Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5921,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "WebSockets",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 5958,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Google Apps Script",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 6009,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "k6",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 6030,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "WebAssembly",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 6031,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Lightning Web Components",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4,
+    "to_skill_id": 6033,
+    "from_skill_name": "JavaScript",
+    "to_skill_name": "Mapbox",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 4,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "JavaScript",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 109,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "R Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 120,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Unit Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 139,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Test Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 158,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Software Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 189,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Computer Graphics (CG)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 190,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Hypertext Preprocessor (PHP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 199,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Java",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 243,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Code Debugging",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 499,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "C++",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 686,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Swift Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 857,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "REST APIs",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 919,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Solidity",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 1064,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Functional Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 1184,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "C Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 1372,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Scala Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 1589,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "VBA Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 1625,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Rust (Programming Language)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 2097,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Golang Fundamentals",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 2273,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Secure Coding",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 2787,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Python",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 2821,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Object-Oriented Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 2822,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "C#",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 3417,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "COBOL coding",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 3573,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Kotlin",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 3952,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Ruby programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 4223,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Data Structures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 4225,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Asynchronous programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 4656,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "MATLAB",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 5437,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Concurrent Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 26,
+    "to_skill_id": 5929,
+    "from_skill_name": "Computer Programming",
+    "to_skill_name": "Dart",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 64,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Data Science",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 240,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Data Visualization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 299,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Pandas",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 524,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Data Analysis in R",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 1262,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Data Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 1489,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Google Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 5109,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Data Cleaning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 44,
+    "to_skill_id": 5427,
+    "from_skill_name": "Data Analysis",
+    "to_skill_name": "Geospatial Data Science",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 326,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure SQL Database",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 2240,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure DevOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 2862,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Virtual Machines",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 2863,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Functions",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 2982,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Active Directory",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 3934,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Kubernetes Service",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 4505,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Machine Learning Service",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 4640,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Data Factory",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 5145,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure CosmosDB",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 5441,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 5991,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Microsoft Fabric",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 5992,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Azure Synapse Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 64,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Data Science",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 114,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Machine Learning Pipelines",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 353,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Recommender Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 546,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Explainable AI (XAI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 610,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "hyperparameter tuning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 732,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Vertex AI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 1345,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Data Clustering Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 1350,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Scikit-Learn",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 1661,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Classification Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 1692,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Reinforcement Learning Applications",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 1847,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Xgboost",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 2060,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Machine Learning Model Evaluation and Optimization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 3162,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "NLP",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 3294,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "unsupervised machine learning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 4505,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Azure Machine Learning Service",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 4809,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Neural Networks",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 5492,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Feature Engineering for AI Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 5615,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "MLOps (Machine Learning Operations)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 5971,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "MLflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 51,
+    "to_skill_id": 5972,
+    "from_skill_name": "Machine Learning",
+    "to_skill_name": "Kubeflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 49,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Microsoft Azure",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 316,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Google Cloud Platform",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 491,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Serverless Computing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 778,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Observability",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 831,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Azure",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 1053,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "AWS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 1747,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Digital Transformation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 2103,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Cloud Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 2172,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Cloud Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 2436,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Snowflake",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 2569,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Infrastructure as Code (IaC)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 2936,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "Cloud Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 5065,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "IoT Architectures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 52,
+    "to_skill_id": 5995,
+    "from_skill_name": "Cloud Computing",
+    "to_skill_name": "FinOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 62,
+    "to_skill_id": 1350,
+    "from_skill_name": "NumPy",
+    "to_skill_name": "Scikit-Learn",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 65,
+    "to_skill_id": 5591,
+    "from_skill_name": "Business Analysis",
+    "to_skill_name": "Business Process Mapping",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 844,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Recurrent Neural Network (RNN)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 1509,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "TensorFlow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 1644,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "PyTorch",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 1691,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Generative Adversarial Networks (GANs)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 1969,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Speech Recognition",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 2399,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Transformer Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 4811,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Convolutional Neural Networks",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 5040,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "Stable Diffusion",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 85,
+    "to_skill_id": 5969,
+    "from_skill_name": "Deep Learning",
+    "to_skill_name": "ONNX",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 87,
+    "to_skill_id": 119,
+    "from_skill_name": "Database (DBMS)",
+    "to_skill_name": "Data Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 87,
+    "to_skill_id": 302,
+    "from_skill_name": "Database (DBMS)",
+    "to_skill_name": "Big Data",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 87,
+    "to_skill_id": 517,
+    "from_skill_name": "Database (DBMS)",
+    "to_skill_name": "NoSQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 87,
+    "to_skill_id": 2233,
+    "from_skill_name": "Database (DBMS)",
+    "to_skill_name": "Relational Database Management System (RDBMS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 87,
+    "to_skill_id": 2697,
+    "from_skill_name": "Database (DBMS)",
+    "to_skill_name": "Systems Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 96,
+    "to_skill_id": 162,
+    "from_skill_name": "Artificial Intelligence",
+    "to_skill_name": "Generative AI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 96,
+    "to_skill_id": 733,
+    "from_skill_name": "Artificial Intelligence",
+    "to_skill_name": "Responsible AI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 96,
+    "to_skill_id": 1434,
+    "from_skill_name": "Artificial Intelligence",
+    "to_skill_name": "AI Ethics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 596,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Network Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 1513,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Security Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 1615,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Cyber Incident Response",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 1738,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Penetration Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 2700,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "IoT Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 2774,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Intrusion Detection Systems (IDS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 2910,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Firewall",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 4482,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "zero-trust architectures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 5005,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Security Information And Event Management (SIEM)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 104,
+    "to_skill_id": 5664,
+    "from_skill_name": "Network Security",
+    "to_skill_name": "Vulnerability Assessment",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 108,
+    "to_skill_id": 523,
+    "from_skill_name": "Statistical Inference",
+    "to_skill_name": "Statistical Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 108,
+    "to_skill_id": 541,
+    "from_skill_name": "Statistical Inference",
+    "to_skill_name": "Bayesian Statistics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 108,
+    "to_skill_id": 1203,
+    "from_skill_name": "Statistical Inference",
+    "to_skill_name": "Statistical Hypothesis Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 109,
+    "to_skill_id": 524,
+    "from_skill_name": "R Programming",
+    "to_skill_name": "Data Analysis in R",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 110,
+    "to_skill_id": 525,
+    "from_skill_name": "Regression Analysis",
+    "to_skill_name": "Time Series Analysis And Forecasting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 110,
+    "to_skill_id": 560,
+    "from_skill_name": "Regression Analysis",
+    "to_skill_name": "Predictive Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 363,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "React",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 365,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Web Application Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 373,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Building an Angular Application",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 771,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Django (Web Framework)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 773,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Flask",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 1462,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Asp.Net Core",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 2752,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Laravel",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 2870,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Frontend Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 2956,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Java Spring Framework",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 3518,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Wordpress",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5232,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Ruby on Rails",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5894,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Vue.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5897,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Svelte",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5899,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Astro",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5910,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Cloudinary",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 111,
+    "to_skill_id": 5925,
+    "from_skill_name": "Web Development",
+    "to_skill_name": "Render (Cloud Platform)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 117,
+    "to_skill_id": 2163,
+    "from_skill_name": "Apache Spark",
+    "to_skill_name": "Databricks",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 117,
+    "to_skill_id": 3023,
+    "from_skill_name": "Apache Spark",
+    "to_skill_name": "Apache PySpark",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 117,
+    "to_skill_id": 5862,
+    "from_skill_name": "Apache Spark",
+    "to_skill_name": "Spark Streaming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 117,
+    "to_skill_id": 5863,
+    "from_skill_name": "Apache Spark",
+    "to_skill_name": "Spark SQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 119,
+    "to_skill_id": 653,
+    "from_skill_name": "Data Management",
+    "to_skill_name": "Data Governance",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 119,
+    "to_skill_id": 654,
+    "from_skill_name": "Data Management",
+    "to_skill_name": "Data Privacy",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 119,
+    "to_skill_id": 1427,
+    "from_skill_name": "Data Management",
+    "to_skill_name": "Data Quality",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 2216,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "Junit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 2276,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "Test-Driven Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 2669,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "Code Refactoring",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 3572,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "•\tWrite unit testing using Jest",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 4155,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "Integration Testing (I&T)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 120,
+    "to_skill_id": 5914,
+    "from_skill_name": "Unit Testing",
+    "to_skill_name": "Vitest",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 128,
+    "to_skill_id": 146,
+    "from_skill_name": "Calculus",
+    "to_skill_name": "Mathematical Optimization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 128,
+    "to_skill_id": 4809,
+    "from_skill_name": "Calculus",
+    "to_skill_name": "Neural Networks",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 51,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Machine Learning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 62,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "NumPy",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 146,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Mathematical Optimization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 188,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Robotics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 189,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Computer Graphics (CG)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 2358,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Image Processing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 130,
+    "to_skill_id": 3292,
+    "from_skill_name": "Linear Algebra",
+    "to_skill_name": "Quantum Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 139,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "Test Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 1292,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "Game Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 2169,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "Security Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 2235,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "Test Case",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 3147,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "Test Plan",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 5828,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "API Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 137,
+    "to_skill_id": 6009,
+    "from_skill_name": "Software Testing",
+    "to_skill_name": "k6",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 139,
+    "to_skill_id": 2234,
+    "from_skill_name": "Test Automation",
+    "to_skill_name": "Selenium (Software)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 139,
+    "to_skill_id": 5915,
+    "from_skill_name": "Test Automation",
+    "to_skill_name": "Cypress",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 139,
+    "to_skill_id": 5916,
+    "from_skill_name": "Test Automation",
+    "to_skill_name": "Playwright",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 158,
+    "to_skill_id": 800,
+    "from_skill_name": "Software Engineering",
+    "to_skill_name": "Software Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 162,
+    "to_skill_id": 2398,
+    "from_skill_name": "Generative AI",
+    "to_skill_name": "AI Prompting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 162,
+    "to_skill_id": 5040,
+    "from_skill_name": "Generative AI",
+    "to_skill_name": "Stable Diffusion",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 175,
+    "to_skill_id": 1171,
+    "from_skill_name": "Scrum",
+    "to_skill_name": "Scrum Master",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 175,
+    "to_skill_id": 4671,
+    "from_skill_name": "Scrum",
+    "to_skill_name": "Scrum and Kanban",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 187,
+    "to_skill_id": 401,
+    "from_skill_name": "Algorithms",
+    "to_skill_name": "Compiler",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 187,
+    "to_skill_id": 3292,
+    "from_skill_name": "Algorithms",
+    "to_skill_name": "Quantum Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 188,
+    "to_skill_id": 4921,
+    "from_skill_name": "Robotics",
+    "to_skill_name": "Robot Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 189,
+    "to_skill_id": 5083,
+    "from_skill_name": "Computer Graphics (CG)",
+    "to_skill_name": "Virtual Reality (VR) and Augmented Reality (AR)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 189,
+    "to_skill_id": 6024,
+    "from_skill_name": "Computer Graphics (CG)",
+    "to_skill_name": "Houdini (3D Software)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 190,
+    "to_skill_id": 2752,
+    "from_skill_name": "Hypertext Preprocessor (PHP)",
+    "to_skill_name": "Laravel",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 193,
+    "from_skill_name": "Docker",
+    "to_skill_name": "Kubernetes",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 2712,
+    "from_skill_name": "Docker",
+    "to_skill_name": "Docker Compose",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 5615,
+    "from_skill_name": "Docker",
+    "to_skill_name": "MLOps (Machine Learning Operations)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 5926,
+    "from_skill_name": "Docker",
+    "to_skill_name": "Fly.io",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 3934,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Azure Kubernetes Service",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 5704,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Helm management in Kubernetes",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 5972,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Kubeflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 5997,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Crossplane",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 5998,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Kubernetes Operators",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 5999,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "Istio",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 193,
+    "to_skill_id": 6002,
+    "from_skill_name": "Kubernetes",
+    "to_skill_name": "LitmusChaos",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 199,
+    "to_skill_id": 2216,
+    "from_skill_name": "Java",
+    "to_skill_name": "Junit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 199,
+    "to_skill_id": 2956,
+    "from_skill_name": "Java",
+    "to_skill_name": "Java Spring Framework",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 204,
+    "to_skill_id": 2541,
+    "from_skill_name": "System Administration",
+    "to_skill_name": "Data Back-up and Recovery",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 204,
+    "to_skill_id": 4530,
+    "from_skill_name": "System Administration",
+    "to_skill_name": "Information Technology (IT) Operations",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 231,
+    "to_skill_id": 740,
+    "from_skill_name": "Computer Vision",
+    "to_skill_name": "Object Detection",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 231,
+    "to_skill_id": 5970,
+    "from_skill_name": "Computer Vision",
+    "to_skill_name": "MediaPipe",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 241,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Exploratory Data Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 1437,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Streamlit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 1542,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Power BI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 2797,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Plotly",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 2922,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Data Storytelling",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 3213,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Business Intelligence (BI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5055,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Tableau",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5264,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Qlik Sense (Data Analytics Software)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5407,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Python Matplotlib",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5428,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Geovisualization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5911,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "D3.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5987,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Metabase",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 240,
+    "to_skill_id": 5988,
+    "from_skill_name": "Data Visualization",
+    "to_skill_name": "Apache Superset",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 245,
+    "to_skill_id": 1927,
+    "from_skill_name": "Project Management",
+    "to_skill_name": "Information Technology (IT) Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 245,
+    "to_skill_id": 3289,
+    "from_skill_name": "Project Management",
+    "to_skill_name": "Agile Project Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 253,
+    "to_skill_id": 5993,
+    "from_skill_name": "Data Architecture",
+    "to_skill_name": "Data Mesh",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 704,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "Retrieval Augmented Generation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 1248,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "Chatbot Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 1438,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "LangChain",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 2914,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "Open AI API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 4885,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "Fine-tuning LLMs",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 5974,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "LLMOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 248,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Amazon Redshift",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 253,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Data Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 2435,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Data Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 2436,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Snowflake",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 4219,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "BigQuery",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 5978,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "dbt (Data Build Tool)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 5983,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "ClickHouse",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 5991,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Microsoft Fabric",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 265,
+    "to_skill_id": 5992,
+    "from_skill_name": "Data Warehousing",
+    "to_skill_name": "Azure Synapse Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 288,
+    "to_skill_id": 1974,
+    "from_skill_name": "Smart Contract",
+    "to_skill_name": "Decentralized Applications",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 289,
+    "to_skill_id": 921,
+    "from_skill_name": "Cryptography",
+    "to_skill_name": "Blockchain",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 289,
+    "to_skill_id": 3293,
+    "from_skill_name": "Cryptography",
+    "to_skill_name": "Public Key Cryptography",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 299,
+    "to_skill_id": 5492,
+    "from_skill_name": "Pandas",
+    "to_skill_name": "Feature Engineering for AI Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 302,
+    "to_skill_id": 117,
+    "from_skill_name": "Big Data",
+    "to_skill_name": "Apache Spark",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 302,
+    "to_skill_id": 1030,
+    "from_skill_name": "Big Data",
+    "to_skill_name": "Apache Hadoop",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 302,
+    "to_skill_id": 1761,
+    "from_skill_name": "Big Data",
+    "to_skill_name": "Spark",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 302,
+    "to_skill_id": 4549,
+    "from_skill_name": "Big Data",
+    "to_skill_name": "Data Streaming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 302,
+    "to_skill_id": 4639,
+    "from_skill_name": "Big Data",
+    "to_skill_name": "Data Lake",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 304,
+    "to_skill_id": 163,
+    "from_skill_name": "Microsoft Excel",
+    "to_skill_name": "AppSheet",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 304,
+    "to_skill_id": 1589,
+    "from_skill_name": "Microsoft Excel",
+    "to_skill_name": "VBA Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 304,
+    "to_skill_id": 5959,
+    "from_skill_name": "Microsoft Excel",
+    "to_skill_name": "Airtable",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 304,
+    "to_skill_id": 5961,
+    "from_skill_name": "Microsoft Excel",
+    "to_skill_name": "Glide (No-Code)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 152,
+    "from_skill_name": "SQL",
+    "to_skill_name": "MySQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 265,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Data Warehousing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 326,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Azure SQL Database",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 349,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Sqlite",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 377,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Database (DB) Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 657,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Oracle Databases",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 658,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Database Administration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 700,
+    "from_skill_name": "SQL",
+    "to_skill_name": "SQL Server",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 775,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Object Relational Mapping (ORM)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 1262,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Data Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 1628,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Extract Transform and Load (ETL)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 2119,
+    "from_skill_name": "SQL",
+    "to_skill_name": "SQL Injection",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 3114,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Sap Hana",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 3213,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Business Intelligence (BI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 3430,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Database Indexing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 3432,
+    "from_skill_name": "SQL",
+    "to_skill_name": "PostgreSQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 3879,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Advanced SQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5086,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Back End (Software Engineering)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5244,
+    "from_skill_name": "SQL",
+    "to_skill_name": "AWS RDS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5863,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Spark SQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5982,
+    "from_skill_name": "SQL",
+    "to_skill_name": "DuckDB",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5983,
+    "from_skill_name": "SQL",
+    "to_skill_name": "ClickHouse",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5986,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Trino",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5987,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Metabase",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5988,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Apache Superset",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 305,
+    "to_skill_id": 5990,
+    "from_skill_name": "SQL",
+    "to_skill_name": "Cube (Semantic Layer)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 316,
+    "to_skill_id": 338,
+    "from_skill_name": "Google Cloud Platform",
+    "to_skill_name": "Dataflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 316,
+    "to_skill_id": 732,
+    "from_skill_name": "Google Cloud Platform",
+    "to_skill_name": "Vertex AI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 316,
+    "to_skill_id": 1278,
+    "from_skill_name": "Google Cloud Platform",
+    "to_skill_name": "Google App Engine (GAE)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 316,
+    "to_skill_id": 4219,
+    "from_skill_name": "Google Cloud Platform",
+    "to_skill_name": "BigQuery",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 349,
+    "to_skill_id": 5938,
+    "from_skill_name": "Sqlite",
+    "to_skill_name": "Room (Android)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 355,
+    "to_skill_id": 2975,
+    "from_skill_name": "Github",
+    "to_skill_name": "GitHub Actions",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 591,
+    "from_skill_name": "Linux",
+    "to_skill_name": "DevOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 778,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Observability",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 1714,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Raspberry Pi",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 1782,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Linux command line",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 2172,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Cloud Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 2647,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Linux On Embedded Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 5950,
+    "from_skill_name": "Linux",
+    "to_skill_name": "MinIO",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 357,
+    "to_skill_id": 6007,
+    "from_skill_name": "Linux",
+    "to_skill_name": "Fluent Bit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5902,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Shopify",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5905,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Wix",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5906,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Squarespace",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5907,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Webflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5908,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Carrd",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5962,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Bubble (No-Code)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 358,
+    "to_skill_id": 5963,
+    "from_skill_name": "Web Design",
+    "to_skill_name": "Google Sites",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 363,
+    "to_skill_id": 1887,
+    "from_skill_name": "React",
+    "to_skill_name": "React Native",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 363,
+    "to_skill_id": 4653,
+    "from_skill_name": "React",
+    "to_skill_name": "Redux",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 363,
+    "to_skill_id": 5896,
+    "from_skill_name": "React",
+    "to_skill_name": "Next.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 955,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "Open Web Application Security Project (OWASP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 1472,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "Application Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 2119,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "SQL Injection",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 2169,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "Security Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 3271,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "Burp Suite",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 365,
+    "to_skill_id": 4121,
+    "from_skill_name": "Web Application Security",
+    "to_skill_name": "Cross-Site Scripting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 377,
+    "to_skill_id": 1241,
+    "from_skill_name": "Database (DB) Design",
+    "to_skill_name": "Data Modeling",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 450,
+    "to_skill_id": 1738,
+    "from_skill_name": "Kali Linux",
+    "to_skill_name": "Penetration Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 2,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Jquery",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 111,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Web Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 190,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Hypertext Preprocessor (PHP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 1201,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Web Scraping",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5729,
+    "from_skill_name": "HTML",
+    "to_skill_name": "CSS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5870,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Web Accessibility",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5900,
+    "from_skill_name": "HTML",
+    "to_skill_name": "HTMX",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5903,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Shopify Liquid",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5912,
+    "from_skill_name": "HTML",
+    "to_skill_name": "HTML5 Canvas",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 486,
+    "to_skill_id": 5918,
+    "from_skill_name": "HTML",
+    "to_skill_name": "Chrome Extension Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 491,
+    "to_skill_id": 250,
+    "from_skill_name": "Serverless Computing",
+    "to_skill_name": "AWS Lambda",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 491,
+    "to_skill_id": 2863,
+    "from_skill_name": "Serverless Computing",
+    "to_skill_name": "Azure Functions",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 499,
+    "to_skill_id": 467,
+    "from_skill_name": "C++",
+    "to_skill_name": "Unreal Engine",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 499,
+    "to_skill_id": 1802,
+    "from_skill_name": "C++",
+    "to_skill_name": "Modern C++",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 499,
+    "to_skill_id": 6020,
+    "from_skill_name": "C++",
+    "to_skill_name": "AUTOSAR Adaptive",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 499,
+    "to_skill_id": 6021,
+    "from_skill_name": "C++",
+    "to_skill_name": "MoveIt",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 499,
+    "to_skill_id": 6030,
+    "from_skill_name": "C++",
+    "to_skill_name": "WebAssembly",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 515,
+    "to_skill_id": 401,
+    "from_skill_name": "Computer Architecture",
+    "to_skill_name": "Compiler",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 515,
+    "to_skill_id": 2207,
+    "from_skill_name": "Computer Architecture",
+    "to_skill_name": "Embedded Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 251,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "AWS OpenSearch",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 1027,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "MongoDB",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 1029,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Apache Cassandra",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 3229,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Neo4j",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 3824,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "ElasticSearch",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 4064,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Firebase",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 4604,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Vector Database",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 5145,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Azure CosmosDB",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 517,
+    "to_skill_id": 5946,
+    "from_skill_name": "NoSQL",
+    "to_skill_name": "Redis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 525,
+    "to_skill_id": 5968,
+    "from_skill_name": "Time Series Analysis And Forecasting",
+    "to_skill_name": "Prophet (Forecasting)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 537,
+    "to_skill_id": 5083,
+    "from_skill_name": "Unity",
+    "to_skill_name": "Virtual Reality (VR) and Augmented Reality (AR)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 537,
+    "to_skill_id": 5937,
+    "from_skill_name": "Unity",
+    "to_skill_name": "AR Foundation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 537,
+    "to_skill_id": 6022,
+    "from_skill_name": "Unity",
+    "to_skill_name": "Photon Engine",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 537,
+    "to_skill_id": 6023,
+    "from_skill_name": "Unity",
+    "to_skill_name": "Unity Netcode",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 539,
+    "to_skill_id": 1292,
+    "from_skill_name": "Game Design",
+    "to_skill_name": "Game Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 539,
+    "to_skill_id": 1293,
+    "from_skill_name": "Game Design",
+    "to_skill_name": "Video Game Level Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 539,
+    "to_skill_id": 2685,
+    "from_skill_name": "Game Design",
+    "to_skill_name": "Game Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 52,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Cloud Computing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 203,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "System Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 204,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "System Administration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 357,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Linux",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 461,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Windows Servers and Workloads",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 554,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Virtualization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 658,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Database Administration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 1634,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Linux Kernel",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 2318,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Computer Troubleshooting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 2646,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Real-Time Operating System (RTOS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 2906,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "PowerShell",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 4069,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "z systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 4428,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Cybersecurity Fundamentals",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 551,
+    "to_skill_id": 5437,
+    "from_skill_name": "Operating Systems",
+    "to_skill_name": "Concurrent Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 581,
+    "to_skill_id": 1669,
+    "from_skill_name": "Wireshark",
+    "to_skill_name": "Network Forensics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 591,
+    "to_skill_id": 3842,
+    "from_skill_name": "DevOps",
+    "to_skill_name": "Site Reliability Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 591,
+    "to_skill_id": 6001,
+    "from_skill_name": "DevOps",
+    "to_skill_name": "Backstage",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 625,
+    "to_skill_id": 377,
+    "from_skill_name": "Normalization",
+    "to_skill_name": "Database (DB) Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 653,
+    "to_skill_id": 253,
+    "from_skill_name": "Data Governance",
+    "to_skill_name": "Data Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 653,
+    "to_skill_id": 5989,
+    "from_skill_name": "Data Governance",
+    "to_skill_name": "DataHub",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 654,
+    "to_skill_id": 4108,
+    "from_skill_name": "Data Privacy",
+    "to_skill_name": "General Data Protection Regulation (GDPR)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 658,
+    "to_skill_id": 3087,
+    "from_skill_name": "Database Administration",
+    "to_skill_name": "Database Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 673,
+    "to_skill_id": 65,
+    "from_skill_name": "Stakeholder Management",
+    "to_skill_name": "Business Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 673,
+    "to_skill_id": 533,
+    "from_skill_name": "Stakeholder Management",
+    "to_skill_name": "Product Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 678,
+    "to_skill_id": 677,
+    "from_skill_name": "Digital Circuit Design",
+    "to_skill_name": "VHDL Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 678,
+    "to_skill_id": 1323,
+    "from_skill_name": "Digital Circuit Design",
+    "to_skill_name": "FPGA Architecture and Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 678,
+    "to_skill_id": 5242,
+    "from_skill_name": "Digital Circuit Design",
+    "to_skill_name": "Writing Code in Verilog",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 685,
+    "to_skill_id": 1257,
+    "from_skill_name": "iOS App Development",
+    "to_skill_name": "Swift and SwiftUI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 685,
+    "to_skill_id": 5935,
+    "from_skill_name": "iOS App Development",
+    "to_skill_name": "HealthKit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 685,
+    "to_skill_id": 5936,
+    "from_skill_name": "iOS App Development",
+    "to_skill_name": "ARKit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 686,
+    "to_skill_id": 685,
+    "from_skill_name": "Swift Programming",
+    "to_skill_name": "iOS App Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 686,
+    "to_skill_id": 5933,
+    "from_skill_name": "Swift Programming",
+    "to_skill_name": "Combine Framework",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 686,
+    "to_skill_id": 5934,
+    "from_skill_name": "Swift Programming",
+    "to_skill_name": "Swift Concurrency",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 114,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "Machine Learning Pipelines",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 338,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "Dataflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 1630,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "Apache Airflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 2435,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "Data Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 2566,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "DataOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 706,
+    "to_skill_id": 5979,
+    "from_skill_name": "Data Pipelines",
+    "to_skill_name": "Dagster",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 740,
+    "to_skill_id": 847,
+    "from_skill_name": "Object Detection",
+    "to_skill_name": "YOLO",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 775,
+    "to_skill_id": 5919,
+    "from_skill_name": "Object Relational Mapping (ORM)",
+    "to_skill_name": "Prisma",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 3842,
+    "from_skill_name": "Observability",
+    "to_skill_name": "Site Reliability Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 6004,
+    "from_skill_name": "Observability",
+    "to_skill_name": "Prometheus",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 6005,
+    "from_skill_name": "Observability",
+    "to_skill_name": "Grafana",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 6006,
+    "from_skill_name": "Observability",
+    "to_skill_name": "Datadog",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 6007,
+    "from_skill_name": "Observability",
+    "to_skill_name": "Fluent Bit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 778,
+    "to_skill_id": 6008,
+    "from_skill_name": "Observability",
+    "to_skill_name": "PagerDuty",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 800,
+    "to_skill_id": 1967,
+    "from_skill_name": "Software Design",
+    "to_skill_name": "Software Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 800,
+    "to_skill_id": 6027,
+    "from_skill_name": "Software Design",
+    "to_skill_name": "Domain-Driven Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 245,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "Project Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 673,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "Stakeholder Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 1120,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "Requirements Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 1876,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "system documentation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 2922,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "Data Storytelling",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 855,
+    "to_skill_id": 5681,
+    "from_skill_name": "Communication Skills",
+    "to_skill_name": "Information Technology (IT) Support",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 798,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Microservices",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 1463,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Microservices Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 2100,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "OpenAPI specifications",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 2139,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Spring Boot",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 2914,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Open AI API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 3521,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "API Documentation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 3623,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Express API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5086,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Back End (Software Engineering)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5828,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "API Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5909,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Sanity CMS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5944,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "FastAPI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5949,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Kong Gateway",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5951,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Stripe",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5952,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "VNPay",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5953,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Zalo API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5954,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Telegram Bot API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5955,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Slack API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5956,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "DeepL API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 5957,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "Notion API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 857,
+    "to_skill_id": 6026,
+    "from_skill_name": "REST APIs",
+    "to_skill_name": "FHIR",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 863,
+    "to_skill_id": 5664,
+    "from_skill_name": "Vulnerability Management",
+    "to_skill_name": "Vulnerability Assessment",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 865,
+    "to_skill_id": 928,
+    "from_skill_name": "OSI Models",
+    "to_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 865,
+    "to_skill_id": 3796,
+    "from_skill_name": "OSI Models",
+    "to_skill_name": "Wireless Network",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 865,
+    "to_skill_id": 5355,
+    "from_skill_name": "OSI Models",
+    "to_skill_name": "Network Switches",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 919,
+    "to_skill_id": 288,
+    "from_skill_name": "Solidity",
+    "to_skill_name": "Smart Contract",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 921,
+    "to_skill_id": 918,
+    "from_skill_name": "Blockchain",
+    "to_skill_name": "Cryptocurrency",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 921,
+    "to_skill_id": 2058,
+    "from_skill_name": "Blockchain",
+    "to_skill_name": "Ethereum",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 921,
+    "to_skill_id": 2660,
+    "from_skill_name": "Blockchain",
+    "to_skill_name": "Hyperledger",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 104,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Network Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 581,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Wireshark",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 711,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Domain Name System (DNS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 1288,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Virtual Private Network (VPN)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 2217,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Nmap",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 3547,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Simple Network Management Protocol (SNMP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 928,
+    "to_skill_id": 4210,
+    "from_skill_name": "Transmission Control Protocol / Internet Protocol (TCP/IP)",
+    "to_skill_name": "Subnetwork",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 591,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "DevOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 1055,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "Jenkins",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 2240,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "Azure DevOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 2566,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "DataOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 2975,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "GitHub Actions",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 5615,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "MLOps (Machine Learning Operations)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 5940,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "Fastlane",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 930,
+    "to_skill_id": 6010,
+    "from_skill_name": "CI/CD",
+    "to_skill_name": "GitLab",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 947,
+    "to_skill_id": 811,
+    "from_skill_name": "Bash",
+    "to_skill_name": "Bash Scripting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 975,
+    "to_skill_id": 977,
+    "from_skill_name": "Salesforce",
+    "to_skill_name": "Salesforce Lightning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 975,
+    "to_skill_id": 6032,
+    "from_skill_name": "Salesforce",
+    "to_skill_name": "Apex (Salesforce)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 977,
+    "to_skill_id": 6031,
+    "from_skill_name": "Salesforce Lightning",
+    "to_skill_name": "Lightning Web Components",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 990,
+    "to_skill_id": 596,
+    "from_skill_name": "Network Planning And Design",
+    "to_skill_name": "Network Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 247,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS Glue",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 248,
+    "from_skill_name": "AWS",
+    "to_skill_name": "Amazon Redshift",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 250,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS Lambda",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 2747,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS EC2",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 3199,
+    "from_skill_name": "AWS",
+    "to_skill_name": "Amazon S3 Buckets",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 3307,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS VPC",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 4804,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS IAM",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 5070,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS CloudFormation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 5244,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS RDS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 5994,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS CDK",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 5996,
+    "from_skill_name": "AWS",
+    "to_skill_name": "AWS Cost Explorer",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1066,
+    "to_skill_id": 2420,
+    "from_skill_name": "Responsive Web Design",
+    "to_skill_name": "Progressive Web Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1109,
+    "to_skill_id": 2700,
+    "from_skill_name": "Internet of Things (IoT)",
+    "to_skill_name": "IoT Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1109,
+    "to_skill_id": 3544,
+    "from_skill_name": "Internet of Things (IoT)",
+    "to_skill_name": "Industrial Internet of Things (IIoT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1109,
+    "to_skill_id": 5065,
+    "from_skill_name": "Internet of Things (IoT)",
+    "to_skill_name": "IoT Architectures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1120,
+    "to_skill_id": 65,
+    "from_skill_name": "Requirements Analysis",
+    "to_skill_name": "Business Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1120,
+    "to_skill_id": 2923,
+    "from_skill_name": "Requirements Analysis",
+    "to_skill_name": "Systems Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1123,
+    "to_skill_id": 128,
+    "from_skill_name": "Mathematics",
+    "to_skill_name": "Calculus",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1123,
+    "to_skill_id": 130,
+    "from_skill_name": "Mathematics",
+    "to_skill_name": "Linear Algebra",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1123,
+    "to_skill_id": 1218,
+    "from_skill_name": "Mathematics",
+    "to_skill_name": "Statistics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1123,
+    "to_skill_id": 2634,
+    "from_skill_name": "Mathematics",
+    "to_skill_name": "Discrete Mathematics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 3623,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "Express API",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 5919,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "Prisma",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 5920,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "Socket.IO",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 5924,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "npm",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 5945,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "NestJS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1184,
+    "to_skill_id": 203,
+    "from_skill_name": "C Programming",
+    "to_skill_name": "System Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1184,
+    "to_skill_id": 1634,
+    "from_skill_name": "C Programming",
+    "to_skill_name": "Linux Kernel",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1184,
+    "to_skill_id": 2207,
+    "from_skill_name": "C Programming",
+    "to_skill_name": "Embedded Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1184,
+    "to_skill_id": 2810,
+    "from_skill_name": "C Programming",
+    "to_skill_name": "Malware Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 111,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "Web Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 739,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "Security Assertion Markup Language (SAML)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 857,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "REST APIs",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 2102,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "Oauth",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 3624,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "JWT Authentication",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 5900,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "HTMX",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 5921,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "WebSockets",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1189,
+    "to_skill_id": 5922,
+    "from_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "to_skill_name": "GraphQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1200,
+    "to_skill_id": 5980,
+    "from_skill_name": "Data Integration",
+    "to_skill_name": "Airbyte",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1200,
+    "to_skill_id": 6025,
+    "from_skill_name": "Data Integration",
+    "to_skill_name": "HL7",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1200,
+    "to_skill_id": 6026,
+    "from_skill_name": "Data Integration",
+    "to_skill_name": "FHIR",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1201,
+    "to_skill_id": 5967,
+    "from_skill_name": "Web Scraping",
+    "to_skill_name": "Scrapy",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1203,
+    "to_skill_id": 131,
+    "from_skill_name": "Statistical Hypothesis Testing",
+    "to_skill_name": "A/B Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1216,
+    "to_skill_id": 1215,
+    "from_skill_name": "UX Research",
+    "to_skill_name": "Usability Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1216,
+    "to_skill_id": 3484,
+    "from_skill_name": "UX Research",
+    "to_skill_name": "User Journey Mapping",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1218,
+    "to_skill_id": 51,
+    "from_skill_name": "Statistics",
+    "to_skill_name": "Machine Learning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1218,
+    "to_skill_id": 108,
+    "from_skill_name": "Statistics",
+    "to_skill_name": "Statistical Inference",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1218,
+    "to_skill_id": 110,
+    "from_skill_name": "Statistics",
+    "to_skill_name": "Regression Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1218,
+    "to_skill_id": 1725,
+    "from_skill_name": "Statistics",
+    "to_skill_name": "Descriptive Statistics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1231,
+    "to_skill_id": 1560,
+    "from_skill_name": "Network Automation",
+    "to_skill_name": "Software-Defined Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1231,
+    "to_skill_id": 6015,
+    "from_skill_name": "Network Automation",
+    "to_skill_name": "NetBox",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1231,
+    "to_skill_id": 6016,
+    "from_skill_name": "Network Automation",
+    "to_skill_name": "Nornir",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1241,
+    "to_skill_id": 265,
+    "from_skill_name": "Data Modeling",
+    "to_skill_name": "Data Warehousing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1241,
+    "to_skill_id": 1628,
+    "from_skill_name": "Data Modeling",
+    "to_skill_name": "Extract Transform and Load (ETL)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1241,
+    "to_skill_id": 5990,
+    "from_skill_name": "Data Modeling",
+    "to_skill_name": "Cube (Semantic Layer)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1242,
+    "to_skill_id": 3355,
+    "from_skill_name": "Microsoft Power Apps",
+    "to_skill_name": "Power Virtual Agents",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1242,
+    "to_skill_id": 3358,
+    "from_skill_name": "Microsoft Power Apps",
+    "to_skill_name": "Microsoft Dataverse",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1256,
+    "to_skill_id": 515,
+    "from_skill_name": "Computer Hardware",
+    "to_skill_name": "Computer Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1256,
+    "to_skill_id": 678,
+    "from_skill_name": "Computer Hardware",
+    "to_skill_name": "Digital Circuit Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1256,
+    "to_skill_id": 2318,
+    "from_skill_name": "Computer Hardware",
+    "to_skill_name": "Computer Troubleshooting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1262,
+    "to_skill_id": 560,
+    "from_skill_name": "Data Analytics",
+    "to_skill_name": "Predictive Analytics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1361,
+    "to_skill_id": 969,
+    "from_skill_name": "Website Wireframe",
+    "to_skill_name": "Prototyping",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1362,
+    "to_skill_id": 97,
+    "from_skill_name": "User Interface Design (UI Design)",
+    "to_skill_name": "Figma (Design Software)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1362,
+    "to_skill_id": 358,
+    "from_skill_name": "User Interface Design (UI Design)",
+    "to_skill_name": "Web Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1362,
+    "to_skill_id": 4033,
+    "from_skill_name": "User Interface Design (UI Design)",
+    "to_skill_name": "Accessibility in Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1362,
+    "to_skill_id": 4586,
+    "from_skill_name": "User Interface Design (UI Design)",
+    "to_skill_name": "UI/UX Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1377,
+    "to_skill_id": 2923,
+    "from_skill_name": "Unified Modeling Language (UML)",
+    "to_skill_name": "Systems Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1427,
+    "to_skill_id": 5981,
+    "from_skill_name": "Data Quality",
+    "to_skill_name": "Great Expectations",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1456,
+    "to_skill_id": 1462,
+    "from_skill_name": ".NET Core",
+    "to_skill_name": "Asp.Net Core",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1456,
+    "to_skill_id": 3874,
+    "from_skill_name": ".NET Core",
+    "to_skill_name": ".NET MAUI (Multi-Platform App UI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1459,
+    "to_skill_id": 175,
+    "from_skill_name": "Agile Methodology",
+    "to_skill_name": "Scrum",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1459,
+    "to_skill_id": 533,
+    "from_skill_name": "Agile Methodology",
+    "to_skill_name": "Product Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1459,
+    "to_skill_id": 3289,
+    "from_skill_name": "Agile Methodology",
+    "to_skill_name": "Agile Project Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1459,
+    "to_skill_id": 6011,
+    "from_skill_name": "Agile Methodology",
+    "to_skill_name": "Jira",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1463,
+    "to_skill_id": 4521,
+    "from_skill_name": "Microservices Architecture",
+    "to_skill_name": "Spring Cloud",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1463,
+    "to_skill_id": 5923,
+    "from_skill_name": "Microservices Architecture",
+    "to_skill_name": "Apollo Federation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1463,
+    "to_skill_id": 5948,
+    "from_skill_name": "Microservices Architecture",
+    "to_skill_name": "Dapr",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1463,
+    "to_skill_id": 5949,
+    "from_skill_name": "Microservices Architecture",
+    "to_skill_name": "Kong Gateway",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1463,
+    "to_skill_id": 5999,
+    "from_skill_name": "Microservices Architecture",
+    "to_skill_name": "Istio",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1507,
+    "to_skill_id": 2428,
+    "from_skill_name": "Cloud Architecture",
+    "to_skill_name": "Information Technology (IT) Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1507,
+    "to_skill_id": 3526,
+    "from_skill_name": "Cloud Architecture",
+    "to_skill_name": "Architecting on AWS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1507,
+    "to_skill_id": 5464,
+    "from_skill_name": "Cloud Architecture",
+    "to_skill_name": "Multi-Cloud",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1509,
+    "to_skill_id": 1508,
+    "from_skill_name": "TensorFlow",
+    "to_skill_name": "Keras (Neural Network Library)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1509,
+    "to_skill_id": 4379,
+    "from_skill_name": "TensorFlow",
+    "to_skill_name": "TensorFlow Lite",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 52,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Cloud Computing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 193,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Kubernetes",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 204,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "System Administration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 461,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Windows Servers and Workloads",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 865,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "OSI Models",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 1109,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Internet of Things (IoT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 1189,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Hypertext Transfer Protocol (HTTP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 2697,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Systems Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 2936,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Cloud Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 3307,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "AWS VPC",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 4428,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Cybersecurity Fundamentals",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 4777,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Secure Shell Protocol (SSH)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 5441,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Azure Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1525,
+    "to_skill_id": 6023,
+    "from_skill_name": "Computer Network",
+    "to_skill_name": "Unity Netcode",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1542,
+    "to_skill_id": 1524,
+    "from_skill_name": "Power BI",
+    "to_skill_name": "Data Analysis Expressions (DAX)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1572,
+    "to_skill_id": 5427,
+    "from_skill_name": "Geographic Information System (GIS)",
+    "to_skill_name": "Geospatial Data Science",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1572,
+    "to_skill_id": 5428,
+    "from_skill_name": "Geographic Information System (GIS)",
+    "to_skill_name": "Geovisualization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1572,
+    "to_skill_id": 6033,
+    "from_skill_name": "Geographic Information System (GIS)",
+    "to_skill_name": "Mapbox",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1615,
+    "to_skill_id": 2130,
+    "from_skill_name": "Cyber Incident Response",
+    "to_skill_name": "Security Operations Center (SOC)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1620,
+    "to_skill_id": 156,
+    "from_skill_name": "Network Configuration",
+    "to_skill_name": "Network Troubleshooting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1620,
+    "to_skill_id": 990,
+    "from_skill_name": "Network Configuration",
+    "to_skill_name": "Network Planning And Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1620,
+    "to_skill_id": 1231,
+    "from_skill_name": "Network Configuration",
+    "to_skill_name": "Network Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1620,
+    "to_skill_id": 1356,
+    "from_skill_name": "Network Configuration",
+    "to_skill_name": "Network Monitoring",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1628,
+    "to_skill_id": 247,
+    "from_skill_name": "Extract Transform and Load (ETL)",
+    "to_skill_name": "AWS Glue",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1628,
+    "to_skill_id": 706,
+    "from_skill_name": "Extract Transform and Load (ETL)",
+    "to_skill_name": "Data Pipelines",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1628,
+    "to_skill_id": 1200,
+    "from_skill_name": "Extract Transform and Load (ETL)",
+    "to_skill_name": "Data Integration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1628,
+    "to_skill_id": 4640,
+    "from_skill_name": "Extract Transform and Load (ETL)",
+    "to_skill_name": "Data Factory",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1634,
+    "to_skill_id": 6000,
+    "from_skill_name": "Linux Kernel",
+    "to_skill_name": "eBPF",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1644,
+    "to_skill_id": 4885,
+    "from_skill_name": "PyTorch",
+    "to_skill_name": "Fine-tuning LLMs",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1661,
+    "to_skill_id": 2267,
+    "from_skill_name": "Classification Algorithms",
+    "to_skill_name": "Random Forest",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1725,
+    "to_skill_id": 44,
+    "from_skill_name": "Descriptive Statistics",
+    "to_skill_name": "Data Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1744,
+    "to_skill_id": 2810,
+    "from_skill_name": "Malware Threats",
+    "to_skill_name": "Malware Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 192,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Docker",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 450,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Kali Linux",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 755,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Linux system administration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 947,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Bash",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 1030,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Apache Hadoop",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 1052,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Ansible",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 1283,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Shell Scripting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1782,
+    "to_skill_id": 4777,
+    "from_skill_name": "Linux command line",
+    "to_skill_name": "Secure Shell Protocol (SSH)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1804,
+    "to_skill_id": 1967,
+    "from_skill_name": "Design Patterns",
+    "to_skill_name": "Software Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1876,
+    "to_skill_id": 3521,
+    "from_skill_name": "system documentation",
+    "to_skill_name": "API Documentation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1887,
+    "to_skill_id": 5927,
+    "from_skill_name": "React Native",
+    "to_skill_name": "Expo",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1927,
+    "to_skill_id": 6017,
+    "from_skill_name": "Information Technology (IT) Management",
+    "to_skill_name": "COBIT",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 87,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Database (DBMS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 96,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Artificial Intelligence",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 304,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Microsoft Excel",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 486,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "HTML",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 539,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Game Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 551,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Operating Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 1242,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Microsoft Power Apps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 1256,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Computer Hardware",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 1525,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Computer Network",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 1572,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Geographic Information System (GIS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 1876,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "system documentation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 2574,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Software Development Lifecycle (SDLC)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 2763,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Customer Relationship Management (CRM)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 3261,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Markdown",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 3344,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "ITIL service management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 3722,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Version Control Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 5316,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Human Computer Interaction (HCI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 5849,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Workflow Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1936,
+    "to_skill_id": 5964,
+    "from_skill_name": "IT Fundamentals",
+    "to_skill_name": "Google Forms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 798,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Microservices",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 1463,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Microservices Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 2428,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Information Technology (IT) Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 2697,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Systems Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 4418,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Service-Oriented Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 5071,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Event-driven architectures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 5941,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Clean Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 5942,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "Modular Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 1967,
+    "to_skill_id": 6029,
+    "from_skill_name": "Software Architecture",
+    "to_skill_name": "CQRS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2058,
+    "to_skill_id": 919,
+    "from_skill_name": "Ethereum",
+    "to_skill_name": "Solidity",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2097,
+    "to_skill_id": 5998,
+    "from_skill_name": "Golang Fundamentals",
+    "to_skill_name": "Kubernetes Operators",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2103,
+    "to_skill_id": 1507,
+    "from_skill_name": "Cloud Security",
+    "to_skill_name": "Cloud Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2103,
+    "to_skill_id": 4482,
+    "from_skill_name": "Cloud Security",
+    "to_skill_name": "zero-trust architectures",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2130,
+    "to_skill_id": 1512,
+    "from_skill_name": "Security Operations Center (SOC)",
+    "to_skill_name": "Security Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2139,
+    "to_skill_id": 4521,
+    "from_skill_name": "Spring Boot",
+    "to_skill_name": "Spring Cloud",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 188,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Robotics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 1109,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Internet of Things (IoT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 1357,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Arduino",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 2647,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Linux On Embedded Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 5701,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "Embedded C",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2207,
+    "to_skill_id": 6020,
+    "from_skill_name": "Embedded Systems",
+    "to_skill_name": "AUTOSAR Adaptive",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2233,
+    "to_skill_id": 305,
+    "from_skill_name": "Relational Database Management System (RDBMS)",
+    "to_skill_name": "SQL",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2233,
+    "to_skill_id": 625,
+    "from_skill_name": "Relational Database Management System (RDBMS)",
+    "to_skill_name": "Normalization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2234,
+    "to_skill_id": 3656,
+    "from_skill_name": "Selenium (Software)",
+    "to_skill_name": "Cross Browser Automation Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2235,
+    "to_skill_id": 4156,
+    "from_skill_name": "Test Case",
+    "to_skill_name": "Manual Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2235,
+    "to_skill_id": 4847,
+    "from_skill_name": "Test Case",
+    "to_skill_name": "System Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2273,
+    "to_skill_id": 1472,
+    "from_skill_name": "Secure Coding",
+    "to_skill_name": "Application Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2273,
+    "to_skill_id": 1513,
+    "from_skill_name": "Secure Coding",
+    "to_skill_name": "Security Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2318,
+    "to_skill_id": 5681,
+    "from_skill_name": "Computer Troubleshooting",
+    "to_skill_name": "Information Technology (IT) Support",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2358,
+    "to_skill_id": 231,
+    "from_skill_name": "Image Processing",
+    "to_skill_name": "Computer Vision",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2358,
+    "to_skill_id": 4206,
+    "from_skill_name": "Image Processing",
+    "to_skill_name": "OpenCV",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2399,
+    "to_skill_id": 262,
+    "from_skill_name": "Transformer Architecture",
+    "to_skill_name": "Large Language Models",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2399,
+    "to_skill_id": 3497,
+    "from_skill_name": "Transformer Architecture",
+    "to_skill_name": "Bidirectional Representation for Transformers (BERT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2399,
+    "to_skill_id": 4888,
+    "from_skill_name": "Transformer Architecture",
+    "to_skill_name": "Hugging Face",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2569,
+    "to_skill_id": 1052,
+    "from_skill_name": "Infrastructure as Code (IaC)",
+    "to_skill_name": "Ansible",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2569,
+    "to_skill_id": 2937,
+    "from_skill_name": "Infrastructure as Code (IaC)",
+    "to_skill_name": "Terraform",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2569,
+    "to_skill_id": 5070,
+    "from_skill_name": "Infrastructure as Code (IaC)",
+    "to_skill_name": "AWS CloudFormation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2569,
+    "to_skill_id": 5994,
+    "from_skill_name": "Infrastructure as Code (IaC)",
+    "to_skill_name": "AWS CDK",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2569,
+    "to_skill_id": 5997,
+    "from_skill_name": "Infrastructure as Code (IaC)",
+    "to_skill_name": "Crossplane",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 137,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "Software Testing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 158,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "Software Engineering",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 930,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "CI/CD",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 949,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "Software Requirements",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 1459,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "Agile Methodology",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2574,
+    "to_skill_id": 3964,
+    "from_skill_name": "Software Development Lifecycle (SDLC)",
+    "to_skill_name": "Agile",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2634,
+    "to_skill_id": 187,
+    "from_skill_name": "Discrete Mathematics",
+    "to_skill_name": "Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2634,
+    "to_skill_id": 289,
+    "from_skill_name": "Discrete Mathematics",
+    "to_skill_name": "Cryptography",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2647,
+    "to_skill_id": 6019,
+    "from_skill_name": "Linux On Embedded Systems",
+    "to_skill_name": "Yocto Project",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2663,
+    "to_skill_id": 1669,
+    "from_skill_name": "Digital Forensics",
+    "to_skill_name": "Network Forensics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2685,
+    "to_skill_id": 467,
+    "from_skill_name": "Game Programming",
+    "to_skill_name": "Unreal Engine",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2685,
+    "to_skill_id": 537,
+    "from_skill_name": "Game Programming",
+    "to_skill_name": "Unity",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2697,
+    "to_skill_id": 367,
+    "from_skill_name": "Systems Design",
+    "to_skill_name": "Scalable Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2747,
+    "to_skill_id": 3526,
+    "from_skill_name": "AWS EC2",
+    "to_skill_name": "Architecting on AWS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2752,
+    "to_skill_id": 5901,
+    "from_skill_name": "Laravel",
+    "to_skill_name": "Livewire",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2763,
+    "to_skill_id": 975,
+    "from_skill_name": "Customer Relationship Management (CRM)",
+    "to_skill_name": "Salesforce",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 51,
+    "from_skill_name": "Python",
+    "to_skill_name": "Machine Learning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 62,
+    "from_skill_name": "Python",
+    "to_skill_name": "NumPy",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 299,
+    "from_skill_name": "Python",
+    "to_skill_name": "Pandas",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 302,
+    "from_skill_name": "Python",
+    "to_skill_name": "Big Data",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 422,
+    "from_skill_name": "Python",
+    "to_skill_name": "Qiskit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 706,
+    "from_skill_name": "Python",
+    "to_skill_name": "Data Pipelines",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 771,
+    "from_skill_name": "Python",
+    "to_skill_name": "Django (Web Framework)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 773,
+    "from_skill_name": "Python",
+    "to_skill_name": "Flask",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 1201,
+    "from_skill_name": "Python",
+    "to_skill_name": "Web Scraping",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 1231,
+    "from_skill_name": "Python",
+    "to_skill_name": "Network Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 1437,
+    "from_skill_name": "Python",
+    "to_skill_name": "Streamlit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 1512,
+    "from_skill_name": "Python",
+    "to_skill_name": "Security Automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 1714,
+    "from_skill_name": "Python",
+    "to_skill_name": "Raspberry Pi",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 2358,
+    "from_skill_name": "Python",
+    "to_skill_name": "Image Processing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 2797,
+    "from_skill_name": "Python",
+    "to_skill_name": "Plotly",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 3023,
+    "from_skill_name": "Python",
+    "to_skill_name": "Apache PySpark",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 4921,
+    "from_skill_name": "Python",
+    "to_skill_name": "Robot Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5407,
+    "from_skill_name": "Python",
+    "to_skill_name": "Python Matplotlib",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5427,
+    "from_skill_name": "Python",
+    "to_skill_name": "Geospatial Data Science",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5944,
+    "from_skill_name": "Python",
+    "to_skill_name": "FastAPI",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5966,
+    "from_skill_name": "Python",
+    "to_skill_name": "Tkinter",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5967,
+    "from_skill_name": "Python",
+    "to_skill_name": "Scrapy",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5968,
+    "from_skill_name": "Python",
+    "to_skill_name": "Prophet (Forecasting)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5971,
+    "from_skill_name": "Python",
+    "to_skill_name": "MLflow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5979,
+    "from_skill_name": "Python",
+    "to_skill_name": "Dagster",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 5981,
+    "from_skill_name": "Python",
+    "to_skill_name": "Great Expectations",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 775,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Object Relational Mapping (ORM)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 800,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Software Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 1377,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Unified Modeling Language (UML)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 1804,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Design Patterns",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 2685,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Game Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 3875,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Mobile App Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2821,
+    "to_skill_id": 6032,
+    "from_skill_name": "Object-Oriented Programming",
+    "to_skill_name": "Apex (Salesforce)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2822,
+    "to_skill_id": 537,
+    "from_skill_name": "C#",
+    "to_skill_name": "Unity",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2822,
+    "to_skill_id": 1456,
+    "from_skill_name": "C#",
+    "to_skill_name": ".NET Core",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2870,
+    "to_skill_id": 2136,
+    "from_skill_name": "Frontend Development",
+    "to_skill_name": "Full Stack Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2870,
+    "to_skill_id": 5913,
+    "from_skill_name": "Frontend Development",
+    "to_skill_name": "Web Vitals",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2910,
+    "to_skill_id": 6012,
+    "from_skill_name": "Firewall",
+    "to_skill_name": "Fortinet FortiGate",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2910,
+    "to_skill_id": 6013,
+    "from_skill_name": "Firewall",
+    "to_skill_name": "Palo Alto Networks Firewall",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2936,
+    "to_skill_id": 1507,
+    "from_skill_name": "Cloud Networking",
+    "to_skill_name": "Cloud Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2940,
+    "to_skill_id": 3726,
+    "from_skill_name": "Cybersecurity Governance",
+    "to_skill_name": "Cybersecurity Compliance",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 2956,
+    "to_skill_id": 2139,
+    "from_skill_name": "Java Spring Framework",
+    "to_skill_name": "Spring Boot",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3162,
+    "to_skill_id": 1866,
+    "from_skill_name": "NLP",
+    "to_skill_name": "Text Mining",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3162,
+    "to_skill_id": 3497,
+    "from_skill_name": "NLP",
+    "to_skill_name": "Bidirectional Representation for Transformers (BERT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3162,
+    "to_skill_id": 4676,
+    "from_skill_name": "NLP",
+    "to_skill_name": "Natural Language Toolkit (NLTK)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3292,
+    "to_skill_id": 422,
+    "from_skill_name": "Quantum Algorithms",
+    "to_skill_name": "Qiskit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3307,
+    "to_skill_id": 3526,
+    "from_skill_name": "AWS VPC",
+    "to_skill_name": "Architecting on AWS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3344,
+    "to_skill_id": 4530,
+    "from_skill_name": "ITIL service management",
+    "to_skill_name": "Information Technology (IT) Operations",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3417,
+    "to_skill_id": 759,
+    "from_skill_name": "COBOL coding",
+    "to_skill_name": "Customer Information Control System (CICS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3430,
+    "to_skill_id": 5029,
+    "from_skill_name": "Database Indexing",
+    "to_skill_name": "Database Optimization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3432,
+    "to_skill_id": 5943,
+    "from_skill_name": "PostgreSQL",
+    "to_skill_name": "Supabase",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3432,
+    "to_skill_id": 5975,
+    "from_skill_name": "PostgreSQL",
+    "to_skill_name": "pgvector",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3490,
+    "to_skill_id": 1361,
+    "from_skill_name": "User Experience (UX) Design",
+    "to_skill_name": "Website Wireframe",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3490,
+    "to_skill_id": 4586,
+    "from_skill_name": "User Experience (UX) Design",
+    "to_skill_name": "UI/UX Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3518,
+    "to_skill_id": 5904,
+    "from_skill_name": "Wordpress",
+    "to_skill_name": "WooCommerce",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3557,
+    "to_skill_id": 6018,
+    "from_skill_name": "Microcontroller Programming",
+    "to_skill_name": "STM32",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3573,
+    "to_skill_id": 999,
+    "from_skill_name": "Kotlin",
+    "to_skill_name": "Android",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3573,
+    "to_skill_id": 4073,
+    "from_skill_name": "Kotlin",
+    "to_skill_name": "Android Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3573,
+    "to_skill_id": 5928,
+    "from_skill_name": "Kotlin",
+    "to_skill_name": "Kotlin Multiplatform",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3722,
+    "to_skill_id": 3819,
+    "from_skill_name": "Version Control Systems",
+    "to_skill_name": "Git (Version Control System)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3819,
+    "to_skill_id": 355,
+    "from_skill_name": "Git (Version Control System)",
+    "to_skill_name": "Github",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3819,
+    "to_skill_id": 930,
+    "from_skill_name": "Git (Version Control System)",
+    "to_skill_name": "CI/CD",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3819,
+    "to_skill_id": 5925,
+    "from_skill_name": "Git (Version Control System)",
+    "to_skill_name": "Render (Cloud Platform)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3819,
+    "to_skill_id": 6010,
+    "from_skill_name": "Git (Version Control System)",
+    "to_skill_name": "GitLab",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3842,
+    "to_skill_id": 6002,
+    "from_skill_name": "Site Reliability Engineering",
+    "to_skill_name": "LitmusChaos",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3842,
+    "to_skill_id": 6003,
+    "from_skill_name": "Site Reliability Engineering",
+    "to_skill_name": "Service Level Objectives (SLO)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3848,
+    "to_skill_id": 5965,
+    "from_skill_name": "robotic process automation",
+    "to_skill_name": "UiPath",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 685,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "iOS App Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 999,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Android",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 1887,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "React Native",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 3874,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": ".NET MAUI (Multi-Platform App UI)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 4072,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Cross-Platform Mobile Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 4073,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Android Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 4379,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "TensorFlow Lite",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 5928,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Kotlin Multiplatform",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 5930,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Flutter",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 5932,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "FlutterFlow",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 5939,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Google Maps SDK",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3875,
+    "to_skill_id": 5940,
+    "from_skill_name": "Mobile App Development",
+    "to_skill_name": "Fastlane",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3879,
+    "to_skill_id": 5029,
+    "from_skill_name": "Advanced SQL",
+    "to_skill_name": "Database Optimization",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3879,
+    "to_skill_id": 5978,
+    "from_skill_name": "Advanced SQL",
+    "to_skill_name": "dbt (Data Build Tool)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3952,
+    "to_skill_id": 5232,
+    "from_skill_name": "Ruby programming",
+    "to_skill_name": "Ruby on Rails",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 3968,
+    "to_skill_id": 3969,
+    "from_skill_name": "Cyber Threat Intelligence",
+    "to_skill_name": "Cyber Threat Hunting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4069,
+    "to_skill_id": 759,
+    "from_skill_name": "z systems",
+    "to_skill_name": "Customer Information Control System (CICS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4073,
+    "to_skill_id": 5938,
+    "from_skill_name": "Android Development",
+    "to_skill_name": "Room (Android)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4210,
+    "to_skill_id": 4337,
+    "from_skill_name": "Subnetwork",
+    "to_skill_name": "Network Routing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4210,
+    "to_skill_id": 4624,
+    "from_skill_name": "Subnetwork",
+    "to_skill_name": "Network Address Translation (NAT)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4223,
+    "to_skill_id": 187,
+    "from_skill_name": "Data Structures",
+    "to_skill_name": "Algorithms",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4225,
+    "to_skill_id": 5934,
+    "from_skill_name": "Asynchronous programming",
+    "to_skill_name": "Swift Concurrency",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4337,
+    "to_skill_id": 1560,
+    "from_skill_name": "Network Routing",
+    "to_skill_name": "Software-Defined Networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4337,
+    "to_skill_id": 1620,
+    "from_skill_name": "Network Routing",
+    "to_skill_name": "Network Configuration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4337,
+    "to_skill_id": 2441,
+    "from_skill_name": "Network Routing",
+    "to_skill_name": "Cisco networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4337,
+    "to_skill_id": 3015,
+    "from_skill_name": "Network Routing",
+    "to_skill_name": "Open Shortest Path First (OSPF)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4337,
+    "to_skill_id": 5458,
+    "from_skill_name": "Network Routing",
+    "to_skill_name": "Network Load Balancing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 104,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Network Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 289,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Cryptography",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 365,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Web Application Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 450,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Kali Linux",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 739,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Security Assertion Markup Language (SAML)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 863,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Vulnerability Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 1744,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Malware Threats",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 2103,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Cloud Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 2217,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Nmap",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 2273,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Secure Coding",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 2663,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Digital Forensics",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 3087,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Database Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 3968,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Cyber Threat Intelligence",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 5196,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Cyber Risk Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4428,
+    "to_skill_id": 5362,
+    "from_skill_name": "Cybersecurity Fundamentals",
+    "to_skill_name": "Endpoint Security",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4530,
+    "to_skill_id": 1927,
+    "from_skill_name": "Information Technology (IT) Operations",
+    "to_skill_name": "Information Technology (IT) Management",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4549,
+    "to_skill_id": 1629,
+    "from_skill_name": "Data Streaming",
+    "to_skill_name": "Apache Kafka",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4549,
+    "to_skill_id": 3451,
+    "from_skill_name": "Data Streaming",
+    "to_skill_name": "Kafka",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4549,
+    "to_skill_id": 5862,
+    "from_skill_name": "Data Streaming",
+    "to_skill_name": "Spark Streaming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4549,
+    "to_skill_id": 5984,
+    "from_skill_name": "Data Streaming",
+    "to_skill_name": "Apache Flink",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4582,
+    "to_skill_id": 373,
+    "from_skill_name": "Typescript",
+    "to_skill_name": "Building an Angular Application",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4582,
+    "to_skill_id": 5917,
+    "from_skill_name": "Typescript",
+    "to_skill_name": "Nx (Monorepo)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4582,
+    "to_skill_id": 5945,
+    "from_skill_name": "Typescript",
+    "to_skill_name": "NestJS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4582,
+    "to_skill_id": 5994,
+    "from_skill_name": "Typescript",
+    "to_skill_name": "AWS CDK",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4582,
+    "to_skill_id": 6001,
+    "from_skill_name": "Typescript",
+    "to_skill_name": "Backstage",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4586,
+    "to_skill_id": 821,
+    "from_skill_name": "UI/UX Design",
+    "to_skill_name": "UI/UX Design Systems",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4604,
+    "to_skill_id": 704,
+    "from_skill_name": "Vector Database",
+    "to_skill_name": "Retrieval Augmented Generation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4604,
+    "to_skill_id": 5975,
+    "from_skill_name": "Vector Database",
+    "to_skill_name": "pgvector",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4604,
+    "to_skill_id": 5976,
+    "from_skill_name": "Vector Database",
+    "to_skill_name": "Pinecone",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4604,
+    "to_skill_id": 5977,
+    "from_skill_name": "Vector Database",
+    "to_skill_name": "Qdrant",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4639,
+    "to_skill_id": 253,
+    "from_skill_name": "Data Lake",
+    "to_skill_name": "Data Architecture",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4639,
+    "to_skill_id": 5985,
+    "from_skill_name": "Data Lake",
+    "to_skill_name": "Apache Iceberg",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4639,
+    "to_skill_id": 5986,
+    "from_skill_name": "Data Lake",
+    "to_skill_name": "Trino",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4804,
+    "to_skill_id": 3526,
+    "from_skill_name": "AWS IAM",
+    "to_skill_name": "Architecting on AWS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4809,
+    "to_skill_id": 85,
+    "from_skill_name": "Neural Networks",
+    "to_skill_name": "Deep Learning",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4811,
+    "to_skill_id": 231,
+    "from_skill_name": "Convolutional Neural Networks",
+    "to_skill_name": "Computer Vision",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 4921,
+    "to_skill_id": 6021,
+    "from_skill_name": "Robot Programming",
+    "to_skill_name": "MoveIt",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5005,
+    "to_skill_id": 2130,
+    "from_skill_name": "Security Information And Event Management (SIEM)",
+    "to_skill_name": "Security Operations Center (SOC)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5005,
+    "to_skill_id": 3969,
+    "from_skill_name": "Security Information And Event Management (SIEM)",
+    "to_skill_name": "Cyber Threat Hunting",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5005,
+    "to_skill_id": 6014,
+    "from_skill_name": "Security Information And Event Management (SIEM)",
+    "to_skill_name": "Sigma Rules",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5071,
+    "to_skill_id": 6028,
+    "from_skill_name": "Event-driven architectures",
+    "to_skill_name": "Event Sourcing",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5083,
+    "to_skill_id": 5936,
+    "from_skill_name": "Virtual Reality (VR) and Augmented Reality (AR)",
+    "to_skill_name": "ARKit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5083,
+    "to_skill_id": 5937,
+    "from_skill_name": "Virtual Reality (VR) and Augmented Reality (AR)",
+    "to_skill_name": "AR Foundation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5086,
+    "to_skill_id": 2136,
+    "from_skill_name": "Back End (Software Engineering)",
+    "to_skill_name": "Full Stack Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5086,
+    "to_skill_id": 5947,
+    "from_skill_name": "Back End (Software Engineering)",
+    "to_skill_name": "RabbitMQ",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5109,
+    "to_skill_id": 241,
+    "from_skill_name": "Data Cleaning",
+    "to_skill_name": "Exploratory Data Analysis",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5196,
+    "to_skill_id": 1617,
+    "from_skill_name": "Cyber Risk Management",
+    "to_skill_name": "NIST Cybersecurity Framework (CSF)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5196,
+    "to_skill_id": 2940,
+    "from_skill_name": "Cyber Risk Management",
+    "to_skill_name": "Cybersecurity Governance",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5244,
+    "to_skill_id": 495,
+    "from_skill_name": "AWS RDS",
+    "to_skill_name": "Amazon Aurora",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5316,
+    "to_skill_id": 1216,
+    "from_skill_name": "Human Computer Interaction (HCI)",
+    "to_skill_name": "UX Research",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5316,
+    "to_skill_id": 1362,
+    "from_skill_name": "Human Computer Interaction (HCI)",
+    "to_skill_name": "User Interface Design (UI Design)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5316,
+    "to_skill_id": 3490,
+    "from_skill_name": "Human Computer Interaction (HCI)",
+    "to_skill_name": "User Experience (UX) Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5355,
+    "to_skill_id": 1620,
+    "from_skill_name": "Network Switches",
+    "to_skill_name": "Network Configuration",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5355,
+    "to_skill_id": 2441,
+    "from_skill_name": "Network Switches",
+    "to_skill_name": "Cisco networking",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5407,
+    "to_skill_id": 298,
+    "from_skill_name": "Python Matplotlib",
+    "to_skill_name": "Seaborn",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5492,
+    "to_skill_id": 5973,
+    "from_skill_name": "Feature Engineering for AI Systems",
+    "to_skill_name": "Feast (Feature Store)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5591,
+    "to_skill_id": 1747,
+    "from_skill_name": "Business Process Mapping",
+    "to_skill_name": "Digital Transformation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5591,
+    "to_skill_id": 5752,
+    "from_skill_name": "Business Process Mapping",
+    "to_skill_name": "Enterprise Resource Planning (ERP)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5615,
+    "to_skill_id": 5973,
+    "from_skill_name": "MLOps (Machine Learning Operations)",
+    "to_skill_name": "Feast (Feature Store)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5615,
+    "to_skill_id": 5974,
+    "from_skill_name": "MLOps (Machine Learning Operations)",
+    "to_skill_name": "LLMOps",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5701,
+    "to_skill_id": 2646,
+    "from_skill_name": "Embedded C",
+    "to_skill_name": "Real-Time Operating System (RTOS)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5701,
+    "to_skill_id": 3557,
+    "from_skill_name": "Embedded C",
+    "to_skill_name": "Microcontroller Programming",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5701,
+    "to_skill_id": 6018,
+    "from_skill_name": "Embedded C",
+    "to_skill_name": "STM32",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5729,
+    "to_skill_id": 111,
+    "from_skill_name": "CSS",
+    "to_skill_name": "Web Development",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5729,
+    "to_skill_id": 358,
+    "from_skill_name": "CSS",
+    "to_skill_name": "Web Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5729,
+    "to_skill_id": 1066,
+    "from_skill_name": "CSS",
+    "to_skill_name": "Responsive Web Design",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5729,
+    "to_skill_id": 1986,
+    "from_skill_name": "CSS",
+    "to_skill_name": "Bootstrap (Front-End Framework)",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5729,
+    "to_skill_id": 4063,
+    "from_skill_name": "CSS",
+    "to_skill_name": "Tailwind CSS",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5752,
+    "to_skill_id": 3114,
+    "from_skill_name": "Enterprise Resource Planning (ERP)",
+    "to_skill_name": "Sap Hana",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5752,
+    "to_skill_id": 3413,
+    "from_skill_name": "Enterprise Resource Planning (ERP)",
+    "to_skill_name": "SAP S/4HANA functional modules",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5849,
+    "to_skill_id": 3848,
+    "from_skill_name": "Workflow Automation",
+    "to_skill_name": "robotic process automation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5894,
+    "to_skill_id": 5895,
+    "from_skill_name": "Vue.js",
+    "to_skill_name": "Nuxt.js",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5897,
+    "to_skill_id": 5898,
+    "from_skill_name": "Svelte",
+    "to_skill_name": "SvelteKit",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5902,
+    "to_skill_id": 5903,
+    "from_skill_name": "Shopify",
+    "to_skill_name": "Shopify Liquid",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5921,
+    "to_skill_id": 5920,
+    "from_skill_name": "WebSockets",
+    "to_skill_name": "Socket.IO",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5922,
+    "to_skill_id": 5923,
+    "from_skill_name": "GraphQL",
+    "to_skill_name": "Apollo Federation",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5929,
+    "to_skill_id": 5930,
+    "from_skill_name": "Dart",
+    "to_skill_name": "Flutter",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5930,
+    "to_skill_id": 5931,
+    "from_skill_name": "Flutter",
+    "to_skill_name": "BLoC Pattern",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5959,
+    "to_skill_id": 5960,
+    "from_skill_name": "Airtable",
+    "to_skill_name": "Softr",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 5995,
+    "to_skill_id": 5996,
+    "from_skill_name": "FinOps",
+    "to_skill_name": "AWS Cost Explorer",
+    "relation_type": "prerequisite"
+  },
+  {
+    "from_skill_id": 49,
+    "to_skill_id": 316,
+    "from_skill_name": "Microsoft Azure",
+    "to_skill_name": "Google Cloud Platform",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 65,
+    "to_skill_id": 2923,
+    "from_skill_name": "Business Analysis",
+    "to_skill_name": "Systems Analysis",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 117,
+    "to_skill_id": 1030,
+    "from_skill_name": "Apache Spark",
+    "to_skill_name": "Apache Hadoop",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 152,
+    "to_skill_id": 657,
+    "from_skill_name": "MySQL",
+    "to_skill_name": "Oracle Databases",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 152,
+    "to_skill_id": 3432,
+    "from_skill_name": "MySQL",
+    "to_skill_name": "PostgreSQL",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 175,
+    "to_skill_id": 3289,
+    "from_skill_name": "Scrum",
+    "to_skill_name": "Agile Project Management",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 192,
+    "to_skill_id": 554,
+    "from_skill_name": "Docker",
+    "to_skill_name": "Virtualization",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 250,
+    "to_skill_id": 2863,
+    "from_skill_name": "AWS Lambda",
+    "to_skill_name": "Azure Functions",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 262,
+    "to_skill_id": 162,
+    "from_skill_name": "Large Language Models",
+    "to_skill_name": "Generative AI",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 289,
+    "to_skill_id": 104,
+    "from_skill_name": "Cryptography",
+    "to_skill_name": "Network Security",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 298,
+    "to_skill_id": 2797,
+    "from_skill_name": "Seaborn",
+    "to_skill_name": "Plotly",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 299,
+    "to_skill_id": 62,
+    "from_skill_name": "Pandas",
+    "to_skill_name": "NumPy",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 363,
+    "to_skill_id": 373,
+    "from_skill_name": "React",
+    "to_skill_name": "Building an Angular Application",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 461,
+    "to_skill_id": 755,
+    "from_skill_name": "Windows Servers and Workloads",
+    "to_skill_name": "Linux system administration",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 537,
+    "to_skill_id": 467,
+    "from_skill_name": "Unity",
+    "to_skill_name": "Unreal Engine",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 581,
+    "to_skill_id": 2217,
+    "from_skill_name": "Wireshark",
+    "to_skill_name": "Nmap",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 677,
+    "to_skill_id": 5242,
+    "from_skill_name": "VHDL Programming",
+    "to_skill_name": "Writing Code in Verilog",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 771,
+    "to_skill_id": 773,
+    "from_skill_name": "Django (Web Framework)",
+    "to_skill_name": "Flask",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 811,
+    "to_skill_id": 2906,
+    "from_skill_name": "Bash Scripting",
+    "to_skill_name": "PowerShell",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1027,
+    "to_skill_id": 1029,
+    "from_skill_name": "MongoDB",
+    "to_skill_name": "Apache Cassandra",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1027,
+    "to_skill_id": 3229,
+    "from_skill_name": "MongoDB",
+    "to_skill_name": "Neo4j",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1027,
+    "to_skill_id": 3824,
+    "from_skill_name": "MongoDB",
+    "to_skill_name": "ElasticSearch",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 49,
+    "from_skill_name": "AWS",
+    "to_skill_name": "Microsoft Azure",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1053,
+    "to_skill_id": 316,
+    "from_skill_name": "AWS",
+    "to_skill_name": "Google Cloud Platform",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1055,
+    "to_skill_id": 2975,
+    "from_skill_name": "Jenkins",
+    "to_skill_name": "GitHub Actions",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1141,
+    "to_skill_id": 2097,
+    "from_skill_name": "Node.js",
+    "to_skill_name": "Golang Fundamentals",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1184,
+    "to_skill_id": 499,
+    "from_skill_name": "C Programming",
+    "to_skill_name": "C++",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1216,
+    "to_skill_id": 65,
+    "from_skill_name": "UX Research",
+    "to_skill_name": "Business Analysis",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1357,
+    "to_skill_id": 1714,
+    "from_skill_name": "Arduino",
+    "to_skill_name": "Raspberry Pi",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1438,
+    "to_skill_id": 4888,
+    "from_skill_name": "LangChain",
+    "to_skill_name": "Hugging Face",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1508,
+    "to_skill_id": 1644,
+    "from_skill_name": "Keras (Neural Network Library)",
+    "to_skill_name": "PyTorch",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1509,
+    "to_skill_id": 1644,
+    "from_skill_name": "TensorFlow",
+    "to_skill_name": "PyTorch",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1542,
+    "to_skill_id": 5055,
+    "from_skill_name": "Power BI",
+    "to_skill_name": "Tableau",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1629,
+    "to_skill_id": 5862,
+    "from_skill_name": "Apache Kafka",
+    "to_skill_name": "Spark Streaming",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1738,
+    "to_skill_id": 5664,
+    "from_skill_name": "Penetration Testing",
+    "to_skill_name": "Vulnerability Assessment",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1887,
+    "to_skill_id": 4072,
+    "from_skill_name": "React Native",
+    "to_skill_name": "Cross-Platform Mobile Development",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 1986,
+    "to_skill_id": 4063,
+    "from_skill_name": "Bootstrap (Front-End Framework)",
+    "to_skill_name": "Tailwind CSS",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2058,
+    "to_skill_id": 2660,
+    "from_skill_name": "Ethereum",
+    "to_skill_name": "Hyperledger",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2139,
+    "to_skill_id": 1462,
+    "from_skill_name": "Spring Boot",
+    "to_skill_name": "Asp.Net Core",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2436,
+    "to_skill_id": 4219,
+    "from_skill_name": "Snowflake",
+    "to_skill_name": "BigQuery",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2663,
+    "to_skill_id": 1615,
+    "from_skill_name": "Digital Forensics",
+    "to_skill_name": "Cyber Incident Response",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2752,
+    "to_skill_id": 5232,
+    "from_skill_name": "Laravel",
+    "to_skill_name": "Ruby on Rails",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2787,
+    "to_skill_id": 109,
+    "from_skill_name": "Python",
+    "to_skill_name": "R Programming",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2822,
+    "to_skill_id": 199,
+    "from_skill_name": "C#",
+    "to_skill_name": "Java",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2937,
+    "to_skill_id": 1052,
+    "from_skill_name": "Terraform",
+    "to_skill_name": "Ansible",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 2937,
+    "to_skill_id": 5070,
+    "from_skill_name": "Terraform",
+    "to_skill_name": "AWS CloudFormation",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 3162,
+    "to_skill_id": 231,
+    "from_skill_name": "NLP",
+    "to_skill_name": "Computer Vision",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 3432,
+    "to_skill_id": 700,
+    "from_skill_name": "PostgreSQL",
+    "to_skill_name": "SQL Server",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 3573,
+    "to_skill_id": 199,
+    "from_skill_name": "Kotlin",
+    "to_skill_name": "Java",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 3573,
+    "to_skill_id": 686,
+    "from_skill_name": "Kotlin",
+    "to_skill_name": "Swift Programming",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 3623,
+    "to_skill_id": 773,
+    "from_skill_name": "Express API",
+    "to_skill_name": "Flask",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 4073,
+    "to_skill_id": 685,
+    "from_skill_name": "Android Development",
+    "to_skill_name": "iOS App Development",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 4206,
+    "to_skill_id": 231,
+    "from_skill_name": "OpenCV",
+    "to_skill_name": "Computer Vision",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 4219,
+    "to_skill_id": 248,
+    "from_skill_name": "BigQuery",
+    "to_skill_name": "Amazon Redshift",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 4639,
+    "to_skill_id": 265,
+    "from_skill_name": "Data Lake",
+    "to_skill_name": "Data Warehousing",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 5040,
+    "to_skill_id": 1691,
+    "from_skill_name": "Stable Diffusion",
+    "to_skill_name": "Generative Adversarial Networks (GANs)",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 5055,
+    "to_skill_id": 5264,
+    "from_skill_name": "Tableau",
+    "to_skill_name": "Qlik Sense (Data Analytics Software)",
+    "relation_type": "related"
+  },
+  {
+    "from_skill_id": 5752,
+    "to_skill_id": 2763,
+    "from_skill_name": "Enterprise Resource Planning (ERP)",
+    "to_skill_name": "Customer Relationship Management (CRM)",
+    "relation_type": "related"
+  }
+]
