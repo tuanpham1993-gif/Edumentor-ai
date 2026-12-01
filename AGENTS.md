@@ -24,7 +24,6 @@ Router → Service → Repository → Model, Schema (Pydantic) cho dữ liệu v
 | Chủ đề | File |
 |---|---|
 | Quyết định đã chốt, mâu thuẫn, `[NEEDS DECISION]` | `docs/decisions.md` |
-| Thiết kế CSDL (chính thức) | `docs/database-design.md` |
 | Danh sách endpoint toàn hệ thống | `docs/api-endpoints.md` |
 | Cây thư mục, ánh xạ endpoint → file | `docs/structure.md` |
 | Quy ước API, code, Git, kiểm thử | `docs/conventions.md` |
@@ -58,7 +57,6 @@ Các module khác (Course Tracking, Learning Path, AI Consultant/Tutor, Recommen
 
 - Công việc thuộc một trong hai module trên → dùng skill tương ứng (`.Codex/skills/auth-profile`, `.Codex/skills/review-assessment`). Skill cho biết cần đọc phần nào của `docs/` và theo thứ tự nào; đọc đúng phần cần cho việc đang làm.
 - Hai skill project này được ưu tiên hơn các skill cấp user có phạm vi tương tự (`edumentor-auth-profile`, `edumentor-review`, `database-schema`) khi làm việc trong repo này.
-- Đụng tới CSDL → `docs/database-design.md`. Đụng tới lỗi, transaction, xác thực dùng chung → `docs/backend-rules.md`.
 
 ## Lệnh
 

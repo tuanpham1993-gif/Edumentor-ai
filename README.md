@@ -155,14 +155,12 @@ Xem hướng dẫn đầy đủ (gồm `VITE_USE_MOCK` để xem giao diện khi
 | [docs/structure.md](docs/structure.md) | Cấu trúc thư mục, ánh xạ endpoint → file, route frontend |
 | [docs/conventions.md](docs/conventions.md) | Quy ước API, mã nguồn, Git, kiểm thử |
 | [docs/api-endpoints.md](docs/api-endpoints.md) | Đặc tả endpoint |
-| [docs/database-design.md](docs/database-design.md) | Thiết kế cơ sở dữ liệu |
 | [docs/decisions.md](docs/decisions.md) | Quyết định đã chốt và các điểm còn cần quyết định |
 | [docs/ui-animation/](docs/ui-animation/) | Báo cáo đối chiếu frontend với bản demo |
 
 ## Phạm vi phiên bản thử nghiệm
 
 - Endpoint dữ liệu lộ trình lịch sử (`/api/admin/historical-learning-path*`) là **tùy chọn**.
-- Đã chốt: trường `is_required` và `is_target` (kỹ năng mục tiêu lưu riêng) cho node lộ trình — xem `docs/database-design.md`; làm lại bài ôn tập không giới hạn (D03); điểm đạt tối thiểu 60% (D02).
 - Các điểm còn chờ quyết định (gồm danh sách `feedback_type` và các endpoint còn thiếu ở trên) được theo dõi tập trung tại [docs/decisions.md](docs/decisions.md) §4 và §6.
 
 ## Nhóm thực hiện
