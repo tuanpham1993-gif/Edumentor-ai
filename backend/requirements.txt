@@ -1,21 +1,12 @@
-
-# ==========================================
-# RAG Framework
-# ==========================================
-llama-index-core
-llama-index-readers-file
-
 # ==========================================
 # Vector Database
 # ==========================================
 qdrant-client
-llama-index-vector-stores-qdrant
 
 # ==========================================
 # Embedding
 # ==========================================
 sentence-transformers
-llama-index-embeddings-huggingface
 
 # ==========================================
 # Web Framework

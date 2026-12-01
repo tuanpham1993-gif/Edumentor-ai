@@ -3,6 +3,8 @@ from sqlalchemy import select, func
 from app.models import (
     Courses, Skills, CourseSkill, SkillRelation, 
     LearningPath, LearningPathNode, LearningPathEdge)
+from app.models.user import Users
+from app.core.security import hash_password
 from pathlib import Path
 import json
 
@@ -37,9 +39,34 @@ def normalize_num_reviews(value):
         return None
     return int(float(value))
 
+# Tài khoản admin mặc định khi khởi tạo DB mới — CHỈ dùng môi trường dev/demo, đổi mật khẩu trước khi deploy.
+DEFAULT_ADMIN_EMAIL = "admin@gmail.com"
+DEFAULT_ADMIN_NAME = "admin"  # bảng users không có cột username → lưu vào full_name
+DEFAULT_ADMIN_PASSWORD = "1234"
+
+
+def seed_admin(db: Session) -> None:
+    """Tạo admin mặc định nếu email chưa tồn tại (chạy lại nhiều lần không bị trùng)."""
+    exists = db.execute(select(Users.user_id).where(Users.email == DEFAULT_ADMIN_EMAIL)).first()
+    if exists:
+        return
+    db.add(Users(
+        full_name=DEFAULT_ADMIN_NAME,
+        email=DEFAULT_ADMIN_EMAIL,
+        role="admin",
+        is_active=True,
+        # băm trực tiếp, bỏ qua validate_password (quy tắc độ dài chỉ áp cho đăng ký; đăng nhập chỉ so khớp hash)
+        hashed_password=hash_password(DEFAULT_ADMIN_PASSWORD),
+    ))
+    db.commit()
+
+
 def seed_data(dbSession) -> None:
     db: Session = dbSession
     try:
+        #admin — chạy đầu tiên, không phụ thuộc file datajson
+        seed_admin(db)
+
         #skills
         if db.execute(select(func.count(Skills.skill_id))).scalar_one() == 0:
             loaded_data = []

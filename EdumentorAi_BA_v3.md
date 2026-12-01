@@ -1536,8 +1536,6 @@ Mọi thao tác quản trị phải được kiểm tra quyền ở phía máy c
 
 # 10. Đặc tả API Endpoint.
 
-> Cập nhật 01/12/2026: đối chiếu với code thực tế trong `backend/app/routers` (OpenAPI của FastAPI) và `frontend/src/api`. Endpoint mà BA có nêu nhưng chưa triển khai vẫn được giữ lại, ghi trạng thái **Chưa có**.
-
 ## 10.1. Quy ước API
 
 - Tất cả endpoint bắt đầu bằng `/api/` (không có tiền tố phiên bản như `/api/v1`). Tài liệu tương tác: `/api/docs`.
@@ -1618,14 +1616,11 @@ Frontend có thể sử dụng `PATCH /api/me/skills` để cập nhật hồ s�
 | GET | `/api/skills?keyword=&skip=&limit=` | Công khai | Danh sách kỹ năng đang hoạt động, tìm theo từ khóa. | Dùng |
 | GET | `/api/skills/{skill_id}` | Công khai | Chi tiết một kỹ năng. | Dùng |
 | GET | `/api/skills/{skill_id}/courses` | Công khai | Kỹ năng kèm số khóa học và danh sách khóa học. | Dùng |
-| POST | `/api/skills` | Công khai ⚠️ | Tạo kỹ năng. | Chỉ BE |
-| PUT | `/api/skills/{skill_id}` | Công khai ⚠️ | Đổi tên kỹ năng. | Chỉ BE |
-| DELETE | `/api/skills/{skill_id}` | Công khai ⚠️ | Vô hiệu hóa kỹ năng. | Chỉ BE |
+| POST | `/api/skills` | Công khai  | Tạo kỹ năng. | Chỉ BE |
+| PUT | `/api/skills/{skill_id}` | Công khai | Đổi tên kỹ năng. | Chỉ BE |
+| DELETE | `/api/skills/{skill_id}` | Công khai | Vô hiệu hóa kỹ năng. | Chỉ BE |
 
 Có thể kết hợp nhiều bộ lọc và tùy chọn sắp xếp bằng các query parameter. Giao diện dùng tìm kiếm, cấp độ và sắp xếp; tham số `skill_id` được dùng nội bộ (ví dụ gợi ý theo kỹ năng).
-
-⚠️ `POST/PUT/DELETE /api/skills` hiện **không yêu cầu đăng nhập** và trùng chức năng với `/api/admin/skills` (mục 10.11). Cần gắn quyền Admin hoặc gỡ bỏ (xem mục 10.20).
-
 ---
 
 ## 10.4. Lưu khóa học và theo dõi trạng thái
@@ -1958,22 +1953,7 @@ Mẫu lộ trình cơ sở cung cấp điểm xuất phát có thể tái sử d
 
 ---
 
-## 10.15. Quản trị — Dữ liệu lộ trình học tập lịch sử (tùy chọn)
-
-Các endpoint này không bắt buộc đối với phiên bản thử nghiệm ban đầu, nhưng hữu ích nếu quản trị viên cần kiểm tra hoặc nhập dữ liệu lịch sử phục vụ Collaborative Filtering. Backend chưa triển khai.
-
-| Method | Endpoint | Quyền | Mô tả | Trạng thái |
-|---|---|---|---|---|
-| GET | `/api/admin/historical-learning-paths` | Admin | Danh sách bản ghi lộ trình lịch sử. | Chưa có |
-| GET | `/api/admin/historical-learning-paths/{record_id}` | Admin | Chi tiết một bản ghi lịch sử. | Chưa có |
-| POST | `/api/admin/historical-learning-path-imports` | Admin | Nhập một nhóm bản ghi lịch sử đã được kiểm tra. | Chưa có |
-| GET | `/api/admin/historical-learning-path-imports/{import_id}` | Admin | Trạng thái và kết quả của một lần nhập dữ liệu. | Chưa có |
-
-Quá trình nhập dữ liệu lịch sử cần kiểm tra các tham chiếu kỹ năng, quan hệ giữa các bản ghi, dữ liệu trùng lặp và sự phân biệt giữa dữ liệu tổng hợp với dữ liệu người dùng thực tế. Dữ liệu được nhập không được tự động ghi đè lên lộ trình đang sử dụng của người dùng.
-
----
-
-## 10.16. Liên hệ và phản hồi
+## 10.15. Liên hệ và phản hồi
 
 | Method | Endpoint | Quyền | Mô tả | Trạng thái |
 |---|---|---|---|---|
@@ -1987,7 +1967,7 @@ Quá trình nhập dữ liệu lịch sử cần kiểm tra các tham chiếu k�
 
 ---
 
-## 10.17. Quản trị — Lộ trình của người dùng
+## 10.16. Quản trị — Lộ trình của người dùng
 
 Hiện có hai nhóm API cùng phục vụ màn này; frontend đang gọi cả hai.
 
@@ -2002,7 +1982,7 @@ Hiện có hai nhóm API cùng phục vụ màn này; frontend đang gọi cả 
 
 ---
 
-## 10.18. AI tư vấn khóa học
+## 10.17. AI tư vấn khóa học
 
 | Method | Endpoint | Quyền | Mô tả | Trạng thái |
 |---|---|---|---|---|
@@ -2012,7 +1992,7 @@ Frontend `courseAdvisor.api.js` mới là khung TODO; hỏi đáp nhanh cho Khá
 
 ---
 
-## 10.19. Quy tắc chung cho API
+## 10.18. Quy tắc chung cho API
 
 - **Xác thực:** Endpoint công khai (Khách gọi được): đăng ký, đăng nhập, refresh, quên và đặt lại mật khẩu, danh mục và chi tiết khóa học, kỹ năng (chỉ đọc), quan hệ kỹ năng (chỉ đọc), tùy chọn form tạo lộ trình, hỏi đáp nhanh `/api/chat/ask`. Các endpoint `/api/me*` và chức năng học tập yêu cầu đăng nhập; endpoint `/api/admin/*` và các thao tác ghi quan hệ kỹ năng yêu cầu vai trò admin; `/api/mentor/*` yêu cầu vai trò mentor hoặc admin.
 - **Kiểm tra dữ liệu:** Kiểm tra request body, ID, giá trị trạng thái được phép và các tham chiếu trước khi sửa dữ liệu.
@@ -2022,28 +2002,6 @@ Frontend `courseAdvisor.api.js` mới là khung TODO; hỏi đáp nhanh cho Khá
 - **Phân trang:** Các endpoint trả về danh sách nên hỗ trợ phân trang khi số lượng kết quả có thể lớn.
 - **Kiểm tra đầu ra AI:** Xác thực mục tiêu và kỹ năng do mô hình tạo ra bằng danh mục kỹ năng trước khi tạo lộ trình.
 - **Gợi ý:** Không đưa điểm ôn tập vào xếp hạng khóa học, trừ khi quy tắc nghiệp vụ này được thay đổi rõ ràng sau đó.
-
----
-
-## 10.20. Chênh lệch cần xử lý (đối chiếu 01/12/2026)
-
-**Rủi ro phân quyền** — các endpoint đánh dấu ⚠️ ở trên:
-
-| Endpoint | Vấn đề | Đề xuất |
-|---|---|---|
-| `POST/PUT/DELETE /api/skills…` | Ai cũng tạo, sửa, vô hiệu hóa kỹ năng được, không cần đăng nhập. | Gắn `require_admin` hoặc gỡ bỏ, dùng `/api/admin/skills`. |
-| `PATCH /api/learning-paths/{record_id}/abandon?student_id=` | Không cần đăng nhập; truyền `student_id` bất kỳ là từ bỏ được lộ trình của người khác. | Lấy người dùng từ token (`get_current_user`), bỏ `student_id`. |
-| `GET /api/learning-paths/stat?student_id=` | Xem thống kê của học viên bất kỳ mà không cần đăng nhập. | Lấy từ token hoặc chỉ cho admin. |
-| `GET /api/learning-paths-nodes/{record_id}/nodes/{skill_id}` và `…/recommendation` | Đọc node của lộ trình bất kỳ mà không cần đăng nhập. | Gắn xác thực, kiểm tra quyền sở hữu lộ trình. |
-| `POST /api/learning-paths-generation/generate`, `learning_path_generate`, `generate_ai_2/raw` | Gọi mô hình AI không cần đăng nhập → dễ bị lạm dụng tài nguyên. | Yêu cầu đăng nhập; `raw` chỉ bật ở môi trường dev. |
-
-**Khác biệt so với bản BA cũ:**
-
-- Đường dẫn đổi tên: `/api/me/learning-paths` → `/api/learning-paths`; node `/api/learning-paths/{id}/nodes…` → `/api/learning-paths-nodes/{record_id}/nodes…`; cạnh `/api/learning-paths/{id}/edges/{from}/{to}` → `/api/learning-path-edges/{add|update|remove}?record_id=`; `/api/admin/skill-relations` → `/api/skills/skill_relation`; `/api/admin/questions` → `/api/admin/review/questions`; `/api/admin/users`, `/api/admin/learning-path-goals` → `/api/admin/user-paths/*`.
-- Chưa triển khai: `GET /api/courses/{course_id}/contact`, `POST /api/chat/learning-path`, `PATCH /api/learning-paths/{record_id}`, `GET` danh sách node / cạnh riêng (đang trả về trong chi tiết lộ trình), toàn bộ base learning paths, dữ liệu lịch sử, `POST /api/chat/course-advisor`.
-- Từ bỏ lộ trình dùng `PATCH …/abandon` thay cho `DELETE /api/learning-paths/{path_id}`.
-- Đặt tên chưa thống nhất (snake_case `skill_relation`, `generate_ai_2`, `learning_path_generate` lẫn với kebab-case; `/api/health/health` bị lặp). Nên chuẩn hóa sang kebab-case khi nhóm thống nhất.
-- Frontend: `consultant.api.js`, `nodeSuggestions.api.js`, `pathGraph.api.js` đang rỗng; `courseAdvisor.api.js` là khung TODO.
 
 # 11. TIÊU CHÍ NGHIỆM THU (ACCEPTANCE CRITERIA)
 

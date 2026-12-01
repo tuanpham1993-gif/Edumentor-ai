@@ -1,10 +1,4 @@
-// Khối trên trang Hồ sơ khi CHƯA có API (module 01 · Tuấn · FĐ7, 08/11/2026).
-// Cùng kiểu trang "Tạm thời chưa khả dụng": icon, "Đang cập nhật", một câu giải thích.
-// Khi có API: thay <PendingBlock> bằng component dữ liệu thật, giữ nguyên tiêu đề / link.
-//
-//   title    : tiêu đề khối, vd "Kỹ năng của tôi"
-//   link     : { to, text } — link góc phải (vd "Quản lý" → /me/skills); bỏ trống nếu chưa có trang
-//   children : câu giải thích ngắn
+
 import { Link } from 'react-router-dom';
 
 import styles from '../styles/PendingBlock.module.css';
