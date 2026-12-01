@@ -3,8 +3,8 @@
 //   - Nút: Chỉnh sửa hồ sơ (/me/edit). (12/11: bỏ nút Đổi mật khẩu — vào từ menu avatar "Cài đặt tài khoản".) (12/11: bỏ nút Đăng xuất — đã có trong
 //     menu avatar và cột trái Cài đặt.)
 //   - (12/11) Bỏ công tắc Tối / Sáng ở đầu trang — đã có trang "Giao diện" trong menu avatar.
-//   - 4 ô thống kê: GET /me/summary (7.2 · 12/11) — khóa đang học / đã hoàn thành (user_courses của Khôi),
-//     kỹ năng đã biết; "Lộ trình đang theo" = null (chờ lộ trình của Hòa dùng user_id) → hiện "—".
+//   - 3 ô thống kê: GET /me/summary (7.2 · 12/11) — khóa đang học / đã hoàn thành (user_courses của Khôi),
+//     kỹ năng đã biết. (01/12: bỏ ô thứ 4 "Lộ trình đang theo đuổi".)
 //   - 3 khối dưới: Kỹ năng của tôi = dữ liệu thật (SkillsSummary, FĐ6); Ôn tập gần đây = dữ liệu thật
 //     module 09 (RecentReviews, 11/11); Khóa học của tôi (module khóa học) chưa có API → <PendingBlock>.
 //   - Icon trên 3 nút theo demo (11/11).
@@ -21,12 +21,11 @@ import { useAuth } from '../../../hooks/useAuth.js';
 import { formatDate, initials, roleLabel } from '../../../utils/formatters.js';
 import styles from '../styles/ProfilePage.module.css';
 
-// Thứ tự & nhãn theo demo; key = trường của GET /me/summary. null / chưa tải → "—".
+// Thứ tự & nhãn theo demo (01/12: bỏ ô thứ 4 "Lộ trình đang theo đuổi"); key = trường của GET /me/summary. null / chưa tải → "—".
 const STATS = [
   { key: 'courses_in_progress', label: 'Khóa học đang học' },
   { key: 'courses_completed', label: 'Khóa học đã hoàn thành' },
   { key: 'known_skills', label: 'Kỹ năng đã biết' },
-  { key: 'active_paths', label: 'Lộ trình đang theo đuổi' },
 ];
 
 export default function ProfilePage() {

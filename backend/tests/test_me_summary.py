@@ -1,4 +1,4 @@
-"""Test GET /api/me/summary — 4 ô thống kê trang Hồ sơ (module 01 · Tuấn · 7.2, 12/11/2026).
+"""Test GET /api/me/summary — 3 ô thống kê trang Hồ sơ (module 01 · Tuấn · 7.2, 12/11/2026).
 
 Chạy:  python -m pytest tests/test_me_summary.py -v      (trong thư mục backend)
 """
@@ -24,7 +24,6 @@ def test_new_user_all_zero(client, student_headers):
         "courses_in_progress": 0,
         "courses_completed": 0,
         "known_skills": 0,
-        "active_paths": None,  # chờ lộ trình của Hòa dùng users.user_id
     }
 
 
@@ -52,4 +51,4 @@ def test_counts_only_my_rows_by_status(client, db_session, student_headers, admi
 
     body = client.get(URL, headers=student_headers).json()
 
-    assert body == {"courses_in_progress": 2, "courses_completed": 1, "known_skills": 2, "active_paths": None}
+    assert body == {"courses_in_progress": 2, "courses_completed": 1, "known_skills": 2}
