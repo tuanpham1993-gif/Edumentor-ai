@@ -1,83 +1,108 @@
 // Trang Quản trị kỹ năng và quan hệ (/admin/skills) — F12
-import React, { useState, useMemo } from 'react';
-import { INITIAL_SKILLS, INITIAL_SKILL_RELATIONS } from '../data/adminMockData.js';
+// Danh mục kỹ năng: /api/admin/skills (phân trang + tìm phía server) · Quan hệ kỹ năng: /api/skills/skill_relation (trong modal)
+import React, { useEffect, useState } from 'react';
+import { adminApi } from '../../../api/admin.api.js';
+import { parseApiError } from '../../../utils/errors.js';
 import AdminSkillRelationModal from '../components/AdminSkillRelationModal.jsx';
 import styles from '../styles/AdminSkills.module.css';
 
+const PAGE_SIZE = 60; // danh mục có hàng nghìn kỹ năng → tải theo trang + tìm phía server
+
 export default function AdminSkillsPage() {
-  const [skills, setSkills] = useState(INITIAL_SKILLS);
-  const [relations, setRelations] = useState(INITIAL_SKILL_RELATIONS);
+  const [skills, setSkills] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [newSkillName, setNewSkillName] = useState('');
-  const [selectedSkillForModal, setSelectedSkillForModal] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [selectedSkill, setSelectedSkill] = useState(null);
 
-  // Lọc kỹ năng theo tìm kiếm
-  const filteredSkills = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return skills;
-    return skills.filter((s) => s.name.toLowerCase().includes(q));
-  }, [skills, searchQuery]);
+  // Gõ tìm kiếm → chờ 300ms rồi tải lại trang 1
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    const timer = setTimeout(async () => {
+      setError('');
+      try {
+        const data = await adminApi.getSkills({ page: 1, pageSize: PAGE_SIZE, search: searchQuery });
+        if (cancelled) return;
+        setSkills(data.items);
+        setTotal(data.total);
+        setPage(1);
+      } catch (err) {
+        if (!cancelled) setError(parseApiError(err).message);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery]);
 
-  function handleAddSkill(e) {
+  async function handleLoadMore() {
+    setLoadingMore(true);
+    setError('');
+    try {
+      const next = page + 1;
+      const data = await adminApi.getSkills({ page: next, pageSize: PAGE_SIZE, search: searchQuery });
+      setSkills((prev) => {
+        const seen = new Set(prev.map((s) => s.skill_id));
+        return [...prev, ...data.items.filter((s) => !seen.has(s.skill_id))];
+      });
+      setTotal(data.total);
+      setPage(next);
+    } catch (err) {
+      setError(parseApiError(err).message);
+    } finally {
+      setLoadingMore(false);
+    }
+  }
+
+  async function handleAddSkill(e) {
     e.preventDefault();
     const name = newSkillName.trim();
     if (!name) return;
 
-    if (skills.some((s) => s.name.toLowerCase() === name.toLowerCase())) {
-      alert(`Kỹ năng "${name}" đã tồn tại!`);
-      return;
+    setAdding(true);
+    setError('');
+    setInfo('');
+    try {
+      const created = await adminApi.createSkill(name);
+      setSkills((prev) => [created, ...prev]);
+      setTotal((t) => t + 1);
+      setNewSkillName('');
+    } catch (err) {
+      setError(parseApiError(err).message);
+    } finally {
+      setAdding(false);
     }
-
-    const newSkill = {
-      id: `skill-${Date.now()}`,
-      name,
-      coursesCount: 0,
-      relationsCount: 0,
-    };
-    setSkills([...skills, newSkill]);
-    setNewSkillName('');
   }
 
-  function handleDeleteSkill(skillId, skillName) {
-    if (window.confirm(`Bạn có chắc chắn muốn xóa kỹ năng "${skillName}"?`)) {
-      setSkills(skills.filter((s) => s.id !== skillId));
-      setRelations(relations.filter((r) => r.from !== skillName && r.to !== skillName));
-      if (selectedSkillForModal && selectedSkillForModal.id === skillId) {
-        setSelectedSkillForModal(null);
+  async function handleDeleteSkill(sk) {
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa kỹ năng "${sk.skill}"?`)) return;
+
+    setError('');
+    setInfo('');
+    try {
+      const res = await adminApi.deleteSkill(sk.skill_id);
+      if (res.action === 'deactivated') {
+        // Kỹ năng đang được dùng → backend chỉ vô hiệu hóa
+        setSkills((prev) => prev.map((s) => (s.skill_id === sk.skill_id ? { ...s, is_active: false } : s)));
+      } else {
+        setSkills((prev) => prev.filter((s) => s.skill_id !== sk.skill_id));
+        setTotal((t) => Math.max(0, t - 1));
+        if (selectedSkill?.skill_id === sk.skill_id) setSelectedSkill(null);
       }
+      setInfo(res.message);
+    } catch (err) {
+      setError(parseApiError(err).message);
     }
-  }
-
-  function handleCreateRelation(newRel) {
-    setRelations([...relations, newRel]);
-    // Cập nhật số quan hệ
-    setSkills(
-      skills.map((s) => {
-        if (s.name === newRel.from || s.name === newRel.to) {
-          return { ...s, relationsCount: s.relationsCount + 1 };
-        }
-        return s;
-      })
-    );
-  }
-
-  function handleUpdateRelationType(relId, newType) {
-    setRelations(relations.map((r) => (r.id === relId ? { ...r, type: newType } : r)));
-  }
-
-  function handleDeleteRelation(relId) {
-    const target = relations.find((r) => r.id === relId);
-    if (!target) return;
-
-    setRelations(relations.filter((r) => r.id !== relId));
-    setSkills(
-      skills.map((s) => {
-        if (s.name === target.from || s.name === target.to) {
-          return { ...s, relationsCount: Math.max(0, s.relationsCount - 1) };
-        }
-        return s;
-      })
-    );
   }
 
   return (
@@ -88,7 +113,7 @@ export default function AdminSkillsPage() {
         <div className={styles.panelHead}>
           <h2>Danh mục kỹ năng</h2>
           <span className={styles.panelCount}>
-            {skills.length} kỹ năng · bấm một kỹ năng để xem sơ đồ quan hệ
+            {total.toLocaleString('vi-VN')} kỹ năng · bấm một kỹ năng để xem sơ đồ quan hệ
           </span>
         </div>
 
@@ -125,64 +150,88 @@ export default function AdminSkillsPage() {
               onChange={(e) => setNewSkillName(e.target.value)}
               aria-label="Tên kỹ năng mới"
             />
-            <button type="submit" className={styles.addBtn}>
-              Thêm
+            <button type="submit" className={styles.addBtn} disabled={adding}>
+              {adding ? 'Đang thêm…' : 'Thêm'}
             </button>
           </form>
         </div>
 
-        {/* Lưới các thẻ kỹ năng */}
-        <div className={styles.skillGrid}>
-          {filteredSkills.map((sk) => (
-            <div key={sk.id} className={styles.skillCard}>
-              <button
-                type="button"
-                className={styles.skillPick}
-                onClick={() => setSelectedSkillForModal(sk)}
-                aria-haspopup="dialog"
-              >
-                <b>{sk.name}</b>
-                <span className={styles.skillSub}>
-                  {sk.coursesCount} khóa học · {sk.relationsCount} quan hệ
-                </span>
-              </button>
+        {error && (
+          <div className={`${styles.notice} ${styles.noticeError}`} role="alert">
+            {error}
+          </div>
+        )}
+        {info && (
+          <div className={`${styles.notice} ${styles.noticeInfo}`} role="status">
+            {info}
+          </div>
+        )}
 
-              <button
-                type="button"
-                className={styles.deleteIconBtn}
-                aria-label={`Xóa ${sk.name}`}
-                onClick={() => handleDeleteSkill(sk.id, sk.name)}
+        {/* Lưới các thẻ kỹ năng */}
+        {loading ? (
+          <p className={styles.emptyState}>Đang tải danh mục kỹ năng…</p>
+        ) : skills.length === 0 ? (
+          <p className={styles.emptyState}>Không có kỹ năng nào phù hợp.</p>
+        ) : (
+          <div className={styles.skillGrid}>
+            {skills.map((sk) => (
+              <div
+                key={sk.skill_id}
+                className={`${styles.skillCard} ${sk.is_active ? '' : styles.skillCardInactive}`}
               >
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                <button
+                  type="button"
+                  className={styles.skillPick}
+                  onClick={() => setSelectedSkill(sk)}
+                  aria-haspopup="dialog"
                 >
-                  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
-                </svg>
-              </button>
-            </div>
-          ))}
-        </div>
+                  <b>{sk.skill}</b>
+                  <span className={styles.skillSub}>
+                    #{sk.skill_id}
+                    {!sk.is_active && <span className={styles.statusBadge}>Đã vô hiệu hóa</span>}
+                  </span>
+                </button>
+
+                {sk.is_active && (
+                  <button
+                    type="button"
+                    className={styles.deleteIconBtn}
+                    aria-label={`Xóa ${sk.skill}`}
+                    onClick={() => handleDeleteSkill(sk)}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+                    </svg>
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!loading && skills.length < total && (
+          <button type="button" className={styles.loadMoreBtn} onClick={handleLoadMore} disabled={loadingMore}>
+            {loadingMore ? 'Đang tải…' : `Xem thêm (${skills.length.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')})`}
+          </button>
+        )}
       </section>
 
-      {/* Modal sơ đồ quan hệ kỹ năng */}
+      {/* Modal sơ đồ quan hệ kỹ năng (tự tải / ghi quan hệ qua API) */}
       <AdminSkillRelationModal
-        skill={selectedSkillForModal}
-        allSkills={skills}
-        relations={relations}
-        isOpen={Boolean(selectedSkillForModal)}
-        onClose={() => setSelectedSkillForModal(null)}
-        onSelectSkill={(nextSkill) => setSelectedSkillForModal(nextSkill)}
-        onCreateRelation={handleCreateRelation}
-        onUpdateRelationType={handleUpdateRelationType}
-        onDeleteRelation={handleDeleteRelation}
+        skill={selectedSkill}
+        isOpen={Boolean(selectedSkill)}
+        onClose={() => setSelectedSkill(null)}
+        onSelectSkill={setSelectedSkill}
       />
     </>
   );

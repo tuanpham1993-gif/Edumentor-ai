@@ -1,5 +1,5 @@
 // API Quản trị dành cho Admin (F11 - Khóa học & Kỹ năng)
-import client from './client.js';
+import client from './client.js'
 
 export const adminApi = {
   // 1. Quản trị Khóa học
@@ -29,6 +29,35 @@ export const adminApi = {
     if (typeof isActive === 'boolean') params.is_active = isActive;
     return client.get('/admin/skills', { params }).then((res) => res.data);
   },
+
+  createSkill: (name) =>
+    client.post('/admin/skills', { skill: name }).then((res) => res.data),
+
+  // Trả về { action: 'deleted' | 'deactivated', message, skill_id }
+  deleteSkill: (skillId) =>
+    client.delete(`/admin/skills/${skillId}`).then((res) => res.data),
+
+  // 2b. Quan hệ Kỹ năng - Kỹ năng (/skills/skill_relation — GET công khai, ghi cần admin)
+  // relation_type: 'prerequisite' | 'extension' | 'related'
+  getSkillRelations: (skillId) =>
+    client.get(`/skills/skill_relation/${skillId}`).then((res) => res.data),
+
+  createSkillRelation: ({ fromSkillId, toSkillId, relationType }) =>
+    client
+      .post('/skills/skill_relation', {
+        from_skill_id: fromSkillId,
+        to_skill_id: toSkillId,
+        relation_type: relationType,
+      })
+      .then((res) => res.data),
+
+  updateSkillRelation: (fromSkillId, toSkillId, relationType) =>
+    client
+      .put(`/skills/skill_relation/${fromSkillId}/${toSkillId}`, { relation_type: relationType })
+      .then((res) => res.data),
+
+  deleteSkillRelation: (fromSkillId, toSkillId) =>
+    client.delete(`/skills/skill_relation/${fromSkillId}/${toSkillId}`),
 
   // 3. Quan hệ Khóa học - Kỹ năng
   addCourseSkill: (courseId, skillId) =>

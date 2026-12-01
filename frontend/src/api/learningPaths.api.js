@@ -22,10 +22,6 @@ export async function confirmLearningPath({
   });
   return response.data;
 }
-
-
-import { mockLearningPaths } from '../features/learning_path/pages/LearningPathMockData.js';
-
 export async function getMyLearningPaths_wait({
   skip = 0, limit = 10,
   keyword = '', goalType = '',

@@ -21,7 +21,7 @@ class LearningPath(Base):
     original_query = Column(Text, nullable=False)
     goal_type = Column(String(20), nullable=False)
     status = Column(String(20), nullable=False)
-
+    
     # Chia sẻ lộ trình
     is_shared = Column(Boolean, nullable=False, default=False, server_default="false")
     share_code = Column(String(50), unique=True, index=True, nullable=True)

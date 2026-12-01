@@ -19,5 +19,9 @@ class SkillRelationCreate(SkillRelationBase):
 class SkillRelationResponse(SkillRelationBase):
     model_config = ConfigDict(from_attributes=True)
 
+    # Tên kỹ năng hai đầu, để frontend hiển thị không cần tra lại danh mục
+    from_skill_name: str | None = None
+    to_skill_name: str | None = None
+
 class SkillRelationUpdate(BaseModel):
     relation_type: RelationType

@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.services import skills_service as crud_skill_service
 from app.core.database import get_db
+from app.core.dependencies import require_admin
 
 from app.schemas.skill import SkillRequestResponse, SkillListResponse, SkillWithCoursesResponse, SkillCreate, SkillUpdate
 from app.schemas.skill_relation import SkillRelationCreate, SkillRelationResponse, SkillRelationUpdate 
@@ -112,12 +113,14 @@ def delete_skill(skill_id: int, db: Session = Depends(get_db)):
     return skill
 
 #skill_relation
+# GET công khai; POST / PUT / DELETE chỉ admin (401 chưa đăng nhập, 403 không phải admin)
 # POST /skill-relations
 @router.post(
     "/skill_relation",
     response_model=SkillRelationResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Create a skill relationship",
+    summary="Create a skill relationship (admin)",
+    dependencies=[Depends(require_admin)],
 )
 def create_skill_relation(
     request: SkillRelationCreate,
@@ -129,6 +132,11 @@ def create_skill_relation(
             from_skill_id=request.from_skill_id,
             to_skill_id=request.to_skill_id,
             relation_type=request.relation_type,
+        )
+    except LookupError as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
         )
     except ValueError as e:
         raise HTTPException(
@@ -162,7 +170,8 @@ def get_skill_relations(
 @router.put(
     "/skill_relation/{from_skill_id}/{to_skill_id}",
     response_model=SkillRelationResponse,
-    summary="Update a skill relationship",
+    summary="Update a skill relationship (admin)",
+    dependencies=[Depends(require_admin)],
 )
 def update_skill_relation(
     from_skill_id: int,
@@ -187,7 +196,8 @@ def update_skill_relation(
 @router.delete(
     "/skill_relation/{from_skill_id}/{to_skill_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    summary="Delete a skill relationship",
+    summary="Delete a skill relationship (admin)",
+    dependencies=[Depends(require_admin)],
 )
 def delete_skill_relation(
     from_skill_id: int,

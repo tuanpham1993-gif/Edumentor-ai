@@ -16,7 +16,7 @@ Bên cạnh đó, quá trình tự học lập trình thường gặp trở ng�
 
 EduMentor AI hướng đến các mục tiêu sau:
 
-- **Cá nhân hóa lộ trình học tập:** Phân tích mục tiêu nghề nghiệp và kỹ năng hiện có để đề xuất lộ trình học tập cùng các khóa học phù hợp.
+- **Cá nhân hóa lộ trình học tập:** Phân tích hồ sơ người học, kinh nghiệm và ràng buộc học tập để cá nhân hóa lộ trình.
 - **Hỗ trợ tự học lập trình:** Cung cấp trợ lý AI có khả năng giải thích kiến thức, hỗ trợ gỡ lỗi và tạo bài tập thực hành.
 - **Theo dõi tiến trình học tập:** Lưu trữ lộ trình, trạng thái học tập và kết quả ôn tập để người học theo dõi quá trình phát triển kỹ năng.
 
@@ -25,8 +25,10 @@ EduMentor AI hướng đến các mục tiêu sau:
 ## 3.1. Phạm vi thực hiện (In Scope)
 
 - **Quản lý khóa học và kỹ năng:** Lưu trữ, tìm kiếm và hiển thị thông tin khóa học, kỹ năng và mối quan hệ tiên quyết giữa các kỹ năng.
-- **Gợi ý lộ trình học tập:** Phân tích mục tiêu bằng ngôn ngữ tự nhiên, kết hợp kỹ năng hiện có và dữ liệu lịch sử để xây dựng lộ trình cá nhân hóa.
-- **Gợi ý khóa học:** Đề xuất các khóa học phù hợp với từng kỹ năng trong lộ trình.
+- **Phân tích mục tiêu và hồ sơ người học:** Phân tích mục tiêu bằng ngôn ngữ tự nhiên, xác định loại mục tiêu, vai trò nghề nghiệp mong muốn, thông tin nghề nghiệp, kinh nghiệm thực tế, kỹ năng hiện có, chứng chỉ và ràng buộc thời gian học tập
+- **Xác định kỹ năng mục tiêu:** Đối với mục tiêu nghề nghiệp, hệ thống ánh xạ vai trò mong muốn với danh mục vai trò và truy xuất các kỹ năng mục tiêu tương ứng. Đối với mục tiêu dự án hoặc mục tiêu học tập, hệ thống xác định các kỹ năng cần thiết từ yêu cầu của người dùng và đối chiếu với danh mục kỹ năng hiện có.
+- **Gợi ý lộ trình học tập:** hệ thống xem xét các kỹ năng đã biết, đang học và chưa có đủ bằng chứng để xác định, nhằm hạn chế việc đề xuất học lại những nội dung người dùng đã có.
+- **Gợi ý khóa học:** hân tích thông tin thời lượng khóa học, ước lượng workload cho từng kỹ năng và tổng workload của lộ trình. Sử dụng thời gian học khả dụng và thời hạn mục tiêu của người dùng để ưu tiên các khóa học có thời lượng phù hợp.
 - **Trợ lý gia sư AI:** Hỗ trợ giải thích kiến thức, phân tích lỗi lập trình coding.
 - **Ôn tập và theo dõi tiến trình:** Cung cấp câu hỏi trắc nghiệm dựa trên kỹ năng có trong khóa học, lưu kết quả ôn tập và theo dõi trạng thái học tập.
 - **Quản lý dữ liệu người dùng:** Lưu trữ hồ sơ, lộ trình và lịch sử học tập để hỗ trợ cá nhân hóa.
@@ -127,29 +129,48 @@ EduMentor AI hỗ trợ người dùng xây dựng lộ trình học tập cá n
 Quy trình nghiệp vụ tổng quát bao gồm các bước sau:
 
 **Bước 1: Cung cấp mục tiêu học tập**
-
-Người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu học tập thông qua AI Consultant, chẳng hạn như trở thành Backend Developer hoặc AI Engineer..
+Người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu dự án cho AI. Người dùng có thể cung cấp thêm thông tin về vị trí công việc hiện tại, cấp độ nghề nghiệp, kinh nghiệm thực tế, kỹ năng hiện có, chứng chỉ, lĩnh vực kỹ thuật quan tâm và thời gian có thể dành cho việc học.
+Hệ thống có thể kết hợp thông tin người dùng nhập với hồ sơ và lịch sử học tập đã được lưu trữ.
 
 **Bước 2: Phân tích mục tiêu**
-
-Hệ thống phân tích yêu cầu của người dùng để xác định các kỹ năng liên quan đến mục tiêu. Kết quả phân tích được đối chiếu với danh mục kỹ năng hiện có nhằm hạn chế việc đề xuất những kỹ năng không tồn tại trong hệ thống.
+Sử dụng mô hình Qwen3-1.7B đã được tinh chỉnh để phân tích yêu cầu bằng ngôn ngữ tự nhiên.
+Hệ thống xác định:
+- Loại mục tiêu, chẳng hạn mục tiêu nghề nghiệp hoặc mục tiêu dự án.
+- Vai trò nghề nghiệp hiện tại và vai trò mong muốn, nếu có.
+- Kỹ năng và công nghệ liên quan đến mục tiêu.
+- Kinh nghiệm thực tế và các hoạt động có thể chứng minh kỹ năng.
+- Kỹ năng người dùng khai báo cùng thông tin trình độ và thời gian kinh nghiệm nếu có bằng chứng.
+- Ràng buộc về thời gian học và thời hạn đạt mục tiêu.
 
 **Bước 3: Xây dựng lộ trình học tập**
+Đối với mục tiêu nghề nghiệp, hệ thống đối chiếu vai trò mong muốn với Database Role. Sau khi xác định được vai trò tương ứng, backend truy xuất các kỹ năng mục tiêu được liên kết với vai trò đó.
+Đối với mục tiêu dự án, hệ thống sử dụng các kỹ năng và công nghệ được xác định từ yêu cầu dự án làm cơ sở xác định kỹ năng mục tiêu.
+Backend kết hợp thông tin kỹ năng trong hồ sơ, kinh nghiệm thực tế và lịch sử học tập để xác định trạng thái của từng kỹ năng.
 
-Hệ thống sử dụng các kỹ năng đã xác định, mối quan hệ giữa các kỹ năng và dữ liệu lộ trình học tập trước đó để xây dựng lộ trình đề xuất. Lộ trình được tổ chức thành các nút kỹ năng có liên kết với nhau, giúp người dùng hiểu được cấu trúc và mối quan hệ giữa các nội dung học tập.
+Hệ thống phân biệt ba trạng thái:
+- Known: Kỹ năng đã được xác định là người dùng đã biết dựa trên bằng chứng và quy tắc nghiệp vụ.
+- Learning: Kỹ năng người dùng đang học hoặc đang tích lũy kinh nghiệm.
+- Unknown: Chưa có đủ thông tin hoặc bằng chứng để xác định người dùng đã biết kỹ năng.
+
+Backend sử dụng Python để kết hợp kỹ năng mục tiêu, trạng thái kỹ năng hiện tại và dữ liệu Skill Graph.
+Hệ thống xác định các kỹ năng người dùng đã có, những kỹ năng cần tiếp tục học và những kỹ năng cần bổ sung để đạt được mục tiêu.
+Các mối quan hệ tiên quyết, kỹ năng liên quan và kỹ năng mở rộng được sử dụng để xây dựng cấu trúc đồ thị phù hợp. Lộ trình được tạo ra nhằm định hướng người học nhưng không bắt buộc người dùng phải hoàn thành mọi kỹ năng theo một thứ tự cố định.
 
 **Bước 4: Lưu và quản lý lộ trình**
-
-Sau khi được tạo, lộ trình được lưu vào hệ thống để người dùng có thể xem lại và tiếp tục sử dụng trong những lần truy cập sau. Người dùng có thể xem các kỹ năng trong lộ trình mà không bắt buộc phải học theo một thứ tự cố định.
+Sau khi được tạo, lộ trình được lưu vào hệ thống để người dùng có thể xem lại và tiếp tục sử dụng trong những lần truy cập sau.
+Người dùng có thể xem trạng thái của từng kỹ năng và lựa chọn kỹ năng muốn khám phá.
 
 **Bước 5: Khám phá khóa học**
-
 Khi người dùng chọn một kỹ năng trong lộ trình, hệ thống hiển thị các khóa học liên quan từ cơ sở dữ liệu. Các khóa học được sắp xếp theo mức độ phù hợp với kỹ năng, mục tiêu học tập, đánh giá. Người dùng sau đó được dẫn đến trang khóa học của nhà cung cấp bên ngoài để tìm hiểu thêm và đăng ký học.
 
-**Bước 6: Hỗ trợ học tập và theo dõi tiến độ**
+**Bước 6: Ước lượng workload và đề xuất khóa học**
+Khi người dùng chọn một kỹ năng trong lộ trình, hệ thống truy xuất các khóa học đã được Admin ánh xạ với kỹ năng đó.
+Backend phân tích trường schedule của các khóa học để xác định thời lượng. Từ tập khóa học có thời lượng hợp lệ, hệ thống ước lượng workload đại diện cho từng kỹ năng và tổng workload của lộ trình.
+Các thông tin thời lượng được đối chiếu với số giờ học khả dụng mỗi tuần và thời hạn mục tiêu của người dùng. Hệ thống ưu tiên các khóa học có thời lượng phù hợp hơn với giới hạn thời gian học tập.
 
-Trong quá trình học, người dùng có thể yêu cầu AI Tutor giải thích khái niệm, hỗ trợ lập trình, gỡ lỗi hoặc cung cấp bài tập củng cố. Người dùng cũng có thể cập nhật trạng thái học tập của khóa học và thực hiện bài đánh giá kỹ năng nếu có nhu cầu khi người dùng đã đánh dấu học xong.
-
+**Bước 7: Hỗ trợ học tập và theo dõi tiến độ**
+Trong quá trình học, người dùng có thể yêu cầu AI Tutor giải thích khái niệm, hỗ trợ lập trình, gỡ lỗi hoặc cung cấp bài tập củng cố.
+Người dùng có thể cập nhật trạng thái khóa học và thực hiện bài đánh giá kỹ năng nếu có nhu cầu. Kết quả học tập được lưu trữ để hỗ trợ cập nhật hồ sơ và cá nhân hóa các lần sử dụng tiếp theo.
 
 ## 5.2. Danh sách Use Cases (Use Case List)
 
@@ -194,16 +215,19 @@ EduMentor AI có ba tác nhân: **Guest** (Khách), **User** (Học viên) và *
 
 **Main Flow:**
 1. Người dùng mở AI Consultant.
-2. Người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu học tập.
-3. Người dùng gửi yêu cầu.
-4. Hệ thống tiếp nhận và chuyển yêu cầu sang quy trình phân tích mục tiêu.
+2. Người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu dự án bằng ngôn ngữ tự nhiên.
+3. Người dùng có thể cung cấp thêm thông tin về hồ sơ cá nhân, kinh nghiệm, kỹ năng hiện tại và ràng buộc thời gian học.
+4. Hệ thống tiếp nhận yêu cầu cùng thông tin hồ sơ đã được cung cấp hoặc lưu trữ.
+5. Hệ thống chuyển dữ liệu sang quy trình phân tích mục tiêu và trích xuất hồ sơ người học.
 
 **Alternative Flow:**
-- Nếu thông tin chưa đủ rõ ràng, hệ thống yêu cầu người dùng cung cấp thêm thông tin.
+- Nếu thông tin cần thiết chưa rõ ràng, hệ thống yêu cầu người dùng cung cấp thêm thông tin.
+- Nếu một số trường hồ sơ chưa có dữ liệu nhưng không ảnh hưởng đến việc xử lý mục tiêu, hệ thống tiếp tục xử lý và ghi nhận các trường chưa xác định.
 - Nếu yêu cầu không thuộc phạm vi hỗ trợ, hệ thống thông báo giới hạn và hướng dẫn người dùng điều chỉnh yêu cầu.
 
 **Postconditions:**
 - Yêu cầu học tập được tiếp nhận để xử lý.
+- Hệ thống có dữ liệu đầu vào phục vụ AI Consultant.
 - Không có lộ trình mới được xác nhận là hoàn tất chỉ dựa trên việc gửi yêu cầu.
 
 ### UC-04: Generate Learning Path
@@ -213,25 +237,34 @@ EduMentor AI có ba tác nhân: **Guest** (Khách), **User** (Học viên) và *
 **Preconditions:**
 - Người dùng đã đăng nhập.
 - Người dùng đã cung cấp mục tiêu học tập hợp lệ.
-- Danh mục kỹ năng và dữ liệu nền cần thiết có sẵn.
+- Danh mục kỹ năng và các dữ liệu nền cần thiết có sẵn.
 
 **Main Flow:**
-1. Người dùng yêu cầu tạo lộ trình học tập.
-2. Hệ thống phân tích mục tiêu và xác định các kỹ năng liên quan.
-3. Hệ thống đối chiếu kết quả với danh mục kỹ năng.
-4. Hệ thống sử dụng mối quan hệ giữa các kỹ năng để xác định cấu trúc lộ trình phù hợp.
-5. Hệ thống sử dụng dữ liệu lộ trình trong quá khứ để hỗ trợ quá trình đề xuất.
-6. Hệ thống tạo và hiển thị lộ trình học tập.
-7. Hệ thống lưu lộ trình để người dùng có thể truy cập lại.
+- Người dùng yêu cầu tạo lộ trình học tập.
+- AI Consultant phân tích mục tiêu và hồ sơ người học.
+- Hệ thống xác định loại mục tiêu và trích xuất các thông tin liên quan, bao gồm vai trò nghề nghiệp, kỹ năng, kinh nghiệm và ràng buộc học tập.
+- Đối với mục tiêu nghề nghiệp, backend đối chiếu vai trò mong muốn với Role Catalogue và truy xuất danh sách kỹ năng mục tiêu tương ứng.
+- Đối với mục tiêu dự án, hệ thống xác định các kỹ năng cần thiết từ yêu cầu và đối chiếu với Skill Catalogue.
+- Backend kiểm tra và ánh xạ các kỹ năng trong hồ sơ người học với Skill Catalogue.
+- Hệ thống kết hợp kỹ năng khai báo, kinh nghiệm thực tế và lịch sử học tập để xác định trạng thái kỹ năng hiện tại.
+- Backend sử dụng Python và Skill Graph để xác định các kỹ năng cần bổ sung, truy xuất các quan hệ kỹ năng liên quan và xây dựng Learning Graph cá nhân hóa.
+- Hệ thống kiểm tra tính hợp lệ của các kỹ năng và quan hệ trong đồ thị.
+- Hệ thống hiển thị lộ trình đề xuất để người dùng xem xét.
+- Khi người dùng xác nhận, hệ thống lưu lộ trình và liên kết với tài khoản tương ứng.
 
 **Alternative Flow:**
-- Nếu không xác định được các kỹ năng phù hợp, hệ thống thông báo kết quả và cho phép người dùng điều chỉnh mục tiêu.
-- Nếu kết quả phân tích chứa kỹ năng không hợp lệ, hệ thống phải kiểm tra và xử lý kết quả trước khi lưu lộ trình.
+- Nếu không xác định được vai trò hoặc kỹ năng mục tiêu phù hợp, hệ thống thông báo kết quả và cho phép người dùng điều chỉnh mục tiêu.
+- Nếu thông tin hồ sơ chưa đầy đủ, hệ thống có thể tiếp tục xử lý với những trường đã xác định và yêu cầu bổ sung khi cần thiết.
+- Nếu kỹ năng trong hồ sơ không khớp với Skill Catalogue, hệ thống phải xử lý thông qua cơ chế đối chiếu dữ liệu trước khi sử dụng.
+- Nếu không có đủ bằng chứng để xác định trạng thái một kỹ năng, hệ thống ghi nhận trạng thái Unknown thay vì tự động kết luận người dùng đã biết kỹ năng.
+- Nếu kết quả phân tích chứa kỹ năng không hợp lệ hoặc cấu trúc đồ thị không hợp lệ, hệ thống phải kiểm tra và xử lý trước khi hiển thị hoặc lưu lộ trình.
 - Nếu quá trình tạo lộ trình thất bại, hệ thống thông báo lỗi và cho phép người dùng thử lại.
 
 **Postconditions:**
-- Một lộ trình mới được lưu khi quá trình tạo thành công.
+- Một lộ trình mới được lưu khi người dùng xác nhận và quá trình lưu thành công.
 - Lộ trình được liên kết với người dùng tương ứng.
+- Lộ trình thể hiện kỹ năng mục tiêu, kỹ năng hiện có và cấu trúc quan hệ giữa các kỹ năng.
+- Trạng thái kỹ năng được sử dụng để hỗ trợ cá nhân hóa lộ trình.
 - Lộ trình có thể được truy cập lại trong các phiên sử dụng sau.
 
 ### UC-05: View and Manage Learning Paths
@@ -390,26 +423,58 @@ Hệ thống phải cho phép người dùng thêm kỹ năng từ danh mục, �
 
 **FR-05 — Tiếp nhận mục tiêu học tập**
 
-Hệ thống phải cung cấp giao diện AI Consultant để người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu học tập bằng ngôn ngữ tự nhiên.
+Hệ thống phải cung cấp giao diện AI Consultant để người dùng nhập mục tiêu nghề nghiệp hoặc mục tiêu dự án bằng ngôn ngữ tự nhiên.
+
+Hệ thống phải hỗ trợ tiếp nhận thông tin hồ sơ liên quan, bao gồm vị trí công việc hiện tại, cấp độ nghề nghiệp, kinh nghiệm thực tế, kỹ năng hiện có, chứng chỉ và ràng buộc thời gian học tập.
 
 **FR-06 — Phân tích mục tiêu và xác định kỹ năng**
 
-Hệ thống phải phân tích yêu cầu của người dùng để xác định danh sách kỹ năng liên quan đến mục tiêu. Kết quả phải được đối chiếu với danh mục kỹ năng hiện có trước khi sử dụng trong quá trình xây dựng lộ trình.
+Hệ thống phải phân tích yêu cầu của người dùng để xác định loại mục tiêu, chẳng hạn mục tiêu nghề nghiệp hoặc mục tiêu dự án.
+
+Đối với mục tiêu nghề nghiệp, hệ thống phải xác định vai trò nghề nghiệp mong muốn. Đối với mục tiêu dự án, hệ thống phải xác định các yêu cầu và kỹ năng liên quan đến dự án.
+
+**FR-06A — Trích xuất hồ sơ người học**
+
+Hệ thống phải sử dụng AI Consultant để trích xuất thông tin hồ sơ có cấu trúc từ nội dung người dùng cung cấp, bao gồm:
+- Thông tin nghề nghiệp và cấp độ hiện tại.
+- Lĩnh vực hoạt động và miền kỹ thuật.
+- Kỹ năng, trình độ và thời gian kinh nghiệm nếu có bằng chứng.
+- Chứng chỉ chuyên môn.
+- Kinh nghiệm và hoạt động thực tế liên quan đến kỹ năng.
+
+Thông tin chưa được người dùng cung cấp hoặc chưa đủ bằng chứng phải được ghi nhận là chưa xác định, không được tự ý suy đoán.
+
+**FR-06B — Đối chiếu vai trò nghề nghiệp và kỹ năng mục tiêu**
+
+Đối với mục tiêu nghề nghiệp, hệ thống phải đối chiếu vai trò được trích xuất với Role Catalogue.
+
+Sau khi xác định được vai trò tương ứng, hệ thống phải truy xuất danh sách kỹ năng mục tiêu được liên kết với vai trò đó.
+
+Đối với mục tiêu dự án, hệ thống phải đối chiếu các kỹ năng và công nghệ được xác định từ yêu cầu với Skill Catalogue trước khi sử dụng.
+
+**FR-06C — Kiểm tra và xác thực đầu ra AI**
+
+Hệ thống phải kiểm tra cấu trúc, kiểu dữ liệu và tính hợp lệ của đầu ra AI trước khi sử dụng.
+
+Các kỹ năng và vai trò được trích xuất phải được đối chiếu với danh mục dữ liệu tương ứng. Các thông tin chưa xác định phải được giữ ở trạng thái chưa xác định thay vì tự động gán giá trị.
 
 **FR-07 — Làm rõ yêu cầu chưa đầy đủ**
 
-Khi mục tiêu của người dùng chưa đủ rõ ràng để tạo ra một lộ trình phù hợp, hệ thống phải cho phép yêu cầu người dùng cung cấp thêm thông tin hoặc điều chỉnh yêu cầu.
+Khi mục tiêu hoặc thông tin người học chưa đủ rõ ràng để tạo ra một lộ trình phù hợp, hệ thống phải cho phép yêu cầu người dùng cung cấp thêm thông tin hoặc điều chỉnh yêu cầu.
+
+Đối với các trường thông tin không bắt buộc, hệ thống có thể tiếp tục xử lý với dữ liệu hiện có và ghi nhận các trường chưa xác định.
 
 **FR-08 — Tạo lộ trình học tập cá nhân hóa**
 
 Hệ thống phải tạo lộ trình học tập dựa trên các yếu tố phù hợp với phạm vi dự án, bao gồm:
 - Mục tiêu học tập của người dùng.
-- Các kỹ năng liên quan được xác định từ yêu cầu.
+- Vai trò và kỹ năng mục tiêu đã được xác định.
+- Hồ sơ kỹ năng hiện tại của người dùng.
+- Kinh nghiệm thực tế và lịch sử học tập.
+- Trạng thái kỹ năng hiện tại.
 - Danh mục kỹ năng và mối quan hệ giữa các kỹ năng.
-- Dữ liệu lộ trình học tập trong quá khứ.
-- Thông tin kỹ năng hiện có của người dùng, khi phù hợp.
-
-Lộ trình phải thể hiện các kỹ năng liên quan đến mục tiêu và cấu trúc quan hệ giữa chúng.
+- Dữ liệu lộ trình học tập trong quá khứ, nếu được sử dụng.
+- Lộ trình phải thể hiện các kỹ năng liên quan đến mục tiêu và cấu trúc quan hệ giữa chúng.
 
 **FR-09 — Lưu trữ lộ trình học tập**
 
@@ -427,25 +492,49 @@ Hệ thống phải cho phép người dùng lựa chọn và khám phá các k�
 
 **FR-12 — Hiển thị thông tin kỹ năng**
 
-Khi người dùng lựa chọn một kỹ năng trong lộ trình, hệ thống phải hiển thị tên của kỹ năng và các mối quan hệ liên quan đã được lưu trong hệ thống.
+Khi người dùng lựa chọn một kỹ năng trong lộ trình, hệ thống phải hiển thị tên kỹ năng, trạng thái hiện tại của người dùng và các mối quan hệ liên quan đã được lưu trong hệ thống.
 
 **FR-13 — Truy xuất khóa học theo kỹ năng**
 
 Hệ thống phải truy xuất các khóa học có liên quan đến kỹ năng được người dùng lựa chọn từ cơ sở dữ liệu khóa học.
 
+Việc truy xuất phải dựa trên quan hệ Course–Skill Mapping được Admin quản lý.
+
 **FR-13A — Danh mục khóa học**
 
-Hệ thống phải hiển thị danh mục khóa học cho cả Khách và Học viên, hỗ trợ tìm theo từ khóa, lọc theo cấp độ (Cơ bản, Trung cấp, Nâng cao) và sắp xếp theo điểm đánh giá hoặc số lượt đánh giá. Khi không có kết quả, hệ thống hiển thị "Không tìm thấy khóa học phù hợp."
+Hệ thống phải hiển thị danh mục khóa học cho cả Khách và Học viên, hỗ trợ tìm theo từ khóa, lọc theo cấp độ (Cơ bản, Trung cấp, Nâng cao) và sắp xếp theo điểm đánh giá hoặc số lượt đánh giá.
 
-**FR-14 — Xếp hạng khóa học được đề xuất**
+Khi không có kết quả, hệ thống hiển thị "Không tìm thấy khóa học phù hợp."
 
-Hệ thống phải sắp xếp các khóa học theo mức độ phù hợp với kỹ năng đang được lựa chọn và mục tiêu học tập của người dùng.
+**FR-14 — Ưu tiên và xếp hạng khóa học theo thời lượng**
 
-Việc xếp hạng có thể sử dụng thông tin mô tả khóa học, mức độ liên quan đến mục tiêu dữ liệu lịch sử học tập phù hợp và mức độ đánh giá từ người dùng khác.
+Hệ thống phải phân tích thời lượng các khóa học được truy xuất theo kỹ năng đang được lựa chọn.
+
+Các khóa học có thời lượng hợp lệ phải được xem xét cùng với thời gian học khả dụng và thời hạn mục tiêu của người dùng để xác định mức độ phù hợp về thời gian.
+
+Hệ thống ưu tiên các khóa học có thời lượng ngắn hơn và phù hợp hơn với ràng buộc học tập của người dùng.
+
+**FR-14A — Ước lượng workload cho kỹ năng**
+
+Hệ thống phải tổng hợp thời lượng của các khóa học hợp lệ được ánh xạ với từng kỹ năng và tính workload đại diện bằng giá trị trung vị (Median).
+
+Nếu không có khóa học nào có thời lượng hợp lệ, workload của kỹ năng phải được ghi nhận là chưa xác định.
+
+**FR-14B — Ước lượng tổng workload của lộ trình**
+
+Hệ thống phải hỗ trợ ước lượng tổng workload của lộ trình bằng cách tổng hợp workload của các kỹ năng trong lộ trình.
+
+Nếu tồn tại ít nhất một kỹ năng chưa xác định được workload, hệ thống phải ghi nhận tổng workload của lộ trình là chưa xác định, đồng thời vẫn cung cấp các giá trị workload của từng kỹ năng đã có dữ liệu.
+
+**FR-14C — Đối chiếu với ràng buộc thời gian học tập**
+
+Hệ thống phải sử dụng thông tin thời gian học khả dụng và thời hạn mục tiêu của người dùng để hỗ trợ đánh giá mức độ phù hợp về thời gian của các khóa học và lộ trình.
+
+Khi không đủ dữ liệu về thời lượng khóa học hoặc ràng buộc thời gian, hệ thống không được tự động kết luận về khả năng hoàn thành mục tiêu.
 
 **FR-15 — Hiển thị thông tin khóa học**
 
-Hệ thống phải cung cấp các thông tin khóa học hiện có, bao gồm tên khóa học, nhà cung cấp, mô tả, liên kết truy cập và các thông tin bổ sung nếu được lưu trữ.
+Hệ thống phải cung cấp các thông tin khóa học hiện có, bao gồm tên khóa học, nhà cung cấp, mô tả, thời lượng hoặc lịch học nếu có, liên kết truy cập và các thông tin bổ sung nếu được lưu trữ.
 
 **FR-16 — Truy cập khóa học bên ngoài**
 
@@ -453,18 +542,55 @@ Hệ thống phải cung cấp liên kết để người dùng truy cập trang
 
 ## 6.4. Theo dõi tiến độ học tập (Learning Progress Tracking)
 
-**FR-17 — Lưu khóa học để xem lại**
+### FR-17 — Lưu khóa học để xem lại
 
-Hệ thống phải cho phép người dùng lưu các khóa học quan tâm để truy cập lại trong tương lai, và tham gia khóa học qua hộp thoại xác nhận (Tham gia và mở khóa học, Để sau). Tham gia ghi nhận trạng thái Đang học và mở trang khóa học bên ngoài.
+Hệ thống phải cho phép người dùng lưu các khóa học quan tâm để truy cập lại trong tương lai và tham gia khóa học thông qua hộp thoại xác nhận.
 
-**FR-18 — Cập nhật trạng thái học tập**
+Khi người dùng xác nhận tham gia, hệ thống phải:
+- Ghi nhận trạng thái khóa học là `Đang học`.
+- Mở liên kết đến trang khóa học trên nền tảng bên ngoài.
 
-Hệ thống phải hiển thị Khóa học của tôi theo 4 trạng thái: Đã lưu, Đang học, Đã hoàn thành, Đã bỏ. Người dùng được ngừng theo dõi (chuyển sang Đã bỏ) hoặc bỏ lưu. Trạng thái Đã hoàn thành chỉ có được khi người dùng đạt bài ôn tập của khóa, không được đặt thủ công và không có được chỉ vì mở liên kết bên ngoài.
+### FR-18 — Cập nhật trạng thái học tập
 
+Hệ thống phải hiển thị danh sách **Khóa học của tôi** với bốn trạng thái:
+- `Đã lưu` (Saved).
+- `Đang học` (In Progress).
+- `Đã hoàn thành` (Completed).
+- `Đã bỏ` (Abandoned).
 
-**FR-19 — Xem lịch sử học tập**
+Người dùng được phép ngừng theo dõi hoặc bỏ lưu khóa học theo các quy tắc chuyển đổi trạng thái đã được xác định.
 
-Hệ thống phải cho phép người dùng xem các thông tin tiến độ học tập được ghi nhận trong tài khoản của mình.
+Trạng thái `Đã hoàn thành` chỉ được ghi nhận khi người dùng đạt yêu cầu bài ôn tập của khóa học. Hệ thống không cho phép người dùng tự đặt thủ công trạng thái này và không được xem việc mở liên kết đến nền tảng bên ngoài là bằng chứng hoàn thành khóa học.
+
+### FR-19 — Xem lịch sử học tập
+
+Hệ thống phải cho phép người dùng xem các thông tin và hoạt động học tập đã được ghi nhận trong tài khoản cá nhân.
+
+Lịch sử học tập phải được sử dụng như một trong những nguồn dữ liệu đầu vào hỗ trợ hệ thống xác định trạng thái kỹ năng hiện tại của người dùng.
+
+### FR-58 — Tổng hợp bằng chứng và xác định trạng thái kỹ năng
+
+Hệ thống phải tổng hợp và đánh giá các bằng chứng liên quan để xác định trạng thái kỹ năng hiện tại của người dùng, bao gồm:
+
+- Kỹ năng do người dùng khai báo trong hồ sơ cá nhân.
+- Trình độ kỹ năng và thời gian kinh nghiệm thực tế (nếu có).
+- Kinh nghiệm làm việc hoặc hoạt động thực tế có liên quan đến kỹ năng.
+- Lịch sử tham gia và hoàn thành khóa học.
+- Kết quả bài ôn tập hoặc đánh giá kỹ năng (nếu có).
+
+Hệ thống phải phân loại kỹ năng thành ba trạng thái:
+
+- `known`: Kỹ năng đã được xác định là người dùng đã có kiến thức hoặc năng lực tương ứng dựa trên các bằng chứng và quy tắc nghiệp vụ.
+- `learning`: Kỹ năng người dùng đang trong quá trình học tập hoặc tích lũy kinh nghiệm.
+- `unknown`: Chưa có đủ bằng chứng để xác định người dùng đã biết hoặc đang học kỹ năng đó.
+
+**Nguyên tắc xác định trạng thái:**
+
+1. Việc chỉ khai báo tên kỹ năng không đủ để kết luận người dùng đã thành thạo kỹ năng đó.
+2. Trạng thái kỹ năng phải được xác định dựa trên việc tổng hợp các bằng chứng liên quan, không phụ thuộc vào một nguồn dữ liệu duy nhất.
+3. Thông tin về trình độ, thời gian kinh nghiệm và kết quả đánh giá chỉ được sử dụng khi có dữ liệu tương ứng.
+4. Thông tin thiếu, không rõ ràng hoặc chưa được xác minh không được tự động chuyển thành trạng thái `known`.
+5. Toàn bộ quy tắc tổng hợp bằng chứng và phân loại trạng thái kỹ năng phải được xử lý thống nhất tại backend nhằm đảm bảo tính nhất quán trong toàn hệ thống.
 
 ## 6.5. Trợ lý học tập AI (AI Tutor)
 
@@ -827,387 +953,501 @@ Hệ thống xác thực phải hỗ trợ thời hạn sử dụng token và c�
 
 Hệ thống nên triển khai các biện pháp phù hợp để giảm nguy cơ đánh cắp và tái sử dụng token trái phép, bao gồm lưu trữ Refresh Token an toàn, sử dụng HTTPS trong môi trường triển khai và áp dụng cơ chế xoay vòng Refresh Token hoặc biện pháp phát hiện việc tái sử dụng token tương đương khi được hỗ trợ.
 
-# 8. ĐỀ XUẤT GIẢI PHÁP AI VÀ HỆ THỐNG GỢI Ý (PROPOSED AI AND RECOMMENDATION SYSTEM SOLUTIONS)
+
+# 8. ĐỀ XUẤT GIẢI PHÁP AI VÀ HỆ THỐNG GỢI Ý
 
 ## 8.1. Tổng quan giải pháp
 
-EduMentor AI đề xuất kết hợp mô hình ngôn ngữ lớn (LLM), đồ thị kỹ năng (Skill Graph), hệ thống gợi ý khóa học (Recommendation System) và truy xuất tăng cường bằng dữ liệu (Retrieval-Augmented Generation — RAG).
+EduMentor AI sử dụng mô hình ngôn ngữ lớn (LLM) kết hợp với các thành phần xử lý nghiệp vụ bằng Python, đồ thị kỹ năng (Skill Graph) và hệ thống gợi ý khóa học (Recommendation System) để xây dựng lộ trình học tập cá nhân hóa.
 
-Các thành phần AI được phân chia nhiệm vụ cụ thể nhằm giảm độ phức tạp và giúp hệ thống dễ kiểm tra, mở rộng:
+Kiến trúc AI và hệ thống gợi ý được chia thành ba giai đoạn chính:
 
-- **AI Consultant:** Phân tích mục tiêu học tập và trích xuất danh sách kỹ năng phù hợp.
-- **Skill Graph:** Biểu diễn mối quan hệ giữa các kỹ năng và hỗ trợ xây dựng lộ trình.
-- **Recommendation System:** Xếp hạng khóa học theo mức độ liên quan với kỹ năng và mục tiêu người dùng.
-- **AI Tutor:** Hỗ trợ giải thích kiến thức, giải đáp câu hỏi và gỡ lỗi lập trình.
-- **Course Review:** Ráp đề 15 câu (trắc nghiệm và tự luận) từ ngân hàng câu hỏi theo kỹ năng của khóa học (có RAG), chấm trắc nghiệm theo đáp án và tự luận bằng AI theo barem (pipeline 9 khối, dự phòng chấm từ khóa), lưu kết quả.
-- **Course Advisor:** AI trả lời câu hỏi chọn khóa học trong bong bóng hỗ trợ, chỉ gợi ý khóa học có trong danh mục.
+- **Giai đoạn 1 – Learner Profile Extraction:** Phân tích yêu cầu của người dùng, xác định ý định học tập, trích xuất thông tin hồ sơ, kinh nghiệm thực tế, kỹ năng hiện có và mục tiêu cần đạt.
+- **Giai đoạn 2 – Personalized Learning Graph:** Kết hợp mục tiêu, hồ sơ kỹ năng và lịch sử học tập để xác định trạng thái kỹ năng hiện tại, sau đó sử dụng Skill Graph để xây dựng đồ thị học tập cá nhân hóa.
+- **Giai đoạn 3 – Time-based Course Recommendation:** Phân tích thời lượng khóa học, ước lượng khối lượng học tập và đối chiếu với giới hạn thời gian của người dùng để ưu tiên các khóa học phù hợp.
 
-## 8.2. AI Consultant — Phân tích mục tiêu và trích xuất kỹ năng
+Trong kiến trúc này, LLM đảm nhiệm nhiệm vụ hiểu ngôn ngữ tự nhiên và trích xuất thông tin có cấu trúc. Các phép đối chiếu dữ liệu, xác định trạng thái kỹ năng, kiểm tra quan hệ và tính toán workload được thực hiện bằng Python nhằm đảm bảo tính nhất quán và khả năng kiểm soát nghiệp vụ.
+
+---
+
+## 8.2. AI Consultant – Phân tích mục tiêu và trích xuất hồ sơ người học
 
 ### 8.2.1. Mô hình đề xuất
 
-Dự án đề xuất sử dụng **Qwen3-1.7B** làm mô hình nền (Base Model) cho AI Consultant, kết hợp phương pháp fine-tuning QLoRA để điều chỉnh mô hình theo nhiệm vụ của hệ thống.
+Dự án sử dụng Qwen3-1.7B kết hợp phương pháp fine-tuning QLoRA để xây dựng AI Consultant chuyên xử lý thông tin hồ sơ người học và mục tiêu học tập.
 
-Thông số mô hình theo tài liệu chính thức:
+Khác với phương pháp chỉ trích xuất danh sách kỹ năng từ câu mô tả mục tiêu, mô hình được thiết kế để phân tích nhiều khía cạnh của người học, bao gồm:
 
-| Thuộc tính | Giá trị |
-|---|---|
-| Loại mô hình | Causal Language Model |
-| Số tham số | 1.7B |
-| Tham số không bao gồm embedding | 1.4B |
-| Số lớp (Layers) | 28 |
-| Attention Heads | 16 Q Heads, 8 KV Heads |
-| Context Length | 32.768 tokens |
+- Ý định và loại mục tiêu học tập.
+- Vai trò nghề nghiệp hiện tại và vai trò nghề nghiệp mong muốn.
+- Cấp độ nghề nghiệp và kinh nghiệm làm việc.
+- Lĩnh vực hoạt động và các miền kỹ thuật liên quan.
+- Kỹ năng hiện có, trình độ khai báo và thời gian kinh nghiệm.
+- Chứng chỉ chuyên môn.
+- Kinh nghiệm thực tế có thể liên quan đến các kỹ năng.
+- Ràng buộc về thời gian học và thời hạn đạt mục tiêu.
 
-Nguồn tham khảo: [Qwen3-1.7B Model Card](https://huggingface.co/Qwen/Qwen3-1.7B).
+### 8.2.2. Đầu vào của AI Consultant
 
-Việc lựa chọn mô hình có quy mô tương đối nhỏ nhằm giảm yêu cầu tài nguyên so với các mô hình lớn hơn. Tuy nhiên, khả năng chạy và fine-tune thực tế vẫn cần được kiểm thử trên phần cứng triển khai.
+AI Consultant tiếp nhận hai nhóm dữ liệu chính:
 
-### 8.2.2. Phương pháp huấn luyện QLoRA
+**1. Original Query**
 
-QLoRA (Quantized Low-Rank Adaptation) kết hợp lượng tử hóa mô hình với phương pháp LoRA để giảm tài nguyên cần thiết khi fine-tune. Thay vì cập nhật toàn bộ tham số của mô hình, phương pháp này chủ yếu huấn luyện các adapter bổ sung.
+Là nội dung mục tiêu hoặc yêu cầu được người dùng diễn đạt bằng ngôn ngữ tự nhiên. Nội dung này cung cấp ngữ cảnh để mô hình xác định ý định và trích xuất thông tin.
 
-Quy trình dự kiến:
+**2. Learner Input**
 
-1. Chuẩn bị dữ liệu mục tiêu học tập và danh sách kỹ năng tương ứng.
-2. Chuyển dữ liệu thành định dạng JSONL phục vụ Supervised Fine-Tuning (SFT).
-3. Tải mô hình Qwen3-1.7B và cấu hình QLoRA.
-4. Huấn luyện adapter trên tập dữ liệu đã chuẩn bị.
-5. Đánh giá mô hình trên tập kiểm thử độc lập.
-6. Tích hợp mô hình vào backend để phân tích mục tiêu người dùng.
+Là thông tin hồ sơ có cấu trúc mà người dùng đã cung cấp hoặc được hệ thống lưu trữ, bao gồm:
 
-### 8.2.3. Định dạng dữ liệu huấn luyện
+- `current_job_title`: Vị trí công việc hiện tại.
+- `career_level`: Cấp độ nghề nghiệp.
+- `relevant_it_work_experience`: Kinh nghiệm làm việc liên quan.
+- `industry`: Lĩnh vực hoạt động.
+- `technical_domains`: Các miền kỹ thuật quan tâm hoặc có kinh nghiệm.
+- `skill_profiles`: Danh sách kỹ năng và thông tin liên quan.
+- `certifications`: Các chứng chỉ đã đạt được.
+- `learning_constraints`: Các giới hạn về thời gian và thời hạn học tập.
 
-Mỗi dòng JSONL chứa một mẫu huấn luyện gồm mục tiêu đầu vào, loại mục tiêu và danh sách kỹ năng mong đợi.
+Dữ liệu hồ sơ có thể được kết hợp từ thông tin người dùng nhập, hồ sơ đã lưu và lịch sử học tập trong hệ thống.
+
+### 8.2.3. Phân tích ý định và mục tiêu
+
+Mô hình phân tích nội dung yêu cầu để xác định loại mục tiêu mà người dùng muốn đạt được, chẳng hạn như mục tiêu nghề nghiệp (Career Goal) hoặc mục tiêu dự án (Project Goal).
+
+Đối với mục tiêu nghề nghiệp:
+
+1. Mô hình trích xuất tên vai trò nghề nghiệp mà người dùng mong muốn.
+2. Hệ thống đối chiếu tên vai trò với danh mục vai trò (Role Catalogue).
+3. Sau khi xác định được vai trò tương ứng, hệ thống truy xuất danh sách kỹ năng mục tiêu gắn với vai trò đó.
+4. Danh sách kỹ năng mục tiêu được sử dụng làm đầu vào cho quá trình xây dựng Learning Graph.
+
+Đối với mục tiêu dự án:
+
+1. Mô hình phân tích yêu cầu và xác định các kỹ năng hoặc công nghệ cần thiết để thực hiện dự án.
+2. Hệ thống đối chiếu kết quả với danh mục kỹ năng hiện có.
+3. Các kỹ năng hợp lệ được sử dụng làm kỹ năng mục tiêu cho Learning Graph.
+
+Tên vai trò hoặc kỹ năng chưa xác định được phải được xử lý thông qua bước đối chiếu dữ liệu, không được tự động xem là một thực thể hợp lệ trong hệ thống.
+
+### 8.2.4. Trích xuất hồ sơ và kinh nghiệm thực tế
+
+Mô hình không chỉ trích xuất kỹ năng được người dùng trực tiếp khai báo mà còn có thể nhận diện những kỹ năng có bằng chứng từ bối cảnh thực tế.
+
+Ví dụ, khi người dùng mô tả công việc hỗ trợ IT Helpdesk, đặt lại mật khẩu và xử lý sự cố máy in, mô hình có thể nhận diện kỹ năng IT Troubleshooting từ các hoạt động được mô tả.
+
+Tuy nhiên, hệ thống cần phân biệt:
+
+- Kỹ năng được người dùng khai báo trực tiếp.
+- Kỹ năng được suy ra từ kinh nghiệm hoặc hoạt động thực tế.
+- Kinh nghiệm thực tế được mô tả nhưng chưa đủ cơ sở để kết luận về trình độ thành thạo.
+
+Mỗi kỹ năng được trích xuất cần có thông tin nguồn bằng chứng (Evidence Type) phù hợp. Thời gian kinh nghiệm hoặc trình độ chưa được xác định phải được để trống thay vì tự suy đoán.
+
+### 8.2.5. Đầu ra của AI Consultant
+
+Đầu ra của mô hình là hồ sơ người học có cấu trúc, bao gồm:
+
+- `goal`: Loại mục tiêu, vai trò mục tiêu và công nghệ hoặc kỹ năng mục tiêu.
+- `career_background`: Thông tin nghề nghiệp và lĩnh vực hoạt động.
+- `skill_profiles`: Danh sách kỹ năng, trình độ khai báo, thời gian kinh nghiệm và nguồn bằng chứng.
+- `practical_experience`: Các hoạt động hoặc kinh nghiệm thực tế cùng kỹ năng liên quan.
+- `learning_constraints`: Thời gian học khả dụng và thời hạn mục tiêu.
+- `status`: Trạng thái xử lý yêu cầu.
+- `clarification_required`: Các thông tin cần người dùng làm rõ.
+- `unknown_fields`: Các trường thông tin chưa có dữ liệu.
+
+Backend phải kiểm tra cấu trúc đầu ra, kiểu dữ liệu và các giá trị hợp lệ trước khi sử dụng kết quả cho những bước xử lý tiếp theo.
+
+---
+
+## 8.3. Personalized Learning Graph – Đồ thị học tập cá nhân hóa
+
+### 8.3.1. Đánh giá trạng thái kỹ năng hiện tại
+
+Sau khi nhận được hồ sơ người học, hệ thống sử dụng Python để kết hợp thông tin kỹ năng khai báo, kinh nghiệm thực tế và lịch sử học tập nhằm xác định trạng thái của từng kỹ năng.
+
+Hệ thống phân biệt ba trạng thái:
+
+- **Unknown:** Chưa có đủ bằng chứng để xác định người học đã biết hoặc đang học kỹ năng.
+- **Learning:** Người học đang tiếp cận hoặc tích lũy kinh nghiệm với kỹ năng nhưng chưa được hệ thống xác định là đã biết.
+- **Known:** Người học đã có đủ bằng chứng theo quy tắc nghiệp vụ để được ghi nhận là đã biết kỹ năng.
+
+Nguồn thông tin được sử dụng có thể bao gồm:
+
+1. Kỹ năng người dùng khai báo trong hồ sơ.
+2. Thời gian kinh nghiệm thực tế liên quan đến kỹ năng.
+3. Trạng thái các khóa học trong lịch sử học tập.
+4. Kết quả ôn tập hoặc đánh giá kỹ năng nếu có.
+
+Việc phân loại cần dựa trên bằng chứng và quy tắc nghiệp vụ thống nhất. Chỉ việc đề cập tên một kỹ năng không đủ để kết luận người dùng đã thành thạo kỹ năng đó.
+
+Ví dụ minh họa:
+
+- Người dùng có khoảng 6 tháng kinh nghiệm với một kỹ năng: có thể được phân loại là Learning.
+- Người dùng có khoảng 2 năm kinh nghiệm với kỹ năng đó: có thể được phân loại là Known nếu đáp ứng quy tắc phân loại đã xác định.
+
+Các mốc thời gian trên là ví dụ minh họa. Ngưỡng phân loại chính thức cần được xác định và kiểm thử riêng, không nên để mô hình tự quyết định tùy ý.
+
+### 8.3.2. Xác định điểm xuất phát và điểm đích
+
+Learning Graph được xây dựng dựa trên sự kết hợp giữa trạng thái kỹ năng hiện tại và kỹ năng mục tiêu.
+
+- **Starting Skills:** Các kỹ năng người học đã có hoặc đang học, được xác định từ hồ sơ và lịch sử học tập.
+- **Target Skills:** Các kỹ năng cần đạt được để đáp ứng mục tiêu nghề nghiệp hoặc mục tiêu dự án.
+
+Đối với mục tiêu nghề nghiệp, Target Skills được xác định thông qua vai trò nghề nghiệp đã được ánh xạ với Role Catalogue.
+
+Đối với mục tiêu dự án, Target Skills được xác định từ các yêu cầu và công nghệ cần thiết để thực hiện dự án.
+
+### 8.3.3. Xây dựng Learning Graph bằng Python
+
+Backend sử dụng Python để xây dựng đồ thị học tập dựa trên:
+
+- Starting Skills của người học.
+- Target Skills của mục tiêu.
+- Skill Catalogue.
+- Skill Relations.
+- Các quy tắc xử lý và kiểm tra quan hệ kỹ năng.
+
+Quá trình xây dựng đồ thị bao gồm:
+
+1. Chuẩn hóa và đối chiếu kỹ năng trong hồ sơ người học với Skill Catalogue.
+2. Xác định trạng thái từng kỹ năng.
+3. Xác định tập kỹ năng mục tiêu.
+4. Truy xuất các quan hệ tiên quyết và quan hệ mở rộng cần thiết từ Skill Graph.
+5. Loại bỏ các kỹ năng đã được xác định là Known khỏi phần kỹ năng cần bổ sung, theo quy tắc nghiệp vụ.
+6. Kết hợp các kỹ năng hiện có, kỹ năng đang học và kỹ năng mục tiêu để xây dựng đồ thị cá nhân hóa.
+7. Kiểm tra tính hợp lệ của các nút và cạnh trước khi trả kết quả.
+
+Các thành phần xử lý đồ thị được thực hiện bằng Python nhằm đảm bảo các quan hệ được sử dụng đúng theo dữ liệu đã quản lý trong hệ thống.
+
+Learning Graph đóng vai trò định hướng quá trình học tập. Người dùng vẫn có quyền lựa chọn và khám phá các kỹ năng theo nhu cầu, không bị bắt buộc phải hoàn thành mọi kỹ năng theo một thứ tự cố định.
+
+---
+
+## 8.4. Time-based Course Recommendation – Hệ thống gợi ý khóa học theo thời gian
+
+### 8.4.1. Nguyên tắc đề xuất
+
+Hệ thống gợi ý khóa học sử dụng dữ liệu thời lượng khóa học và ràng buộc thời gian của người học để ưu tiên các khóa học có khối lượng học tập phù hợp.
+
+Thay vì chỉ dựa trên độ tương đồng ngữ nghĩa hoặc cấp độ khóa học, hệ thống chú trọng đến khả năng người học có thể dành thời gian để hoàn thành nội dung được đề xuất.
+
+Các thông tin đầu vào chính gồm:
+
+- Danh sách khóa học được ánh xạ với kỹ năng đang chọn.
+- Thông tin lịch học hoặc thời lượng khóa học (`schedule`).
+- Số giờ học khả dụng mỗi tuần của người dùng.
+- Thời hạn hoàn thành mục tiêu, nếu người dùng cung cấp.
+
+Việc lọc khóa học ứng viên vẫn dựa trên quan hệ Course–Skill Mapping do Admin quản lý. Hệ thống không sử dụng thời lượng để thay thế điều kiện khóa học phải liên quan đến kỹ năng được chọn.
+
+### 8.4.2. Phân tích thời lượng khóa học
+
+Hệ thống chuyển đổi thông tin `schedule` của từng khóa học thành dữ liệu thời lượng có cấu trúc.
+
+Các định dạng được hỗ trợ gồm:
+
+**Định dạng 1: Tổng giờ và tốc độ học**
 
 Ví dụ:
 
-```jsonl
-{"prompt":"I want to work in data infrastructure and pipeline development.","goal_type":"career","completion":["Python Programming","SQL","Extraction, Transformation And Loading (ETL)","Apache Spark","Data Warehouse"]}
-{"prompt":"How can I break into the field of data analytics?","goal_type":"career","completion":["SQL","Data Analysis","Data Visualization","Exploratory Data Analysis","Microsoft Excel"]}
-```
+`10 hours to complete (3 weeks at 3 hours a week)`
 
 Trong đó:
 
-- `prompt`: Mục tiêu học tập hoặc nghề nghiệp do người dùng cung cấp.
-- `goal_type`: Phân loại mục tiêu, ví dụ `career` hoặc `learning`.
-- `completion`: Danh sách kỹ năng mong đợi cho mục tiêu đầu vào.
-
-Dữ liệu huấn luyện cần đa dạng về cách diễn đạt, loại mục tiêu và độ khó. Danh sách kỹ năng đầu ra phải được đối chiếu với danh mục kỹ năng của EduMentor AI nhằm hạn chế kỹ năng trùng lặp hoặc không tồn tại.
-
-Định dạng trên là cấu trúc dữ liệu đề xuất. Trong bước tiền xử lý, dữ liệu cần được chuyển sang định dạng hội thoại hoặc định dạng đầu vào/đầu ra phù hợp với công cụ fine-tuning được lựa chọn.
-
-### 8.2.4. Kiểm tra và xác thực đầu ra
-
-Sau khi nhận mục tiêu, mô hình tạo danh sách kỹ năng dự kiến. Backend sẽ:
-
-- Kiểm tra cấu trúc và kiểu dữ liệu đầu ra.
-- Đối chiếu tên kỹ năng với danh mục kỹ năng trong cơ sở dữ liệu.
-- Loại bỏ hoặc xử lý các kỹ năng trùng lặp.
-- Xử lý các kỹ năng không xác định được thay vì tự động chấp nhận.
-- Chỉ chuyển danh sách hợp lệ sang bước xây dựng lộ trình.
-
-## 8.3. Skill Graph — Đồ thị kỹ năng
-
-Skill Graph biểu diễn kỹ năng dưới dạng các nút (Nodes) và quan hệ giữa chúng dưới dạng các cạnh (Edges).
-
-Mỗi nút đại diện cho một kỹ năng. Các cạnh mô tả những loại quan hệ sau:
-
-- **Prerequisite:** Kỹ năng cần có trước khi học kỹ năng khác.
-- **Related Skill:** Kỹ năng có liên quan đến kỹ năng hiện tại.
-- **Extension Skill:** Kỹ năng mở rộng hoặc chuyên sâu hơn.
-
-Đồ thị hỗ trợ hệ thống xác định cấu trúc kỹ năng hợp lý, xây dựng lộ trình học tập và phát hiện các quan hệ tiên quyết không hợp lệ.
-
-### Personalized Learning Graph
-
-Lộ trình học tập được xây dựng từ danh sách kỹ năng do AI Consultant đề xuất, kết hợp với Learning Path Templates, Skill Relations và dữ liệu lịch sử phù hợp. Quá trình xây dựng đồ thị cá nhân hóa gồm các bước sau:
-
-**Bước 1: Xây dựng đồ thị ban đầu**
-
-AI Consultant phân tích mục tiêu của người dùng và đề xuất danh sách kỹ năng cốt lõi. Hệ thống kết hợp danh sách này với Learning Path Templates và Skill Relations để xây dựng đồ thị kỹ năng ban đầu.
-
-**Bước 2: Truy xuất và lọc lộ trình lịch sử**
-
-Hệ thống sử dụng mô hình embedding để biểu diễn mục tiêu của người dùng và các lộ trình lịch sử thành vector. Độ tương đồng giữa mục tiêu và từng lộ trình được tính bằng Cosine Similarity:
-
-`sim_i = cosine_similarity(q, p_i)`
-
-Trong đó:
-
-- `q`: Vector biểu diễn mục tiêu học tập của người dùng.
-- `p_i`: Vector biểu diễn lộ trình lịch sử thứ `i`.
-- `sim_i`: Điểm tương đồng giữa mục tiêu của người dùng và lộ trình lịch sử thứ `i`.
-
-Hệ thống sử dụng ngưỡng tương đồng `τ` để loại bỏ những lộ trình có mức độ liên quan thấp. Chỉ các lộ trình thỏa mãn điều kiện sau mới được sử dụng:
-
-`sim_i >= τ`
-
-**Bước 3: Tính trọng số cho các lộ trình phù hợp**
-
-Để ưu tiên những lộ trình có mức độ tương đồng cao hơn, hệ thống gán trọng số cho từng lộ trình được giữ lại:
-
-`w_i = sim_i - τ`
-
-Trong đó `w_i` là trọng số của lộ trình lịch sử thứ `i`. Lộ trình có điểm tương đồng càng cao thì đóng góp càng lớn vào việc xác định các kỹ năng mở rộng.
-
-**Bước 4: Tính điểm tần suất kỹ năng có trọng số**
-
-Hệ thống tổng hợp các kỹ năng xuất hiện trong tập lộ trình lịch sử phù hợp và tính điểm cho từng kỹ năng ứng viên `s` theo công thức:
-
-`SkillScore(s) = Σ[w_i × I(s ∈ P_i)] / Σ[w_i]`
-
-Trong đó:
-
-- `SkillScore(s)`: Điểm tần suất có trọng số của kỹ năng `s`.
-- `P_i`: Lộ trình lịch sử thứ `i` đã vượt qua ngưỡng tương đồng.
-- `w_i`: Trọng số của lộ trình lịch sử thứ `i`.
-- `I(s ∈ P_i)`: Hàm chỉ báo, nhận giá trị `1` nếu lộ trình `P_i` chứa kỹ năng `s`, ngược lại nhận giá trị `0`.
-- `Σ[w_i × I(s ∈ P_i)]`: Tổng trọng số của các lộ trình có chứa kỹ năng `s`.
-- `Σ[w_i]`: Tổng trọng số của tất cả lộ trình lịch sử được giữ lại.
-
-Mỗi lộ trình chỉ được tính một lần cho mỗi kỹ năng, kể cả khi kỹ năng đó xuất hiện nhiều lần trong cùng một lộ trình.
-
-Ví dụ, nếu sau khi lọc có ba lộ trình với trọng số lần lượt là `0.30`, `0.20` và `0.10`, trong đó hai lộ trình đầu chứa Apache Spark, thì:
-
-`SkillScore(Apache Spark) = (0.30 + 0.20) / (0.30 + 0.20 + 0.10) ≈ 0.833`
-
-Điểm của Apache Spark là khoảng `0.833`, tương đương `83.3%`.
-
-**Bước 5: Lựa chọn và bổ sung kỹ năng mở rộng**
-
-Hệ thống loại bỏ các kỹ năng đã tồn tại trong đồ thị ban đầu, sau đó xếp hạng các kỹ năng ứng viên theo điểm `SkillScore`. Trước khi bổ sung, hệ thống kiểm tra mức độ liên quan đến mục tiêu nghề nghiệp và quan hệ với các kỹ năng hiện có. Chỉ những kỹ năng phù hợp mới được thêm vào đồ thị cá nhân hóa.
-
-Nếu không có lộ trình lịch sử nào vượt qua ngưỡng tương đồng, hoặc tổng trọng số bằng `0`, hệ thống giữ nguyên đồ thị ban đầu và không bổ sung kỹ năng dựa trên dữ liệu lịch sử.
-
-### Nguyên tắc sử dụng Skill Graph
-
-Skill Graph sau khi được cá nhân hóa cung cấp cấu trúc kỹ năng phù hợp hơn với mục tiêu của người dùng. Tuy nhiên, điểm kỹ năng chỉ phản ánh mức độ phổ biến của kỹ năng trong các lộ trình lịch sử tương tự, không chứng minh rằng kỹ năng đó chắc chắn cần thiết hoặc mang lại kết quả học tập tốt.
-
-Đồ thị đóng vai trò định hướng; người dùng vẫn được tự do khám phá và học các kỹ năng theo nhu cầu, không bắt buộc phải tuân theo một thứ tự cố định.
-
-## 8.4. Recommendation System — Hệ thống gợi ý khóa học
-
-Hệ thống gợi ý khóa học sử dụng phương pháp **Content-based Filtering** kết hợp với cơ chế tính điểm có trọng số để xếp hạng các khóa học phù hợp với kỹ năng người dùng đang lựa chọn. Dữ liệu lịch sử học tập được sử dụng để hỗ trợ mở rộng lộ trình và ước lượng mức độ sẵn sàng của người học khi có đủ dữ liệu.
-
-Trong phạm vi prototype, hệ thống được chia thành hai lớp:
-
-- **Layer 1 — Learning Path Personalization:** Sử dụng Skill Graph, Learning Path Templates và các lộ trình lịch sử tương đồng để xác định, mở rộng các kỹ năng phù hợp với mục tiêu của người dùng. Cơ chế tính toán được mô tả tại Mục 8.3.
-- **Layer 2 — Course Ranking:** Lọc các khóa học được Admin ánh xạ với kỹ năng đang chọn, sau đó tính điểm phù hợp và sắp xếp thứ tự ưu tiên hiển thị.
-
-### 8.4.1. Candidate Course Filtering — Lọc khóa học ứng viên
-
-Khi người dùng chọn một kỹ năng trong lộ trình, hệ thống chỉ xem xét các khóa học đã được Admin ánh xạ với kỹ năng đó thông qua quan hệ Course–Skill Mapping.
-
-Việc ánh xạ này đóng vai trò là điều kiện lọc ban đầu, giúp hạn chế các khóa học không phù hợp với kỹ năng đang được lựa chọn. Điểm tương đồng ngữ nghĩa không được sử dụng để tự động thay thế hoặc bỏ qua ánh xạ do Admin quản lý.
-
-### 8.4.2. Recommendation Features — Các đặc trưng gợi ý
-
-**1. `skill_match` — Mức độ phù hợp giữa khóa học và kỹ năng**
-
-Đặc trưng này sử dụng mô hình embedding ngôn ngữ `all-MiniLM-L6-v2` để biểu diễn thông tin kỹ năng và thông tin khóa học thành các vector. Hệ thống tính Cosine Similarity giữa hai vector để đánh giá mức độ tương đồng ngữ nghĩa.
-
-Thông tin kỹ năng ban đầu bao gồm tên kỹ năng. Thông tin khóa học bao gồm tiêu đề, mô tả ngắn và syllabus nếu có.
+- Tổng thời lượng: 10 giờ.
+- Thời gian dự kiến: 3 tuần.
+- Tốc độ học: 3 giờ mỗi tuần.
 
 Công thức:
 
-`similarity = cosine_similarity(skill_embedding, course_embedding)`
+`TotalHours = TotalHoursFromSchedule`
 
-Để đưa điểm về khoảng từ 0 đến 1:
+**Định dạng 2: Số tháng và số giờ học mỗi tuần**
 
-`skill_match = (similarity + 1) / 2`
+Ví dụ:
 
-Trong đó:
-- `skill_embedding`: Vector biểu diễn tên kỹ năng đang được chọn.
-- `course_embedding`: Vector biểu diễn thông tin khóa học.
-- `skill_match`: Điểm tương đồng ngữ nghĩa sau khi chuẩn hóa; giá trị cao hơn thể hiện mức độ tương đồng cao hơn.
+`2 months (at 10 hours a week)`
 
-Hệ thống không xem điểm này là xác suất khóa học đáp ứng đầy đủ kỹ năng, cũng không xem đây là thước đo trực tiếp về chất lượng giảng dạy. Việc bổ sung tên các kỹ năng liên quan từ Skill Graph vào nội dung biểu diễn kỹ năng có thể được thử nghiệm và so sánh với phương án chỉ sử dụng tên kỹ năng.
+Số tuần được quy đổi theo hệ số trung bình 4,345 tuần/tháng:
 
-**2. `level_fit` — Mức độ phù hợp với trình độ ước lượng của người học**
+`Weeks = Months × 4.345`
 
-Đặc trưng này đánh giá mức độ phù hợp giữa cấp độ khóa học và mức độ tiếp xúc với kỹ năng mà người dùng đã thể hiện thông qua lịch sử hoàn thành khóa học.
+Tổng thời lượng ước tính:
 
-Hệ thống sử dụng ba cấp độ:
+`TotalHours = Weeks × HoursPerWeek`
 
-- Beginner = 1
-- Intermediate = 2
-- Advanced = 3
+Hay:
 
-Cấp độ sẵn sàng ước lượng của người dùng đối với kỹ năng `s` được tính từ các khóa học đã hoàn thành và được ánh xạ trực tiếp với kỹ năng đó:
+`TotalHours = Months × 4.345 × HoursPerWeek`
 
-`L_u(s) = Σ L_i / N`
+**Định dạng 3: Chỉ có tổng thời lượng**
 
-Trong đó:
-- `L_u(s)`: Cấp độ sẵn sàng ước lượng của người dùng đối với kỹ năng `s`.
-- `L_i`: Cấp độ của khóa học đã hoàn thành thứ `i`.
-- `N`: Số khóa học đã hoàn thành, có cấp độ xác định và được ánh xạ trực tiếp với kỹ năng đó.
+Ví dụ:
 
-Mức độ phù hợp được tính theo công thức:
+`13 hours to complete`
 
-`level_fit(u, s, c) = max(0, 1 - |L_u(s) - L_c| / 2)`
+Khi đó:
 
-Trong đó:
-- `L_c`: Cấp độ của khóa học ứng viên.
-- `level_fit`: Điểm phù hợp giữa cấp độ ước lượng của người dùng và cấp độ khóa học, nằm trong khoảng từ 0 đến 1.
+`TotalHours = 13`
 
-Ví dụ, nếu `L_u(s) = 1.5`, khóa học Beginner có điểm `level_fit = 0.75`, khóa học Intermediate có điểm `level_fit = 0.75`, còn khóa học Advanced có điểm `level_fit = 0.25`.
+Nếu dữ liệu không tồn tại, có giá trị không hợp lệ hoặc không khớp với định dạng được hỗ trợ, hệ thống ghi nhận thời lượng là chưa xác định (`Unknown`).
 
-Cách tính này chỉ ước lượng mức độ tiếp xúc với kỹ năng, không khẳng định người dùng đã thành thạo kỹ năng đó. Nếu người dùng chưa có lịch sử hoàn thành khóa học phù hợp hoặc cấp độ khóa học chưa được xác định, hệ thống xem `level_fit` là chưa có dữ liệu và không tự động mặc định người dùng là Beginner.
+### 8.4.3. Ước lượng workload cho từng kỹ năng
 
-**3. `previously_learned` — Trạng thái học tập trước đó**
+Một kỹ năng có thể liên kết với nhiều khóa học có thời lượng khác nhau. Để có một giá trị đại diện cho khối lượng học tập của kỹ năng, hệ thống sử dụng trung vị (Median) của các thời lượng khóa học hợp lệ.
 
-Đặc trưng này xác định liệu người dùng đã hoàn thành khóa học ứng viên hay chưa. Trong prototype, hệ thống ưu tiên không đề xuất lại khóa học đã hoàn thành, trừ khi có nhu cầu học lại hoặc ôn tập. Trạng thái này được lấy từ lịch sử học tập của người dùng, không suy ra chỉ từ việc khóa học đã được lưu hoặc thêm vào lộ trình.
+Gọi:
 
-### 8.4.3. Course Ranking — Tính điểm và xếp hạng khóa học
-
-Khi có đầy đủ `skill_match` và `level_fit`, hệ thống sử dụng công thức tính điểm ban đầu:
-
-`Score(u, s, c) = 0.7 × skill_match(s, c) + 0.3 × level_fit(u, s, c)`
+- `C_s`: Tập khóa học được ánh xạ với kỹ năng `s`.
+- `D_c`: Tổng thời lượng của khóa học `c`.
+- `V_s`: Tập thời lượng hợp lệ của các khóa học thuộc `C_s`.
 
 Trong đó:
-- `Score(u, s, c)`: Điểm xếp hạng khóa học `c` cho người dùng `u` khi đang chọn kỹ năng `s`.
-- `skill_match`: Mức độ tương đồng giữa kỹ năng và nội dung khóa học.
-- `level_fit`: Mức độ phù hợp với cấp độ sẵn sàng ước lượng của người dùng.
-- `0.7` và `0.3`: Trọng số khởi đầu, lần lượt ưu tiên mức độ phù hợp với kỹ năng và mức độ phù hợp về cấp độ.
 
-Nếu chưa có dữ liệu để tính `level_fit`, hệ thống sử dụng `skill_match` để xếp hạng các khóa học thay vì tự gán điểm cấp độ.
+`V_s = {D_c | c ∈ C_s, D_c > 0 và D_c đã xác định}`
 
-Các khóa học đã hoàn thành được xử lý theo quy tắc `previously_learned` trước khi hiển thị danh sách cuối cùng. Những khóa học còn lại được sắp xếp theo điểm giảm dần.
+Workload ước tính của kỹ năng:
 
-Các trọng số trên là giá trị khởi đầu phục vụ triển khai prototype, không phải kết quả đã được chứng minh tối ưu. Nhóm phát triển sẽ đánh giá và điều chỉnh dựa trên tập dữ liệu kiểm thử, mức độ liên quan của kết quả và phản hồi người dùng.
+`EstimatedSkillHours(s) = Median(V_s)`
 
-## 8.5. AI Tutor — Trợ lý học tập
+Nếu không có khóa học nào có thời lượng hợp lệ:
 
-AI Tutor cung cấp giao diện hội thoại nhiều lượt (Multi-turn Conversation) để hỗ trợ người dùng trong quá trình học.
+`EstimatedSkillHours(s) = Unknown`
 
-Các chức năng dự kiến gồm:
+Việc sử dụng Median giúp hạn chế ảnh hưởng của những khóa học có thời lượng quá lớn hoặc quá nhỏ so với phần còn lại của tập khóa học.
 
-- Giải thích khái niệm và kiến thức lập trình.
-- Phân tích mã nguồn và hỗ trợ gỡ lỗi.
-- Đưa ra ví dụ minh họa và bài tập củng cố.
-- Duy trì ngữ cảnh hội thoại trong từng phiên.
+### 8.4.4. Ước lượng tổng workload của Learning Path
 
-AI Tutor có thể sử dụng một mô hình ngôn ngữ được triển khai cục bộ hoặc thông qua dịch vụ API bên ngoài. Việc sử dụng chung Qwen3-1.7B với AI Consultant cần được đánh giá thêm về chất lượng phản hồi và tài nguyên triển khai; fine-tuning cho nhiệm vụ trích xuất kỹ năng không mặc nhiên bảo đảm hiệu quả đối với mọi tác vụ gia sư.
+Sau khi ước lượng thời lượng cho từng kỹ năng trong Learning Graph, hệ thống tính tổng khối lượng học tập dự kiến.
 
-## 8.6. Course Review — Ôn tập theo khóa học
+Gọi:
 
-Bài ôn tập lấy câu hỏi từ ngân hàng câu hỏi (trắc nghiệm và tự luận) do Admin quản lý. Mô hình ngôn ngữ (Gemini) được dùng để **chấm câu tự luận theo barem**; câu do AI soạn chỉ vào đề sau khi Admin duyệt.
+- `S`: Tập kỹ năng thuộc Learning Path.
+- `H_s`: Workload ước tính của kỹ năng `s`.
 
-Quy trình:
+Tổng workload:
 
-1. Người dùng chọn Làm bài ôn tập cho một khóa học đang học.
-2. Hệ thống ráp đề 15 câu theo khung cố định (12 trắc nghiệm, 3 tự luận), dùng RAG để ưu tiên câu gắn với tài liệu tri thức liên quan tới từng kỹ năng, tránh câu của lần làm trước.
-3. Người dùng trả lời, có thể tạm rời và làm tiếp.
-4. Hệ thống chấm: trắc nghiệm theo đáp án lưu sẵn; tự luận qua pipeline 9 khối (tiền xử lý NLP → kiểm tra đầu vào → ngữ cảnh → LLM chấm có cấu trúc → kiểm tra câu trích → đối chiếu → tổng hợp → nhật ký), dự phòng chấm từ khóa khi AI lỗi. Đạt từ 6/10.
-5. Kết quả được lưu vào lịch sử; nếu đạt, khóa học thành Hoàn thành và kỹ năng thành Đã biết.
-6. Câu tự luận bị gắn cờ được đưa lên trang Kết Quả - AI Chấm để Admin xem lại và chấm lại nếu cần (FR-57).
+`EstimatedPathHours = Σ H_s, với mọi s ∈ S`
 
-Việc ôn tập là tự nguyện, không phải điều kiện để tiếp tục học và không ảnh hưởng tới thứ hạng khóa học. Chi tiết thiết kế và cách đánh giá độ chính xác: `docs/ai-grading/BAO_CAO_AI_CHAM_BAI.md`.
+Tổng thời lượng chỉ được xác định khi tất cả kỹ năng trong Learning Path đều có workload hợp lệ.
 
-## 8.7. Đánh giá và kiểm soát chất lượng AI/ML
+Nếu tồn tại ít nhất một kỹ năng chưa có đủ dữ liệu thời lượng:
 
-Các thành phần AI/ML cần được đánh giá riêng theo nhiệm vụ:
+`EstimatedPathHours = Unknown`
 
-- **AI Consultant:** Sử dụng Precision, Recall, F1-score và tỷ lệ đầu ra hợp lệ để đánh giá khả năng trích xuất kỹ năng.
-- **Recommendation System:** Sử dụng Precision@K hoặc NDCG@K khi có dữ liệu đánh giá phù hợp, đồng thời so sánh với baseline.
-- **AI Tutor:** Kiểm thử mức độ liên quan, tính chính xác và khả năng duy trì ngữ cảnh hội thoại.
-- **Course Review (chấm tự luận):** So điểm AI với điểm người chấm trên bộ bài chuẩn: MAE, RMSE, QWK, tỉ lệ khớp từng ý, Precision / Recall / F1 theo nhãn Đạt / Chưa đạt; so sánh với baseline chấm từ khóa bằng paired bootstrap. Kết quả đo ngày 18/11/2026 trên phần test (30 bài, 108 ý): pipeline khớp người chấm 94,4% (chấm từ khóa 80,6%), QWK 0,95, không bài sai nào bị chấm Đạt; kappa với từng người chấm 0,81–0,85, cao hơn mức hai người chấm khớp nhau (0,77). Chưa đạt mục tiêu độ trễ và lệch ≤ 1 điểm; chi tiết và hạn chế trong `docs/ai-grading/BAO_CAO_AI_CHAM_BAI.md`.
+Hệ thống vẫn có thể trả về workload của từng kỹ năng riêng lẻ để người dùng nhận biết những phần đã có dữ liệu và những phần chưa thể ước lượng.
 
-Tập kiểm thử cần được tách biệt với dữ liệu huấn luyện. Các chỉ số mục tiêu cụ thể sẽ được xác định sau khi có dữ liệu đánh giá và kết quả baseline.
+### 8.4.5. Đối chiếu với ràng buộc thời gian của người học
 
-## 8.8. Giới hạn và định hướng triển khai
+Hệ thống sử dụng `learning_constraints` trong hồ sơ người học để xác định khả năng dành thời gian cho việc học.
 
-Do giới hạn thời gian, phần cứng và dữ liệu của dự án, việc triển khai cần ưu tiên theo từng giai đoạn:
+Thông tin cần xem xét bao gồm:
 
-1. Hoàn thiện danh mục kỹ năng, Skill Graph và quy trình xác thực dữ liệu.
-2. Huấn luyện thử nghiệm Qwen3-1.7B bằng QLoRA cho AI Consultant.
-3. Xây dựng chức năng tạo lộ trình và đề xuất khóa học với phương pháp baseline.
-4. Tích hợp AI Tutor và Skill Review theo tài nguyên khả dụng.
-5. Đánh giá chất lượng, hiệu năng và điều chỉnh trước khi hoàn thiện prototype.
+- Số giờ học khả dụng trong một tuần.
+- Loại thời hạn mục tiêu.
+- Ngày hoàn thành mục tiêu hoặc khoảng thời gian dự kiến, nếu có.
 
-Các thành phần nâng cao chỉ được mở rộng khi có đủ dữ liệu và kết quả kiểm thử chứng minh hiệu quả. Cách tiếp cận này giúp EduMentor AI cân bằng giữa mục tiêu ứng dụng AI/ML và tính khả thi của một dự án đại học.
+Đối với thời hạn cố định, thời gian học khả dụng được xác định từ khoảng thời gian còn lại đến ngày mục tiêu.
 
-# 9. QUY TẮC NGHIỆP VỤ VÀ HÀNH VI AI
-*(Business Rules and AI Behavior)*
+Gọi:
+
+- `A`: Số giờ học khả dụng mỗi tuần.
+- `W`: Số tuần còn lại đến thời hạn.
+- `B`: Tổng ngân sách thời gian học khả dụng.
+
+Công thức:
+
+`B = A × W`
+
+Giá trị `B` có thể được sử dụng để đối chiếu với tổng workload dự kiến của Learning Path:
+
+`TimeFeasibility = EstimatedPathHours ≤ B`
+
+Nếu tổng workload chưa xác định hoặc người dùng chưa cung cấp đủ thông tin về thời gian, hệ thống không được tự động kết luận rằng mục tiêu có thể hoặc không thể hoàn thành.
+
+### 8.4.6. Ưu tiên và sắp xếp khóa học
+
+Sau khi lọc các khóa học theo kỹ năng đang được lựa chọn, hệ thống sử dụng thông tin thời lượng để ưu tiên các khóa học có khối lượng học tập phù hợp với ràng buộc của người dùng.
+
+Nguyên tắc xử lý:
+
+1. Chỉ xem xét các khóa học hợp lệ được ánh xạ với kỹ năng.
+2. Phân tích thời lượng của từng khóa học.
+3. Ưu tiên các khóa học có thời lượng ngắn hơn khi các khóa học cùng đáp ứng yêu cầu về kỹ năng.
+4. Đối chiếu thời lượng với số giờ học khả dụng và thời hạn mục tiêu khi có đủ dữ liệu.
+5. Xử lý riêng các khóa học không xác định được thời lượng, không tự gán giá trị ước lượng khi thiếu căn cứ.
+
+Cần phân biệt thời lượng của một khóa học cụ thể với workload đại diện của kỹ năng. `EstimatedSkillHours` được tính từ trung vị thời lượng của các khóa học thuộc kỹ năng, không phải thời lượng thực tế của mọi khóa học trong danh sách.
+
+Việc lựa chọn thứ tự ưu tiên cuối cùng phải tuân theo quy tắc xếp hạng được triển khai và kiểm thử trong hệ thống.
+
+
+# 9. QUY TẮC NGHIỆP VỤ VÀ HÀNH VI AI (BUSINESS RULES AND AI BEHAVIOR)
 
 ## 9.1. Quy tắc xử lý mục tiêu người dùng (User Goal Processing Rules)
 
 **BR-01 — Mục tiêu phải được phân tích trước khi tạo lộ trình**
 
-Hệ thống phải phân tích mục tiêu nghề nghiệp hoặc học tập của người dùng trước khi tạo lộ trình. Kết quả phân tích cần xác định được các kỹ năng liên quan đến mục tiêu và có thể sử dụng trong hệ thống.
+Hệ thống phải phân tích mục tiêu của người dùng trước khi tạo lộ trình. Kết quả phân tích phải xác định được loại mục tiêu và các thông tin cần thiết để tiếp tục xử lý.
 
-**BR-02 — Kỹ năng được đề xuất phải thuộc danh mục hợp lệ**
+**BR-02 — Phân loại mục tiêu**
 
-Các kỹ năng do AI xác định phải được đối chiếu với danh mục kỹ năng của hệ thống. Nếu AI trả về tên kỹ năng không tồn tại hoặc không xác định được bản ghi tương ứng, hệ thống phải xử lý kết quả trước khi tiếp tục xây dựng lộ trình.
+Hệ thống phải xác định loại mục tiêu của người dùng, bao gồm mục tiêu nghề nghiệp hoặc mục tiêu dự án.
 
-**BR-03 — Không tự động chấp nhận kết quả AI**
+Cách xử lý kỹ năng mục tiêu phải phù hợp với loại mục tiêu đã xác định.
 
-Kết quả do AI tạo ra không được mặc nhiên xem là dữ liệu hợp lệ. Hệ thống phải kiểm tra định dạng, tính hợp lệ của kỹ năng và các điều kiện nghiệp vụ liên quan trước khi lưu hoặc sử dụng kết quả.
+**BR-03 — Ánh xạ vai trò nghề nghiệp**
 
-**BR-04 — Làm rõ mục tiêu chưa đủ thông tin**
+Đối với mục tiêu nghề nghiệp, vai trò được trích xuất phải được đối chiếu với Role Catalogue.
 
-Nếu yêu cầu của người dùng quá chung chung, mơ hồ hoặc chưa đủ thông tin để tạo lộ trình phù hợp, hệ thống nên yêu cầu làm rõ thay vì tự ý đưa ra các giả định quan trọng mà không có cơ sở.
+Chỉ những vai trò được xác định hợp lệ mới được sử dụng để truy xuất các kỹ năng mục tiêu từ dữ liệu vai trò.
+
+**BR-04 — Kỹ năng được đề xuất phải thuộc danh mục hợp lệ**
+
+Các kỹ năng do AI xác định phải được đối chiếu với Skill Catalogue. Nếu AI trả về tên kỹ năng không tồn tại hoặc không xác định được bản ghi tương ứng, hệ thống phải xử lý kết quả trước khi tiếp tục xây dựng lộ trình.
+
+**BR-05 — Không tự động chấp nhận kết quả AI**
+
+Kết quả do AI tạo ra không được mặc nhiên xem là dữ liệu hợp lệ.
+
+Hệ thống phải kiểm tra định dạng, kiểu dữ liệu, thực thể được ánh xạ và các điều kiện nghiệp vụ liên quan trước khi lưu hoặc sử dụng kết quả.
+
+**BR-06 — Không tự suy đoán thông tin người học**
+
+Nếu người dùng không cung cấp trình độ, thời gian kinh nghiệm hoặc thông tin nghề nghiệp cụ thể, hệ thống phải ghi nhận trường đó là chưa xác định.
+
+Việc người dùng đề cập một kỹ năng không đồng nghĩa với việc họ đã có trình độ hoặc kinh nghiệm cụ thể đối với kỹ năng đó.
+
+**BR-07 — Phân biệt bằng chứng trực tiếp và bằng chứng suy luận**
+
+Hệ thống phải phân biệt kỹ năng người dùng trực tiếp khai báo với kỹ năng được suy ra từ bối cảnh hoặc kinh nghiệm thực tế.
+
+Các kỹ năng được suy ra phải có thông tin về nguồn bằng chứng để hỗ trợ kiểm tra và xử lý tiếp theo.
+
+**BR-08 — Làm rõ mục tiêu chưa đủ thông tin**
+
+Nếu yêu cầu của người dùng quá chung chung hoặc chưa đủ thông tin để xác định mục tiêu phù hợp, hệ thống nên yêu cầu làm rõ thay vì tự ý đưa ra những giả định quan trọng không có cơ sở.
 
 ## 9.2. Quy tắc xây dựng lộ trình học tập (Learning Path Generation Rules)
 
-**BR-05 — Lộ trình phải phù hợp với mục tiêu**
+### BR-09 — Lộ trình phải phù hợp với mục tiêu
 
 Các kỹ năng trong lộ trình phải có liên quan đến mục tiêu đã cung cấp. Hệ thống cần hạn chế việc đưa vào các kỹ năng không cần thiết hoặc không có mối liên hệ hợp lý với mục tiêu.
 
-**BR-06 — Sử dụng quan hệ giữa các kỹ năng**
+### BR-10 — Xác định điểm xuất phát từ hồ sơ người học
 
-Hệ thống phải sử dụng dữ liệu quan hệ giữa các kỹ năng để hỗ trợ xác định cấu trúc lộ trình. Các quan hệ tiên quyết phải được phân biệt với những quan hệ khác, chẳng hạn như kỹ năng liên quan hoặc kỹ năng mở rộng.
+Hệ thống phải sử dụng hồ sơ kỹ năng, kinh nghiệm thực tế và lịch sử học tập để xác định trạng thái kỹ năng hiện tại.
 
-**BR-07 — Không mặc định mọi quan hệ đều là tiên quyết**
+Các trạng thái được hỗ trợ gồm:
 
-Chỉ những quan hệ được xác định rõ là quan hệ tiên quyết mới được sử dụng để biểu thị rằng một kỹ năng nền tảng nên được học trước một kỹ năng khác. Các quan hệ khác không được tự động diễn giải thành điều kiện bắt buộc.
+- `known`: Đã biết.
+- `learning`: Đang học.
+- `unknown`: Chưa xác định.
 
-**BR-08 — Kiểm tra tính hợp lệ của cấu trúc lộ trình**
+### BR-11 — Không mặc định kỹ năng được khai báo là kỹ năng đã thành thạo
 
-Lộ trình phải tham chiếu đến các kỹ năng hợp lệ và các mối quan hệ được hệ thống hỗ trợ. Hệ thống cần phát hiện các cấu trúc không hợp lệ, bao gồm vòng lặp trong quan hệ tiên quyết nếu loại quan hệ này được thiết kế theo hướng không có chu trình.
+Việc người dùng khai báo tên kỹ năng không đủ để kết luận họ đã thành thạo kỹ năng đó.
 
-**BR-09 — Kết hợp dữ liệu lịch sử với cấu trúc kỹ năng**
+Hệ thống phải xem xét thông tin trình độ, thời gian kinh nghiệm, hoạt động thực tế và các bằng chứng liên quan trước khi xác định trạng thái kỹ năng.
 
-Hệ thống có thể sử dụng dữ liệu lộ trình trong quá khứ để hỗ trợ xác định các kỹ năng thường xuất hiện cùng nhau hoặc những cấu trúc lộ trình có liên quan đến mục tiêu. Tuy nhiên, dữ liệu lịch sử không được thay thế việc kiểm tra tính hợp lệ của kỹ năng và quan hệ giữa các kỹ năng.
+### BR-12 — Xác định kỹ năng mục tiêu theo loại mục tiêu
 
-**BR-10 — Lộ trình không phải là trình tự học bắt buộc**
+- Đối với mục tiêu nghề nghiệp, hệ thống phải sử dụng vai trò đã ánh xạ với Role Catalogue để xác định kỹ năng mục tiêu.
+- Đối với mục tiêu dự án, hệ thống phải xác định các kỹ năng cần thiết từ yêu cầu dự án và đối chiếu với Skill Catalogue.
+
+### BR-13 — Sử dụng quan hệ giữa các kỹ năng
+
+Hệ thống phải sử dụng dữ liệu quan hệ giữa các kỹ năng để hỗ trợ xác định cấu trúc lộ trình.
+
+Các quan hệ tiên quyết phải được phân biệt với những quan hệ khác, chẳng hạn kỹ năng liên quan hoặc kỹ năng mở rộng.
+
+### BR-14 — Không mặc định mọi quan hệ đều là tiên quyết
+
+Chỉ những quan hệ được xác định rõ là quan hệ tiên quyết mới được sử dụng để biểu thị rằng một kỹ năng nền tảng nên được học trước kỹ năng khác.
+
+Các quan hệ khác không được tự động diễn giải thành điều kiện bắt buộc.
+
+### BR-15 — Cá nhân hóa dựa trên trạng thái kỹ năng
+
+Hệ thống phải xem xét trạng thái kỹ năng hiện tại để hạn chế việc đưa những kỹ năng đã được xác định là `Known` vào phần kỹ năng cần bổ sung.
+
+- Các kỹ năng `Learning` được giữ lại để người dùng có thể tiếp tục học.
+- Những kỹ năng `Unknown` được xem xét dựa trên mức độ liên quan đến mục tiêu và bằng chứng hiện có.
+
+### BR-16 — Kiểm tra tính hợp lệ của cấu trúc lộ trình
+
+Lộ trình phải tham chiếu đến các kỹ năng hợp lệ và các mối quan hệ được hệ thống hỗ trợ.
+
+Hệ thống cần phát hiện các cấu trúc không hợp lệ, bao gồm vòng lặp trong quan hệ tiên quyết nếu loại quan hệ này được thiết kế theo hướng không có chu trình.
+
+### BR-17 — Lộ trình không phải là trình tự học bắt buộc
 
 Lộ trình được tạo ra nhằm định hướng quá trình học tập. Người dùng có quyền lựa chọn kỹ năng muốn khám phá mà không bắt buộc phải hoàn thành tất cả kỹ năng trước đó.
 
-**BR-11 — Không tự động kết luận người học đã thành thạo**
+### BR-18 — Không mặc định mọi lộ trình được tạo đều là lộ trình thành công
 
-Việc người dùng khai báo kỹ năng hiện có, mở khóa học hoặc đánh dấu khóa học đã hoàn thành không đồng nghĩa với việc hệ thống có thể khẳng định người dùng đã thành thạo kỹ năng tương ứng.
+Việc tạo lộ trình thành công về mặt kỹ thuật không đồng nghĩa với việc người học đã hoàn thành lộ trình hoặc đạt được mục tiêu nghề nghiệp.
+
+---
 
 ## 9.3. Quy tắc đề xuất và xếp hạng khóa học (Course Recommendation Rules)
 
-**BR-12 — Khóa học phải liên quan đến kỹ năng được lựa chọn**
+### BR-19 — Khóa học phải được ánh xạ với kỹ năng được lựa chọn
 
-Hệ thống chỉ nên đề xuất những khóa học có mối liên hệ phù hợp với kỹ năng người dùng đang khám phá. Các khóa học được truy xuất phải được kiểm tra theo dữ liệu liên kết khóa học–kỹ năng và các tiêu chí liên quan.
+Hệ thống chỉ được xem xét các khóa học đã được Admin ánh xạ với kỹ năng người dùng đang lựa chọn thông qua Course–Skill Mapping.
 
-**BR-13 — Xếp hạng trong phạm vi kỹ năng đang chọn**
+### BR-20 — Thời lượng khóa học phải được phân tích trước khi sử dụng
 
-Khi người dùng lựa chọn một kỹ năng, hệ thống phải ưu tiên việc xếp hạng các khóa học liên quan đến kỹ năng đó. Thứ hạng không được chỉ dựa trên mức độ phổ biến chung của khóa học mà bỏ qua mức độ phù hợp với yêu cầu học tập.
+Trường `schedule` của khóa học phải được kiểm tra và chuyển đổi thành dữ liệu thời lượng có cấu trúc trước khi sử dụng trong quá trình ước lượng workload hoặc xếp hạng.
 
-**BR-14 — Sử dụng nhiều tín hiệu đề xuất**
+### BR-21 — Không tự gán thời lượng cho khóa học thiếu dữ liệu
 
-Hệ thống có thể kết hợp các tín hiệu sau để đánh giá mức độ phù hợp của khóa học:
+Nếu `schedule` không tồn tại, không hợp lệ hoặc không thuộc định dạng được hỗ trợ, hệ thống phải ghi nhận thời lượng là chưa xác định.
 
-- Mức độ phù hợp giữa khóa học và mục tiêu nghề nghiệp.
-- Mức độ tương đồng giữa yêu cầu hiện tại và dữ liệu lộ trình lịch sử có liên quan.
-- Mức độ phù hợp với khoảng cách kỹ năng cần bổ sung.
-- Tần suất xuất hiện của khóa học hoặc kỹ năng trong dữ liệu lịch sử hợp lệ.
-- Thông tin về kỹ năng hoặc nội dung người dùng đã học trước đó.
+Không được tự động gán thời lượng mặc định khi không có căn cứ.
 
-Trọng số và cách kết hợp các tín hiệu phải được xác định trong thiết kế hệ thống và đánh giá bằng dữ liệu kiểm thử phù hợp.
+### BR-22 — Ước lượng workload kỹ năng bằng Median
 
-**BR-15 — Không sử dụng điểm đánh giá kỹ năng làm điều kiện xếp hạng**
+Workload đại diện của mỗi kỹ năng phải được tính bằng trung vị (Median) của tổng thời lượng các khóa học hợp lệ được ánh xạ với kỹ năng đó.
 
-Điểm số từ các bài đánh giá kỹ năng không được sử dụng để quyết định thứ hạng khóa học. Bài đánh giá có mục đích cung cấp phản hồi về quá trình học tập, không phải cơ chế hạn chế quyền tiếp cận nội dung học.
+Các khóa học không có thời lượng hợp lệ không được đưa vào tập dữ liệu tính Median.
 
-**BR-16 — Xử lý trường hợp không có khóa học phù hợp**
+### BR-23 — Tính tổng workload của lộ trình
 
-Nếu không tìm thấy khóa học đáp ứng các tiêu chí phù hợp, hệ thống phải thông báo cho người dùng. Hệ thống không được tạo ra thông tin khóa học hoặc liên kết không có trong dữ liệu được xác minh.
+Tổng workload của lộ trình được tính bằng tổng workload của các kỹ năng thuộc lộ trình.
+
+- Mỗi kỹ năng chỉ được tính một lần.
+- Nếu ít nhất một kỹ năng không có workload hợp lệ, tổng workload của lộ trình phải được ghi nhận là chưa xác định.
+
+### BR-24 — Ưu tiên khóa học theo ràng buộc thời gian
+
+Hệ thống phải sử dụng thời gian học khả dụng và thời hạn mục tiêu của người dùng để hỗ trợ sắp xếp thứ tự ưu tiên các khóa học.
+
+Các khóa học có thời lượng ngắn hơn và phù hợp hơn với giới hạn thời gian học tập được ưu tiên.
+
+### BR-25 — Phân biệt thời lượng khóa học và workload kỹ năng
+
+Tổng thời lượng của một khóa học cụ thể và workload đại diện của kỹ năng là hai giá trị khác nhau.
+
+Hệ thống không được sử dụng workload trung vị của kỹ năng thay thế cho thời lượng thực tế của một khóa học cụ thể khi đánh giá khóa học đó.
+
+### BR-26 — Không kết luận khi thiếu dữ liệu thời gian
+
+Nếu người dùng chưa cung cấp đủ thông tin về thời gian học hoặc khóa học chưa có dữ liệu thời lượng, hệ thống không được tự động kết luận rằng người dùng có thể hoặc không thể hoàn thành mục tiêu trong thời hạn đã đặt ra.
+
+### BR-27 — Không sử dụng điểm đánh giá kỹ năng làm điều kiện xếp hạng
+
+Điểm số từ các bài đánh giá kỹ năng không được sử dụng để quyết định thứ hạng khóa học.
+
+Bài đánh giá có mục đích cung cấp phản hồi về quá trình học tập, không phải cơ chế hạn chế quyền tiếp cận nội dung học.
+
+### BR-28 — Xử lý trường hợp không có khóa học phù hợp
+
+Nếu không tìm thấy khóa học đáp ứng điều kiện liên quan đến kỹ năng được lựa chọn, hệ thống phải thông báo cho người dùng.
+
+Hệ thống không được tạo ra thông tin khóa học hoặc liên kết không có trong dữ liệu được xác minh.
 
 
 ## 9.4. Quy tắc quản lý dữ liệu lịch sử (Historical Data Rules)
@@ -1686,29 +1926,59 @@ Tiêu chí nghiệm thu xác định điều kiện để đánh giá EduMentor 
 - Refresh Token bị thu hồi không thể sử dụng để cấp token mới.
 - User chỉ truy cập dữ liệu cá nhân của mình; Admin mới được quản lý dữ liệu dùng chung.
 - Password cần được mã hóa trước khi lưu vào database.
-- Đăng nhập sai 5 lần trong 15 phút thì email bị khóa tạm (mã 429); đăng nhập đúng xóa bộ đếm.
+- Đăng nhập sai 5 lần trong 15 phút thì email bị khóa tạm (mã 429); đăng nhập đúng xóa bộ đếm.x
 
 ## 11.3. Tạo và quản lý lộ trình học tập
 
-**AC-02 — Phân tích mục tiêu**
-- Hệ thống tiếp nhận mục tiêu bằng ngôn ngữ tự nhiên và xác định các kỹ năng phù hợp.
-- Kỹ năng do AI đề xuất phải được đối chiếu với danh mục kỹ năng hợp lệ.
-- Yêu cầu chưa rõ ràng hoặc kết quả AI không hợp lệ phải được xử lý phù hợp.
+### AC-02 — Phân tích mục tiêu và trích xuất hồ sơ người học
 
-**AC-03 — Tạo lộ trình**
-- Hệ thống tạo và lưu lộ trình phù hợp với mục tiêu cùng dữ liệu đầu vào.
+- Hệ thống tiếp nhận mục tiêu bằng ngôn ngữ tự nhiên.
+- AI Consultant xác định được loại mục tiêu theo các trường hợp được hỗ trợ.
+- Đối với mục tiêu nghề nghiệp, hệ thống trích xuất được vai trò nghề nghiệp mong muốn.
+- Hệ thống trích xuất được các trường thông tin hồ sơ người học có bằng chứng từ dữ liệu đầu vào.
+- Hệ thống phân biệt được kỹ năng người dùng khai báo và kỹ năng suy ra từ bối cảnh thực tế.
+- Các trường trình độ hoặc thời gian kinh nghiệm không có bằng chứng phải được ghi nhận là chưa xác định.
+- Kết quả AI phải tuân thủ schema và được kiểm tra trước khi sử dụng.
+- Vai trò và kỹ năng được trích xuất phải được đối chiếu với danh mục tương ứng.
+- Yêu cầu chưa đủ rõ ràng phải được xử lý bằng cơ chế yêu cầu làm rõ hoặc ghi nhận các trường chưa xác định.
+
+Chất lượng trích xuất được đánh giá trên tập dữ liệu kiểm thử độc lập bằng các chỉ số phù hợp như Precision, Recall, F1-score và tỷ lệ đầu ra hợp lệ.
+
+### AC-03 — Tạo Learning Graph cá nhân hóa
+
+- Hệ thống xác định được các kỹ năng mục tiêu từ vai trò nghề nghiệp hoặc yêu cầu dự án.
+- Hệ thống kết hợp được kỹ năng khai báo, kinh nghiệm thực tế và lịch sử học tập để xác định trạng thái kỹ năng.
+- Các trạng thái `Known`, `Learning` và `Unknown` được thể hiện và xử lý nhất quán.
+- Hệ thống không tự động kết luận người dùng đã biết một kỹ năng chỉ vì người dùng đề cập tên kỹ năng.
+- Backend sử dụng kỹ năng hiện tại và kỹ năng mục tiêu để xây dựng Learning Graph.
+- Các quan hệ kỹ năng phải tham chiếu đến dữ liệu hợp lệ trong Skill Graph.
+- Những kỹ năng đã được xác định là `Known` được xử lý theo quy tắc cá nhân hóa để hạn chế việc đề xuất học lại.
+- Lộ trình được tạo phải thể hiện cấu trúc kỹ năng và trạng thái phù hợp với hồ sơ người học.
 - Người dùng có thể xem lại lộ trình đã lưu.
-- Lộ trình chỉ mang tính định hướng, không bắt buộc người dùng tuân theo thứ tự học.
+- Lộ trình chỉ mang tính định hướng, không bắt buộc người dùng tuân theo thứ tự học cố định.
+
+---
 
 ## 11.4. Đề xuất khóa học và theo dõi tiến độ
 
-**AC-04 — Đề xuất khóa học**
-- Khóa học được truy xuất theo kỹ năng đã chọn và xếp hạng theo phương pháp đề xuất đã triển khai.
+### AC-04 — Đề xuất khóa học theo thời gian
+
+- Khóa học được truy xuất theo kỹ năng đã chọn và phải có quan hệ Course–Skill Mapping hợp lệ.
+- Hệ thống phân tích được các định dạng `schedule` được hỗ trợ.
+- Các định dạng thời lượng hợp lệ phải được chuyển đổi thành tổng số giờ chính xác theo quy tắc tính toán.
+- Đối với định dạng tháng và số giờ học mỗi tuần, hệ thống sử dụng hệ số quy đổi 4,345 tuần/tháng.
+- Các khóa học không có dữ liệu thời lượng hợp lệ phải được ghi nhận là chưa xác định.
+- Workload đại diện của kỹ năng được tính bằng Median của các khóa học có thời lượng hợp lệ.
+- Tổng workload của lộ trình được tính bằng tổng workload các kỹ năng, mỗi kỹ năng chỉ tính một lần.
+- Nếu có ít nhất một kỹ năng chưa xác định được workload, tổng workload lộ trình phải được ghi nhận là chưa xác định.
+- Hệ thống sử dụng thời gian học khả dụng và thời hạn mục tiêu của người dùng để hỗ trợ ưu tiên khóa học.
+- Các khóa học có thời lượng ngắn hơn và phù hợp hơn với ràng buộc thời gian được ưu tiên theo quy tắc xếp hạng đã triển khai.
 - Thông tin và liên kết khóa học phải khớp với dữ liệu đã lưu.
 - Khi không có khóa học phù hợp, hệ thống thông báo rõ ràng và không tạo dữ liệu giả.
 - Điểm đánh giá kỹ năng không ảnh hưởng đến thứ hạng khóa học.
 
-**AC-05 — Theo dõi tiến độ**
+### AC-05 — Theo dõi tiến độ
+
 - Người dùng có thể lưu khóa học, cập nhật trạng thái và xem lại tiến độ.
 - Dữ liệu tiến độ được lưu chính xác và không thể bị người dùng khác tùy ý thay đổi.
 
@@ -1804,11 +2074,11 @@ Ma trận truy vết yêu cầu (RTM) giúp đảm bảo mỗi yêu cầu quan t
 | Mã yêu cầu | Yêu cầu | Phân hệ triển khai | Tiêu chí nghiệm thu |
 |---|---|---|---|
 | FR-01–FR-02, FR-44–FR-46 | Tài khoản, xác thực và quản lý token | Authentication | AC-01 |
-| FR-03–FR-04 | Hồ sơ người dùng và kỹ năng hiện tại | User Profile | AC-01, AC-02 |
-| FR-05–FR-09 | Phân tích mục tiêu và tạo lộ trình | AI Consultant, Path Generator | AC-02, AC-03 |
-| FR-10–FR-11 | Xem và quản lý lộ trình | Learning Path Management | AC-03 |
-| FR-12–FR-16, FR-13A | Truy xuất khóa học và đề xuất xếp hạng | Course Recommendation | AC-04 |
-| FR-17–FR-19 | Theo dõi tiến độ học tập | Learning Progress | AC-05 |
+| FR-03–FR-04 | Hồ sơ người dùng và kỹ năng hiện tại | User Profile, Learner Profile Extraction | AC-01, AC-02 |
+| FR-05–FR-09, FR-06A–FR-06C | Tiếp nhận mục tiêu, phân tích ý định, trích xuất hồ sơ, ánh xạ vai trò và kỹ năng mục tiêu, tạo lộ trình | AI Consultant, Learner Profile Extraction, Role and Skill Mapping, Path Generator | AC-02, AC-03 |
+| FR-10–FR-11 | Xem và quản lý lộ trình, khám phá kỹ năng linh hoạt | Learning Path Management | AC-03 |
+| FR-12–FR-16, FR-13A, FR-14A–FR-14C | Truy xuất khóa học, phân tích schedule, ước lượng workload và đề xuất theo ràng buộc thời gian | Course Recommendation, Schedule Parser, Workload Estimation | AC-04 |
+| FR-17–FR-19, FR-58 | Theo dõi tiến độ, lịch sử học tập và xác định trạng thái kỹ năng | Learning Progress, Learner Skill Evaluation | AC-03, AC-05 |
 | FR-20–FR-23 | Hội thoại và hỗ trợ học tập bằng AI | AI Tutor | AC-06 |
 | FR-24–FR-29, FR-54, FR-57 | Ôn tập theo khóa học, bài làm dở, lịch sử, ngân hàng câu hỏi, xem lại kết quả AI chấm | Course Review | AC-07 |
 | FR-30–FR-35 | Quản lý dữ liệu dùng chung | Admin Management | AC-08 |
@@ -1819,12 +2089,11 @@ Ma trận truy vết yêu cầu (RTM) giúp đảm bảo mỗi yêu cầu quan t
 | FR-53 | Admin xem lộ trình người dùng | Admin Management | AC-13 |
 | FR-55–FR-56 | Bong bóng hỗ trợ, AI tư vấn khóa học | Support, AI Advisor | AC-14 |
 
-
 ## 13.3. Quy tắc sử dụng ma trận
 
 - **Truy vết đầy đủ:** Mỗi yêu cầu chức năng phải liên kết với ít nhất một phân hệ triển khai và một tiêu chí nghiệm thu phù hợp.
 - **Theo dõi triển khai:** Cập nhật trạng thái yêu cầu thành Chưa triển khai (Not Started), Đang triển khai (In Progress), Đã triển khai (Implemented) hoặc Đã kiểm thử (Tested).
-- **Quản lý thay đổi:** Khi yêu cầu thay đổi, cần xem xét các phân hệ và trường hợp kiểm thử bị ảnh hưởng.
+- **Quản lý thay đổi:** Khi yêu cầu thay đổi, cần xem xét các phân hệ và trường hợp kiểm thử bị ảnh hưởng, đặc biệt là các thành phần AI Consultant, Learner Skill Evaluation, Learning Graph và Course Recommendation.
 - **Xác nhận hoàn thành:** Chỉ đánh dấu yêu cầu đã nghiệm thu khi có bằng chứng kiểm thử phù hợp.
 
 ## 13.4. Kết quả mong đợi

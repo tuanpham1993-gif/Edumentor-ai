@@ -244,27 +244,58 @@ def delete_skill(db: Session, skill_id: int) -> Skills:
 # Skill relation helpers
 RelationType = Literal["prerequisite", "related", "extension"]
 
-def create_skill_relation(db: Session, from_skill_id: int, to_skill_id: int, relation_type: RelationType) -> SkillRelation:
+
+def _relation_to_response(rel: SkillRelation) -> SkillRelationResponse:
+    return SkillRelationResponse(
+        from_skill_id=rel.from_skill_id,
+        to_skill_id=rel.to_skill_id,
+        relation_type=rel.relation_type,
+        from_skill_name=rel.from_skill.skill if rel.from_skill else None,
+        to_skill_name=rel.to_skill.skill if rel.to_skill else None,
+    )
+
+
+def create_skill_relation(db: Session, from_skill_id: int, to_skill_id: int, relation_type: RelationType) -> SkillRelationResponse:
     if from_skill_id == to_skill_id:
         raise ValueError("A skill cannot relate to itself.")
+    for sid in (from_skill_id, to_skill_id):
+        if db.get(Skills, sid) is None:
+            raise LookupError(f"Skill {sid} not found.")
+    if db.get(SkillRelation, (from_skill_id, to_skill_id)) is not None:
+        raise ValueError("This skill relationship already exists.")
+    # Chặn chiều ngược lại: A→B và B→A cùng lúc tạo vòng (tiên quyết) hoặc trùng lặp (liên quan)
+    if db.get(SkillRelation, (to_skill_id, from_skill_id)) is not None:
+        raise ValueError("A relationship between these two skills already exists in the opposite direction.")
     new_rel = SkillRelation(from_skill_id=from_skill_id, to_skill_id=to_skill_id, relation_type=relation_type)
     db.add(new_rel)
     db.commit()
     db.refresh(new_rel)
-    return new_rel
+    return _relation_to_response(new_rel)
 
-def get_skill_relations(db: Session, skill_id: int) -> list[SkillRelation]:
+
+def get_skill_relations(db: Session, skill_id: int) -> list[SkillRelationResponse]:
     from sqlalchemy import select
-    return list(db.scalars(select(SkillRelation).where((SkillRelation.from_skill_id == skill_id) | (SkillRelation.to_skill_id == skill_id))).all())
+    from sqlalchemy.orm import joinedload
 
-def update_skill_relation(db: Session, from_skill_id: int, to_skill_id: int, relation_type: RelationType) -> SkillRelation:
+    if db.get(Skills, skill_id) is None:
+        raise ValueError("Skill not found.")
+    rels = db.scalars(
+        select(SkillRelation)
+        .options(joinedload(SkillRelation.from_skill), joinedload(SkillRelation.to_skill))
+        .where((SkillRelation.from_skill_id == skill_id) | (SkillRelation.to_skill_id == skill_id))
+    ).unique().all()  # Skills có collection eager-load → bắt buộc unique()
+    return [_relation_to_response(r) for r in rels]
+
+
+def update_skill_relation(db: Session, from_skill_id: int, to_skill_id: int, relation_type: RelationType) -> SkillRelationResponse:
     rel = db.get(SkillRelation, (from_skill_id, to_skill_id))
     if not rel:
         raise ValueError("Skill relationship not found.")
     rel.relation_type = relation_type
     db.commit()
     db.refresh(rel)
-    return rel
+    return _relation_to_response(rel)
+
 
 def delete_skill_relation(db: Session, from_skill_id: int, to_skill_id: int) -> None:
     rel = db.get(SkillRelation, (from_skill_id, to_skill_id))

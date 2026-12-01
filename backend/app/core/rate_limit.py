@@ -71,7 +71,6 @@ class RateLimiter:
 
 MINUTE = 60.0
 
-# Ngưỡng (chốt 19/11): đủ rộng cho người dùng thật gõ nhầm, đủ chặt để dò mật khẩu / spam email không hiệu quả.
 login_failures_by_email = RateLimiter(limit=5, window=15 * MINUTE)  # sai 5 lần / 15 phút → khóa tạm email đó
 login_by_ip = RateLimiter(limit=30, window=15 * MINUTE)  # mọi lần thử đăng nhập từ một IP
 register_by_ip = RateLimiter(limit=5, window=60 * MINUTE)
