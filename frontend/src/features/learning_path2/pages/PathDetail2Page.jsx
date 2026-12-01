@@ -130,7 +130,7 @@ export default function PathDetail2Page() {
     );
   }
 
-  const { completedSkills, totalSkills, progressPercentage } = getLearningPathSummary(path);
+  const { completedSkills, totalSkills, progressPercentage } = getLearningPathSummary(path, states);
   const counts = Object.values(states).reduce((acc, s) => ({ ...acc, [s]: (acc[s] ?? 0) + 1 }), {});
   const totalHoursText = formatHours(path?.generated_graph?.total_hours_requirement);
 
