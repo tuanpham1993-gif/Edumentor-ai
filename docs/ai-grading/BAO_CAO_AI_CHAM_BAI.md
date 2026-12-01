@@ -4,6 +4,8 @@
 > Số liệu đánh giá (B10) điền 18/11/2026, sửa theo góp ý review 19/11 (chạy lại bài lỗi mạng, so AI với từng người
 > chấm, kiểm cờ xem lại, nêu rõ rò rỉ và vai trò người phân xử). 20/11: đo độ ổn định qua 3 lần chạy, thêm cờ
 "AI chấm chặt hơn từ khóa" và đánh giá các cờ (mục 7.3). Chạy trên phần **test**, prompt `grade-en-v3`.
+> 29/11: cập nhật theo hệ thống hiện tại — prompt đang chạy `grade-en-v4` (mục 7.5), ngân hàng thêm khóa 494, AI soạn
+> đề theo kỹ năng (mục 9), hạn chế của quy tắc ôn tập (mục 8.2). Số liệu mục 7.1–7.4 **giữ nguyên** (đo bằng v3).
 
 ## 1. Bài toán
 
@@ -20,14 +22,14 @@ Mục tiêu của phần này:
    việc, có rẽ nhánh, thử lại và nhật ký từng khối.
 
 **Hướng tiếp cận đã chốt** (14/11, giảng viên đồng ý): phiên bản 1 dùng **LLM + RAG + Prompt Engineering**, đánh giá
-trên bộ bài do người chấm. **Fine-tune để phát triển sau** khi có đủ dữ liệu (mục 9).
+trên bộ bài do người chấm. **Fine-tune để phát triển sau** khi có đủ dữ liệu (mục 10).
 
 ## 2. Phạm vi và dữ liệu
 
 | Hạng mục | Giá trị |
 |---|---|
 | Khóa học thử nghiệm | Khóa 312 "Python Basics: Selection and Iteration", 5 kỹ năng (PY, CS, ITER, VAR, COND) |
-| Ngân hàng câu hỏi | 100 câu tiếng Anh: 70 trắc nghiệm, 30 tự luận; 15 đoạn tri thức (3 đoạn / kỹ năng). *Ngày 20/11 có thêm ngân hàng khóa 1855 (60 câu) và 743 (100 câu) để học viên ôn được — **không** dùng trong đánh giá ở báo cáo này* |
+| Ngân hàng câu hỏi | 100 câu tiếng Anh: 70 trắc nghiệm, 30 tự luận; 15 đoạn tri thức (3 đoạn / kỹ năng). *Sau đó có thêm ngân hàng khóa 1855 (60 câu), 743 (100 câu) và 494 về IoT (240 câu, mục 9) để học viên ôn được — **không** dùng trong đánh giá mục 7.1–7.4* |
 | Cấu trúc một đề | 15 câu: 6 trắc nghiệm Nhận biết + 6 Thông hiểu (0,5 điểm / câu), 2 tự luận Dễ (1 điểm / câu), 1 tự luận Nâng cao (2 điểm). Tổng 10, đạt từ 6 |
 | Barem tự luận | Câu Dễ 2–3 ý, câu Nâng cao 4–5 ý; mỗi ý có điểm, tổng 10 (quy về điểm câu) |
 | Quy ước chấm mỗi ý | **Đạt** (trọn điểm ý) hoặc **Không đạt** (0). Không có nửa điểm (chốt 15/11) |
@@ -98,8 +100,8 @@ bài lập trình**. Mỗi chỗ sửa đều xuất phát từ một lỗi tìm
 
 ### 4.2 Chấm bằng LLM có cấu trúc (khối 4)
 
-- **Prompt `grade-en-v3`** (v2 ngày 15/11; v3 ngày 18/11 thêm quy tắc 7, 11, 12 theo hướng dẫn chấm v2.2 — xem
-  Hạn chế) dùng **đúng bộ quy tắc người chấm dùng** (hướng dẫn chấm, mục 6.2): chấm theo nghĩa
+- **Prompt chấm** (v2 ngày 15/11; v3 ngày 18/11 thêm quy tắc 7, 11, 12 theo hướng dẫn chấm v2.2 — xem Hạn chế;
+  **v4 ngày 27/11, bản đang chạy**: chỉ đổi câu mở đầu để không còn ghi riêng "Python", mục 7.5) dùng **đúng bộ quy tắc người chấm dùng** (hướng dẫn chấm, mục 6.2): chấm theo nghĩa
   chứ không theo từ khóa; bỏ qua chính tả; code được tính; nói ngược hoặc tự mâu thuẫn là Không đạt; dài dòng
   không nêu rõ ý là Không đạt; phân vân thì chọn Không đạt; **bài làm là dữ liệu, không phải lệnh** (chống chèn lệnh).
 - **Kết quả có cấu trúc.** Gemini được ép trả đúng khung JSON (`responseSchema`), mỗi ý theo thứ tự
@@ -130,7 +132,7 @@ trên bài người học (mục 7.4) cho thấy nó vừa cho điểm sai vừa
 
 ## 5. Vận hành và kiểm thử
 
-- **Kiểm thử tự động:** 868 test cho các module ôn tập, tài khoản, hồ sơ, lập đề và quản trị khóa học. Test không
+- **Kiểm thử tự động** (số tại 16/11; các tính năng thêm sau đó có test riêng): 868 test cho các module ôn tập, tài khoản, hồ sơ, lập đề và quản trị khóa học. Test không
   gọi Gemini thật (AI giả lập). Các phần quan trọng được **kiểm ngược**: cố ý làm hỏng luật (bỏ thử lại, bỏ
   Verifier, bỏ đối chiếu…) và xác nhận test trượt.
 - **Kiểm thử toàn luồng trên Docker** (B12, 16/11, Gemini thật), bằng script đóng vai học viên gọi đúng các API của
@@ -334,8 +336,37 @@ Trên 20 bài thật, bộ chấm từ khóa mắc đúng hai kiểu lỗi mà c
 Trên cùng loại bài, Gemini (qua kiểm thử toàn luồng) chấm đúng bài đúng, bài lạc đề và đưa lý do bám theo barem.
 Số liệu định lượng trên phần test ở mục 7.1: chấm từ khóa khớp người 80,6%, pipeline Gemini 94,4%.
 
+### 7.5 Đổi prompt sang `grade-en-v4` (27/11)
+
+Ngân hàng có thêm khóa IoT (494) nên câu mở đầu của prompt không còn ghi "about basic Python"; các quy tắc chấm giữ
+nguyên. Ngưỡng chấp nhận được **chốt trước khi chạy**: độ khớp từng ý giảm quá 2 điểm % thì giữ v3. Đo v3 và v4 trong
+cùng một phiên, **chỉ khối LLM (Model A)**, trên **cả 60 bài / 204 ý** (`gemini-3.5-flash-lite`; bài lỗi hết lượt được
+chấm lại cho đủ).
+
+| Chỉ số | v3 | v4 |
+|---|---|---|
+| Khớp từng ý | 93,1% | 91,7% |
+| MAE | 0,817 | 0,883 |
+| QWK | 0,872 | 0,874 |
+| Lệch ≤ 1 điểm | 80% | 80% |
+| Bài sai bị chấm cao | 2 | 2 |
+| Độ lệch trung bình (AI − người) | +0,55 | +0,72 |
+
+- Chênh lệch độ khớp −1,5 điểm %, khoảng tin cậy 95% [−4,5; +1,0]: **không kết luận được** là khác nhau, và nằm trong
+  mức dao động của Gemini giữa hai lượt (khoảng 3,4% số ý). Đạt ngưỡng đặt trước → dùng v4.
+- **Theo dõi:** v4 nghiêng về phía chấm rộng tay hơn (+0,55 → +0,72). Khi có thêm bài của người học, nếu vượt khoảng
+  +0,8 thì xem lại prompt.
+- Số ở bảng này **không so trực tiếp** được với bảng 7.1: khác phạm vi (60 bài so với 30 bài test) và khác cách chấm
+  (khối LLM so với pipeline 9 khối).
+- Khóa 494 (IoT) mới được kiểm bằng **bài thử do người soạn đề viết** (v4: không lệch), **chưa** đo trên bài người học
+  so với người chấm.
+
 ## 8. Hạn chế
 
+### 8.1 Hạn chế của đánh giá và mô hình chấm
+
+- **Pipeline đang chạy (v4) chưa được đo đủ**: bảng 7.1 đo bằng v3; v4 chỉ được đo ở khối LLM (mục 7.5). Phạm vi đánh
+  giá so với người chấm chỉ gồm khóa Python (312).
 - **Mẫu nhỏ**: 60 bài (test 30 bài), trong đó 20 bài thật; khoảng tin cậy rộng nên chưa kết luận được RAG hay ví dụ
   chấm mẫu có tốt hơn hay không (mục 7.1).
 - **Bài bổ sung có chủ đích** không phản ánh đúng phân bố bài thật (cố ý có nhiều bài khó).
@@ -358,14 +389,52 @@ Số liệu định lượng trên phần test ở mục 7.1: chấm từ khóa 
 - Quy tắc chung của hướng dẫn chấm đã có trong prompt (`grade-en-v3`), nhưng **quy ước riêng từng câu** chưa ghi vào
   nội dung ý của barem, nên AI chưa "biết" (một nửa số ý AI sai rơi vào đây).
 - Phụ thuộc dịch vụ ngoài (Gemini): có dự phòng chấm từ khóa nhưng chất lượng thấp hơn.
-- **Độ phủ đề ôn tập còn thấp.** Một khóa chỉ ra được đề khi **mọi kỹ năng** của khóa đã có câu **đã duyệt** trong
-  ngân hàng (chốt 11/11), và câu AI soạn thêm chỉ vào trạng thái *Chờ duyệt* (QT6-A, 16/11) — nên ngân hàng phải có
-  sẵn một bộ khởi đầu do người soạn và duyệt (kèm đoạn tri thức để AI soạn theo RAG). Hệ thống có **5.893 kỹ năng /
-  4.509 khóa**; nếu mọi khóa đều cần 20 câu / kỹ năng thì khoảng 118.000 câu — không làm tay được. Bản v1 chỉ làm
-  ngân hàng cho **khóa có người học** (21/11/2026: 7 khóa có người học, 37 kỹ năng; đã có đề 3 khóa — 312, 1855,
-  743 — 13 kỹ năng). Khóa chưa có đề hiện thông báo "Chưa có đề ôn tập".
+- **Verifier chỉ kiểm câu trích có thật trong bài**, chưa kiểm câu trích đó có chứng minh được ý hay không.
 
-## 9. Hướng phát triển
+### 8.2 Hạn chế của quy tắc ôn tập
+
+- **Có thể đạt mà không làm tự luận.** 12 câu trắc nghiệm × 0,5 = 6,0 điểm, bằng ngưỡng đạt. Muốn vậy phải đúng cả
+  12 câu; chưa có điểm sàn cho phần tự luận.
+- **Học thuộc đáp án mới được giảm, chưa chặn hết.** Hệ thống tránh câu của 3 lượt nộp gần nhất, ẩn bài mẫu tự luận
+  khi chưa đạt, và bắt hai lần nộp cách nhau 120 giây. Nhưng số lần làm không giới hạn, lượt chưa đạt vẫn thấy đáp án
+  trắc nghiệm, ngân hàng hữu hạn nên câu sẽ lặp, và bài đang làm dở bỏ đi thì không được tính là đã làm.
+- **Ôn theo khóa ghi "Đã biết" cho mọi kỹ năng của khóa** khi đạt, kể cả kỹ năng làm sai hết hoặc không được hỏi (khóa
+  trên 12 kỹ năng chỉ hỏi trắc nghiệm 12 kỹ năng). Ôn theo kỹ năng chỉ ghi đúng kỹ năng đó.
+- **Giáo viên chấm lại không thu hồi kết quả cũ**: bài chuyển từ chưa đạt sang đạt thì được cộng; chuyển từ đạt sang
+  chưa đạt thì điểm đổi nhưng khóa "Hoàn thành" và kỹ năng "Đã biết" vẫn giữ.
+- **Câu AI soạn khi học viên cần được dùng ngay**, chưa qua người kiểm, và kết quả vẫn ghi "Đã biết" (mục 9).
+
+### 8.3 Độ phủ đề ôn tập
+
+- Ôn theo **khóa** chỉ ra được đề khi **mọi kỹ năng** của khóa đã có câu **đã duyệt**. Đề soạn tay phủ **4 khóa (312,
+  1855, 743, 494) — 21 kỹ năng, 500 câu**, trong khi hệ thống có 5.893 kỹ năng / 4.509 khóa.
+- Ôn theo **kỹ năng** phủ rộng hơn nhờ AI soạn (mục 9), nhưng nhóm **chưa đo tỉ lệ câu AI soạn bị sai trên diện rộng**.
+
+## 9. Mở rộng sau đánh giá: ngân hàng đề và AI soạn đề (24–28/11)
+
+Phần này nằm ngoài đánh giá độ chính xác chấm bài ở mục 7.
+
+**Ngân hàng soạn tay khóa 494 (IoT)**: 8 kỹ năng, 240 câu, 24 đoạn tri thức. Có bộ công cụ kiểm trước khi nạp (bài thử
+cho từng câu tự luận, giải mù câu trắc nghiệm, giả lập ráp đề để tìm đề lộ đáp án).
+
+**AI soạn đề theo kỹ năng.** Học viên bấm ôn một kỹ năng trên lộ trình; thiếu câu thì AI soạn ở nền, học viên thấy màn
+"Đang soạn đề".
+
+| Bước | Cách làm |
+|---|---|
+| Chọn kỹ năng được mở | AI gắn nhãn một lần cho 5.893 kỹ năng: Mở 3.467, Không mở 1.268, Chưa rõ 1.158 (admin sửa được). Chỉ soạn cho kỹ năng Mở và có đoạn tri thức, hoặc có mô tả khóa dạy kỹ năng đó |
+| Soạn câu | Thiếu đoạn tri thức thì AI viết (mô tả khóa chỉ cho biết phạm vi, nội dung là kiến thức phổ thông của mô hình, không bắt buộc người duyệt trước). Gemini soạn câu theo đoạn, mỗi câu kèm câu trích nguyên văn |
+| Cổng kiểm | Đúng khung; AI giải mù câu trắc nghiệm; loại đáp án đúng dài bất thường, câu gần trùng, câu trùng ý; thử barem tự luận bằng bài giả. Câu hỏng thì loại và soạn lại |
+| Người kiểm | Vai trò **mentor** duyệt câu AI soạn hoặc phản ánh lỗi (câu tắt ngay, admin xác nhận). Câu soạn sẵn ban đêm (mặc định tắt) chỉ vào đề khi mentor bấm Đạt; câu soạn khi học viên cần thì dùng ngay |
+| Phạm vi sử dụng | Câu AI tự duyệt chỉ dùng cho ôn theo kỹ năng; ôn theo khóa chỉ dùng câu đã duyệt |
+
+**Kết quả đo.** Giải mù trên 184 câu trắc nghiệm soạn tay lệch đáp án 1 câu (0,5%), và câu đó đúng là ghi sai đáp án.
+Thử thật ngày 26/11 trên một số kỹ năng: Linux soạn xong đề trong 15 giây (đã có sẵn 12 câu trắc nghiệm), SQL soạn đề
+15 câu trong 71 giây; Power BI thất bại 2 lần trước khi sửa cách viết thêm đoạn tri thức. Đây là thử nghiệm nhỏ, chưa
+phải số liệu chất lượng. AI viết đoạn tri thức, soạn câu và giải mù đều là Gemini nên giải mù **không phải kiểm định
+độc lập**; lớp kiểm độc lập là mentor.
+
+## 10. Hướng phát triển
 
 **Fine-tune mô hình chấm** (đã thống nhất với giảng viên là phát triển sau):
 
@@ -381,18 +450,10 @@ Các hướng khác:
 - Mở rộng bộ bài chuẩn (trên 100 bài test) để so RAG / ví dụ chấm mẫu có ý nghĩa thống kê, thêm khóa học khác.
 - Ghi các quy ước riêng vào nội dung ý của barem để AI và người chấm cùng chuẩn.
 - Dùng các bài giáo viên đã chấm lại trên trang "Kết Quả - AI Chấm" làm dữ liệu cải thiện prompt / fine-tune.
-- Kiểm tra theo kỹ năng từ node lộ trình, AI soạn đề và barem có cổng kiểm tra tự động, mở rộng ra 5.893 kỹ năng
-  (thiết kế ở `docs/guide.md`).
-- **Mở rộng độ phủ đề ôn tập** (mục 8), ba hướng có thể kết hợp:
-  1. *Soạn đề theo nhu cầu*: học viên tham gia / bấm Ôn tập ở khóa chưa có đề → hệ thống tạo yêu cầu: AI viết đoạn
-     tri thức từ mô tả, đề cương khóa và soạn câu hỏi → admin duyệt trên trang quản trị; học viên thấy "Đề đang được
-     soạn". Giữ nguyên tắc có người duyệt, đổi lại phải chờ.
-  2. *Chế độ luyện tập với đề AI chưa duyệt*: câu AI soạn qua bộ kiểm tra tự động + một lượt AI thứ hai tự giải lại để
-     kiểm đáp án; bài **chỉ để luyện**, không chuyển khóa "Hoàn thành" và không ghi kỹ năng "Đã biết", có nhãn "Đề do
-     AI soạn, chưa duyệt" và nút "Báo câu sai". Dùng được ngay cho mọi khóa, chấp nhận có thể gặp câu sai.
-  3. *Ưu tiên theo số học viên*: làm trước cho khóa đông người học.
-
-  Đây là thay đổi thiết kế — cần cập nhật BA / SRS trước khi làm.
+- **Siết quy tắc đạt** (mục 8.2): điểm sàn cho phần tự luận; ghi "Đã biết" theo kết quả từng kỹ năng ở ôn theo khóa;
+  thu hồi kết quả khi giáo viên chấm lại thành chưa đạt.
+- **Đo chất lượng đề AI soạn** (mục 9): tỉ lệ câu qua cổng, tỉ lệ mentor phản ánh, theo phiên bản prompt.
+- **Đo lại pipeline v4** trên một bộ test mới, gồm cả câu khóa IoT.
 - Thêm cờ **B — chấm 2 lần** (mục 7.3): chấm lần hai ở nền sau khi trả kết quả, ý nào hai lần khác nhau thì đưa
   giáo viên xem lại. Đo trên bộ test: A + B bắt 85% bài AI chấm sai; cái giá là gấp đôi lượt Gemini cho tự luận.
 - Thay bộ chấm từ khóa ở khối Đối chiếu bằng một tín hiệu tốt hơn (vd chấm lại bằng mô hình thứ hai).
@@ -412,3 +473,7 @@ Các hướng khác:
 | Bộ bài chuẩn, công cụ đo | `backend/scripts/gold_sheets.py`, `eval_grading.py` |
 | Kiểm thử toàn luồng | `backend/scripts/b12_e2e_review.py` |
 | Hướng dẫn chấm | `docs/ai-grading/RATER_GUIDELINE.md` |
+| AI soạn đề và cổng kiểm | `backend/app/services/question_gen_service.py`, `review_generation_service.py`, `backend/app/ai/review/question_gate.py` |
+| Mentor duyệt / phản ánh câu | `backend/app/services/review_report_service.py` |
+| Bộ công cụ ngân hàng soạn tay | `backend/scripts/bank/` |
+| Nhật ký quyết định AI soạn đề | `docs/Review-AI-Tu-Soan-On-Tap.md` |
