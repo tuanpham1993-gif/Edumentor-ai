@@ -71,7 +71,7 @@ export async function browseSkillCatalog(params) {
   return response.data;
 }
 
-// GET /me/summary (4 ô thống kê trên Hồ sơ): thêm khi backend 7.2 xong.
+// GET /me/summary (3 ô thống kê trên Hồ sơ): thêm khi backend 7.2 xong.
 
 // Tùy chọn nhận email (11/11) — { review_reminder, course_suggestions, feedback_replies }
 export async function getEmailPreferences() {
@@ -85,8 +85,7 @@ export async function updateEmailPreferences(changes) {
   return response.data;
 }
 
-// GET /me/summary → { courses_in_progress, courses_completed, known_skills, active_paths }
-//   (7.2 · 12/11) active_paths = null tới khi lộ trình của Hòa dùng users.user_id → hiện "—"
+// GET /me/summary → { courses_in_progress, courses_completed, known_skills }  (01/12: bỏ active_paths)
 export async function getSummary() {
   const response = await client.get('/me/summary');
   return response.data;
