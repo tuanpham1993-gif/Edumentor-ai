@@ -42,7 +42,9 @@
 
 /* ---------- Class chuyển động dùng chung ---------- */
 .page-in {
-  animation: page-in var(--d-slow) var(--e-in) both;
+  /* 01/12: `backwards` thay `both` — `both` giữ transform sau khi chạy xong → <main> thành khối chứa của mọi hộp thoại
+     position: fixed bên trong (hộp bị căn giữa theo cả trang dài, rơi xuống dưới màn hình). */
+  animation: page-in var(--d-slow) var(--e-in) backwards;
 }
 .enter > * {
   animation: enter-up 0.52s var(--ease-out) both;
