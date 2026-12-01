@@ -35,7 +35,13 @@ def resolve_numbered_course_reference(user_content: str, history: list, db: Sess
     if not m_num:
         m_num = re.search(r"\b(?:khoa|course|muc|item)\s+([0-9]+)\b", norm)
     if not m_num:
-        m_num = re.search(r"(?:chi\s*tiet|xem|chon|thong\s*tin)?\s*(?:ve|cua)?\s*(?:khoa\s*hoc|khoa|course|muc|phan|item)?\s*(?:so|thu)?\s*([0-9]+)\b", norm)
+        # 01/12: neo cả câu + bắt buộc có từ chỉ lựa chọn ("chi tiết/xem/chọn..." hoặc "số/thứ") hoặc chỉ có mỗi con số.
+        # Trước đây mọi con số đều khớp → "học python trong 3 tháng" bị hiểu là chọn khóa số 3.
+        m_num = re.search(
+            r"^\s*(?:(?:chi\s*tiet|xem|chon|thong\s*tin)\s*(?:ve|cua)?\s*(?:khoa\s*hoc|khoa|course|muc|phan|item)?\s*(?:so|thu)?|(?:so|thu))?\s*([0-9]+)"
+            r"(?:\s+(?:nhe|nha|di|a|voi|giup|toi|duoc|khong))*\s*[.!?]*\s*$",
+            norm,
+        )
 
     word_to_num = {
         "nhat": 1, "dau": 1, "dau tien": 1, "mot": 1,
