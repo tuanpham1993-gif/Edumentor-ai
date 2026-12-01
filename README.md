@@ -12,7 +12,7 @@ Nền tảng cố vấn học tập cá nhân hóa: tạo lộ trình học theo
 | AI Consultant | Trò chuyện về mục tiêu để nhận lộ trình học dạng đồ thị kỹ năng (node + cạnh). |
 | Gợi ý theo node | Chọn một kỹ năng trong lộ trình để xem khóa học phù hợp. |
 | AI Tutor | Giải thích kiến thức, ví dụ mã, phân tích lỗi, tạo 3 câu trắc nghiệm củng cố. |
-| Ôn tập | Bài 20 câu trắc nghiệm theo kỹ năng; hoàn thành sẽ đánh dấu khóa học `completed` và cập nhật kỹ năng. |
+| Ôn tập | Bài 12 câu trắc nghiệm, 3 câu tự luận theo kỹ năng; hoàn thành sẽ đánh dấu khóa học `completed` và cập nhật kỹ năng. |
 | Quản trị | Quản lý khóa học, kỹ năng, quan hệ kỹ năng, mẫu lộ trình cơ sở và dữ liệu lịch sử. |
 
 ## Nguyên tắc thiết kế
@@ -92,3 +92,7 @@ Xem hướng dẫn đầy đủ tại [SETUP.md](SETUP.md).
 | Thành viên | Vai trò |
 |---|---|
 | _Tên_ | _Vai trò_ |
+|Tống Quyết Tâm|AI Dev, Frontend Dev , Backend Dev|
+|Nguyễn Lê Nhật Hòa|AI Dev, Frontend Dev , Backend Dev|
+|Phạm Thanh Tuấn|Leader, Frontend Dev , Backend Dev|
+|Đỗ Lê Khôi|Tester, Frontend Dev , Backend Dev|
