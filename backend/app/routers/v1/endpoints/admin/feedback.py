@@ -1,11 +1,13 @@
 
-from fastapi import APIRouter, Depends, status
+from typing import Optional
+
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.dependencies import require_admin
 from app.models.user import Users
-from app.schemas.feedback import FeedbackResponse, FeedbackUpdate
+from app.schemas.feedback import FeedbackListResponse, FeedbackResponse, FeedbackUpdate
 from app.services import feedback_service
 
 
@@ -16,18 +18,34 @@ router = APIRouter(
 
 
 # ==========================================
-# 3. ADMIN XEM DANH SÁCH PHẢN HỒI
+# 3. ADMIN XEM DANH SÁCH & BỘ LỌC PHẢN HỒI
 # ==========================================
 
 @router.get(
     "",
-    response_model=list[FeedbackResponse]
+    response_model=FeedbackListResponse
 )
 def get_all_feedback(
+    target_type: Optional[str] = Query(None, description="Lọc theo đối tượng: course, skill, system, other"),
+    feedback_type: Optional[str] = Query(None, description="Lọc theo loại phản hồi"),
+    time_range: Optional[str] = Query(None, description="Lọc theo thời gian: today, 7days, 30days"),
+    search: Optional[str] = Query(None, description="Từ khóa tìm kiếm nội dung, người gửi, khóa học, kỹ năng"),
+    status: Optional[str] = Query(None, description="Trạng thái: pending, in_review, resolved, rejected"),
+    skip: int = Query(0, ge=0),
+    limit: int = Query(100, ge=1, le=500),
     db: Session = Depends(get_db),
     current_admin: Users = Depends(require_admin)
 ):
-    return feedback_service.get_all_feedback(db=db)
+    return feedback_service.get_all_feedback(
+        db=db,
+        target_type=target_type,
+        feedback_type=feedback_type,
+        time_range=time_range,
+        search=search,
+        status=status,
+        skip=skip,
+        limit=limit,
+    )
 
 
 # ==========================================
