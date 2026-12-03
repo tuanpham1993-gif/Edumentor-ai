@@ -7,27 +7,16 @@ Nền tảng cố vấn học tập cá nhân hóa: tạo lộ trình học theo
 
 ## Tính năng chính
 
-| # | Nhóm | Mô tả | Phụ trách |
-|---|---|---|---|
-| 01 | Tài khoản & hồ sơ | Đăng ký, đăng nhập, quên/đặt lại mật khẩu, hồ sơ, đổi ảnh đại diện (bấm vào avatar), đổi mật khẩu, kỹ năng cá nhân. | Tuấn |
-| 02 | Danh mục khóa học | Tìm kiếm, lọc theo kỹ năng/cấp độ, sắp xếp theo đánh giá. Khóa học dẫn tới nền tảng MOOC bên ngoài. | Khôi |
-| 03 | Đánh dấu (bookmark) | Lưu khóa học để học sau. | Khôi |
-| 04 | Theo dõi tiến trình | Bốn trạng thái `bookmarked`, `ongoing`, `completed`, `abandoned`; đề xuất khóa học theo node của lộ trình. | Hòa |
-| 05–07 | AI Consultant, lộ trình, node/cạnh | Trò chuyện về mục tiêu để nhận lộ trình dạng đồ thị kỹ năng. Thêm/xóa node và cạnh, chọn node để xem khóa học gợi ý. | Hòa |
-| 08 | AI Tutor | Giải thích kiến thức, ví dụ mã, phân tích lỗi, tạo câu trắc nghiệm củng cố. | Tâm |
-| 09 | Ôn tập | Bài 20 câu trắc nghiệm **theo khóa học**, lấy từ các kỹ năng mà khóa học dạy; làm **đạt** (≥ 60%) sẽ đánh dấu khóa học `completed` và ghi nhận các kỹ năng đó. Xem lại đáp án, ẩn/hiện giải thích. | Tuấn |
-| 10 | Phản hồi | Trang "Liên hệ & góp ý": gửi phản hồi về một khóa học hoặc về hệ thống, xem liên hệ của khóa học. | Tâm |
-| 11 | Quản trị khóa học, kỹ năng | Khóa học, kỹ năng, liên kết khóa học ↔ kỹ năng. | Khôi |
-| 12 | Quản trị quan hệ kỹ năng | Sơ đồ quan hệ giữa các kỹ năng (mở bằng cách bấm một kỹ năng). | Hòa |
-| 13 | Quản trị phản hồi | Xem, lọc phản hồi theo loại, đối tượng và thời gian; sắp xếp theo thời gian. | Tâm |
-| 14 | Quản trị lộ trình người dùng | Xem (chỉ đọc) lộ trình và tiến độ kỹ năng của từng người dùng. | Hòa |
-
-Ngoài 14 tính năng, giao diện quản trị còn có Mẫu lộ trình cơ sở và Dữ liệu lịch sử (§12–§13 của `docs/api-endpoints.md`).
-
-Tiện ích chung trên giao diện:
-
-- **Bong bóng chat** ở góc phải: lối tắt GitHub, Zalo, Liên hệ, và AI tư vấn khóa học cho người mới hoặc tài khoản đã đăng ký.
-- **Giao diện Sáng/Tối:** chọn ở trang Hồ sơ hoặc Cài đặt tài khoản.
+| Nhóm | Mô tả |
+|---|---|
+| Tài khoản & hồ sơ | Đăng ký, đăng nhập, hồ sơ và danh sách kỹ năng cá nhân. |
+| Danh mục khóa học | Tìm kiếm, lọc theo kỹ năng/cấp độ, sắp xếp theo đánh giá. Khóa học dẫn tới nền tảng MOOC bên ngoài. |
+| Theo dõi khóa học | Bốn trạng thái: `bookmarked`, `ongoing`, `completed`, `abandoned`. |
+| AI Consultant | Trò chuyện về mục tiêu để nhận lộ trình học dạng đồ thị kỹ năng (node + cạnh). |
+| Gợi ý theo node | Chọn một kỹ năng trong lộ trình để xem khóa học phù hợp. |
+| AI Tutor | Giải thích kiến thức, ví dụ mã, phân tích lỗi, tạo 3 câu trắc nghiệm củng cố. |
+| Ôn tập | Bài 12 câu trắc nghiệm, 3 câu tự luận theo kỹ năng; hoàn thành sẽ đánh dấu khóa học `completed` và cập nhật kỹ năng. |
+| Quản trị | Quản lý khóa học, kỹ năng, quan hệ kỹ năng, mẫu lộ trình cơ sở và dữ liệu lịch sử. |
 
 ## Nguyên tắc thiết kế
 
@@ -167,7 +156,8 @@ Xem hướng dẫn đầy đủ (gồm `VITE_USE_MOCK` để xem giao diện khi
 
 | Thành viên | Phụ trách |
 |---|---|
-| Tuấn | 01 Tài khoản & hồ sơ, 09 Ôn tập |
-| Khôi | 02 Danh mục khóa học, 11 Quản trị khóa học và kỹ năng |
-| Tâm | 03 Lưu khóa học, 08 AI Tutor, 10 Phản hồi, 13 Quản trị phản hồi |
-| Hòa | 04 Theo dõi tiến trình, 05–07 Lộ trình và gợi ý, 12 Quản trị quan hệ kỹ năng, 14 Quản trị lộ trình người dùng |
+| _Tên_ | _Vai trò_ |
+|Tống Quyết Tâm|AI Dev, Frontend Dev , Backend Dev|
+|Nguyễn Lê Nhật Hòa|AI Dev, Frontend Dev , Backend Dev|
+|Phạm Thanh Tuấn|Leader, Frontend Dev , Backend Dev|
+|Đỗ Lê Khôi|Tester, Frontend Dev , Backend Dev|
