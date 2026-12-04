@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { getCourseDetail, getSkillCourses } from '../../../api/courses.api.js';
+import {
+  getCourseDetail,
+  getSkillCourses,
+  getSkillCoursesFromLearnerPath,
+} from '../../../api/courses.api.js';
 import {
   addBookmark,
   getCourseStatus,
@@ -106,7 +110,12 @@ function compareByRatingReviewsEnrolled(a, b) {
   return (a.course_id ?? 0) - (b.course_id ?? 0);
 }
 
-export default function CourseRecommendation({ skill, learningPathId, onCourseJoined }) {
+const RANKING_NOTE = {
+  model: 'Sắp xếp theo mức phù hợp với hồ sơ và thời gian học của bạn.',
+  rating: 'Sắp xếp theo đánh giá (hồ sơ chưa có thời gian học và hạn chót).',
+};
+
+export default function CourseRecommendation({ skill, learningPathId, profileId, onCourseJoined }) {
   const skillId = skill?.skillId ?? skill?.skill_id;
   const skillName = skill?.skillName ?? skill?.skill ?? '';
   const estimatedHours = skill?.estimatedHours ?? skill?.estimated_hours ?? null;
@@ -116,6 +125,8 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
   const { status: authStatus } = useAuth();
 
   const [courses, setCourses] = useState([]);
+  // 'model' | 'rating' when the backend ranked the list for this learner (keep its order); null otherwise.
+  const [rankingMethod, setRankingMethod] = useState(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -133,10 +144,12 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
   const [bannerError, setBannerError] = useState(false);
   const [toast, setToast] = useState(null);
 
-  // Tải danh sách khóa học gợi ý theo skillId
+  // Tải danh sách khóa học gợi ý theo skillId.
+  // Có profileId (lộ trình AI) → backend xếp hạng theo hồ sơ học viên (M4); lỗi → dùng danh sách chung.
   useEffect(() => {
     if (!skillId) {
       setCourses([]);
+      setRankingMethod(null);
       return undefined;
     }
 
@@ -145,15 +158,25 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
     setLoading(true);
     setError(null);
 
-    getSkillCourses(skillId)
-      .then((res) => {
+    const loadGeneral = () =>
+      getSkillCourses(skillId).then((res) => ({ res, method: null }));
+    const request = profileId
+      ? getSkillCoursesFromLearnerPath(skillId, profileId)
+          .then((res) => ({ res, method: res?.ranking_method ?? null }))
+          .catch(loadGeneral)
+      : loadGeneral();
+
+    request
+      .then(({ res, method }) => {
         if (!active) return;
         const list = Array.isArray(res?.courses) ? res.courses : [];
         setCourses(list);
+        setRankingMethod(method);
       })
       .catch(() => {
         if (!active) return;
         setCourses([]);
+        setRankingMethod(null);
         setError('Không thể tải danh sách khóa học gợi ý.');
       })
       .finally(() => {
@@ -163,7 +186,7 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
     return () => {
       active = false;
     };
-  }, [skillId, learningPathId]);
+  }, [skillId, learningPathId, profileId]);
 
   // Tải trạng thái bookmark / đang học / đã hoàn thành của học viên
   const fetchUserTracking = useCallback(async () => {
@@ -376,6 +399,9 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
   }
 
   const displayedCourses = useMemo(() => {
+    // Backend already ranked the list for this learner: keep its order (no client filter / sort).
+    if (rankingMethod) return courses;
+
     const withHours = courses.map((course) => ({
       course,
       hours: parseCourseHours(course.schedule),
@@ -393,9 +419,9 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
     }
 
     return withHours
-      .sort((a, b) => compareByRatingReviewsEnrolled(a.course, b.course))
-      .map((item) => item.course);
-  }, [courses, hasNodeTime]);
+        .sort((a, b) => compareByRatingReviewsEnrolled(a.course, b.course))
+        .map((item) => item.course);
+    }, [courses, hasNodeTime, rankingMethod]);
 
   if (!skill) return null;
 
@@ -438,6 +464,7 @@ export default function CourseRecommendation({ skill, learningPathId, onCourseJo
           {loading
             ? 'Đang tải khóa học liên quan...'
             : `${displayedCourses.length} khóa học liên quan đến kỹ năng này.`}
+          {!loading && rankingMethod && ` ${RANKING_NOTE[rankingMethod]}`}
         </p>
       </header>
 

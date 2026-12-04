@@ -183,6 +183,7 @@ export default function PathDetail2Page() {
             <CourseRecommendation
               skill={selected}
               learningPathId={Number(recordId)}
+              profileId={profile?.profile?.profile_id}
               onCourseJoined={handleCourseJoined}
             />
             <div className={styles.stickyBackWrap}>

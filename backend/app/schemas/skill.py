@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.course import CourseDetailResponse
@@ -40,6 +40,15 @@ class SkillRequestResponse(BaseModel):
 class SkillWithCoursesResponse(SkillRequestResponse):
     total_courses: int
     courses: list[CourseDetailResponse] = Field(default_factory=list)
+
+
+class SkillCoursesRankedResponse(SkillWithCoursesResponse):
+    """Courses of one learning-path node, best first for this learner.
+
+    ranking_method: "model" = M4 LightGBM ranker (the learner has study time and a deadline),
+                    "rating" = rating, then number of reviews (no time budget).
+    """
+    ranking_method: Literal["model", "rating"]
 
 
 class SkillListResponse(BaseModel):

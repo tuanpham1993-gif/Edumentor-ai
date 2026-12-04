@@ -140,3 +140,4 @@ async def warm_up_g1_cache(client: httpx.AsyncClient) -> None:
         logger.info("G1 prompt cache warmed.")
     except httpx.HTTPError as exc:
         logger.warning("G1 prompt cache warm-up skipped (LLM server not reachable): %s", exc)
+
