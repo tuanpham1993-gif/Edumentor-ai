@@ -39,11 +39,18 @@ export function toG1Input(f) {
   const study = Number(f.study_value);
   const deadline =
     f.deadline_type === 'fixed_date' && f.deadline_date
-      ? { deadline_type: 'fixed_date', target_date: f.deadline_date, duration_value: null, duration_unit: null }
-      : f.deadline_type === 'relative_duration' && Number(f.deadline_value) > 0
-        ? { deadline_type: 'relative_duration', target_date: null,
-            duration_value: Number(f.deadline_value), duration_unit: f.deadline_unit }
-        : null;
+      ? { 
+        deadline_type: 'fixed_date', 
+        target_date: f.deadline_date, 
+        duration_value: null, 
+        duration_unit: null 
+      }: f.deadline_type === 'relative_duration' && Number(f.deadline_value) > 0
+        ? { 
+          deadline_type: 'relative_duration', 
+          target_date: null,
+          duration_value: Number(f.deadline_value), 
+          duration_unit: f.deadline_unit 
+        }: null;
   return {
     original_query: f.original_query.trim(),
     learner_input: {
@@ -112,7 +119,10 @@ export default function CreatePathModal({ onClose, initialQuery = '', initialFor
     .map((d) => ({ value: d.name, label: d.name })), [options]);
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
-  const field = (name) => ({ value: form[name], onChange: (e) => set({ [name]: e.target.value }) });
+  const field = (name) => ({ 
+    value: form[name], 
+    onChange: (e) => set({ [name]: e.target.value }) 
+  });
 
   async function handleSubmit(event) {
     event.preventDefault();

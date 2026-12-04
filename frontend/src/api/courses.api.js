@@ -108,6 +108,23 @@ export async function getSkillCourses(skillId) {
 }
 
 /**
+ * Khóa học của một node lộ trình, đã xếp hạng cho học viên (M4).
+ * Endpoint: GET /api/skills/{skill_id}/{profile_id}/  (cần đăng nhập, chỉ chủ lộ trình)
+ * Backend trả sẵn thứ tự: mô hình LightGBM khi hồ sơ có thời gian học + hạn chót, ngược lại theo đánh giá.
+ * Giữ nguyên thứ tự trả về, không sắp xếp lại ở client.
+ *
+ * @param {number|string} skillId
+ * @param {number|string} profileId - learner_profiles.profile_id của lộ trình
+ * @returns {Promise<{skill_id: number, skill: string, total_courses: number, courses: Array,
+ *   ranking_method: 'model'|'rating'}>}
+ */
+export async function getSkillCoursesFromLearnerPath(skillId, profileId) {
+  // Dấu "/" cuối là một phần của route; thiếu sẽ bị chuyển hướng (307).
+  const response = await client.get(`/skills/${skillId}/${profileId}/`);
+  return response.data;
+}
+
+/**
  * Lấy danh sách kỹ năng sắp xếp theo độ phổ biến (nhiều khóa học nhất lên đầu)
  * kèm số lượng khóa học (course_count).
  * Ưu tiên GET /api/me/skills/catalog?sort=popular; tự động fallback sang GET /api/skills nếu 401.

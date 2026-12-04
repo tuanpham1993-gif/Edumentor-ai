@@ -3,10 +3,12 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.services import skills_service as crud_skill_service
+from app.services import course_ranking_service
 from app.core.database import get_db
-from app.core.dependencies import require_admin
+from app.core.dependencies import get_current_user, require_admin
+from app.models.user import Users
 
-from app.schemas.skill import SkillRequestResponse, SkillListResponse, SkillWithCoursesResponse, SkillCreate, SkillUpdate
+from app.schemas.skill import SkillRequestResponse, SkillListResponse, SkillWithCoursesResponse, SkillCoursesRankedResponse, SkillCreate, SkillUpdate
 from app.schemas.skill_relation import SkillRelationCreate, SkillRelationResponse, SkillRelationUpdate 
 import logging
 
@@ -56,6 +58,20 @@ def get_skill_courses(skill_id: int,db: Session = Depends(get_db)):
         is_active=skill.is_active,
         total_courses=total_courses,
         courses=courses,
+    )
+
+@router.get("/{skill_id}/{profile_id}/", response_model=SkillCoursesRankedResponse,
+            summary="Courses of a learning-path node ranked for the learner (M4)")
+def get_skill_course_from_learner_path(
+    skill_id: int,
+    profile_id: int,
+    current_user: Users = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Ranked by the M4 LightGBM model when the learner profile has study time and a deadline;
+    otherwise by rating. Computed on each call, nothing is saved."""
+    return course_ranking_service.rank_node_courses(
+        db=db, skill_id=skill_id, profile_id=profile_id, user=current_user,
     )
 
 @router.post("",response_model=SkillRequestResponse, status_code=status.HTTP_201_CREATED, summary="Create skill")
