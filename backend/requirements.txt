@@ -68,3 +68,4 @@ google-genai
 huggingface_hub
 python-dotenv
 lightgbm
+opentelemetry-api<1.46
