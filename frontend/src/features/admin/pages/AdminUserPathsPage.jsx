@@ -636,7 +636,7 @@ export default function AdminUserPathsPage() {
                             </span>
                           </div>
 
-                          <div className={styles.pathCardTitle}>“{p.original_query}”</div>
+                          <div className={styles.pathCardTitle} title={p.original_query}>“{p.original_query}”</div>
                           <div className={styles.pathCardTemplate}>{roleName}</div>
                           <div className={styles.pathCardProgress}>
                             {completedSkills}/{totalSkills} kỹ năng · {progressPercentage}%
